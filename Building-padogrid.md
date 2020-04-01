@@ -1,3 +1,9 @@
+## Supported OS
+
+- Linux
+- macOS
+- Windows with [Cygwin](https://cygwin.com/](https://cygwin.com/)
+
 ## Required Software
 
 To build PadoGrid, the following software must be installed first.
