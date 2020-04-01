@@ -52,4 +52,7 @@ cd_app perf_test; cd bin_sh
 ./test_ingestion -run
 ./test_tx -run
 ```
+
+---
+
 [◀️ Home](Home) :link: [Introduction ▶️](Introduction)
