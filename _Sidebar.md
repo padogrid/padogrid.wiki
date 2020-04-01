@@ -1,3 +1,4 @@
+**Overview**
 - [Home](https://github.com/padogrid/padogrid/wiki/home)
 - [Quick Start](https://github.com/padogrid/padogrid/wiki/Quick-Start)
 - [Introduction](https://github.com/padogrid/padogrid/wiki/Introduction)
@@ -6,6 +7,8 @@
 - [Supported Data Grid Products](https://github.com/padogrid/padogrid/wiki/Supported-Data-Grid-Products)
 - [Pado Components](https://github.com/padogrid/padogrid/wiki/PadoGrid-Components)
 - [Installing PadoGrid](https://github.com/padogrid/padogrid/wiki/Installing-PadoGrid)
+
+**Operations**
 - [Creating Workspace and Starting Cluster](https://github.com/padogrid/padogrid/wiki/Creating-Workspace-and-Starting-Cluster)
 - [Bash Auto-Completion](https://github.com/padogrid/padogrid/wiki/Bash-Auto-Completion)
 
