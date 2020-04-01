@@ -7,3 +7,7 @@ Having multiple RWEs may help you organize and preserve workspaces configured fo
 As you can see, having multiple RWEs can help you in many ways but you could quickly become overwhelmed by the large number of RWEs. In PadoGrid, navigating RWEs is much like navigating workspaces. You list all the RWEs by executing the `list_roots` command and switch between RWEs by executing the `switch_root` command. You can view the RWE details by executing `list_workspaces -tree` which displays all the workspaces and their constituents in a tree view. 
 
 Furthermore, the `switch_root` command has been tightly integrated with all the data grid products, allowing you to seamlessly switch between RWEs. This allows PadoGrid to seamlessly manage workspaces made up of Hazelcast, Jet, Geode, and GemFire under a single unified set of commands. For example, the `start_cluster` command will start Hazelcast and Geode, the `stop_cluster` command will stop Hazelcast and Geode, and the `create_k8s` command will create a Kubernetes environment for Hazelcast and Geode. You switch between RWEs and execute the same commands.
+
+---
+
+**[◀️ Installing-PadoGrid](Installing PadoGrid) :link: [Workspace Lifecycle Management ▶️](Workspace-Lifecycle-Management)**
