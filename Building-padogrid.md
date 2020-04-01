@@ -2,7 +2,7 @@
 
 - Linux
 - macOS
-- Windows with [Cygwin](https://cygwin.com/](https://cygwin.com/)
+- Windows with [Cygwin](https://cygwin.com/)
 
 ## Required Software
 
