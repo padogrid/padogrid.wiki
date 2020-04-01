@@ -41,4 +41,4 @@ Run the `create_root` command to create the PadoGrid root workspace environment.
 
 ---
 
-**[◀️ PadoGrid Components](PadoGrid-Components) :link: [Creating Workspace and Starting Cluster ▶️](Creating-Workspace-and-Starting-Cluster)**
+**[◀️ PadoGrid Components](PadoGrid-Components) :link: [Root-Workspaces Environments (RWEs) ▶️](Root-Workspaces-Environments-(RWEs))**
