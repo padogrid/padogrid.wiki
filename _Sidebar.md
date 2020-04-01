@@ -9,7 +9,9 @@
 - [Installing PadoGrid](https://github.com/padogrid/padogrid/wiki/Installing-PadoGrid)
 
 **Operations**
-- [Creating Workspace and Starting Cluster](https://github.com/padogrid/padogrid/wiki/Creating-Workspace-and-Starting-Cluster)
-- [Bash Auto-Completion](https://github.com/padogrid/padogrid/wiki/Bash-Auto-Completion)
 - [Workspace-Lifecycle-Management](https://github.com/padogrid/padogrid/wiki/Workspace-Lifecycle-Management)
+- [Creating Workspace and Starting Cluster](https://github.com/padogrid/padogrid/wiki/Creating-Workspace-and-Starting-Cluster)
+   - [Creating Jet Workspace](https://github.com/padogrid/padogrid/wiki/Creating-Jet-Workspace)
+- [Bash Auto-Completion](https://github.com/padogrid/padogrid/wiki/Bash-Auto-Completion)
+
 
