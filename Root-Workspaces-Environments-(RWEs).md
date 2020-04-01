@@ -10,4 +10,4 @@ Furthermore, the `switch_root` command has been tightly integrated with all the 
 
 ---
 
-**[◀️ Installing-PadoGrid](Installing PadoGrid) :link: [Workspace Lifecycle Management ▶️](Workspace-Lifecycle-Management)**
+**[◀️ Installing PadoGrid](Installing-PadoGrid) :link: [Workspace Lifecycle Management ▶️](Workspace-Lifecycle-Management)**
