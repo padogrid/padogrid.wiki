@@ -8,7 +8,7 @@ PadoGrid includes the following components:
    2. [Hazelcast/Jet](https://github.com/padogrid/padogrid/padogrid-deployment/src/main/resources/hazelcast/bin_sh/)
 3. [Vagrant Pods](padogrid-deployment/src/main/resources/pods/)
 4. [VMs (AWS, Azure, GCP, etc)](doc/VMs.md)
-   1. Workspaces on AWS EC2 Instances](https://github.com/padogrid/padogrid/doc/Workspaces-on-AWS-EC2-Instances.md)
+   1. [Workspaces on AWS EC2 Instances](https://github.com/padogrid/padogrid/doc/Workspaces-on-AWS-EC2-Instances.md)
    2. [Reactivating Workspaces on AWS EC2](https://github.com/padogrid/padogrid/doc/Reactivating-Workspaces-on-AWS-EC2.md)
 5. Kubernetes
    1. [Geode/GemFire](padogrid-deployment/src/main/resources/geode/k8s/kustom)
