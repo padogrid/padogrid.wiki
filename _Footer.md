@@ -1,1 +1,1 @@
-:arrow_forward:(Quick-Start)
+[:arrow_forward:](Quick-Start)
