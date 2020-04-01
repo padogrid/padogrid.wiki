@@ -1,4 +1,4 @@
-Upon successful build (see [Building PadoGrid(Building-padogrid)), the following distribution files will be generated.
+Upon successful build (see [Building PadoGrid](Building-padogrid)), the following distribution files will be generated.
 
 ```console
 # The following distributions contain all the padogrid components.
