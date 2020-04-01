@@ -3,7 +3,7 @@
 - Linux
 - macOS
 - Windows with [Cygwin](https://cygwin.com/)
-- Windows 10 WSL
+- [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10)
 
 ## Required Software
 
