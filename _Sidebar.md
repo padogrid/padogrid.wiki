@@ -1,2 +1,2 @@
-- [Introduction](padogrid/wiki/Introduction)
+- [Introduction](https://github.com/padogrid/padogrid/wiki/Introduction)
 - [Quick Start](https://github.com/padogrid/padogrid/wiki/Quick-Start)
