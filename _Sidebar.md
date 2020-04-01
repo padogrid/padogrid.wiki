@@ -1,3 +1,4 @@
+- [Home](https://github.com/padogrid/padogrid/wiki/home)
 - [Introduction](https://github.com/padogrid/padogrid/wiki/Introduction)
 - [Building padogrid](https://github.com/padogrid/padogrid/wiki/Building-padogrid)
 - [Quick Start](https://github.com/padogrid/padogrid/wiki/Quick-Start)
