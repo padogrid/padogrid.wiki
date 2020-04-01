@@ -1,1 +1,1 @@
-:arrow_forward:         :arrow_backward:
+:arrow_backward::arrow_forward:
