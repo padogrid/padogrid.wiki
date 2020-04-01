@@ -1,1 +1,1 @@
-[:arrow_forward: Quick Start](Quick-Start)
+[:arrow_backward:](Home)[:arrow_forward: Quick Start](Quick-Start)
