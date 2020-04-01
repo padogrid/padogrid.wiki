@@ -39,4 +39,15 @@ chmod 755 build_all.sh
 
 PadoGrid fully supports Cygwin. Make sure to include the `curl` command when installing Cygwin if you want to run the [Grafana app](https://github.com/padogrid/padogrid/padogrid-deployment/src/main/resources/hazelcast/apps/grafana).
 
+## Building External Apps
+
+The `padogrid_<version>` distribution contains external apps which you must separately build before you can use them. The `padogrid-all_<version>`, on the other hand, contains fully built external apps. The external apps are identifiable if their `bin_sh` directory contains the `build_app` command. You can simply run this command to build the external apps as shown below.
+
+```console
+cd apps/desktop/bin_sh
+./build_app
+```
+
+---
+
 [Cygwin: https://cygwin.com/](https://cygwin.com/)
