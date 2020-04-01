@@ -3,6 +3,7 @@
 - Linux
 - macOS
 - Windows with [Cygwin](https://cygwin.com/)
+- Windows 10 WSL
 
 ## Required Software
 
