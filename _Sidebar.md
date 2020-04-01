@@ -4,3 +4,4 @@
 - [Building padogrid](https://github.com/padogrid/padogrid/wiki/Building-padogrid)
 - [Supported Data Grid Products](https://github.com/padogrid/padogrid/wiki/Supported-Data-Grid-Products)
 - [Quick Start](https://github.com/padogrid/padogrid/wiki/Quick-Start)
+- [Creating Workspace and Starting Cluster](https://github.com/padogrid/padogrid/wiki/Creating-Workspace-and-Starting-Cluster)
