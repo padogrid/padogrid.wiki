@@ -48,6 +48,8 @@ cd apps/desktop/bin_sh
 ./build_app
 ```
 
+[Cygwin: https://cygwin.com/](https://cygwin.com/)
+
 ---
 
-[Cygwin: https://cygwin.com/](https://cygwin.com/)
+**[◀️ Bundle Catalogs](Bundle-Catalogs) :link: [Supported Data Grid Products ▶️](Supported-Data-Grid-Products)**
