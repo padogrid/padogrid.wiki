@@ -1,1 +1,1 @@
-[Prev]()`          `[Next]()
+:arrow_forward:         :arrow_backward:
