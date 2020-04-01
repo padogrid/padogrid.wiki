@@ -5,3 +5,4 @@
 - [Supported Data Grid Products](https://github.com/padogrid/padogrid/wiki/Supported-Data-Grid-Products)
 - [Quick Start](https://github.com/padogrid/padogrid/wiki/Quick-Start)
 - [Creating Workspace and Starting Cluster](https://github.com/padogrid/padogrid/wiki/Creating-Workspace-and-Starting-Cluster)
+- [Bash Auto-Completion](https://github.com/padogrid/padogrid/wiki/Bash-Auto-Completion)
