@@ -2,5 +2,7 @@ PadoGrid is a collection of add-on components and tools specifically designed fo
 
 [Bundle Catalogs](Bundle-Catalogs)
 
+---
+
 [Quick Start ▶️](Quick-Start) :link:
 
