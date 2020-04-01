@@ -34,3 +34,9 @@ The PadoGrid distribution includes external apps that must be built separately. 
 chmod 755 build_all.sh
 ./build_all.sh
 ```
+
+## Building and Running on Windows - Cygwin
+
+PadoGrid fully supports Cygwin. Make sure to include the `curl` command when installing Cygwin if you want to run the [Grafana app](https://github.com/padogrid/padogrid/padogrid-deployment/src/main/resources/hazelcast/apps/grafana).
+
+[Cygwin: https://cygwin.com/](https://cygwin.com/)
