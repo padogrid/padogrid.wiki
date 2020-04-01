@@ -1,4 +1,4 @@
-PadoGrid supports the following data products:
+PadoGrid supports the following data products. To use PadoGrid, at least one of the these products must be installed.
 
 - [Geode 1.x](https://geode.apache.org/releases/)
 - [GemFire 9.x](https://network.pivotal.io/products/pivotal-gemfire)
