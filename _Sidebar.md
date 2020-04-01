@@ -11,5 +11,5 @@
 **Operations**
 - [Creating Workspace and Starting Cluster](https://github.com/padogrid/padogrid/wiki/Creating-Workspace-and-Starting-Cluster)
 - [Bash Auto-Completion](https://github.com/padogrid/padogrid/wiki/Bash-Auto-Completion)
-
+- [Workspace-Lifecycle-Management](https://github.com/padogrid/padogrid/wiki/Workspace-Lifecycle-Management)
 
