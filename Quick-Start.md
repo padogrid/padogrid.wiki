@@ -9,7 +9,7 @@ Before you install PadoGrid, make sure you have Java, Maven, and at least *one* 
 
 In our example, we'll clone the `paodgrid` repo in the `padogrid/git` directory and install PadoGrid in the `~/padogrid/products` directory.
 
-```console
+```bash
 # 1. Build padogrid
 mkdir -p ~/padogrid/git
 cd ~/padogrid/git
