@@ -25,6 +25,8 @@
 
 **Geode/GemFire**
 
+- [Geode CLASSPATH](https://github.com/padogrid/padogrid/wiki/Geode-CLASSPATH)
+
 **Hazelcast**
 
 - [Hazelcast CLASSPATH](https://github.com/padogrid/padogrid/wiki/Hazelcast-CLASSPATH)
