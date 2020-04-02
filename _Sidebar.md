@@ -42,3 +42,4 @@
 - [Creating Jet Workspace](https://github.com/padogrid/padogrid/wiki/Creating-Jet-Workspace)
 - [Configuring Hazelcast Addon](https://github.com/padogrid/padogrid/wiki/Configuring-Hazelcast-Addon)
 - [HQL Query](https://github.com/padogrid/padogrid/wiki/HQL-Query)
+- [Hazelcast Kubernetes](https://github.com/padogrid/padogrid/wiki/Hazelcast-Kubernetes)
