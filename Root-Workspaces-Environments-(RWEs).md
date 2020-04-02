@@ -1,4 +1,4 @@
-Once you have PadoGrid installed, your next step is to create a workspaces environment by running the `create_root` command.
+Once you have PadoGrid installed, your next step is to create a workspaces environment by running the `create_root` command. Using the example in the previous section, the `create_root` command can be executed as follows.
 
 ```console
 ~/padogrid/products/padogrid_0.9.1-SNAPSHOT/bin_sh/create_root
