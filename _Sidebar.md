@@ -11,6 +11,7 @@
 - [Initializing PadoGrid](https://github.com/padogrid/padogrid/wiki/Initializing-PadoGrid)
 - [Bash Auto-Completion](https://github.com/padogrid/padogrid/wiki/Bash-Auto-Completion)
 - [Vagrant Pods](https://github.com/padogrid/padogrid/wiki/Vagrant-Pods)
+- [Kubernetes](https://github.com/padogrid/padogrid/wiki/Kubernetes)
 - [Software List](https://github.com/padogrid/padogrid/wiki/Software-List)
 
 **Operations**
