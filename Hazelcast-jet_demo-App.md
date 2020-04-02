@@ -1,5 +1,3 @@
-# Hazelcast `jet_demo` App
-
 The `jet_demo` app provides Jet demo jobs in the form of jar files that can readily be submitted to Jet using the `jet.sh` executable. You must first build the jar files by running `bin_sh/build_app` as described below.
 
 ## Building jet_demo
