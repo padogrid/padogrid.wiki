@@ -35,4 +35,4 @@ padogrid_0.9.1-SNAPSHOT
 
 ---
 
-**[◀️ PadoGrid Components](PadoGrid-Components) :link: [Root-Workspaces Environments (RWEs) ▶️](Root-Workspaces-Environments-(RWEs))**
+**[◀️ PadoGrid Components](PadoGrid-Components) :link: [Root Workspaces Environments (RWEs) ▶️](Root-Workspaces-Environments-(RWEs))**
