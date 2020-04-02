@@ -28,4 +28,4 @@ shopt -s direxpand
 
 ---
 
-**[◀️ Initializing PadoGrid](Initializing-PadoGrid) :link: [Workspace Lifecycle Management ▶️](Workspace-Lifecycle-Management)**
+**[◀️ Initializing PadoGrid](Initializing-PadoGrid) :link: [Vagrant Pods ▶️](Vagrant-Pods)**
