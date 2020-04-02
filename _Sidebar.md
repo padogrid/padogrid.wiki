@@ -27,4 +27,5 @@
 
 **Hazelcast**
 
+- [Hazelcast CLASSPATH](https://github.com/padogrid/padogrid/wiki/Hazelcast-CLASSPATH)
 - [Creating Jet Workspace](https://github.com/padogrid/padogrid/wiki/Creating-Jet-Workspace)
