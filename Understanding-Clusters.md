@@ -1,0 +1,75 @@
+Under each workspace, you can create one or more data grid clusters. A cluster is created by running the `create_cluster` command which by default adds two (2) members. You can add more members by using the `add_member` command.
+
+You can set the default values for cluster and pod using environment variables in a login shell or in `<workspace-dir>/setenv.sh`. If the `-cluster` or `-pod` options are not specified then the PadoGrid commands default to these environment variables.
+
+| Environment Variables     | Descriptions             | Default |
+| ------------------------- | ------------------------ | ------- |
+| PRODUCT                   | Product name. Valid values are `geode` and `hazelcast`. | N/A |
+| CLUSTER                   | Cluster name. If the `-cluster` is not specified then the PadoGrid commands default to this value. | Geode: `mygeode`, GemFire: `mygemfire`, Hazelcast IMDG: `myhz`, Hazelcast Jet: `myjet` |
+| POD                       | Pod name. If the `-pod` option is not specified then the PadoGrid commands default to this value. | local |
+
+## Cluster `setenv.sh`
+
+Setting cluster specific environment variables such as `JAVA_OPTS` is done by adding them in `<cluster-dir>/setenv.sh`, which is sourced in by all PadoGrid commands after the workspace `setenv.sh` is sourced in. This means you can override workspace-level cluster settings from this file.
+
+```console
+# Add or override cluster specific settings in the following file:
+vi $PADOGRID_WORKSPACE/clusters/$CLUSTER/setenv.sh
+```
+
+## Default Member Startup Classes
+
+By default, PadoGrid runs each member using the same data grid product commands and server classes as shown below.
+
+### Geode/GemFire
+
+```
+ gfsh start server $GFSH_OPTS $JAVA_OPTS --classpath=$CLASSPATH
+```
+
+### Hazelcast IMDG 3.x
+
+```bash
+"$JAVA" -server $JAVA_OPTS com.hazelcast.core.server.StartServer
+```
+
+### Hazelcast IMDG 4.x
+
+```bash
+"$JAVA" -server $JAVA_OPTS com.hazelcast.core.server.HazelcastMemberStarter
+```
+
+### Hazelcast Jet 3.x
+
+```bash
+"$JAVA" -server $JAVA_OPTS com.hazelcast.jet.server.StartServer
+```
+
+### Hazelcast Jet 4.x
+
+```bash
+"$JAVA" -server $JAVA_OPTS com.hazelcast.jet.server.JetMemberStarter
+```
+
+## Custom Member Startup Classes: `RUN_SCRIPT`
+
+You can also use a custom class to start members by creating a script and setting the `RUN_SCRIPT` environment variable to the script's path in the `setenv.sh` file. You would normally place the script in the same cluster's `bin_sh/` directory where the `setenv.sh` is located. The custom script inherits all the PadoGrid environment variables.
+
+- `JAVA` - Java executable
+- `JAVA_OPTS` - Java options
+- `CLASSPATH` - Java class paths
+
+The script can use the above environment variables to start the application as shown in the example below. Note that the member automatically runs in the background.
+
+```bash
+#!/usr/bin/env bash
+
+"$JAVA" -server $JAVA_OPTS com.newco.mycluster.MyServer
+```
+
+You would set the script path in the `setenv.sh` file as follows:
+
+```bash
+# In setenv.sh
+RUN_SCRIPT=$CLUSTER_DIR/bin_sh/your_script
+```
