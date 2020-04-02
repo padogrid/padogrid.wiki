@@ -33,7 +33,7 @@ There are several pod properties that you can optionally set for creating pods p
 
 To create a pod, you must first create a host-only network in VirtualBox to setup a private network with your host OS so that the VMs and the host OS can communicate each other.
 
-### Linux/MacOS
+### Linux/macOS
 
 - Open the VirtualBox Manager (tested with v6.0).
 - Select "Tools" at the upper left corner
