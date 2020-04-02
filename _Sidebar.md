@@ -10,6 +10,7 @@
 - [Root Workspaces Environments (RWEs)](https://github.com/padogrid/padogrid/wiki/Root-Workspaces-Environments-(RWEs))
 - [Initializing PadoGrid](https://github.com/padogrid/padogrid/wiki/Initializing-PadoGrid)
 - [Bash Auto-Completion](https://github.com/padogrid/padogrid/wiki/Bash-Auto-Completion)
+- [Software List](https://github.com/padogrid/padogrid/wiki/Software-List)
 
 **Operations**
 - [Workspace-Lifecycle-Management](https://github.com/padogrid/padogrid/wiki/Workspace-Lifecycle-Management)
