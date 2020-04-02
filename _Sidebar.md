@@ -15,6 +15,7 @@
 - [Workspace-Lifecycle-Management](https://github.com/padogrid/padogrid/wiki/Workspace-Lifecycle-Management)
 - [Creating Workspace and Starting Cluster](https://github.com/padogrid/padogrid/wiki/Creating-Workspace-and-Starting-Cluster)
 - [Managing Workspaces](https://github.com/padogrid/padogrid/wiki/Managing-Workspaces)
+- [Understanding Workspaces](https://github.com/padogrid/padogrid/wiki/Understanding-Workspaces)
 
 **Geode/GemFire**
 
