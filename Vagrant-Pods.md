@@ -3,3 +3,7 @@ PadoGrid brings the *pod* concept to your local environment by including support
 Note that we define the term *addon pod* as a collection of VMs, whereas Kubernete's pod is a group of one or more containers. We typically run one data grid member per VM and therefore an addon pod represents a cluster of data grid members. Similarly, on Kubernetes, we typically run one data grid member (or container) per Kubernetes pod and therefore a group of pods represents a cluster of data grid members.
 
 [Go To Pods](padogrid-deployment/src/main/resources/pods/)
+
+---
+
+**[◀️ Bash Auto-Completion](Bash-Auto-Completion) :link: [Kubernetes ▶️](Kubernetes)**
