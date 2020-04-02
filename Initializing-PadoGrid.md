@@ -31,4 +31,4 @@ echo ". ~/padogrid/products/workspaces/myrwe/initenv.sh -quiet" >> ~/.bash_profi
 
 ---
 
-**[◀️ Root Workspaces Environments (RWEs)](Root-Workspaces-Environments-(RWEs)) :link: [Workspace Lifecycle Management ▶️](Workspace-Lifecycle-Management)**
+**[◀️ Root Workspaces Environments (RWEs)](Root-Workspaces-Environments-(RWEs)) :link: [Bash Auto-Completion ▶️](Bash-Auto-Completion)**
