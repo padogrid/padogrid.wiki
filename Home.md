@@ -4,5 +4,5 @@ PadoGrid is a collection of add-on components and tools specifically designed fo
 
 ---
 
-[▶️ Quick Start](Quick-Start) :link:
+:link: [Quick Start ▶️](Quick-Start)
 
