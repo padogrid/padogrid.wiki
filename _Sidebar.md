@@ -17,7 +17,7 @@
 - [Software List](https://github.com/padogrid/padogrid/wiki/Software-List)
 
 **Operations**
-- [Workspace-Lifecycle-Management](https://github.com/padogrid/padogrid/wiki/Workspace-Lifecycle-Management)
+- [Workspace Lifecycle Management](https://github.com/padogrid/padogrid/wiki/Workspace-Lifecycle-Management)
 - [Creating Workspace and Starting Cluster](https://github.com/padogrid/padogrid/wiki/Creating-Workspace-and-Starting-Cluster)
 - [Managing Workspaces](https://github.com/padogrid/padogrid/wiki/Managing-Workspaces)
 - [Understanding Workspaces](https://github.com/padogrid/padogrid/wiki/Understanding-Workspaces)
@@ -27,6 +27,7 @@
 - [Running Apps](https://github.com/padogrid/padogrid/wiki/Running-Apps)
 - [Understanding Bundles](https://github.com/padogrid/padogrid/wiki/Understanding-Bundles)
 - [PadoGrid Addon Jars](https://github.com/padogrid/padogrid/wiki/PadoGrid-Addon-Jars)
+- [Understanding Vagrant Pods](https://github.com/padogrid/padogrid/wiki/Understanding-Vagrant-Pods)
 
 **Geode/GemFire**
 
