@@ -18,9 +18,9 @@
 - [Understanding Workspaces](https://github.com/padogrid/padogrid/wiki/Understanding-Workspaces)
 - [Understanding Clusters](https://github.com/padogrid/padogrid/wiki/Understanding-Clusters)
 - [Running Clusters](https://github.com/padogrid/padogrid/wiki/Running-Clusters)
+- [Running Clusters Independent of PadoGrid](https://github.com/padogrid/padogrid/wiki/Running-Clusters-Independent-of-PadoGrid)
 - [Understanding Apps](https://github.com/padogrid/padogrid/wiki/Understanding-Apps)
 - [Running Apps](https://github.com/padogrid/padogrid/wiki/Running-Apps)
-- [Running Clusters Independent of PadoGrid](https://github.com/padogrid/padogrid/wiki/Running-Clusters-Independent-of-PadoGrid)
 
 **Geode/GemFire**
 
