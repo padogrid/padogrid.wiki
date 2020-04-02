@@ -1,4 +1,4 @@
-PadoGrid includes support for integrated apps that can readily be run in workspaces. Apps are provided as part of the PadoGrid distribution and part of bundles. Each app is preconfigured to run along side data grid clusters with detailed instructions. The following is a list of apps included in the PadoGrid distribution.
+PadoGrid includes support for integrated apps that can readily be run in workspaces. Apps are provided as a part of the PadoGrid distribution and bundles. Each app is preconfigured to run along side data grid clusters with detailed instructions. The following is a list of apps included in the PadoGrid distribution.
 
 ## Desktop
 
