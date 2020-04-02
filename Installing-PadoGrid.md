@@ -33,7 +33,9 @@ padogrid_0.9.1-SNAPSHOT
 └── pods
 ```
 
-Run the `create_root` command to create the PadoGrid root workspace environment.
+## Creating Root Workspaces Environment (RWE)
+
+Once you have installed PadoGrid, your next step is to create an RWE by running the `create_root` command. An RWE is explained in detail the next section.
 
 ```console
 ~/padogrid/products/padogrid_0.9.1-SNAPSHOT/bin_sh/create_root
