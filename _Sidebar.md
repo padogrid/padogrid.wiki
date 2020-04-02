@@ -9,10 +9,10 @@
 - [Installing PadoGrid](https://github.com/padogrid/padogrid/wiki/Installing-PadoGrid)
 - [Root Workspaces Environments (RWEs)](https://github.com/padogrid/padogrid/wiki/Root-Workspaces-Environments-(RWEs))
 - [Initializing PadoGrid](https://github.com/padogrid/padogrid/wiki/Initializing-PadoGrid)
+- [Bash Auto-Completion](https://github.com/padogrid/padogrid/wiki/Bash-Auto-Completion)
 
 **Operations**
 - [Workspace-Lifecycle-Management](https://github.com/padogrid/padogrid/wiki/Workspace-Lifecycle-Management)
-- [Bash Auto-Completion](https://github.com/padogrid/padogrid/wiki/Bash-Auto-Completion)
 - [Creating Workspace and Starting Cluster](https://github.com/padogrid/padogrid/wiki/Creating-Workspace-and-Starting-Cluster)
 - [Managing Workspaces](https://github.com/padogrid/padogrid/wiki/Managing-Workspaces)
 
