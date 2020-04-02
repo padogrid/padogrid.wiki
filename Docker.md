@@ -6,8 +6,8 @@ cd_docker mydocker
 docker-compose up
 ```
 
-[Geode Docker Compose](Geode-Docker-Compose)
-[Hazelcast Docker Compose](Hazelcast-Docker-Compose)
+- [Geode Docker Compose](Geode-Docker-Compose)
+- [Hazelcast Docker Compose](Hazelcast-Docker-Compose)
 
 ---
 
