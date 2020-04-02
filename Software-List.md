@@ -45,4 +45,4 @@ For JQ, the binary download is the actual executable. You will need to create a 
 
 ---
 
-**[◀️ Apps](Apps) :link: [Workspace Lifecycle Management ▶️](Workspace-Lifecycle-Management**
+**[◀️ Apps](Apps) :link: [Workspace Lifecycle Management ▶️](Workspace-Lifecycle-Management)**
