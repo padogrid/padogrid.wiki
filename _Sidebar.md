@@ -8,6 +8,7 @@
 - [Pado Components](https://github.com/padogrid/padogrid/wiki/PadoGrid-Components)
 - [Installing PadoGrid](https://github.com/padogrid/padogrid/wiki/Installing-PadoGrid)
 - [Root Workspaces Environments (RWEs)](https://github.com/padogrid/padogrid/wiki/Root-Workspaces-Environments-(RWEs))
+- [Initializing PadoGrid](https://github.com/padogrid/padogrid/wiki/Initializing-PadoGrid)
 
 **Operations**
 - [Workspace-Lifecycle-Management](https://github.com/padogrid/padogrid/wiki/Workspace-Lifecycle-Management)
