@@ -43,4 +43,5 @@
 - [Configuring Hazelcast Addon](https://github.com/padogrid/padogrid/wiki/Configuring-Hazelcast-Addon)
 - [HQL Query](https://github.com/padogrid/padogrid/wiki/HQL-Query)
 - [Hazelcast Kubernetes](https://github.com/padogrid/padogrid/wiki/Hazelcast-Kubernetes)
+- [Hazelcast GKE](https://github.com/padogrid/padogrid/wiki/Hazelcast-GKE)
 - [Hazelcast Minikube](https://github.com/padogrid/padogrid/wiki/Hazelcast-Minikube)
