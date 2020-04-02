@@ -22,7 +22,7 @@
 - [Understanding Apps](https://github.com/padogrid/padogrid/wiki/Understanding-Apps)
 - [Running Apps](https://github.com/padogrid/padogrid/wiki/Running-Apps)
 - [Understanding Bundles](https://github.com/padogrid/padogrid/wiki/Understanding-Bundles)
-- [About PadoGrid Addon Jars](https://github.com/padogrid/padogrid/wiki/About-PadoGrid-Addon-Jars)
+- [PadoGrid Addon Jars](https://github.com/padogrid/padogrid/wiki/PadoGrid-Addon-Jars)
 
 **Geode/GemFire**
 
