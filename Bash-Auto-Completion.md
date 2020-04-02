@@ -26,4 +26,6 @@ create_bundle       list_k8s            show_bundle         stop_pod
 shopt -s direxpand
 ```
 
+---
+
 **[◀️ Initializing PadoGrid](Initializing-PadoGrid) :link: [Workspace Lifecycle Management ▶️](Workspace-Lifecycle-Management)**
