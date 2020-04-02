@@ -37,7 +37,7 @@ Before you begin, you must first install the following software. See the [Refere
 
 Running `kubectl` on Windows can be a challenge due to the lack of examples and support for command auto-completion. To ease the pain, it is recommended that you install `kubectl` on WSL. The following article provides installation steps:
 
-[Minikube on WSL](Minikube-on-WSL.md)
+[Minikube on WSL](Geode-Minikube-on-WSL)
 
 ## Creating Kubernetes Environment
 
