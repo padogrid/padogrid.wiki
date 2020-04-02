@@ -51,3 +51,4 @@
 - [Hazelcast Desktop App](https://github.com/padogrid/padogrid/wiki/Hazelcast-Desktop-App)
 - [Hazelcast Grafana App](https://github.com/padogrid/padogrid/wiki/Hazelcast-Grafana-App)
 - [Hazelcast `jet_demo` App](https://github.com/padogrid/padogrid/wiki/Hazelcast-jet_demo-App)
+- [Hazelcast `perf_test` App](https://github.com/padogrid/padogrid/wiki/Hazelcast-perf_test-App)
