@@ -33,6 +33,7 @@
 
 - [Geode CLASSPATH](https://github.com/padogrid/padogrid/wiki/Geode-CLASSPATH)
 - [Geode Kubernetes](https://github.com/padogrid/padogrid/wiki/Geode-Kubernetes)
+- [Geode on Minikube](https://github.com/padogrid/padogrid/wiki/Geode-on-Minikube)
 
 **Hazelcast**
 
