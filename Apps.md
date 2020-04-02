@@ -32,4 +32,4 @@ The `jet_demo` app provides example jobs that are readily available for you to s
 
 ---
 
-**[◀️ Docker](Docker) :link: [Software-List ▶️](Software-List)**
+**[◀️ Docker](Docker) :link: [Software List ▶️](Software-List)**
