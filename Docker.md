@@ -6,7 +6,8 @@ cd_docker mydocker
 docker-compose up
 ```
 
-[Go To Docker](padogrid-deployment/src/main/resources/docker/compose)
+[Geode Docker Compose](Geode-Docker-Compose)
+[Hazelcast Docker Compose](Hazelcast-Docker-Compose)
 
 ---
 
