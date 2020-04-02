@@ -42,3 +42,7 @@ ln -s ~/Work/linux products
 ```
 
 For JQ, the binary download is the actual executable. You will need to create a directory and rename the downloaded binary to `jq` in that directory as described in the above example.
+
+---
+
+**[◀️ Apps](Apps) :link: [Workspace Lifecycle Management ▶️](Workspace-Lifecycle-Management**
