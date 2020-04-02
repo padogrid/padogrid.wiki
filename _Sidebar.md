@@ -13,6 +13,7 @@
 - [Vagrant Pods](https://github.com/padogrid/padogrid/wiki/Vagrant-Pods)
 - [Kubernetes](https://github.com/padogrid/padogrid/wiki/Kubernetes)
 - [Docker](https://github.com/padogrid/padogrid/wiki/Docker)
+- [Apps](https://github.com/padogrid/padogrid/wiki/Apps)
 - [Software List](https://github.com/padogrid/padogrid/wiki/Software-List)
 
 **Operations**
@@ -23,7 +24,6 @@
 - [Understanding Clusters](https://github.com/padogrid/padogrid/wiki/Understanding-Clusters)
 - [Running Clusters](https://github.com/padogrid/padogrid/wiki/Running-Clusters)
 - [Running Clusters Independent of PadoGrid](https://github.com/padogrid/padogrid/wiki/Running-Clusters-Independent-of-PadoGrid)
-- [Understanding Apps](https://github.com/padogrid/padogrid/wiki/Understanding-Apps)
 - [Running Apps](https://github.com/padogrid/padogrid/wiki/Running-Apps)
 - [Understanding Bundles](https://github.com/padogrid/padogrid/wiki/Understanding-Bundles)
 - [PadoGrid Addon Jars](https://github.com/padogrid/padogrid/wiki/PadoGrid-Addon-Jars)
