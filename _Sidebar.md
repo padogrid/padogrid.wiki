@@ -17,6 +17,7 @@
 - [Managing Workspaces](https://github.com/padogrid/padogrid/wiki/Managing-Workspaces)
 - [Understanding Workspaces](https://github.com/padogrid/padogrid/wiki/Understanding-Workspaces)
 - [Understanding Clusters](https://github.com/padogrid/padogrid/wiki/Understanding-Clusters)
+- [Running Clusters](https://github.com/padogrid/padogrid/wiki/Running-Clusters)
 
 **Geode/GemFire**
 
