@@ -25,3 +25,5 @@ create_bundle       list_k8s            show_bundle         stop_pod
 # Fixes bash auto-complete bug that prepends '\' to env variables
 shopt -s direxpand
 ```
+
+**[◀️ Initializing PadoGrid](Initializing-PadoGrid) :link: [Workspace Lifecycle Management ▶️](Workspace-Lifecycle-Management)**
