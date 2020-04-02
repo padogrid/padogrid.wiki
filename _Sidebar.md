@@ -20,6 +20,7 @@
 - [Running Clusters](https://github.com/padogrid/padogrid/wiki/Running-Clusters)
 - [Understanding Apps](https://github.com/padogrid/padogrid/wiki/Understanding-Apps)
 - [Running Apps](https://github.com/padogrid/padogrid/wiki/Running-Apps)
+- [Running Clusters Independent of PadoGrid](https://github.com/padogrid/padogrid/wiki/Running-Clusters-Independent-of-PadoGrid)
 
 **Geode/GemFire**
 
