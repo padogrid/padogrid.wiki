@@ -32,6 +32,7 @@
 **Geode/GemFire**
 
 - [Geode CLASSPATH](https://github.com/padogrid/padogrid/wiki/Geode-CLASSPATH)
+- [Geode Kubernetes](https://github.com/padogrid/padogrid/wiki/Geode-Kubernetes)
 
 **Hazelcast**
 
