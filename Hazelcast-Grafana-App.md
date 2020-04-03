@@ -47,7 +47,7 @@ Download and install Prometheus:
 Include Prometheus in your `PATH` and run the following:
 
 ```shell
-prometheus --config.file=$HAZELCAST_ADDON_HOME/apps/grafana/etc/prom-hazelcast.yml
+prometheus --config.file=$PADOGRID_HOME/hazelcast/apps/grafana/etc/prom-hazelcast.yml
 ```
 
 You can monitor Prometheus from your browser:
@@ -86,8 +86,8 @@ The `grafana` app has been preconfigured with the above user name and password. 
 
 The dashboards are organized by Grafana folders and they can be found in the following directory:
 
-```shell
-cd $HAZELCAST_ADDON_HOME/apps/grafana
+```console
+cd_app grafana
 ls etc/dashboards
 ```
 
