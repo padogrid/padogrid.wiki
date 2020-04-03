@@ -24,12 +24,13 @@ In `setenv.sh`, you can override or introduce new environment variables. This fi
 
 | Environment Variables | Descriptions |
 | --------------------- | ------------ |
+| PADOGRID_HOME         | PadoGrid home directory path. This path is automatically set when you create a workspace. You can change this to another PadoGrid installation as needed. |
 | JAVA_HOME             | JDK home directory path. |
+| GEODE_HOME            | Geode/GemFire home directory path. |
 | HAZELCAST_HOME        | Hazelcast home directory path. This variable is set if the workspace is created for Hazelcast. |
 | JET_HOME              | Jet home directory path. This variable is set if the workspace is created for Jet.|
-| PADOGRID_HOME  | PadoGrid home directory path. This path is automatically set when you create a workspace. You can change this to another PadoGrid installation as needed. |
-| CLUSTER               | The default cluster name so that you can avoid using the `-cluster` command option. |
-| POD                   | The default pod name so that you can avoid using the `-pod` command option. |
+| CLUSTER               | The default cluster. If the '-cluster' option is not specified then the default cluster is assumed. |
+| POD                   | The default pod. If the '-pod' option is not specified then the default pod is assumed. | |
 | JAVA_OPTS             | Additional Java options for running cluster members. |
 | CLASSPATH             | Additional class paths for running cluster members. |
 
@@ -43,5 +44,6 @@ This hidden file sets the `PADOGRID_WORKSPACE` environment variable to the works
 
 | Environment Variables     | Descriptions              |
 | ------------------------- | ------------------------- |
-| PADOGRID_WORKSPACE | Workspace directory path. |
+| PADOGRID_WORKSPACE        | Workspace directory path. |
 | CLUSTER_TYPE              | Cluster type can be one of "imdg" or "jet". If unspecified or an invalid value then defaults to "imdg". |
+| PRODUCT                   | Product name. i.e., geode or hazelcast. |
