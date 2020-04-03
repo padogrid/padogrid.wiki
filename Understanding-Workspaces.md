@@ -16,9 +16,11 @@ myws
 └── setenv.sh
 ```
 
-Every workspace comes with the following shell files. They contain environment variables that are specific to the workspace.
+## Workspace Shell Files
 
-## Workspace `setenv.sh`
+Every workspace comes with the shell files described below. They contain environment variables that are specific to the workspace.
+
+### `setenv.sh`
 
 In `setenv.sh`, you can override or introduce new environment variables. This file is imported by all PadoGrid commands allowing you to set or override workspace-wide environment variables. The following environment variables are typically set in this file.
 
@@ -34,16 +36,16 @@ In `setenv.sh`, you can override or introduce new environment variables. This fi
 | JAVA_OPTS             | Additional Java options for running cluster members. |
 | CLASSPATH             | Additional class paths for running cluster members. |
 
-## Workspace `initenv.sh`
+### `initenv.sh`
 
-This file imports `setenv.sh` to set the environment variables and enables bash command completion. The `switch_workspace` command sources in this file to set the workspace environment variables.
+This file imports `setenv.sh` to set the environment variables and enables bash command completion. The `switch_workspace` command sources in this file to set the workspace environment variables. **Do not modify this file.**
 
-## Workspace `.addenv.sh`
+### `.addenv.sh`
 
-This hidden file sets the `PADOGRID_WORKSPACE` environment variable to the workspace directory path. This is the single most important environment variable for managing workspaces. You should never modify this file.
+This hidden file sets the `PADOGRID_WORKSPACE` environment variable to the workspace directory path. This is the single most important environment variable for managing workspaces. You should never modify this file. **Do not modify this file.**
 
 | Environment Variables     | Descriptions              |
 | ------------------------- | ------------------------- |
 | PADOGRID_WORKSPACE        | Workspace directory path. |
-| CLUSTER_TYPE              | Cluster type can be one of "imdg" or "jet". If unspecified or an invalid value then defaults to "imdg". |
-| PRODUCT                   | Product name. i.e., geode or hazelcast. |
+| CLUSTER_TYPE              | Cluster type can be one of `imdg` or `jet`. If unspecified or an invalid value then defaults to `imdg`. |
+| PRODUCT                   | Product name. i.e., `geode` or `hazelcast`. |
