@@ -36,6 +36,7 @@
 - [Geode Minikube](https://github.com/padogrid/padogrid/wiki/Geode-Minikube)
 - [Geode Minikube on WSL](https://github.com/padogrid/padogrid/wiki/Geode-Minikube-on-WSL)
 - [Geode Docker Compose](https://github.com/padogrid/padogrid/wiki/Geode-Docker-Compose)
+- [Geode Grafana App](https://github.com/padogrid/padogrid/wiki/Geode-Grafana-App)
 
 **Hazelcast**
 
