@@ -9,4 +9,4 @@ PadoGrid supports the following data products. To use PadoGrid, at least one of 
 
 ---
 
-**[◀️ Building PadoGrid](Building-PadoGrid) :link: [Pado Components ▶️](PadoGrid-Components)**
+**[◀️ Building PadoGrid](Building-PadoGrid) :link: [PadoGrid Components ▶️](PadoGrid-Components)**
