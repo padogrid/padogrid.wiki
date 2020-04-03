@@ -7,7 +7,7 @@ create_script -cluster finance
 
 **Output:**
 
-```
+```console
 Script tarball generated:
  /Users/dpark/padogrid/workspaces/myrwe/myws/clusters/finance/generated/README.txt
  /Users/dpark/padogrid/workspaces/myrwe/myws/clusters/finance/generated/finance.tar.gz
