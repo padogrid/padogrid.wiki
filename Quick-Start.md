@@ -57,6 +57,12 @@ create_app
 cd_app perf_test; cd bin_sh
 ./test_ingestion -run
 ./test_tx -run
+
+# 9. Check cluster status
+show_cluster
+
+# 10. Tear down. Stop members (and locators for Geode/GemFire)
+stop_cluster -all
 ```
 
 ---
