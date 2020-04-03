@@ -61,10 +61,18 @@ Download and install Grafana:
 
 **URL:** [https://grafana.com/grafana/download](https://grafana.com/grafana/download)
 
-Include Grafana in your `PATH` and run the following:
+Include Grafana in your `PATH` and run the following (`GRAFANA_HOME` is the Grafana installation root directory path):
 
-```shell
+**Unix**
+
+```console
 grafana-server -homepath $GRAFANA_HOME
+```
+
+**Cygwin**
+
+```console
+grafana-server -homepath $(cygpath -wp "$GRAFANA_HOME")
 ```
 
 Once Grafana is running, use your web browser to set the user account as follows:
@@ -80,7 +88,7 @@ The `grafana` app has been preconfigured with the above user name and password. 
  
 ## Cygwin: curl
 
-**IMPORTANT:** If you are running this app in the Windows environment then make sure to install **`curl`** from Cygwin. Other implementations may not work properly.
+❗️ If you are running this app in the Windows environment then make sure to install **`curl`** from Cygwin. Other implementations may not work properly.
 
 ## Importing Dashboards
 
@@ -95,7 +103,7 @@ The following folders of dashboards are bundled with this distribution.
 
 - **hazelcast-addon-perf_test** - A set of dashboards for monitoring the entire cluster and map operations executed by the `perf_test` app.
 
-To import the default folder, i.e., `hazelcast-addon-perf_test`, first, make sure Grafana is running, and run the `import_folder` command as folllows:
+To import the default folder, i.e., `hazelcast-addon-perf_test`, first, make sure Grafana is running, and run the `import_folder` command as follows:
 
 ```shell
 cd bin_sh
@@ -147,7 +155,7 @@ The `bin_sh` directory contains several other useful commands. You can display t
 Usage:
    ./create_folder [-folder <folder-name>] [-?]
 
-   Creates the specfied Grafana folder.
+   Creates the specified Grafana folder.
 
 Default: ./create_folder -folder hazelcast-addon-perf_test
 ```
