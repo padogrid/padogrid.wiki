@@ -21,6 +21,7 @@ tree -L 1 padogrid_0.9.1-SNAPSHOT
 ```
 
 **Output:**
+
 ```console
 padogrid_0.9.1-SNAPSHOT
 ├── LICENSE
