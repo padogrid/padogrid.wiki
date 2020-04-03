@@ -3,7 +3,8 @@ The first RWE you create initializes PadoGrid for all the subsequent RWEs you cr
 1. Initialize PadoGrid environment. This is an interactive command. Enter valid values for all prompts.
 
 ```console
-~/products/padogrid_0.9.1-SNAPSHOT/bin_sh/create_root -path ~/workspaces/myrwe -cluster mycluster
+~/products/padogrid_0.9.1-SNAPSHOT/bin_sh/create_root \
+-path ~/workspaces/myrwe -cluster mycluster
 ```
 
 2. If Hazelcast Enterprise and/or Jet Enterprise are installed then enter their license keys in the `~/workspaces/myrwe/setenv.sh` file as follows (Geode and GemFire do not require license keys):
