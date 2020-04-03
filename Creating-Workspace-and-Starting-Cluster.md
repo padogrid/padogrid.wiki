@@ -12,3 +12,7 @@ switch_cluster inventory
 # Start the 'inventory' cluster
 start_cluster
 ```
+
+---
+
+**[◀️ Workspace Lifecycle Management](Workspace-Lifecycle-Management) :link: [Managing Workspaces ▶️](Managing-Workspaces)**
