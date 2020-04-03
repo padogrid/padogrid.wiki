@@ -14,9 +14,9 @@ padogrid-deployment/target/assembly/padogrid-all_<version>.zip
 Inflate one of the distribution files in your file system. For example,
 
 ```console
-mkdir -p ~/padogrid/products
-tar -C ~/padogrid/products/ -xzf padogrid_0.9.1-SNAPSHOT.tar.gz
-cd ~/padogrid/products
+mkdir ~/products
+tar -C ~/products/ -xzf padogrid_0.9.1-SNAPSHOT.tar.gz
+cd ~/products
 tree -L 1 padogrid_0.9.1-SNAPSHOT
 padogrid_0.9.1-SNAPSHOT
 ├── LICENSE
