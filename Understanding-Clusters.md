@@ -73,3 +73,7 @@ You would set the script path in the `setenv.sh` file as follows:
 # In setenv.sh
 RUN_SCRIPT=$CLUSTER_DIR/bin_sh/your_script
 ```
+
+---
+
+**[◀️ Understanding Workspaces](Understanding-Workspaces) :link: [Running Clusters ▶️](Running-Clusters)**
