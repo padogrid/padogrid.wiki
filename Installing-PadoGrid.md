@@ -18,6 +18,10 @@ mkdir ~/products
 tar -C ~/products/ -xzf padogrid_0.9.1-SNAPSHOT.tar.gz
 cd ~/products
 tree -L 1 padogrid_0.9.1-SNAPSHOT
+```
+
+**Output:**
+```console
 padogrid_0.9.1-SNAPSHOT
 ├── LICENSE
 ├── NOTICE
