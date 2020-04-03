@@ -49,3 +49,7 @@ This hidden file sets the `PADOGRID_WORKSPACE` environment variable to the works
 | PADOGRID_WORKSPACE        | Workspace directory path. |
 | CLUSTER_TYPE              | Cluster type can be one of `imdg` or `jet`. If unspecified or an invalid value then defaults to `imdg`. |
 | PRODUCT                   | Product name. i.e., `geode` or `hazelcast`. |
+
+---
+
+**[◀️ Managing-Workspaces](Managing-Workspaces) :link: [Understanding Clusters ▶️](Understanding-Clusters)**
