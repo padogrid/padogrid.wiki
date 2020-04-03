@@ -162,4 +162,4 @@ Default: ./create_folder -folder hazelcast-addon-perf_test
 
 ## Screenshots
 
-![Grafana Screenshot](/images/grafana-screenshot.png)
+![Grafana Screenshot](images/grafana-screenshot.png)
