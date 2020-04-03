@@ -54,7 +54,7 @@ Usage:
 
    To run the the test cases, specify the '-run' option. Upon run completion, the results
    will be outputted in the following directory:
-      /Users/dpark/Work/Hazelcast/workspaces/ws-intro/apps/perf_test/results
+      /Users/dpark/padogrid/workspaces/myrwe/ws-intro/apps/perf_test/results
 ```
 
 ### test_tx
@@ -76,7 +76,7 @@ Usage:
 
    To run the the test cases, specify the '-run' option. Upon run completion, the results
    will be outputted in the following directory:
-      /Users/dpark/Work/Hazelcast/workspaces/ws-intro/apps/perf_test/results
+      /Users/dpark/padogrid/workspaces/myrwe/ws-intro/apps/perf_test/results
 ```
 
 ### test_group
@@ -99,7 +99,7 @@ Usage:
 
    To run the the test cases, specify the '-run' option. Upon run completion, the results
    will be outputted in the following directory:
-      /Users/dpark/Work/Hazelcast/workspaces/ws-intro/apps/perf_test/results
+      /Users/dpark/padogrid/workspaces/myrwe/ws-intro/apps/perf_test/results
 ```
 
 ### MapStorePkDbImpl (Database Integration)
