@@ -19,7 +19,7 @@ vi $PADOGRID_WORKSPACE/clusters/$CLUSTER/setenv.sh
 
 ## Default Member Startup Classes
 
-By default, PadoGrid runs each member using the same data grid product commands and server classes as shown below.
+By default, PadoGrid runs each member using the same default product commands and server classes as shown below.
 
 ### Geode/GemFire
 
