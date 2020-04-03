@@ -19,3 +19,7 @@ create_workspace  list_workspaces  remove_workspace  shutdown_workspace  switch_
 | shutdown_workspace | Gracefully shutdown all running clusters in the workspace |
 | stop_workspace     | Stop all running clusters in the workspace  |
 | switch_workspace   | Switch workspace to the specified workspace |
+
+---
+
+**[◀️ Creating Workspace and Starting Cluster](Creating-Workspace-and-Starting-Cluster) :link: [Understanding Workspaces ▶️](Understanding-Workspaces)**
