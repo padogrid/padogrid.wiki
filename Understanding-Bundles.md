@@ -24,3 +24,7 @@ install_bundle -?
 ```
 
 [Go To Bundle Catalogs](Bundle-Catalogs)
+
+---
+
+**[◀️ Running Apps](Running-Apps) :link: [PadoGrid Addon Jars ▶️](PadoGrid-Addon-Jars)**
