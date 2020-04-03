@@ -1,4 +1,4 @@
-When you switch between workspaces, PadoGrid resets the current workspace context with the new workspace context. Each workspace has their own set of metadata including environment variables, configurations, directories, and commands. For example, a Geode workspace has a set of commands that are specific to Geode and a Hazelcast workspace has a set of commands that are specific to Hazelcast. This context-switching performed PadoGrid ensures workspace isolation.
+When you switch between workspaces, PadoGrid resets the previous workspace context with the new workspace context. Each workspace has their own set of metadata which include environment variables, configurations, directories, and commands. Each Geode workspace has a set of commands that are specific to Geode and each Hazelcast workspace has a set of commands that are specific to Hazelcast. This context-switching performed by PadoGrid ensures workspace isolation.
 
 All the workspace specific commands end with the suffix `_workspace` as follows:
 
