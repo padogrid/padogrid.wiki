@@ -27,3 +27,7 @@ cd bin_sh
 cd ../hazelcast-desktop_0.1.4/bin_sh
 ./desktop
 ```
+
+---
+
+**[◀️ Running Clusters Independent of PadoGrid] :link: [Running Apps ▶️](Running-Apps)**
