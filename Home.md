@@ -15,7 +15,7 @@ PadoGrid currently supports the following data grid products.
   <img src="images/hazelcast.jpg" width="300"  hspace="10" alt="Hazelcast IMDG" />
   </a>
   <a href="https://hazelcast.com/products/jet/">
-  <img src="images/jet.jpg" width="300" hspace="10" alt="Hazelcast Jet" />
+  <img src="images/jet.jpg" width="280" hspace="10" alt="Hazelcast Jet" />
   </a> 
 </p>
 
