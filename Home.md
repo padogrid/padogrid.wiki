@@ -4,10 +4,10 @@ PadoGrid currently supports the following data grid products.
 
 <p align="center" float="left">
   <a href="https://geode.apache.org/">
-  <img src="images/geode.jpg" width="240" hspace="10" alt="Apache Geode" />
+  <img src="images/geode.jpg" width="210" hspace="10" alt="Apache Geode" />
   </a>
   <a href="https://tanzu.vmware.com/gemfire">
-  <img src="images/gemfire.jpg" width="240"  hspace="10" alt="VMware GemFire" /> 
+  <img src="images/gemfire.jpg" width="210"  hspace="10" alt="VMware GemFire" /> 
   </a>
 </p>
 <p align="center">
