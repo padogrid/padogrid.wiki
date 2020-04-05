@@ -21,4 +21,4 @@ PadoGrid currently supports the following data grid products.
 
 ---
 
-:link: [Quick Start ▶️](Quick-Start)
+**:link: [Quick Start ▶️](Quick-Start)**
