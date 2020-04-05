@@ -67,4 +67,4 @@ stop_cluster -all
 
 ---
 
-[◀️ Home](Home) :link: [Introduction ▶️](Introduction)
+**[◀️ Home](Home) :link: [Introduction ▶️](Introduction)**
