@@ -301,6 +301,7 @@ Set the member addresses in the configuration file.
       <cluster-members>
          <address>node-01.local:5701</address>
          <address>node-02.local:5702</address>
+         <address>node-03.local:5703</address>
       </cluster-members>
    </network>
 ...
