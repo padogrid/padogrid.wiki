@@ -87,7 +87,7 @@ Pods share the `products` directory. Before you create a pod, you must fist inst
 At a minimum, you need Java and a data grid product installed for your Guest OS. The following is an example list of software that you should consider installing on your host OS.
 
 ```console
-/Users/dpark/padogrid/products/
+/Users/dpark/Padogrid/products/
 ├── apache-geode-1.11.0
 ├── grafana-6.2.5
 ├── hazelcast-enterprise-4.0
@@ -103,9 +103,9 @@ At a minimum, you need Java and a data grid product installed for your Guest OS.
 ```console
 # Change directory to the workspace directory
 cd_workspace
-ln -s /Users/dpark/padogrid/products products
+ln -s /Users/dpark/Padogrid/products products
 ls -l products
-lrwxr-xr-x  1 dpark  staff    23 Dec 25 17:02 products -> /Users/dpark/padogrid/products
+lrwxr-xr-x  1 dpark  staff    23 Dec 25 17:02 products -> /Users/dpark/Padogrid/products
 ```
 
 ## Pod Example
@@ -115,28 +115,33 @@ When you create a pod, the `create_pod` command will prompt for a host private I
 ```console
 # By default, create_pod adds the primary node and two (2) data nodes.
 create_pod -pod mypod
+```
 
-Please answer the prompts that appear blow. You can abort this command at any time
+The `create_pod` prompts for your inputs. Each prompt includes the default value enclosed in square brackets. Take the default values by hitting the *Enter* key.
+
+```console
+Please answer the prompts that appear below. You can abort this command at any time
 by entering 'Ctrl-C'.
 
-Pod name [mypod]: 
-Primary node name [pnode]: 
-Data node name prefix [node]: 
+Pod name [mypod]:
+Primary node name [pnode]:
+Data node name prefix [node]:
 This machine has the following IP addresses. Choose one from the list. The IP address
 must be a private IP address.
-192.168.1.8
 192.168.56.1
-Host private IP address []: 
-Invalid IP addres.
-Host private IP address []: 192.168.56.1
-First node IP address' octect [10]: 
-Primary node memory size in MiB [2048]: 
-Data node memory size in MiB [2048]: 
-Number of data nodes  [2]: 
-Products installation directory path [/Users/dpark/padogrid/workspaces/myrwe/myws/products]:
-Vagrant box image [ubuntu/trusty64]: 
+192.168.99.1
+Host private IP address [192.168.56.1]:
+First node IP address' octect [10]:
+Primary node memory size in MiB [2048]:
+Data node memory size in MiB [2048]:
+Number of data nodes  [2]:
+Products installation directory path.
+Enter only Unix absolute path. Windows path not allowed.
+[/home/dpark/Padogrid/workspaces/myrwe/myws/products]:
 
-You have entered the following:
+Vagrant box image [ubuntu/trusty64]:
+
+You have entered the following.
                        Pod name: mypod
               Primary node name: pnode
           Data node name prefix: node
@@ -145,41 +150,168 @@ You have entered the following:
  Primary node memory size (MiB): 2048
     Data node memory size (MiB): 2048
                 Data node count: 2
-             Products directory: /Users/dpark/padogrid/workspaces/myrwe/myws/products
+             Products directory: /home/dpark/Padogrid/workspaces/myrwe/myws/products
               Vagrant box image: ubuntu/trusty64
-Enter 'c' to continue, 'r' to re-enter, 'q' to quit: 
+Enter 'c' to continue, 'r' to re-enter, 'q' to quit: c
 
-...
+-------------------------------------------------------------------
+               WORKSPACE: /home/dpark/Padogrid/workspaces/myrwe/myws
+             Pod Created: mypod
+                POD_TYPE: vagrant
+           POD_BOX_IMAGE: ubuntu/trusty64
+       NODE_NAME_PRIMARY: pnode
+        NODE_NAME_PREFIX: node
+      NODE_PRIMARY_COUNT: 1
+      NODE_IP_LAST_OCTET: 10
+NODE_PRIMARY_MEMORY_SIZE: 2048
+   Data NODE_MEMORY_SIZE: 2048
+         Data NODE_COUNT: 2
+       HOST_PRODUCTS_DIR: C:\Users\dpark\Work\linux
+           POD_BOX_IMAGE: ubuntu/trusty64
 
+POD_DIR: /home/dpark/Padogrid/workspaces/myrwe/myws/pods/mypod
+
+The specified pod has successfully been created and configured.
+To add more nodes, run 'add_node'.
+To remove nodes, run 'remove_node'.
+The parameters have been saved in the following file (You can edit this
+file before running 'build_pod'):
+
+ETC_DIR: /home/dpark/Padogrid/workspaces/myrwe/myws/pods/mypod/etc/pod.properties
+
+The pod is ready to be built. Execute the following command to build the pod.
+
+   build_pod -pod mypod
+-------------------------------------------------------------------
+```
+
+For our example, let's add one (1) more data node by executing `add_node`.
+
+```console
 # Add one (1) more data node.
 add_node -pod mypod
+```
 
-# View the pod properties
-show_pod -pod mypod
+Let's view the `mypod` details by executing `show_pod`
 
+```console
+# View the pod details
+show_pod -long -pod mypod
+```
+
+**Output:**
+
+```console
+         WORKSPACE: /home/dpark/Padogrid/workspaces/myrwe/myws
+               POD: mypod
+          POD_TYPE: vagrant
+         POD State: Down
+ NODE_NAME_PRIMARY: pnode
+  NODE_NAME_PREFIX: node
+NODE_PRIMARY_COUNT: 1
+   Data NODE_COUNT: 3
+NODE_IP_LAST_OCTET: 10
+           POD_DIR: /home/dpark/Padogrid/workspaces/myrwe/myws/pods/mypod
+```
+
+We have configured the pod with one (1) primary node and a total of three (3) data nodes. Let's create a data grid cluster that will use this pod by executing the `create_cluster` command.
+
+```console
 # Create a cluster to run on the 'mypod' pod. The create_cluster command
 # automatically adds members to the cluster to match the number of data nodes
 # in the pod. In this example, it adds two (2) members.
 create_cluster -pod mypod -cluster finance
+```
 
+We are now ready to build the pod by executing the `build_pod` command, which downloads and configures the Vagrant image.
+
+```console
 # Build the pod. This command builds and launches the Vagrant pod environment with
 # one (1) primary node and three (3) data nodes.
 build_pod -pod mypod
+```
 
-# Upon completion of the 'build_pod' command, change directory to the pod directory
-# and login to the primary node using the password as shown below.
+Upon completion of the `build_pod` command, change directory to the pod directory and login to the primary node using the password as shown below. The `build_pod` command automatically sets up the user `vagrant` with the password `vagrant`.
+
+```console
 cd_pod mypod
 vagrant ssh
 password: vagrant
- 
-# Once logged on to the primary node, switch cluster to finance
-switch_cluster finance
+```
 
-# Start the finance cluster
+Once logged on to the primary node, switch cluster to `finance` and start the cluster.
+
+```console
+switch_cluster finance
 start_cluster
 
 # Check the cluster status.
 show_cluster
+```
+
+Your client apps can connect to the cluster from any of the nodes including the host OS. You can use the data node IP addresses or their host names described in the [Multicast DNS (mDNS)](#Multicast-DNS-mDNS) section to connect to the cluster.
+
+The following sections show Geode and Hazelcast `perf_test`  examples.
+
+### Geode
+
+Create `perf_test` and edit the client configuration file.
+
+```console
+create_app
+cd_app perf_test
+vi etc/client-cache.xml
+```
+
+Set the member addresses in the configuration file.
+
+```xml
+<client-cache ...>
+...
+   <pool name="serverPool">
+      <locator host="pnode.local" port="10334" />
+   </pool>
+...
+</client-cache>
+```
+
+Run `perf_test`.
+
+```console
+cd_app perf_test; cd bin_sh
+./test_ingestion -run
+```
+
+### Hazelcast
+
+Create `perf_test` and edit the client configuration file.
+
+```console
+create_app
+cd_app perf_test
+vi etc/hazelcast-client.xml
+```
+
+Set the member addresses in the configuration file.
+
+```xml
+<hazelcast ...>
+...
+   <network>
+      <cluster-members>
+         <address>node-01.local:5701</address>
+         <address>node-02.local:5702</address>
+      </cluster-members>
+   </network>
+...
+</hazelcast>
+```
+
+Run `perf_test`.
+
+```console
+cd_app perf_test; cd bin_sh
+./test_ingestion -run
 ```
 
 ## Pod Files
@@ -209,7 +341,7 @@ mypod/
 
 **Vagrantfile**
 
-The Vagrant configuration file generated by the `build_pod` command. Note that `build_pod` actually invokes `bin_sh/build_app` to generate this file.
+The Vagrant configuration file generated by the `build_pod` command. Note that the `build_pod` command actually invokes `bin_sh/build_app` to generate this file.
 
 **bin_sh/**
 
@@ -228,7 +360,7 @@ The Vagrant configuration file generated by the `build_pod` command. Note that `
 
 ## Multicast DNS (mDNS)
 
-PadoGrid relies on Avahi to resolve hostnames to IP addresses. Avahi implements the mDNS/DNS-SD protocol to provide a zero-configration service and is fully compatible with MacOS X. The `build_pod` command you executed in the [Pod Example](#Pod-Example) section automatically installs `avahi` on all guest OS nodes. 
+PadoGrid relies on Avahi to resolve hostnames to IP addresses. Avahi implements the mDNS/DNS-SD protocol to provide a zero-configration service and is fully compatible with macOS X. The `build_pod` command you executed in the [Pod Example](#Pod-Example) section automatically installs `avahi` on all guest OS nodes. 
 
 For more information on `avahi` and mDNS see the links below:
 
@@ -237,7 +369,7 @@ For more information on `avahi` and mDNS see the links below:
 
 ### Host OS
 
-**MacOS:** If your host OS is MacOS, then it supports mDNS out of the box as metioned above. You can immediately use the guest OS node names.
+**macOS:** If your host OS is MacOS, then it supports mDNS out of the box as metioned above. You can immediately use the guest OS node names.
 
 **Linux:** If your host OS is Linux then you may need to install `avahi` if it hasn't been installed already. Run the following command to install it.
 
@@ -264,14 +396,14 @@ yum install avahi
 
 PadoGrid automatically configures mDNS by installing `avahi` on all Guest OS virtual machines.
 
-## Stopping a Pod
+## Stopping Pod
 
 ```console
 # The following stops (halts) mypod.
 stop_pod -pod mypod
 ```
 
-## Rebuilding a Pod
+## Rebuilding Pod
 
 If you make any changes to the `etc/pod.properties` file, for example, you increased the node memory size, then you will need to rebuild the pod as follows:
 
@@ -280,7 +412,7 @@ If you make any changes to the `etc/pod.properties` file, for example, you incre
 vagrant destroy -f && build_pod -pod mypod
 ```
 
-## Removing a Pod
+## Removing Pod
 
 You should stop the pod first before removing it. Otherwise, you would need to stop (halt) nodes (VMs) individually using the VirtualBox Manager. You would also want to create a pod backup by running the 'create_bundle' command as shown below.
 
