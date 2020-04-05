@@ -166,7 +166,7 @@ Enter 'c' to continue, 'r' to re-enter, 'q' to quit: c
 NODE_PRIMARY_MEMORY_SIZE: 2048
    Data NODE_MEMORY_SIZE: 2048
          Data NODE_COUNT: 2
-       HOST_PRODUCTS_DIR: C:\Users\dpark\Work\linux
+       HOST_PRODUCTS_DIR: /home/dpark/Padogrid/products
            POD_BOX_IMAGE: ubuntu/trusty64
 
 POD_DIR: /home/dpark/Padogrid/workspaces/myrwe/myws/pods/mypod
