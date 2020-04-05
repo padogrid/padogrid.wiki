@@ -295,7 +295,7 @@ vi etc/hazelcast-client.xml
 Set the member addresses in the configuration file.
 
 ```xml
-<hazelcast ...>
+<hazelcast-client ...>
 ...
    <network>
       <cluster-members>
@@ -305,7 +305,7 @@ Set the member addresses in the configuration file.
       </cluster-members>
    </network>
 ...
-</hazelcast>
+</hazelcast-client>
 ```
 
 Run `perf_test`.
