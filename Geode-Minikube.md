@@ -415,4 +415,4 @@ minikube start --extra-config=kubelet.authentication-token-webhook=true --memory
 
 ---
 
-**[◀️ Geode-Kubernetes](Geode-Kubernetes) :link: [Geode Minikube on WSL▶️](Geode-Minikube-on-WSL)**
+**[◀️ Geode-Kubernetes](Geode-Kubernetes) :link: [Geode Minikube on WSL ▶️](Geode-Minikube-on-WSL)**
