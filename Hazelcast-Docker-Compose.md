@@ -99,3 +99,7 @@ docker container prune
 ## References
 1. Install Docker, [https://docs.docker.com/install/](https://docs.docker.com/install/).
 2. Install Docker Compose, [https://docs.docker.com/compose/install/](https://docs.docker.com/compose/install/). 
+
+---
+
+**[◀️ Hazelcast Minikube on WSL](Hazelcast-Minikube-on-WSL) :link: [Hazelcast Desktop App ▶️](Hazelcast-Desktop-App)**
