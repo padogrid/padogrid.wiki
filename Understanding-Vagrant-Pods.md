@@ -428,4 +428,4 @@ remove_pod -pod mypod
 
 ---
 
-**[◀️ PadoGrid-Addon-Jars](PadoGrid-Addon-Jars) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH)**
+**[◀️ PadoGrid-Addon-Jars](PadoGrid-Addon-Jars) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH) :link: [Hazelcast CLASSPATH ▶️](Hazelcast-CLASSPATH)**
