@@ -73,3 +73,7 @@ jet.sh -a localhost:6701 submit WordCountJob.jar
 ```
 
 [Go To `jet_demo` App](https://github.com/padogrid/padogrid/padogrid-deployment/src/main/resources/hazelcast/apps/jet_demo)
+
+---
+
+**[◀️ Hazelcast CLASSPATH](Hazelcast-CLASSPATH) :link: [Configuring Hazelcast Addon ▶️](Configuring-Hazelcast-Addon)**
