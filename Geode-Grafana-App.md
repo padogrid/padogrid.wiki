@@ -188,7 +188,7 @@ Default: ./create_folder -folder geode-addon-perf_test
 
 ## Screenshots
 
-![Grafana Screenshot](/images/grafana-screenshot.png)
+![Grafana Screenshot](images/grafana-screenshot.png)
 
 ---
 
