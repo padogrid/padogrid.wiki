@@ -83,4 +83,4 @@ minikube start --extra-config=kubelet.authentication-token-webhook=true --memory
 
 ---
 
-**[◀️ Geode-Minikube(Geode-Minikube) :link: [Geode Docker Compose ▶️](Geode-Docker-Compose)**
+**[◀️ Geode-Minikube](Geode-Minikube) :link: [Geode Docker Compose ▶️](Geode-Docker-Compose)**
