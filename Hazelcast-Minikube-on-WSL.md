@@ -161,3 +161,6 @@ erase C:\Users\<user>\.minikube\config\config.json
 minikube start --extra-config=kubelet.authentication-token-webhook=true --memory=5120 --cpus=4 --vm-driver=virtualbox
 ```
 
+---
+
+**[◀️ Hazelcast Minikube](Hazelcast-Minikube) :link: [Hazelcast Docker Compose ▶️](Hazelcast-Docker-Compose)**
