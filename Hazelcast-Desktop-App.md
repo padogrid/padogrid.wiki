@@ -146,10 +146,7 @@ order by freight;
 
 ## Screenshot
 
-![Desktop Screenshot](/images/desktop-screenshot.png)-- REGEX example
-select * from nw/orders
-where shipCity regex 'West.*'
-order by customerId;
+![Desktop Screenshot](images/desktop-screenshot.png)
 
 ---
 
