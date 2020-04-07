@@ -70,3 +70,7 @@ do {
 	}
 } while (results.nextPage());
 ```
+
+---
+
+**[◀️ HQL Query](HQL-Query) :link: [Hazelcast Kubernetes ▶️](Hazelcast-Kubernetes)**
