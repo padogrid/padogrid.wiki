@@ -192,4 +192,4 @@ Default: ./create_folder -folder geode-addon-perf_test
 
 ---
 
-**[◀️ Geode-Docker-Compose](Geode-Docker-Compose) :link: [Geode `perf_test` App ▶️](Geode-perf_test-App)**
+**[◀️ Geode Docker Compose](Geode-Docker-Compose) :link: [Geode `perf_test` App ▶️](Geode-perf_test-App)**
