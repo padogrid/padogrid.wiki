@@ -73,4 +73,4 @@ do {
 
 ---
 
-**[◀️ HQL Query](HQL-Query) :link: [Hazelcast Kubernetes ▶️](Hazelcast-Kubernetes)**
+**[◀️ Configuring Hazelcast Addon](Configuring-Hazelcast-Addon) :link: [Hazelcast Kubernetes ▶️](Hazelcast-Kubernetes)**
