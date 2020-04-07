@@ -733,3 +733,8 @@ gcloud container images delete $GCR_HOSTNAME/$PROJECT_ID/hazelcast/management-ce
 8. Querying Prometheus, [https://prometheus.io/docs/prometheus/latest/querying/basics/](https://prometheus.io/docs/prometheus/latest/querying/basics/).
 9. Horizontal Pod Autoscaler, [https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/).
 10. k8s-prom-hpa, *Custom Autoscaling Example*, [https://github.com/stefanprodan/k8s-prom-hpa](https://github.com/stefanprodan/k8s-prom-hpa).
+
+
+---
+
+**[◀️ Hazelcast Kubernetes](Hazelcast-Kubernetes) :link: [Hazelcast Minikube ▶️](Hazelcast-Minikube)**
