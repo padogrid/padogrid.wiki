@@ -412,3 +412,7 @@ minikube start --extra-config=kubelet.authentication-token-webhook=true --memory
 10. Horizontal Pod Autoscaler, [https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/).
 11. k8s-prom-hpa, *Custom Autoscaling Example*, [https://github.com/stefanprodan/k8s-prom-hpa](https://github.com/stefanprodan/k8s-prom-hpa).
 12. Minikube Tunnel Design Doc, [https://github.com/kubernetes/minikube/blob/master/docs/tunnel.md](https://github.com/kubernetes/minikube/blob/master/docs/tunnel.md).
+
+---
+
+**[◀️ Geode-Kubernetes](Geode-Kubernetes) :link: [Geode Minikube on WSL▶️](Geode-Minikube-on-WSL)**
