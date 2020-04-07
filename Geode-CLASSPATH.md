@@ -26,3 +26,7 @@ $PADOGRID_WORKSPACE/clusters/$CLUSTER/bin_sh/setenv.sh
 $PADOGRID_WORKSPACE/setenv.sh
 $PADOGRID_HOME/bin_sh/setenv.sh
 ```
+
+---
+
+**[◀️ Understanding Vagrant Pods](Understanding-Vagrant-Pods) :link: [Geode Kubernetest ▶️](Geode-Kubernetes)**
