@@ -136,4 +136,4 @@ docker container prune
 
 ---
 
-**[◀️ Geode-Minikube-on-WSL](Geode-Minikube-on-WSL) :link: [Geode Grafana App ▶️](Geode-Grafana-App)**
+**[◀️ Geode Minikube on WSL](Geode-Minikube-on-WSL) :link: [Geode Grafana App ▶️](Geode-Grafana-App)**
