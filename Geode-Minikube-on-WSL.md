@@ -81,3 +81,6 @@ erase C:\Users\<user>\.minikube\config\config.json
 minikube start --extra-config=kubelet.authentication-token-webhook=true --memory=5120 --cpus=4 --vm-driver=virtualbox
 ```
 
+---
+
+**[◀️ Geode-Minikube(Geode-Minikube) :link: [Geode Docker Compose ▶️](Geode-Docker-Compose)**
