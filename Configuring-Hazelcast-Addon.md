@@ -20,3 +20,7 @@ By default, PadoGrid sets the factory ID to 10000 and the class ID begins from 1
 -Dorg.hazelcast.addon.hql.impl.PortableFactoryImpl.factoryId=10000
 -Dorg.hazelcast.addon.hql.impl.PortableFactoryImpl.firstClassId=10000
 ```
+
+---
+
+**[◀️ Creating Jet Workspace](Creating-Jet-Workspace) :link: [HQL Query ▶️](HQL-Query)**
