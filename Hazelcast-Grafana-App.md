@@ -163,3 +163,7 @@ Default: ./create_folder -folder hazelcast-addon-perf_test
 ## Screenshots
 
 ![Grafana Screenshot](images/grafana-screenshot.png)
+
+---
+
+**[◀️ Hazelcast Desktop App](Hazelcast-Desktop-App) :link: [Hazelcast `jet_demo` App ▶️](Hazelcast-jet_demo-App)**
