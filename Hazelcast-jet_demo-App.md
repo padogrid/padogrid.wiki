@@ -55,3 +55,7 @@ jet.sh -v submit lib/WordCountJob.jar books/a-tale-of-two-cities.txt books/shake
 # Submit books for counting most frequent words on localhost:6701
 jet.sh -v -a localhost:6701 submit lib/WordCountJob.jar books/a-tale-of-two-cities.txt books/shakespeare-complete-works.txt
 ```
+
+---
+
+**[◀️ Hazelcast Grafana App](Hazelcast-Grafana-App) :link: [Hazelcast `perf_test` App ▶️](Hazelcast-perf_test-App)**
