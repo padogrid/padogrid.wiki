@@ -5,3 +5,7 @@ PadoGrid supports the `kustomize` command to deploy Hazelcast Enterprise and cus
 - [Hazelast GKE](Hazelcast-GKE)
 - [Hazelcast Minikube](Hazelcast-Minikube)
 - [Hazelcast Minikube on WSL](Hazelcast-Minikube-on-WSL)
+
+---
+
+**[◀️ HQL Query](HQL-Query) :link: [Hazelcast GKE ▶️](Hazelcast-GKE)**
