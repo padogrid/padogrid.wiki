@@ -4,3 +4,7 @@ PadoGrid supports the `kustomize` command to deploy Geode/GemFire and custom met
 
 - [Geode Minikube](Geode-Minikube)
 - [Geode Minikube on WSL](Geode-Minikube-on-WSL)
+
+---
+
+**[◀️ Geode CLASSPATH](Geode-CLASSPATH) :link: [Geode Minikube ▶️](Geode-Minikube)**
