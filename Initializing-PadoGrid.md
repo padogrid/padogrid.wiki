@@ -1,4 +1,4 @@
-The first RWE you create initializes PadoGrid for all the subsequent RWEs you create. Continuing with our example, initialize PadoGrid as shown below. When you execute the `create_root` command, it displays step-by-step instructions including details of these steps.
+The first RWE you create initializes PadoGrid for all the subsequent RWEs you create. Continuing with our example, initialize PadoGrid as shown below. When you execute the `create_root` command, it displays step-by-step instructions.
 
 1. Initialize PadoGrid environment. This is an interactive command. Enter valid values for all prompts.
 
