@@ -8,7 +8,7 @@ The supported bundles are maintained in the following link.
 
 [https://github.com/padogrid](https://github.com/padogrid)
 
-An RWE tree hierarchy example is shown in the diagram below. It demonstrates how various data grid product versions can be configured for workspaces to integrate, manage, and run various products and applications including bundle formations. The RWE hierarchy complexity is simplified by the `switch_workspace` and `switch_cluster` commands with which you can jump from workspace to workspace and cluster to cluster.
+The RWE tree hierarchy example shown below demonstrates how workspaces can be configured to integrate, manage, and run various products and applications including bundle formations. Navigating the RWE hierarchy is made easy with the *switch* commands which allow you to jump from workspace to workspace and cluster to cluster. Whether you want to zero in on a single cluster member or federate hundreds of clusters, with PadoGrid's comprehensive set of lifecycle management commands, it is just a single command away.
 
 ![Worspaces Example Diagram](images/workspaces-example.jpg)
 
