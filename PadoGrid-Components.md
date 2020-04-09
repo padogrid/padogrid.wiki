@@ -1,8 +1,8 @@
 PadoGrid includes the following components:
 
 1. Addon Library
-   1. [Geode/GemFire](https://github.com/padogrid/padogrid/geode-addon-core/)
-   2. [Hazelcast/Jet](https://github.com/padogrid/padogrid/hazelcast-addon-core-4/)
+   1. [Geode/GemFire](https://github.com/padogrid/padogrid/tree/develop/geode-addon-core/)
+   2. [Hazelcast/Jet](https://github.com/padogrid/padogrid/tree/develop/hazelcast-addon-core-4/)
 2. Cluster Lifecycle Management Scripts
    1. [Geode/GemFire](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/geode)
    2. [Hazelcast/Jet](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/hazelcast)
