@@ -41,11 +41,11 @@ MC_LICENSE_KEY=***
 
 # 5. Source in the workspaces initenv.sh file which sets your workspaces-wide environment
 #    variables. If you want to make this workspaces directory default then add the
-#    following line ~/.bashrc, ~/.bash_profile, etc.
+#    following line in ~/.bashrc, ~/.bash_profile, etc.
 . ~/workspaces/myrwe/initenv.sh -quiet
 
 # 6. The 'init_padogrid' command created the default workspace named 'myws' and
-#    the cluster named 'mycluster'.
+#    the cluster you specified, i.e., 'mycluster'.
 switch_workspace myws
 switch_cluster mycluster
 start_cluster
