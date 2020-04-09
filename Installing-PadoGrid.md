@@ -5,7 +5,7 @@ Upon successful build (see [Building PadoGrid](Building-padogrid)), the followin
 padogrid-deployment/target/assembly/padogrid_<version>.tar.gz
 padogrid-deployment/target/assembly/padogrid_<version>.zip
 
-# The folling distributions contain all the padogrid components plus
+# The following distributions contain all the padogrid components plus
 # external applications.
 padogrid-deployment/target/assembly/padogrid-all_<version>.tar.gz
 padogrid-deployment/target/assembly/padogrid-all_<version>.zip
@@ -28,13 +28,11 @@ padogrid_0.9.1-SNAPSHOT
 ├── NOTICE
 ├── README.md
 ├── RELEASE_NOTES.txt
-├── apps
 ├── bin_sh
-├── clusters
 ├── etc
-├── k8s
+├── geode
+├── hazelcast
 ├── lib
-├── plugins
 └── pods
 ```
 
