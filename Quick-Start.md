@@ -60,10 +60,39 @@ cd_app perf_test; cd bin_sh
 ./test_tx -run
 
 # 9. Check cluster status
-show_cluster
+show_cluster -long
+```
 
-# 10. Tear down. Stop members (and locators for Geode/GemFire)
+## Geode/GemFire
+
+If you created a workspace for Geode or GemFire then the `show_cluster` should display the Pulse URL as shown below. Enter the URL in the browser to monitor the cluster.
+
+Pulse URL: [http://localhost:7070/pulse](http://localhost:7070/pulse)
+
+## Hazelcast
+
+To monitor Hazelcast clusters, you need to separately start the Hazelcast Management Center by running `start_mc`.
+
+```console
+# Start management center.
+start_mc
+
+# Check management status
+show_mc
+```
+
+The `show_mc` command should display the Management Center URL shown below. Enter the URL in the browser to monitor the cluster.
+
+Management Center URL: [http://localhost:8080/hazelcast-mancenter](http://localhost:8080/hazelcast-mancenter)
+
+## Tear Down
+
+```console
+# Tear down. Stop members (and locators for Geode/GemFire)
 stop_cluster -all
+
+# For Hazelcast, stop management center
+stop_mc
 ```
 
 ---
