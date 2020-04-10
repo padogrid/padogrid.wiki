@@ -1,9 +1,9 @@
-The first RWE you create initializes PadoGrid for all the subsequent RWEs you create. Continuing with our example, initialize PadoGrid as shown below. When you execute the `create_root` command, it displays step-by-step instructions.
+The first RWE you create initializes PadoGrid for all the subsequent RWEs you create. Continuing with our example, initialize PadoGrid as shown below. When you execute the `create_rwe` command, it displays step-by-step instructions.
 
 1. Initialize PadoGrid environment. This is an interactive command. Enter valid values for all prompts.
 
 ```console
-~/products/padogrid_0.9.1-SNAPSHOT/bin_sh/create_root \
+~/products/padogrid_0.9.1-SNAPSHOT/bin_sh/create_rwe \
 -path ~/workspaces/myrwe -cluster mycluster
 ```
 

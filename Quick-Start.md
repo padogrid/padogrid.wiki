@@ -21,14 +21,14 @@ cd padogrid
 mkdir ~/products
 tar -C ~/products -xzf padogrid-deployment/target/assembly/padogrid_0.9.1-SNAPSHOT.tar.gz
 
-# 3. Initialize padogrid. create_root is an interactive command that
+# 3. Initialize padogrid. create_rwe is an interactive command that
 #    prompts for the workspaces directory and required software installation
 #    paths. Note that the '-path' option is specified for our demo to create
 #    the 'myrwe' root workspaces environment (RWE) where all the workspaces
 #    you create for the data grid product you selected will be stored.
 #    We also specified the cluster name, 'mycluster', which will be our first
 #    cluster.
-~/products/padogrid_0.9.1-SNAPSHOT/bin_sh/create_root \
+~/products/padogrid_0.9.1-SNAPSHOT/bin_sh/create_rwe \
 -path ~/workspaces/myrwe -cluster mycluster
 
 # 4. If you choosed Hazelcast Enterprise in the above step, then enter your Hazelcast
