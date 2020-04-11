@@ -120,7 +120,7 @@ tree -L 2 ~/Padogrid/
 ## Start Cluster
 
 ```console
-# 6. The 'init_padogrid' command created the default workspace named 'myws' and
+# 6. The 'create_rwe' command created the default workspace named 'myws' and
 #    the cluster you specified, i.e., 'mycluster'.
 switch_workspace myws
 switch_cluster mycluster
