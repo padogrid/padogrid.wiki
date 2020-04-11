@@ -37,7 +37,8 @@
 - [Geode Minikube on WSL](https://github.com/padogrid/padogrid/wiki/Geode-Minikube-on-WSL)
 - [Geode Docker Compose](https://github.com/padogrid/padogrid/wiki/Geode-Docker-Compose)
 - [Geode Grafana App](https://github.com/padogrid/padogrid/wiki/Geode-Grafana-App)
-- [Geode perf_test App](https://github.com/padogrid/padogrid/wiki/Geode-perf_test-App)
+- [Geode `perf_test` App](https://github.com/padogrid/padogrid/wiki/Geode-perf_test-App)
+- [Geode WAN Example](https://github.com/padogrid/padogrid/wiki/Geode-WAN-Example)
 
 **Hazelcast**
 
@@ -54,3 +55,4 @@
 - [Hazelcast Grafana App](https://github.com/padogrid/padogrid/wiki/Hazelcast-Grafana-App)
 - [Hazelcast `jet_demo` App](https://github.com/padogrid/padogrid/wiki/Hazelcast-jet_demo-App)
 - [Hazelcast `perf_test` App](https://github.com/padogrid/padogrid/wiki/Hazelcast-perf_test-App)
+- [Hazelcast WAN Example](https://github.com/padogrid/padogrid/wiki/Hazelcast -WAN-Example)
