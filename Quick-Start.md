@@ -7,7 +7,7 @@ Before you install PadoGrid, make sure you have Java, Maven, and at least *one* 
 - [Hazelcast](https://hazelcast.org/download/) - Open source, non-enterprise distribution. License not required.
 - [Hazelcast Enterprise](https://hazelcast.com/download/customer/) - Enterprise distribution. License required.
 
-For our example, we'll install all the software components in the `~/Padogrid` directory.
+For our example, we'll install all the software components in the `~/Padogrid` directory. 
 
 ## Install Data Grid Product(s)
 
@@ -90,6 +90,31 @@ MC_LICENSE_KEY=***
 #    environment variables. If you want to make this workspaces directory default then
 #    add the following line in ~/.bashrc, ~/.bash_profile, etc.
 . ~/Padogrid/workspaces/myrwe/initenv.sh -quiet
+```
+
+## Directory Structure
+
+If you installed all of the data grid products, you should have a directory structure similar to the following.
+
+```console
+tree -L 2 ~/Padogrid/
+```
+**Output:**
+
+```console
+~/Padogrid/
+├── build
+│   └── padogrid
+├── products
+│   ├── apache-geode-1.12.0
+│   ├── hazelcast-4.0
+│   ├── hazelcast-enterprise-4.0
+│   ├── hazelcast-jet-4.0
+│   ├── hazelcast-jet-enterprise-4.0
+│   ├── padogrid_0.9.1-SNAPSHOT
+│   └── pivotal-gemfire-9.10.0
+└── workspaces
+    └── myrwe
 ```
 
 ## Start Cluster
