@@ -85,7 +85,7 @@ minikube ip
 
 ```console
 # Upload addon jar files to the minikube host.
-scp $HAZELCAST_ADDON_HOME/lib/v3/* $HAZELCAST_ADDON_HOME/plugins/v3/* docker@<minikube-ip>:/data/custom/plugins/v1/
+scp $PADOGRID_HOME/lib/v3/* $PADOGRID_HOME/plugins/v3/* docker@<minikube-ip>:/data/custom/plugins/v1/
 
 # Copy base files to the overlay directory. These files will be modified.
 cp hazelcast/base/statefulset.yaml hazelcast/overlay-base/

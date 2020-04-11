@@ -2,14 +2,14 @@ The Geode/GemFire class path is defined in the following order:
 
 ```console
 $CLASSPATH
-$GEODE_ADDON_WORKSPACE/clusters/<cluster>/plugins/*
-$GEODE_ADDON_WORKSPACE/clusters/<cluster>/lib/*
-$GEODE_ADDON_WORKSPACE/plugins/*
-$GEODE_ADDON_WORKSPACE/lib/*
-$GEODE_ADDON_HOME/geode/plugins/*
-$GEODE_ADDON_HOME/geode/lib/*
-$GEODE_ADDON_HOME/plugins/*
-$GEODE_ADDON_HOME/lib/*
+$PADOGRID_WORKSPACE/clusters/<cluster>/plugins/*
+$PADOGRID_WORKSPACE/clusters/<cluster>/lib/*
+$PADOGRID_WORKSPACE/plugins/*
+$PADOGRID_WORKSPACE/lib/*
+$PADOGRID_HOME/geode/plugins/*
+$PADOGRID_HOME/geode/lib/*
+$PADOGRID_HOME/plugins/*
+$PADOGRID_HOME/lib/*
 $GEODE_HOME/lib/*
 ```
 

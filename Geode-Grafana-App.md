@@ -61,7 +61,7 @@ cd_app grafana
 prometheus --config.file=etc/prom-geode.yml
 
 # Using absolute path
-prometheus --config.file=$GEODE_ADDON_WORKSPACE/apps/grafana/etc/prom-geode.yml
+prometheus --config.file=$PADOGRID_WORKSPACE/apps/grafana/etc/prom-geode.yml
 ```
 
 **Cygwin:**
@@ -72,7 +72,7 @@ cd_app grafana
 prometheus.exe --config.file=$(cygpath -wp etc/prom-geode.yml)
 
 # Using absolute path
-prometheus --config.file=$(cygpath -wp "$GEODE_ADDON_WORKSPACE/apps/grafana/etc/prom-geode.yml")
+prometheus --config.file=$(cygpath -wp "$PADOGRID_WORKSPACE/apps/grafana/etc/prom-geode.yml")
 ```
 
 You can monitor Prometheus from your browser:
