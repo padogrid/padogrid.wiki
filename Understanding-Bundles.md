@@ -7,19 +7,21 @@ The [PadoGrid](https://github.com/padogrid) repo provides bundles with preconfig
 show_bundle -header
 
 # View bundle instructions
-show_bundle hazelcast-3-cluster-pod-app-sb-pod-sb-perf_test_sb
+show_bundle hazelcast-3-cluster-app-sb-perf_test_sb
 
 # Installe bundle
-install_bundle -download hazelcast-3-cluster-pod-app-sb-pod-sb-perf_test_sb
+install_bundle -download hazelcast-3-cluster-app-sb-perf_test_sb
 ```
 
 Please see the usage by running one of the following:
 
 ```console
 # Display man page
+man show_bundle
 man install_bundle
 
 # Display help (same info as man page)
+show_bundle -?
 install_bundle -?
 ```
 
