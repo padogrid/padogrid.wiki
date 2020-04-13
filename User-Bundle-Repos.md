@@ -104,3 +104,7 @@ To install this bundle maintained by the GitHub user `user1`, you run the follow
 ```console
 install_bundle -user user1 padogrid-hazelcast-3-cluster-app-dbsched-pado_dbsched-perf_test_dbsched
 ```
+
+---
+
+**[◀️ Understanding Bundles](Understanding-Bundles) :link: [PadoGrid Addon Jars ▶️](PadoGrid-Addon-Jars)**
