@@ -26,6 +26,7 @@
 - [Running Clusters Independent of PadoGrid](https://github.com/padogrid/padogrid/wiki/Running-Clusters-Independent-of-PadoGrid)
 - [Running Apps](https://github.com/padogrid/padogrid/wiki/Running-Apps)
 - [Understanding Bundles](https://github.com/padogrid/padogrid/wiki/Understanding-Bundles)
+- [User Bundle Repos](https://github.com/padogrid/padogrid/wiki/User-Bundle-Repos)
 - [PadoGrid Addon Jars](https://github.com/padogrid/padogrid/wiki/PadoGrid-Addon-Jars)
 - [Understanding Vagrant Pods](https://github.com/padogrid/padogrid/wiki/Understanding-Vagrant-Pods)
 
