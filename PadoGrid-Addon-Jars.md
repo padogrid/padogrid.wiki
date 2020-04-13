@@ -10,4 +10,4 @@ ls hazelcast/lib/v?/hazelcast-addon-*.jar
 
 ---
 
-**[◀️ Understanding Bundles](Understanding-Bundles) :link: [Understanding Vagrant Pods ▶️](Understanding-Vagrant-Pods)**
+**[◀️ User Bundle Repos](User-Bundle-Repos) :link: [Understanding Vagrant Pods ▶️](Understanding-Vagrant-Pods)**
