@@ -32,7 +32,7 @@ show_bundle -all -user user1
 Install a bundle maintained by the GitHub user, `user1`:
 
 ```console
-install_bundle -download -user user1 padogrid-hazelcast-3-cluster-app-mycluster-myapp
+install_bundle -download -user user1 bundle-hazelcast-3-cluster-app-mycluster-myapp
 ```
 
 ## Bundle Naming Conventions
@@ -41,10 +41,10 @@ To properly add your bundle repos to the bundle catalog service, you must follow
 
 ### Repo Name
 
-Each bundle must be in their own repo. The repo name must begin with the prefix **`padogrid-`** followed by the product name and a hyphen in all lower case. 
+Each bundle must be in their own repo. The repo name must begin with the prefix **`bundle-`** followed by the product name and a hyphen in all lower case. 
 
 ```console
-padogrid-<product_name>-<version>-<types>-<names>
+bundle-<product_name>-<version>-<types>-<names>
 ```
 
 where
@@ -62,47 +62,47 @@ where
 #### Example 1
 
 ```console
-padogrid-geode-1-cluster-app-ln-ny-perf_test_wan
+bundle-geode-1-cluster-app-ln-ny-perf_test_wan
 ```
 
-- **padogrid-geode-1-** cluster-app-ln-ny-perf_test_wan
+- **bundle-geode-1-** cluster-app-ln-ny-perf_test_wan
   - Geode version 1.x bundle
-- padogrid-geode-1- **cluster-app-** ln-ny-perf_test_wan
+- bundle-geode-1- **cluster-app-** ln-ny-perf_test_wan
   - Cluster and app component types
-- padogrid-geode-1-cluster-app- **ln-ny-** perf_test_wan
+- bundle-geode-1-cluster-app- **ln-ny-** perf_test_wan
   - Two (2) clusters named, `ln` and `ny`
-- padogrid-geode-1-cluster-app-ln-ny- **perf_test_wan**
+- bundle-geode-1-cluster-app-ln-ny- **perf_test_wan**
   - An app named, `perf_test_wan`
 
-Note that, in this example, **padogrid-geode-** must be in lower case and is mandatory. If it is not supplied then the bundle will not install.
+Note that, in this example, **bundle-geode-** must be in lower case and is mandatory. If it is not supplied then the bundle will not install.
 
 To install this bundle maintained by the GitHub user `user1`, you run the following:
 
 ```console
-install_bundle -user user1 padogrid-geode-1-cluster-app-ln-ny-perf_test_wan
+install_bundle -user user1 bundle-geode-1-cluster-app-ln-ny-perf_test_wan
 ```
 
 ### Example 2
 
 ```console
-padogrid-hazelcast-3-cluster-app-dbsched-pado_dbsched-perf_test_dbsched
+bundle-hazelcast-3-cluster-app-dbsched-pado_dbsched-perf_test_dbsched
 ```
 
-- **padogrid-hazelcast-3-** cluster-app-dbsched-pado_dbsched-perf_test_dbsched
+- **bundle-hazelcast-3-** cluster-app-dbsched-pado_dbsched-perf_test_dbsched
   - Hazelcast IMDG version 3.x
-- padogrid-hazelcast-3- **cluster-app-** dbsched-pado_dbsched-perf_test_dbsched
+- bundle-hazelcast-3- **cluster-app-** dbsched-pado_dbsched-perf_test_dbsched
   - Cluster and app component types
-- padogrid-hazelcast-3-cluster-app- **dbsched-** pado_dbsched-perf_test_dbsched
+- bundle-hazelcast-3-cluster-app- **dbsched-** pado_dbsched-perf_test_dbsched
   - A cluster named, `dbsched`
-- padogrid-hazelcast-3-cluster-app-dbsched-pado_dbsched- **perf_test_dbsched**
+- bundle-hazelcast-3-cluster-app-dbsched-pado_dbsched- **perf_test_dbsched**
   - An app named, `perf_test_dbsched`
 
-Note that, in this example, **padogrid-hazelcast-** must be in lower case and is mandatory. If it is not supplied then the bundle will not install.
+Note that, in this example, **bundle-hazelcast-** must be in lower case and is mandatory. If it is not supplied then the bundle will not install.
 
 To install this bundle maintained by the GitHub user `user1`, you run the following:
 
 ```console
-install_bundle -user user1 padogrid-hazelcast-3-cluster-app-dbsched-pado_dbsched-perf_test_dbsched
+install_bundle -user user1 bundle-hazelcast-3-cluster-app-dbsched-pado_dbsched-perf_test_dbsched
 ```
 
 ---
