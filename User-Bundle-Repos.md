@@ -90,7 +90,7 @@ bundle-hazelcast-3-app-pado_dbsched-perf_test_dbsched-cluster-dbsched
   - Two (2) apps named, `pado_dbsched` and `perf_test_dbsched`
 - bundle-hazelcast-3-app-pado_dbsched-perf_test_dbsched- **cluster-dbsched**
   - A cluster named, `dbsched`
-  -
+
 To install this bundle maintained by the GitHub user `user1`, you run the following:
 
 ```console
