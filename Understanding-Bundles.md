@@ -1,19 +1,23 @@
 If you want to share your workspace configuration with other users then you can create a bundle that includes the required artifacts using the `create_bundle` command. The created bundle can then be installed by other users by executing the `install_bundle` command. A bundle is essentially an archive file (tarball) that preserves all the required artifacts for reinstating the exact workspace environment that you captured at the time of bundle creation. You can think of it as a workspace snapshot. 
 
-The [PadoGrid](https://github.com/padogrid) repo provides bundles with preconfigured clusters, pods, and apps that are readily runnable in your PadoGrid workspace environment. You can use the `install_bundle` command to quickly download, install, and run remote bundles in a matter of seconds. For example, the following installs the bundle that comes with scripts for creating a split-brain environment for testing and troubleshooting Hazelcast clusters.
+The [PadoGrid](https://github.com/padogrid) repo provides bundles with preconfigured clusters, pods, and apps that are readily runnable in your PadoGrid workspace environment. You can use the `install_bundle` command to quickly download, install, and run these bundles in a matter of seconds. For example, the following installs the bundle that includes scripts for creating a split-brain environment for testing and troubleshooting Hazelcast clusters.
 
 ```console
+# List all product bundles
+show_bundle -all
+
 # List the available bundles with short descriptions
 show_bundle -header
 
-# View bundle instructions
-show_bundle hazelcast-3-cluster-app-sb-perf_test_sb
+# View the current workspace product bundle catalog in the browser
+show_bundle -catalog
+
+# View bundle instructions in the browser
+show_bundle bundle-hazelcast-3-app-perf_test_sb-cluster-sb
 
 # Installe bundle
-install_bundle -download hazelcast-3-cluster-app-sb-perf_test_sb
+install_bundle -download bundle-hazelcast-3-app-perf_test_sb-cluster-sb
 ```
-
-Please see the usage by running one of the following:
 
 ```console
 # Display man page
