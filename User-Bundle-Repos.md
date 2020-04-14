@@ -32,7 +32,7 @@ show_bundle -all -user user1
 Install a bundle maintained by the GitHub user, `user1`:
 
 ```console
-install_bundle -download -user user1 bundle-hazelcast-3-cluster-app-mycluster-myapp
+install_bundle -download -user user1 bundle-hazelcast-3-app-myapp-cluster-mycluster
 ```
 
 ## Bundle Naming Conventions
