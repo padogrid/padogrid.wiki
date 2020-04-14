@@ -44,7 +44,7 @@ To properly add your bundle repos to the bundle catalog service, you must follow
 Each bundle must be in their own repo. The repo name must begin with the prefix **`bundle-`** followed by the product name and a hyphen in all lower case. 
 
 ```console
-bundle-<product_name>-<version>-<types>-<names>
+bundle-<product_name>-<version>-<type>-<names>-<type>-<names>...
 ```
 
 where
@@ -53,56 +53,48 @@ where
 
 - `<version>` - Product version. It can be a major, minor, full version or combo number. For example, `1`, `1.12`, `1.12.0`, `3n4`, `3.12n4.0`, `3.12n4.0n4.1` etc. Use the letter `n` if the bundle runs on multiple versions. If a major version is used then it is assumed that the bundle runs on all minor versions. Similarly, if a minor version is used then it is assumed that that the bundle runs on all update versions.
 
-- `<types>` is a hyphen separated list of supported component types, i.e., `cluster`, app`, `docker`, `k8s`, `pod`, , etc. Except for `cluster`, list them in the alphanumerical order. If the bundle contains a cluster then `cluster` must be the first type. 
+- `<type>` is a component type. PadoGrid supported component types are `app`, `cluster`, `docker`, `k8s`, and `pod`. You can also include your own types as needed. Component types should be listed in the alphanumerical order, i.e., `app` comes before `cluster`, `cluster` comes before `docker`, and etc.
 
-- `<names>` is a hyphen separated list of the names of the components included in the bundle. List them in the same order as the component types, i.e., the cluster names come before the app names and the app names come before the docker names, and etc.
+- `<names>` is a hyphen separated list of the names of the component type included in the bundle. Names should not include hyphens. Use underscore to separate words if lower case is used. Names can be in mixed case.
 
 ### Repo Name Examples
 
 #### Example 1
 
 ```console
-bundle-geode-1-cluster-app-ln-ny-perf_test_wan
+bundle-geode-1-app-perf_test_wan-cluster-ln-ny
 ```
 
-- **bundle-geode-1-** cluster-app-ln-ny-perf_test_wan
+- **bundle-geode-1-** app-perf_test_wan-cluster-ln-ny
   - Geode version 1.x bundle
-- bundle-geode-1- **cluster-app-** ln-ny-perf_test_wan
-  - Cluster and app component types
-- bundle-geode-1-cluster-app- **ln-ny-** perf_test_wan
-  - Two (2) clusters named, `ln` and `ny`
-- bundle-geode-1-cluster-app-ln-ny- **perf_test_wan**
+- bundle-geode-1- **app-perf_test_wan-** cluster-ln-ny
   - An app named, `perf_test_wan`
-
-Note that, in this example, **bundle-geode-** must be in lower case and is mandatory. If it is not supplied then the bundle will not install.
+- bundle-geode-1-app-perf_test_wan- **cluster-ln-ny**
+  - Two (2) clusters named, `ln` and `ny`
 
 To install this bundle maintained by the GitHub user `user1`, you run the following:
 
 ```console
-install_bundle -user user1 bundle-geode-1-cluster-app-ln-ny-perf_test_wan
+install_bundle -user bundle-geode-1-app-perf_test_wan-cluster-ln-ny
 ```
 
 ### Example 2
 
 ```console
-bundle-hazelcast-3-cluster-app-dbsched-pado_dbsched-perf_test_dbsched
+bundle-hazelcast-3-app-pado_dbsched-perf_test_dbsched-cluster-dbsched
 ```
 
-- **bundle-hazelcast-3-** cluster-app-dbsched-pado_dbsched-perf_test_dbsched
+- **bundle-hazelcast-3-** app-pado_dbsched-perf_test_dbsched-cluster-dbsched
   - Hazelcast IMDG version 3.x
-- bundle-hazelcast-3- **cluster-app-** dbsched-pado_dbsched-perf_test_dbsched
-  - Cluster and app component types
-- bundle-hazelcast-3-cluster-app- **dbsched-** pado_dbsched-perf_test_dbsched
+- bundle-hazelcast-3- **app-pado_dbsched-perf_test_dbsched-** cluster-dbsched
+  - Two (2) apps named, `pado_dbsched` and `perf_test_dbsched`
+- bundle-hazelcast-3-app-pado_dbsched-perf_test_dbsched- **cluster-dbsched**
   - A cluster named, `dbsched`
-- bundle-hazelcast-3-cluster-app-dbsched-pado_dbsched- **perf_test_dbsched**
-  - An app named, `perf_test_dbsched`
-
-Note that, in this example, **bundle-hazelcast-** must be in lower case and is mandatory. If it is not supplied then the bundle will not install.
-
+  -
 To install this bundle maintained by the GitHub user `user1`, you run the following:
 
 ```console
-install_bundle -user user1 bundle-hazelcast-3-cluster-app-dbsched-pado_dbsched-perf_test_dbsched
+install_bundle -user user1 bundle-hazelcast-3-app-pado_dbsched-perf_test_dbsched-cluster-dbsched
 ```
 
 ---
