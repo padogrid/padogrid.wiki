@@ -29,4 +29,4 @@ $PADOGRID_HOME/bin_sh/setenv.sh
 
 ---
 
-**[◀️ Understanding Vagrant Pods](Understanding-Vagrant-Pods) :link: [Geode Kubernetest ▶️](Geode-Kubernetes)**
+**[◀️ Understanding Vagrant Pods](Understanding-Vagrant-Pods) :link: [Geode Kubernetes ▶️](Geode-Kubernetes)**
