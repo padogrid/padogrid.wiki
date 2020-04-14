@@ -19,6 +19,8 @@ show_bundle bundle-hazelcast-3-app-perf_test_sb-cluster-sb
 install_bundle -download bundle-hazelcast-3-app-perf_test_sb-cluster-sb
 ```
 
+Please see the usage by running one of the following:
+
 ```console
 # Display man page
 man show_bundle
