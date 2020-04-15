@@ -12,6 +12,7 @@ Each bundle listed in the catalogs is fully tested and includes detailed archite
 - *A bundle is a use case. Just install and run.*
 
 For bundle details, see the [Understanding Bundles](https://github.com/padogrid/padogrid/wiki/Understanding-Bundles) section.
+
 ---
 
 **[◀️ Introduction](Introduction) :link: [Building PadoGrid ▶️](Building-PadoGrid)**
