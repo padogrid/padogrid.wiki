@@ -11,7 +11,7 @@ Each bundle listed in the catalogs is fully tested and includes detailed archite
 - A bundle may contain a prototype, demoware, examples, tests, a production system, etc.
 - *A bundle is a use case. Just install and run.*
 
-For bundle details, see the [Understanding Bundles](https://github.com/padogrid/padogrid/wiki/Understanding-Bundles) section.
+For bundle details, see the [Understanding Bundles](Understanding-Bundles) section.
 
 ---
 
