@@ -6,7 +6,7 @@ PadoGrid provides online bundles that are readily available for installation. Yo
 
 The RWE tree hierarchy example shown below demonstrates how workspaces can be configured to integrate, manage, and run various products and applications including bundle formations. Navigating the RWE hierarchy is made easy with the *switch* commands which allow you to jump from workspace to workspace and cluster to cluster. Whether you want to zero in on a single cluster member or federate hundreds of clusters, with PadoGrid's comprehensive set of lifecycle management commands, your use case is just a single command away.
 
-![Worspaces Example Diagram](images/workspaces-example.jpg)
+![Workspaces Example Diagram](images/workspaces-example.jpg)
 
 ---
 
