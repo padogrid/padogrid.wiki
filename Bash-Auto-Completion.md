@@ -28,4 +28,4 @@ shopt -s direxpand
 
 ---
 
-**[◀️ Initializing PadoGrid](Initializing-PadoGrid) :link: [Vagrant Pods ▶️](Vagrant-Pods)**
+**[◀️ Initializing PadoGrid](Initializing-PadoGrid) :link: [Viewing PadoGrid Summaries ▶️](Viewing-PadoGrid-Summaries)**
