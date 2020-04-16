@@ -85,3 +85,6 @@ clusters
 └── mycluster
 ```
 
+---
+
+**[◀️ Bash Auto Completion](Bash-Auto-Completion) :link: [Vagrant Pods ▶️](Vagrant-Pods)**
