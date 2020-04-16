@@ -6,4 +6,4 @@ Note that we define the term *addon pod* as a collection of VMs, whereas Kuberne
 
 ---
 
-**[◀️ Bash Auto-Completion](Bash-Auto-Completion) :link: [Kubernetes ▶️](Kubernetes)**
+**[◀️ Viewing PadoGrid Summaries](Viewing-PadoGrid-Summaries) :link: [Kubernetes ▶️](Kubernetes)**
