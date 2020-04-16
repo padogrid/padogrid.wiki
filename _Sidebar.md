@@ -28,6 +28,7 @@
 - [Understanding Bundles](https://github.com/padogrid/padogrid/wiki/Understanding-Bundles)
 - [User Bundle Repos](https://github.com/padogrid/padogrid/wiki/User-Bundle-Repos)
 - [Bundle Repo Guidelines](https://github.com/padogrid/padogrid/wiki/Bundle-Repo-Guidelines)
+- [User Bundle Catalogs](https://github.com/padogrid/padogrid/wiki/User-Bundle-Catalogs)
 - [PadoGrid Addon Jars](https://github.com/padogrid/padogrid/wiki/PadoGrid-Addon-Jars)
 - [Understanding Vagrant Pods](https://github.com/padogrid/padogrid/wiki/Understanding-Vagrant-Pods)
 
