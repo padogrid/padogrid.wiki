@@ -51,7 +51,7 @@ show_rwe
 
 **Output:**
 
-```
+```console
 /home/dpark/Padogrid/workspaces/myrwe
 └── myws [imdg_3.12.6, padogrid_0.9.1-SNAPSHOT]
     └── clusters
