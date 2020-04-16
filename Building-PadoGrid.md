@@ -48,7 +48,7 @@ cd apps/desktop/bin_sh
 ./build_app
 ```
 
-[Cygwin: https://cygwin.com/](https://cygwin.com/)
+[Cygwin](https://cygwin.com/)
 
 ---
 
