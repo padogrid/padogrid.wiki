@@ -2,7 +2,7 @@ PadoGrid is a collection of add-on components and tools specifically designed fo
 
 ![Distributed Workspace Diagram](images/distributed-workspace.jpg)
 
-PadoGrid currently supports the following data grid products.
+PadoGrid natively supports the following data grid products.
 
 <p align="center" float="left">
   <a href="https://geode.apache.org/">
