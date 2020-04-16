@@ -128,4 +128,4 @@ The `README.md` file should have the following sections:
 
 ---
 
-**[◀️ User Bundle Repos](User-Bundle-Repos) :link: [PadoGrid Addon Jars ▶️](PadoGrid-Addon-Jars)**
+**[◀️ User Bundle Repos](User-Bundle-Repos) :link: [User Bundle Catalogs ▶️](User-Bundle-Catalogs)**
