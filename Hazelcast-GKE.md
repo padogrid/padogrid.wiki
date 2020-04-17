@@ -2,31 +2,24 @@
 
 This directory contains Kubernetes configuration files for deploying Hazelcast, Prometheus, custom metrics API, and Horizontal Pod Autoscaler (HPA) on **GKE**. The configuration files are to be used with the `kustomize` or `kubectl apply -k` command.
 
-## Initializing Workspace
+## Creating Workspace
 
-To follow instructions in this article, you must first install `PADOGRID` and create a workspace. For example, the following creates the `ws-gke` workspace in the `~/padogrid/workspaces/myrwe` directory. Make sure to source in the `initenv.sh` file, which sets the required environment variables that are specific to the workspace you created.
+For this tutorial, let's create a new workspace named `ws-gke`.
 
 ```console
-mkdir -p ~/padogrid/workspaces/myrwe
-tar -C ~/padogrid/products/ -xzf padogrid_0.9.1-SNAPSHOT
-~/padogrid/products/padogrid_0.9.1-SNAPSHOT/bin_sh/create_workspace -workspace ~/padogrid/workspaces/myrwe/ws-gke
-. ~/padogrid/workspaces/myrwe/ws-gke/initenv.sh
+create_workspace -name ws-gke
+```
+Upon completion of creating the workspace, switch into the workspace.
+
+```console
+switch_workspace ws-gke
 ```
 
-We will be using the `$PADOGRID_WORKSPACE` environment variable set by `initenv.sh` throughout this article.
+We will be using the `$PADOGRID_WORKSPACE` environment variable set by `switch_workspace` throughout this article. You can check its value as follows:
 
 ```console
 echo $PADOGRID_WORKSPACE 
-/Users/dpark/padogrid/workspaces/myrwe/ws-gke
-```
-
-:exclamation: If you have built PadoGrid from Windows and the commands fail due to the Windows line break issue, then you must convert the next line characters using the `dos2linux` command. Make sure to convert all files including the hidden files as follows:
-
-```
-dos2unix ~/Hazelcast/padogrid_0.9.1-SNAPSHOT/hazelcast/bin_sh/*
-dos2unix ~/Hazelcast/padogrid_0.9.1-SNAPSHOT/hazelcast/bin_sh/.*sh
-dos2unix ~/Hazelcast/padogrid_0.9.1-SNAPSHOT/apps/k8s/kustom/bin_sh/*
-dos2unix ~/Hazelcast/padogrid_0.9.1-SNAPSHOT/apps/k8s/kustom/bin_sh/.*sh
+/Users/dpark/Padogrid/workspaces/myrwe/ws-gke
 ```
 
 ## Required Software List

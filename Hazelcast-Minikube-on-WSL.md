@@ -46,6 +46,8 @@ kubectl config use-context minikube
 kubectl get nodes
 ```
 
+:exclamation: Note that the PadoGrid's `k8s` component includes path conversion scripts for your convenience. You do not need to execute the above commands individually.
+
 The above commands are referenced from the following link:
 
 [https://www.jamessturtevant.com/posts/Running-Kubernetes-Minikube-on-Windows-10-with-WSL/](https://www.jamessturtevant.com/posts/Running-Kubernetes-Minikube-on-Windows-10-with-WSL/)
@@ -124,12 +126,6 @@ See Kubernetes API change details in the following link:
 
 [https://kubernetes.io/blog/2019/09/18/kubernetes-1-16-release-announcement/](https://kubernetes.io/blog/2019/09/18/kubernetes-1-16-release-announcement/)
 
-## Hazelcast on Minikube using `kustomize`
-
-To continue the Minikube example, go to the following link:
-
-[README-Minikube.md](README-Minikube.md)
-
 ## Troubleshooting Guide
 
 ### Executing `minikube dashboard` gets stuck with the following message:
@@ -140,7 +136,7 @@ To continue the Minikube example, go to the following link:
 
 **Solution:** This is due to the WSL Minikube file paths set in one of the above steps. You can set the paths using `kubectl.exe` from PowerShell or reinstall Minikube and make sure to execute `minikue dashboard` before configuring `kubectl` in WSL.
 
-To configure paths from Powershell:
+To configure paths from PowerShell:
 
 ```console
 kubectl.exe config set-cluster minikube --server=https://<minikube-ip>:<port> --certificate-authority=c:\Users\<windows-user-name>\.minikube\ca.crt
