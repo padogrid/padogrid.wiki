@@ -31,7 +31,7 @@ echo $PADOGRID_WORKSPACE
 
 ## Required Software List
 
-Before you begin, you must first install the following software. See the [References](#References) section for URIs.
+Before we begin, we must first install the following software. See the [References](#References) section for URLs.
 
 - VirtualBox (for Windows, VirtualBox or Hyper-V)
 - minikube
@@ -44,7 +44,7 @@ Before you begin, you must first install the following software. See the [Refere
 
 ### `kubectl` on Windows 10
 
-Running `kubectl` on Windows can be a challenge due to the lack of examples and support for auto-completion. To ease the pain, it is recommended that you install `kubectl` on WSL. The following article provides installation steps:
+Running `kubectl` on Windows can be a challenge due to the lack of examples and support for command auto-completion. To ease the pain, it is recommended that you install `kubectl` on WSL. The following article provides installation steps:
 
 [Hazelcast Minikube on WSL](Hazelcast-Minikube-on-WSL.md)
 
@@ -55,11 +55,11 @@ In your workspace, create a Kubernetes environment in which we will setup Hazelc
 ```console
 create_k8s -k8s minikube -cluster minikube-test
 
-# Upon creation source in the setenv.sh file as follows.
+# Upon creation, source in the 'setenv.sh' file as follows.
 . $PADOGRID_WORKSPACE/k8s/minikube-test/bin_sh/setenv.sh
 ```
 
-We will be using the `$HAZELCAST_KUSTOM_DIR` environment variable set by `setenv.sh` throughout in the subsequent sections.
+We will be using the `$HAZELCAST_KUSTOM_DIR` environment variable set by `setenv.sh` throughout the subsequent sections.
 
 ## Quick Start
 
@@ -67,7 +67,7 @@ First, start the Minikube VM. If you are using Windows Hyper-V, then replace `--
 
 ```console
 # Start minikube with 5Gi and 4 CPUs.
-# If you are using Hyper-V, the specify --vm-driver=hyperv.
+# If you are using Hyper-V, then specify --vm-driver=hyperv.
 minikube start --extra-config=kubelet.authentication-token-webhook=true --memory=5120 --cpus=4 --vm-driver=virtualbox
 
 # Login to the host and create a directory in the host node (minikube)
@@ -83,15 +83,16 @@ exit
 
 Let's add the Minikube IP address to the `/etc/hosts` file for convenience. The Kubernetes configuration files included in PadoGrid use the host name `minikube`.
 
-**Linux:**
+**Linux/macOS:**
 
 ```console
 sudo echo "$(minikube ip)	minikube" >> /etc/hosts
 ```
 
-If you are using WSL, you should also add the minikube host name in the Windows hosts file.
-
 **Windows:**
+
+If you are using WSL, you should also add the `minikube` host name in the Windows `hosts` file.
+
 ```console
 minikube.exe ip
 172.17.34.252
@@ -101,7 +102,7 @@ notepad C:\Windows\System32\drivers\etc\hosts
 172.17.34.252	minikube
 ```
 
-With the minikube host name in place, you can now use it to login to the Minikube VM. Let's upload the required binary files to the host OS file system which we'll be mounting as a persistent volume shortly.
+With the `minikube` host name in place, you can now use it to login to the Minikube VM. Let's upload the required binary files to the host OS file system which we'll be mounting as a persistent volume shortly.
 
 ```console
 # Upload addon jar files to the minikube host.
@@ -217,8 +218,23 @@ kustom
 
 Start the Kubernetes dashboard by running the following command. It will automatically launch the browser.
 
+#### Non-WSL
+
 ```console
 minikube dashboard &
+```
+
+#### WSL
+
+```console
+# Change directory to $GEODE_KUSTOM_DIR/bin_sh
+cd_k8s minikube-test; cd bin_sh
+
+# Convert minkube settings to Windows and run the dashboard
+cmd.exe /c set_minikube.bat && minikube.exe dashboard &
+
+# Convert minikube settings back to WSL
+./set_minikube
 ```
 
 ### Prometheus
@@ -368,8 +384,10 @@ When the 'current' value reaches greater than 850m, HPA will add another pod to 
 
 To test HPA, configure the `test_perf`'s `hazelcast-client.xml` as described in the [Running Client Applications](#Running-Client-Applications) section and run the `test_ingestion` script as follows:
 
-```bash
-cd $PADOGRID_WORKSPACE/apps/test_perf/bin_sh
+Run `perf_test` as follows:
+
+```console
+cd_app perf_test; cd bin_sh
 ./test_ingestion -run
 ```
 

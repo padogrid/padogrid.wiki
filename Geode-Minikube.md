@@ -53,9 +53,9 @@ Running `kubectl` on Windows can be a challenge due to the lack of examples and 
 In your workspace, create a Kubernetes environment in which we will setup Geode deployment files.
 
 ```console
-create_k8s -cluster minikube-test
+create_k8s -k8s minikube -cluster minikube-test
 
-# Upon creation, source in the setenv.sh file as follows.
+# Upon creation, source in the 'setenv.sh' file as follows.
 . $PADOGRID_WORKSPACE/k8s/minikube-test/bin_sh/setenv.sh
 ```
 
@@ -67,7 +67,7 @@ First, start the Minikube VM. If you are using Windows Hyper-V, then replace `--
 
 ```console
 # Start minikube with 5Gi and 4 CPUs.
-# If you are using Hyper-V, the specify --vm-driver=hyperv
+# If you are using Hyper-V, then specify --vm-driver=hyperv.
 minikube start --extra-config=kubelet.authentication-token-webhook=true --memory=5120 --cpus=4 --vm-driver=virtualbox
 
 # Login to the host and create a directory in the host node (minikube)
@@ -83,7 +83,7 @@ exit
 
 Let's add the Minikube IP address to the `/etc/hosts` file for convenience. The Kubernetes configuration files included in PadoGrid use the host name `minikube`.
 
-**Linux:**
+**Linux/macOS:**
 
 ```console
 sudo echo "$(minikube ip)	minikube" >> /etc/hosts
@@ -135,6 +135,7 @@ After running `set_minikube`, create certificates for Prometheus as follows.
 
 ```console
 # Create TLS certificates for the Prometheus custom metrics API adapter
+cd $GEODE_KUSTOM_DIR/bin_sh
 ./create_certs
 ```
 
@@ -320,7 +321,7 @@ The above change should add just enough data into the Geode cluster so that it w
 
 Run `perf_test` as follows:
 
-```bash
+```console
 cd_app perf_test; cd bin_sh
 ./test_ingestion -run
 ```
