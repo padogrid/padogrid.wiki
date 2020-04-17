@@ -2,27 +2,31 @@
 
 This directory contains Kubernetes configuration files for deploying Geode, Prometheus, custom metrics API, and Horizontal Pod Autoscaler (HPA) on **Minikube**. The configuration files are to be used with the `kustomize` or `kubectl apply -k` command.
 
-## Initializing Workspace
+## Creating Workspace
 
-To follow instructions in this article, you must first install PadoGrid and create a workspace. For example, the following creates the `ws-minikube` workspace in the `~/padogrid/workspaces/myrwe` directory. Make sure to source in the `initenv.sh` file.
+:exclamation: If you are running WSL, then make sure the workspace you create is on the shared folder between Windows and WSL. The Minikube settings must be converted when we switch between them. This is done by a PadoGrid script as you will see in this tutorial.
+
+For this tutorial, let's create a new workspace named `ws-minikube`.
 
 ```console
-mkdir -p ~/Geode/workspaces
-tar -C ~/Geode/ -xzf geode-addon_0.9.0-SNAPSHOT
-~/Geode/geode-addon_0.9.0-SNAPSHOT/bin_sh/create_workspace -workspace ~/padogrid/workspaces/myrwe/ws-minikube
-. ~/padogrid/workspaces/myrwe/ws-minikube/initenv.sh
+create_workspace -name ws-minikube
+```
+Upon completion of creating the workspace, switch into the workspace.
+
+```console
+switch_workspace ws-minikube
 ```
 
-We will be using the `$PADOGRID_WORKSPACE` environment variable set by `initenv.sh` throughout this article. You can check its value as follows:
+We will be using the `$PADOGRID_WORKSPACE` environment variable set by `switch_workspace` throughout this article. You can check its value as follows:
 
 ```console
 echo $PADOGRID_WORKSPACE 
-/Users/dpark/padogrid/workspaces/myrwe/ws-minikube
+/Users/dpark/Padogrid/workspaces/myrwe/ws-minikube
 ```
 
 ## Required Software List
 
-Before you begin, you must first install the following software. See the [References](#References) section for URIs.
+Before we begin, we must first install the following software. See the [References](#References) section for URLs.
 
 - VirtualBox (for Windows, VirtualBox or Hyper-V)
 - minikube
@@ -62,7 +66,7 @@ First, start the Minikube VM. If you are using Windows Hyper-V, then replace `--
 minikube start --extra-config=kubelet.authentication-token-webhook=true --memory=5120 --cpus=4 --vm-driver=virtualbox
 
 # Login to the host and create a directory in the host node (minikube)
-# where we will upload addon jar files. We'll be mouting /data/custom as
+# where we will upload addon jar files. We'll be mounting /data/custom as
 # a persistent volume later.
 minikube ssh
 sudo mkdir -p /data/custom/plugins/v1
@@ -99,8 +103,10 @@ With the `minikube` host name in place, you can now use it to login to the Minik
 # Upload addon jar files to the minikube host.
 scp -r $PADOGRID_HOME/lib/* $PADOGRID_HOME/plugins/* docker@minikube:/data/custom/plugins/v1/
 
-# Upload the cluster's etc directory that contains cache.xml
-cd_cluster mygeode
+# Switch cluster into the default cluster you created with 'create_workspace'. 
+switch_cluster
+
+# Upload the cluster's 'etc' directory that contains 'cache.xml'
 scp -r etc docker@minikube:/data/custom/
 ```
 
@@ -114,13 +120,13 @@ vi set_minikube set_minikube.bat
 USER_NAME=<your user name>
 MINIKUBE_IP=<minikube ip>
 
-# Save set_minikube and run it
+# Save 'set_minikube' and 'set_minikube.bat' and run 'set_minikube'
 ./set_minikube
 ```
 
-:exclamation: Whenever you switch from WSL to PowerShell, you must run `set_minikube.bat` to set the correct paths, and vice versa.
+:exclamation: Whenever you switch from WSL to Windows, you must run `set_minikube.bat` to set the correct paths, and vice versa.
 
-After running `set_minikube`, now create certificates for Prometheus as follows.
+After running `set_minikube`, create certificates for Prometheus as follows.
 
 ```console
 # Create TLS certificates for the Prometheus custom metrics API adapter
@@ -193,8 +199,21 @@ kustom
 
 Start the Kubernetes dashboard by running the following command. It will automatically launch the browser.
 
+**Non-WSL:**
+
 ```console
+# Non-WSL
 minikube dashboard &
+```
+
+**WSL:**
+
+```console
+# Convert minkibue settings to Windows and run the dashboard
+cmd.exe /c set_minikube.bat && minikube.exe dashboard &
+
+# Convert minikube settings back to WSL
+./set_minikube
 ```
 
 ### Prometheus
