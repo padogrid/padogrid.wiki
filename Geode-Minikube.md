@@ -2,9 +2,14 @@
 
 This directory contains Kubernetes configuration files for deploying Geode, Prometheus, custom metrics API, and Horizontal Pod Autoscaler (HPA) on **Minikube**. The configuration files are to be used with the `kustomize` or `kubectl apply -k` command.
 
-## Creating Workspace
+## WSL Users
 
-:exclamation: If you are running WSL, then make sure the workspace you create is on the shared folder between Windows and WSL. The Minikube settings must be converted when we switch between them. This is automatically done by a PadoGrid script as you will see in this tutorial.
+To run this tutorial entirely on WSL even though Minikube runs on Windows, follow the steps shown below.
+
+- If you are running WSL, then make sure the workspace you create is on the shared folder between Windows and WSL. The Minikube settings must be converted when we switch between them. This is automatically done by a PadoGrid script as you will see in this tutorial.
+- Include the `.exe` extension to all `minikube` commands, i.e., run `minikube.exe` instead of `minikube`.
+
+## Creating Workspace
 
 For this tutorial, let's create a new workspace named `ws-minikube`.
 
@@ -58,7 +63,7 @@ We will be using the `$GEODE_KUSTOM_DIR` environment variable set by `setenv.sh`
 
 ## Quick Start
 
-First, start the Minikube VM. If you are using Windows Hyper-V, then replace `--vm-driver=virtualbox` with `--vm-driver=hyperv`.
+First, start the Minikube VM. If you are using Windows Hyper-V, then replace `--vm-driver=virtualbox` with `--vm-driver=hyperv`. 
 
 ```console
 # Start minikube with 5Gi and 4 CPUs.
