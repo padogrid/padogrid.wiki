@@ -4,7 +4,7 @@ This directory contains Kubernetes configuration files for deploying Geode, Prom
 
 ## Creating Workspace
 
-:exclamation: If you are running WSL, then make sure the workspace you create is on the shared folder between Windows and WSL. The Minikube settings must be converted when we switch between them. This is done by a PadoGrid script as you will see in this tutorial.
+:exclamation: If you are running WSL, then make sure the workspace you create is on the shared folder between Windows and WSL. The Minikube settings must be converted when we switch between them. This is automatically done by a PadoGrid script as you will see in this tutorial.
 
 For this tutorial, let's create a new workspace named `ws-minikube`.
 
