@@ -204,17 +204,19 @@ kustom
 
 Start the Kubernetes dashboard by running the following command. It will automatically launch the browser.
 
-**Non-WSL:**
+#### Non-WSL
 
 ```console
-# Non-WSL
 minikube dashboard &
 ```
 
-**WSL:**
+#### WSL
 
 ```console
-# Convert minkibue settings to Windows and run the dashboard
+# Change directory to $GEODE_KUSTOM_DIR/bin_sh
+cd_k8s minikube-test; cd bin_sh
+
+# Convert minkube settings to Windows and run the dashboard
 cmd.exe /c set_minikube.bat && minikube.exe dashboard &
 
 # Convert minikube settings back to WSL
@@ -225,9 +227,7 @@ cmd.exe /c set_minikube.bat && minikube.exe dashboard &
 
 Prometheus runs in the `monitoring` namespace and has the port number `31190` exposed. Use the following URI in the browser.
 
-```console
-http://minikube:31190 
-```
+*URL:* http://minikube:31190 
 
 ### HPA (Horizontal Pod Autoscaler)
 
@@ -251,9 +251,7 @@ watch -d 'kubectl get --raw "/apis/custom.metrics.k8s.io/v1beta1/namespaces/defa
 
 The Geode Pulse service port is `30070`.
 
-```console
-http://minikube:30070/pulse/
-```
+*URL:* http://minikube:30070/pulse/
 
 ## Running Client Applications
 
