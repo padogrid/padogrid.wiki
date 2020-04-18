@@ -362,7 +362,7 @@ gfsh>gc --member=server-2
 If yo have configured the environment as shown in [Quick Start](#quick-start), then you can execute the following to start Geode.
 
 ```console
-cd_k8s minikube_test; cd bin_sh
+cd_k8s minikube_test; cd etc
 kubectl apply -k geode/storage/minikube/
 kubectl apply -k geode/overlay-base/
 kubectl apply -k custom-metrics/overlay-base/
@@ -374,7 +374,7 @@ Execute the following:
 
 ```console
 # Uninstall custom metrics and Geode.
-cd_k8s minikube_test; cd bin_sh
+cd_k8s minikube_test; cd etc
 kubectl delete -k custom-metrics/overlay-base/
 kubectl delete -k geode/overlay-base/
 kubectl delete -k geode/storage/minikube/
