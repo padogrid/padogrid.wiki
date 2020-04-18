@@ -28,7 +28,7 @@ create_workspace -quiet \
 -vm 3.135.221.186,18.191.168.36,3.135.186.150,3.135.232.83,18.218.40.90,18.217.250.90 \
 -vm-java /home/ec2-user/Geode/jdk1.8.0_212 \
 -vm-product /home/ec2-user/Geode/pivotal-gemfire-9.10.0 \
--vm-addon /home/ec2-user/Geode/padogrid_0.9.1-SNAPSHOT \
+-vm-padogrid /home/ec2-user/Geode/padogrid_0.9.1-SNAPSHOT \
 -vm-workspaces /home/ec2-user/Geode/workspaces \
 -vm-user ec2-user \
 -vm-key /home/dpark/Work/aws/dpark.pem
