@@ -61,3 +61,4 @@
 - [Hazelcast `jet_demo` App](https://github.com/padogrid/padogrid/wiki/Hazelcast-jet_demo-App)
 - [Hazelcast `perf_test` App](https://github.com/padogrid/padogrid/wiki/Hazelcast-perf_test-App)
 - [Hazelcast WAN Example](https://github.com/padogrid/padogrid/wiki/Hazelcast-WAN-Example)
+- [Hazelcast on AWS EC2](https://github.com/padogrid/padogrid/wiki/Hazelcast-on-AWS-EC2)
