@@ -106,7 +106,10 @@ With the `minikube` host name in place, you can now use it to login to the Minik
 
 ```console
 # Upload addon jar files to the minikube host.
-scp -r $PADOGRID_HOME/lib/* $PADOGRID_HOME/plugins/* docker@minikube:/data/custom/plugins/v1/
+scp -r $PADOGRID_HOME/lib/* \
+$PADOGRID_HOME/hazelcast/lib/v3/* \
+$PADOGRID_HOME/hazelcast/plugins/v3/* \
+docker@minikube:/data/custom/plugins/v1/
 
 # Switch cluster into the default cluster you created with 'create_workspace'. 
 switch_cluster
