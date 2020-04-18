@@ -113,8 +113,10 @@ scp -r etc docker@minikube:/data/custom/
 
 # Upload addon jar files to the minikube host. 
 # IMPORTANT: Upload v3/* for Hazelcast 3.x, v4/* for Hazelcast 4.x.
-scp -r -r $PADOGRID_HOME/lib/*  $PADOGRID_HOME/lib/v3/* \
-$PADOGRID_HOME/plugins/v3/* docker@$(minikube ip):/data/custom/plugins/v1/
+scp -r $PADOGRID_HOME/lib/*  \
+$PADOGRID_HOME/lib/hazelcast/v3/* \
+$PADOGRID_HOME/plugins/hazelcast/v3/* \
+docker@minikube:/data/custom/plugins/v1/
 ```
 
 If you are using WSL then you will need to convert the minikube certificate file paths from Windows to Unix notations. From WSL, edit the `set_minikube` and `set_minikube.bat` scripts to enter the minikube IP and your user name, and run it as follows:
