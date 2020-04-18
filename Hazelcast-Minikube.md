@@ -46,7 +46,7 @@ Before we begin, we must first install the following software. See the [Referenc
 
 Running `kubectl` on Windows can be a challenge due to the lack of examples and support for command auto-completion. To ease the pain, it is recommended that you install `kubectl` on WSL. The following article provides installation steps:
 
-[Hazelcast Minikube on WSL](Hazelcast-Minikube-on-WSL.md)
+[Hazelcast Minikube on WSL](Hazelcast-Minikube-on-WSL)
 
 ## Creating Kubernetes Environment
 
