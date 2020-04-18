@@ -49,7 +49,7 @@ The above creates the workspace named `ws-aws-gemfire` and places all the instal
             └── mygemfire
 ```
 
-The non-vm options, `-java` and `-geode` must be set to Java and Geode home paths in your local file system.
+The non-vm options, `-java` and `-product` must be set to Java and Geode home paths in your local file system.
 
 The following table shows the breakdown of the options.
 
@@ -159,7 +159,7 @@ VM Geode Path:
     /home/ec2-user/Geode/pivotal-gemfire-9.10.0
 To install Geode on the above VMs, download the correct version of JDK and execute 'vm_install'.
 Example:
-   vm_install -geode pivotal-gemfire-9.10.0.tar.gz
+   vm_install -product pivotal-gemfire-9.10.0.tar.gz
 ------------------------------------------------------------------------------------------
 ```
 
@@ -169,7 +169,7 @@ Example:
 
 ```console
 vm_install -java ~/Downloads/jdk-8u212-linux-x64.tar.gz \
-           -geode ~/Downloads/pivotal-gemfire-9.10.0.tgz
+           -product ~/Downloads/pivotal-gemfire-9.10.0.tgz
 ```
 
 ## Start Cluster
@@ -306,7 +306,7 @@ VM Geode Path:
     /home/ec2-user/Geode/pivotal-gemfire-9.10.0
 To install Geode on the above VMs, download the correct version of JDK and execute 'vm_install'.
 Example:
-   vm_install -geode pivotal-gemfire-9.10.0.tar.gz
+   vm_install -product pivotal-gemfire-9.10.0.tar.gz
 ------------------------------------------------------------------------------------------
 Workspace sync complete.
 ```
@@ -315,7 +315,7 @@ Let's install Java and GemFire as before.
 
 ```console
  vm_install -java ~/Downloads/jdk-8u212-linux-x64.tar.gz \
-            -geode ~/Downloads/pivotal-gemfire-9.10.0.tgz
+            -product ~/Downloads/pivotal-gemfire-9.10.0.tgz
 ```
 
 ### Running Apps from EC2 Instances
