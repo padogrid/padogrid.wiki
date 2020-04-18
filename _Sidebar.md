@@ -43,6 +43,7 @@
 - [Geode Grafana App](https://github.com/padogrid/padogrid/wiki/Geode-Grafana-App)
 - [Geode `perf_test` App](https://github.com/padogrid/padogrid/wiki/Geode-perf_test-App)
 - [Geode WAN Example](https://github.com/padogrid/padogrid/wiki/Geode-WAN-Example)
+- [Geode on AWS EC2](https://github.com/padogrid/padogrid/wiki/Geode-on-AWS-EC2)
 
 **Hazelcast**
 
