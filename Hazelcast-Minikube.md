@@ -105,13 +105,6 @@ notepad C:\Windows\System32\drivers\etc\hosts
 With the `minikube` host name in place, you can now use it to login to the Minikube VM. Let's upload the required binary files to the host OS file system which we'll be mounting as a persistent volume shortly.
 
 ```console
-# Upload addon jar files to the minikube host. Make sure to copy the correct
-# version of PadoGrid addon jars: 'v3' for Hazelcast 3.x, 'v4' for Hazelcast 4.x.
-scp -r $PADOGRID_HOME/lib/* \
-$PADOGRID_HOME/hazelcast/lib/v3/* \
-$PADOGRID_HOME/hazelcast/plugins/v3/* \
-docker@minikube:/data/custom/plugins/v1/
-
 # Switch cluster into the default cluster you created with 'create_workspace'. 
 switch_cluster
 
@@ -120,7 +113,8 @@ scp -r etc docker@minikube:/data/custom/
 
 # Upload addon jar files to the minikube host. 
 # IMPORTANT: Upload v3/* for Hazelcast 3.x, v4/* for Hazelcast 4.x.
-scp -r $PADOGRID_HOME/lib/v3/* $PADOGRID_HOME/plugins/v3/* docker@$(minikube ip):/data/custom/plugins/v1/
+scp -r -r $PADOGRID_HOME/lib/*  $PADOGRID_HOME/lib/v3/* \
+$PADOGRID_HOME/plugins/v3/* docker@$(minikube ip):/data/custom/plugins/v1/
 ```
 
 If you are using WSL then you will need to convert the minikube certificate file paths from Windows to Unix notations. From WSL, edit the `set_minikube` and `set_minikube.bat` scripts to enter the minikube IP and your user name, and run it as follows:
