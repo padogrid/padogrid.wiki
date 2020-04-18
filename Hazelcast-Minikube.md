@@ -429,7 +429,7 @@ sudo ip route delete 10.0.0.0/8
 route DELETE 10.0.0.0
 
 # Uninstall custom metrics and Hazelcast.
-cd_k8s minikube_test; cd bin_sh
+cd_k8s minikube_test; cd etc
 kubectl delete -k custom-metrics/overlay-base/
 kubectl delete -k hazelcast/overlay-base/
 kubectl delete -k hazelcast/storage/minikube/
