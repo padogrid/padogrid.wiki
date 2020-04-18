@@ -105,7 +105,8 @@ notepad C:\Windows\System32\drivers\etc\hosts
 With the `minikube` host name in place, you can now use it to login to the Minikube VM. Let's upload the required binary files to the host OS file system which we'll be mounting as a persistent volume shortly.
 
 ```console
-# Upload addon jar files to the minikube host.
+# Upload addon jar files to the minikube host. Make sure to copy the correct
+# version of PadoGrid addon jars: 'v3' for Hazelcast 3.x, 'v4' for Hazelcast 4.x.
 scp -r $PADOGRID_HOME/lib/* \
 $PADOGRID_HOME/hazelcast/lib/v3/* \
 $PADOGRID_HOME/hazelcast/plugins/v3/* \
