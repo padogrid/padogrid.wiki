@@ -59,7 +59,7 @@ The following table shows the breakdown of the options.
 | -cluster       | mygeode                                                  | Cluster name                    |
 | -java          | /home/dpark/Work/linux/jdk1.8.0_212                      | JAVA_HOME, local file system    |
 | -product       | /home/dpark/Work/linux/pivotal-gemfire-9.10.0            | GEODE_HOME, local file system   |
-| -vm            | 3.135.221.186,18.191.168.36,3.135.186.150,3.135.232.83,18.218.40.90,18.217.250.90 | EC2 instance public IP addresses. Must be separated by comma with no spaces |
+| -vm            | 3.135.221.186,18.191.168.36,3.135.186.150,3.135.232.83, 18.218.40.90,18.217.250.90 | EC2 instance public IP addresses. Must be separated by comma with no spaces |
 | -vm-java       | /home/ec2-user/Geode/jdk1.8.0_212                        | JAVA_HOME, EC2 instances        |
 | -vm-product    | /home/ec2-user/Geode/pivotal-gemfire-9.10.0              | GEODE_HOME, EC2 instances       |
 | -vm-padogrid   | /home/ec2-user/Geode/padogrid_0.9.1-SNAPSHOT             | PADOGRID_HOME, EC2 instances |
