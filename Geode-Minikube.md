@@ -8,6 +8,7 @@ To run this tutorial entirely on WSL even though Minikube runs on Windows, follo
 
 - If you are running WSL, then make sure the workspace you create is on the shared folder between Windows and WSL. The Minikube settings must be converted when we switch between them. This is automatically done by a PadoGrid script as you will see in this tutorial.
 - Include the `.exe` extension to all `minikube` commands, i.e., run `minikube.exe` instead of `minikube`.
+- If you are using Hyper-V then you must run WSL as administrator.
 
 ## Creating Workspace
 
@@ -106,7 +107,10 @@ With the `minikube` host name in place, you can now use it to login to the Minik
 
 ```console
 # Upload addon jar files to the minikube host.
-scp -r $PADOGRID_HOME/lib/* $PADOGRID_HOME/plugins/* docker@minikube:/data/custom/plugins/v1/
+scp -r $PADOGRID_HOME/lib/* \
+$PADOGRID_HOME/geode/lib/* \
+$PADOGRID_HOME/geode/plugins/* \
+docker@minikube:/data/custom/plugins/v1/
 
 # Switch cluster into the default cluster you created with 'create_workspace'. 
 switch_cluster
