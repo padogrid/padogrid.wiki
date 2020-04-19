@@ -385,11 +385,11 @@ Software Issues:
 
 ## Hazelcast License Keys
 
-For our example, we have installed Hazelcast Enterprise which requires a license key. The license keys are normally placed in the RWE `setenv.sh` file (`$PADOGRID_WORKSPACES_HOME/.hazelcastenv.sh`). This file is located outside the workspace directory, and therefore, the `vm_sync` command (see next section) will not upload it to the VMs. We need to place the license key(s) in the workspace's `setenv.sh` file instead.
+For our example, we have installed Hazelcast Enterprise which requires a license key. The license keys are normally placed in the RWE `.hazelcastenv.sh` file (`$PADOGRID_WORKSPACES_HOME/.hazelcastenv.sh`). However, this file is located outside the workspace directory, and therefore, the `vm_sync` command (see next section) will not upload it to the VMs. We need to place the license key(s) in the workspace's `setenv.sh` file instead.
 
 ```console
-# Change directory to the 'ws-hz' workspace, i.e., $PADOGRID_WORKSPACE
-cd_workspace ws-hz
+# Change directory to the current workspace, 'ws-hz', i.e., $PADOGRID_WORKSPACE
+cd_workspace
 vi setenv.sh
 ```
 
