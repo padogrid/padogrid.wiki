@@ -519,7 +519,8 @@ You are now ready to start the `myhz` cluster.
 # Start cluster
 start_cluster
 
-# Start mangement center
+# Start management center
+start_mc
 ```
 
 ## Monitor Cluster
