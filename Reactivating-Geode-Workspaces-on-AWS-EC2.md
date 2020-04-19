@@ -187,3 +187,6 @@ cd bin_sh
 
 Reactivating a VM workspace with new EC2 instances requires a simple step of updating the workspace and cluster configuration files with the new instance IP addresses.
 
+---
+
+**[◀️ Geode/GemFire on AWS EC2](Geode-on-AWS-EC2) :link:**
