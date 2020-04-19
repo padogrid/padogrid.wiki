@@ -529,6 +529,7 @@ To monitor the cluster:
 
 ```console
 show_cluster
+show_mc
 ```
 
 ## View Log
