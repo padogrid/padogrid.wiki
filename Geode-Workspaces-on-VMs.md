@@ -524,4 +524,4 @@ remove_workspace -workspace ws-vm
 ## References
 
 1. [Geode on AWS EC2 Instances](Geode-on-AWS-EC2)
-2. [Reactivating Workspaces on AWS EC2](Reactivating-Workspaces-on-AWS-EC2.md)
+2. [Reactivating Workspaces on AWS EC2](Reactivating-Workspaces-on-AWS-EC2)
