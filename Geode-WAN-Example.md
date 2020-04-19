@@ -199,3 +199,6 @@ Replicating data over the WAN between Geode/GemFire clusters require the followi
 
 PadoGrid greatly simplifies the configuration steps and running clusters.
 
+---
+
+**[◀️ Geode perf_test App](Geode-perf_test-App) :link: [Geode Workspaces on VMs ▶️](Geode-Workspaces-on-VMs)**
