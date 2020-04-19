@@ -17,7 +17,7 @@ There are four (4) main steps to installing PadoGrid on VMs. Once these steps ar
 
 The first step is to check to make sure you are able to login to the VMs that you want to cluster without the password. For AWS EC2, for example, this is already done for you so you can skip this section.
 
-If you need to manually setup password-less SSH login, then follow the [instructions here](password-less-ssh-login.md).
+If you need to manually setup password-less SSH login, then follow the [instructions here](https://github.com/padogrid/padogrid/blob/develop/doc/password-less-ssh-login.md).
 
 :exclamation: Make sure you can `ssh` from any of the VMs including your local machine without the password.
 
