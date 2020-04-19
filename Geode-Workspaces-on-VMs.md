@@ -191,7 +191,7 @@ You can also run the `create_workspace` in the non-interactive mode by specifyin
 
 ```console
 create_workspace -quiet \
--name ws-vm2 \
+-name ws-vm \
 -cluster mygeode \
 -java /home/dpark/Work/linux/jdk1.8.0_212 \
 -product /home/dpark/Padogrid/products/apache-geode-1.12.0 \

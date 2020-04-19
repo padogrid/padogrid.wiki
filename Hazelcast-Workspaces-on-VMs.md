@@ -41,7 +41,7 @@ For our demo, we'll assume they are downloaded in the following directory. Note 
 Create a VM workspace on your local machine, e.g., your laptop.
 
 ```console
-create_workspace -vm -name ws-vm
+create_workspace -name ws-hz -vm
 ```
 
 The above command interactively prompts for software installation paths information. The `-vm` option enables VMs and `-name` option names the workspace. The following shows my laptop environment. The environment variables that begin with `VM_` are specific to the remote VMs. All other environment variables without the prefix `VM_` pertain to your laptop environment. For example, `VM_PADOGRID_HOME` is the PadoGrid installation path in the VM hosts you specified.
@@ -57,18 +57,18 @@ Enter Java home path.
 
 Enter the local product home directory path. Choose one
 from the defaults listed below or enter another.
-   /home/dpark/Work/linux/hazelcast-enterprise-3.12.6
+   /home/dpark/Padogrid/products/hazelcast-enterprise-4.0.1
    /home/dpark/Work/linux/hazelcast-jet-enterprise-3.2.2
    /home/dpark/Padogrid/products/pivotal-gemfire-9.10.0
 []:
 /home/dpark/Padogrid/products/hazelcast-enterprise-4.0.1
 Enter workspace name.
-[ws-vm]:
-ws-vm
+[ws-hz]:
+
 Enter default cluster name.
 [myhz]:
 
-Enable VM? Enter 'true' or 'false' [true]: 
+Enable VM? Enter 'true' or 'false' [true]:
 Enter VM JDK home path.
 [/home/dpark/Padogrid/products/jdk1.8.0_212]:
 /home/dpark/Hazelcast/jdk1.8.0_212
@@ -83,7 +83,7 @@ Enter VM workspaces path.
 /home/dpark/Hazelcast/workspaces/myrwe
 Enter VM host names or IP addresses separated by comma.
 []:
-ubuntu1,ubuntu2,ubuntu3,ubuntu4
+alpine1,alpine2,alpine3,alpine4
 Enter VM user name.
 []: dpark
 Enter VM SSH private key path. If you don't have the key file (.pem) then
@@ -95,61 +95,61 @@ set the path in the workspace 'setenv.sh' file later.
 You have entered the following.
                      JAVA_HOME: /home/dpark/Padogrid/products/jdk1.8.0_212
                   PRODUCT_HOME: /home/dpark/Padogrid/products/hazelcast-enterprise-4.0.1
-            PADOGRID_WORKSPACE: /home/dpark/Padogrid/workspaces/myrwe/ws-vm
+            PADOGRID_WORKSPACE: /home/dpark/Padogrid/workspaces/myrwe/ws-hz
                Default Cluster: myhz
                     VM_ENABLED: true
                   VM_JAVA_HOME: /home/dpark/Hazelcast/jdk1.8.0_212
                VM_PRODUCT_HOME: /home/dpark/Hazelcast/hazelcast-enterprise-4.0.1
               VM_PADOGRID_HOME: /home/dpark/Hazelcast/padogrid_0.9.1-SNAPSHOT
    VM_PADOGRID_WORKSPACES_HOME: /home/dpark/Hazelcast/workspaces/myrwe
-         VM_PADOGRID_WORKSPACE: /home/dpark/Hazelcast/workspaces/myrwe/ws-vm
-                      VM_HOSTS: ubuntu1,ubuntu2,ubuntu3,ubuntu4
+         VM_PADOGRID_WORKSPACE: /home/dpark/Hazelcast/workspaces/myrwe/ws-hz
+                      VM_HOSTS: alpine1,alpine2,alpine3,alpine4
                        VM_USER: dpark
            VM_PRIVATE_KEY_FILE:
 Enter 'c' to continue, 'r' to re-enter, 'q' to quit: c
 ----------------------------------------------------------------
-                  WORKSPACE: /home/dpark/Padogrid/workspaces/myrwe/ws-vm
-            Cluster Created: myhz
-               CLUSTER_TYPE: geode
-                 Deployment: VM
-                CLUSTER_DIR: /home/dpark/Padogrid/workspaces/myrwe/ws-vm/clusters/myhz
-                 CONFIG_DIR: /home/dpark/Padogrid/workspaces/myrwe/ws-vm/clusters/myhz/etc
-                CONFIG_FILE: /home/dpark/Padogrid/workspaces/myrwe/ws-vm/clusters/myhz/etc/cache.xml
-                    LOG_DIR: /home/dpark/Padogrid/workspaces/myrwe/ws-vm/clusters/myhz/log
-         LOCATOR_START_PORT: 10334
-          MEMBER_START_PORT: 40404
-     MEMBER_HTTP_START_PORT: 7080
-           DEBUG_START_PORT: 9101
-             JMX_START_PORT: 12001
-JMX_MANAGER_HTTP_START_PORT: 7070
-     JMX_MANAGER_START_PORT: 9051
-      PROMETHEUS_START_PORT: 8091
+            WORKSPACE: /home/dpark/Padogrid/workspaces/myrwe/ws-hz
+      Cluster Created: myhz
+         CLUSTER_TYPE: imdg
+           Deployment: VM
+          CLUSTER_DIR: /home/dpark/Padogrid/workspaces/myrwe/ws-hz/clusters/myhz
+           CONFIG_DIR: /home/dpark/Padogrid/workspaces/myrwe/ws-hz/clusters/myhz/etc
+          CONFIG_FILE: /home/dpark/Padogrid/workspaces/myrwe/ws-hz/clusters/myhz/etc/hazelcast.xml
+              LOG_DIR: /home/dpark/Padogrid/workspaces/myrwe/ws-hz/clusters/myhz/log
+    MEMBER_START_PORT: 5701
+     DEBUG_START_PORT: 9101
+       JMX_START_PORT: 12001
+PROMETHEUS_START_PORT: 8091
+         MC_HTTP_PORT: 8080
+        MC_HTTPS_PORT: 8443
+          MC_JMX_PORT: 9001
+      MC_JMX_RMI_PORT: 9051
 
-The default config.xml file has been placed in the CONFIG_DIR directory.
+The default hazelcast.xml file has been placed in the CONFIG_DIR directory.
 Modify it or replace it with the appropriate file.
 
 One (1) member has been configured (added) to run in this cluster as follows:
 
-      Member: myhz-member-padogrid-01
- Working Dir: /home/dpark/Padogrid/workspaces/myrwe/ws-vm/clusters/myhz/run/myhz-member-padogrid-01
+      Member: myhz-padogrid-01
+ Working Dir: /home/dpark/Padogrid/workspaces/myrwe/ws-hz/clusters/myhz/run/myhz-padogrid-01
 
-1. Make sure to replace or update cache.xml:
-      /home/dpark/Padogrid/workspaces/myrwe/ws-vm/clusters/myhz/etc/cache.xml
+1. Make sure to replace or update hazelcast.xml:
+      /home/dpark/Padogrid/workspaces/myrwe/ws-hz/clusters/myhz/etc/hazelcast.xml
 2. Place your application jar files in one of the 'plugins' directories:
-      /home/dpark/Padogrid/workspaces/myrwe/ws-vm/plugins/
-      /home/dpark/Padogrid/workspaces/myrwe/ws-vm/clusters/myhz/plugins/
+      /home/dpark/Padogrid/workspaces/myrwe/ws-hz/plugins/
+      /home/dpark/Padogrid/workspaces/myrwe/ws-hz/clusters/myhz/plugins/
 3. Configure cluster properties in:
-      /home/dpark/Padogrid/workspaces/myrwe/ws-vm/clusters/myhz/etc/cluster.properties
+      /home/dpark/Padogrid/workspaces/myrwe/ws-hz/clusters/myhz/etc/cluster.properties
 4. You must configure password-less ssh login to all VMs. On AWS, this
    is already configured but you will need to enter the correct private key
    file path in the cluster.properties file.
 5. To change VM host names, list the VM host names in the cluster.properties file
-   for locators and members.
-      vm.locator.hosts=host1,host2,...
+   for management center and members.
+      mc.host=host1
       vm.hosts=host1,host2,...
 6. Deploy the cluster configuration changes you made to all the VM hosts listed in the
    previous step by running 'vm_copy' or 'vm_sync'.
-      vm_copy /home/dpark/Padogrid/workspaces/myrwe/ws-vm/clusters/myhz
+      vm_copy /home/dpark/Padogrid/workspaces/myrwe/ws-hz/clusters/myhz
 7. To start the cluster:
       start_cluster -cluster myhz
 8. To verify the cluster state:
@@ -159,7 +159,7 @@ One (1) member has been configured (added) to run in this cluster as follows:
 ----------------------------------------------------------------
 
 Workspace created:
-   /home/dpark/Padogrid/workspaces/myrwe/ws-vm
+   /home/dpark/Padogrid/workspaces/myrwe/ws-hz
 
 The workspace directory also contains the following files.
 
@@ -175,14 +175,15 @@ The workspace directory also contains the following files.
 IMPORTANT:
 ----------
 To use this workspace, execute the 'switch_workspace' command as follows:
-   switch_workspace ws-vm
+   switch_workspace ws-hz
 
 You have created a VM workspace. To add or remove VM hosts, set VM_HOSTS in
 the workspace 'setenv.sh' file. Note that VM_HOSTS applies to the entire workspace
 whereas the 'vm.hosts' property in the cluster 'etc/cluster.properties' file applies
 only to the defining cluster. By default, 'vm.hosts' is initially set to VM_HOSTS.
-   /home/dpark/Padogrid/workspaces/myrwe/ws-vm/setenv.sh
+   /home/dpark/Padogrid/workspaces/myrwe/ws-hz/setenv.sh
 ```
+
 The above example shows that the installation paths in the VMs are different from the local installation paths. We choose to install all the software components in the `/home/dpark/Hazelcast` for the VMs.
 
 If you specify the private key file, i.e., `ecs.pem` in our example, then it is automatically copied to the newly created workspace directory. It is also later deployed to the VMs when you execute the `vm_sync` command.
@@ -191,9 +192,9 @@ You can also run the `create_workspace` in the non-interactive mode by specifyin
 
 ```console
 create_workspace -quiet \
--name ws-vm2 \
+-name ws-hz \
 -cluster myhz \
--java /home/dpark/Work/linux/jdk1.8.0_212 \
+-java /home/dpark/Padogrid/products/jdk1.8.0_212 \
 -product /home/dpark/Padogrid/products/hazelcast-enterprise-4.0.1 \
 -vm ubuntu1,ubuntu2,ubuntu3,ubuntu4 \
 -vm-java /home/dpark/Hazelcast/jdk1.8.0_212 \
@@ -205,12 +206,12 @@ create_workspace -quiet \
 
 ## SSH Private Key
 
-If a private key file is required and you have not specified it in the previous example, then you can place it in the workspace directory. PadoGrid automatically picks up the first `.pem` file found in the workspace directory if the `VM_PRIVATE_KEY_FILE` environment variable is not set in the `$PADOGRID_WORKSPACE/setenv.sh` file. The following shows the contents of the `ws-vm` workspace directory we created.
+If a private key file is required and you have not specified it in the previous example, then you can place it in the workspace directory. PadoGrid automatically picks up the first `.pem` file found in the workspace directory if the `VM_PRIVATE_KEY_FILE` environment variable is not set in the `$PADOGRID_WORKSPACE/setenv.sh` file. The following shows the contents of the `ws-hz` workspace directory we created.
 
 ```console
 # If a private key file (.pem) is required then place it in in the
-# ws-vm workspace directory.
-switch_workspace ws-vm
+# ws-hz workspace directory.
+switch_workspace ws-hz
 tree -L 1 .
 .
 ├── apps
@@ -237,31 +238,31 @@ vm_test
 
 ```console
 ------------------------------------------------------------------------------------------
-Workspace: ws-vm
+Workspace: ws-hz
 
 Environment:
                   VM_ENABLED=true
-                    VM_HOSTS=ubuntu1,ubuntu2,ubuntu3,ubuntu4
+                    VM_HOSTS=alpine1,alpine2,alpine3,alpine4
                      VM_USER=dpark
          VM_PRIVATE_KEY_FILE=
                 VM_JAVA_HOME=/home/dpark/Hazelcast/jdk1.8.0_212
-           VM_GEODE_HOME=/home/dpark/Hazelcast/hazelcast-enterprise-4.0.1
+           VM_HAZELCAST_HOME=/home/dpark/Hazelcast/hazelcast-enterprise-4.0.1
      VM_PADOGRID_HOME=/home/dpark/Hazelcast/padogrid_0.9.1-SNAPSHOT
-VM_PADOGRID_WORKSPACE=/home/dpark/Hazelcast/workspaces/myrwe/ws-vm
+VM_PADOGRID_WORKSPACE=/home/dpark/Hazelcast/workspaces/myrwe/ws-hz
 ------------------------------------------------------------------------------------------
 ------------------------------------------------------------------------------------------
 Network Test:
-   ubuntu1 - OK
-   ubuntu2 - OK
-   ubuntu3 - OK
-   ubuntu4 - OK
+   alpine1 - OK
+   alpine2 - OK
+   alpine3 - OK
+   alpine4 - OK
 ------------------------------------------------------------------------------------------
 ------------------------------------------------------------------------------------------
 WARNING:
 /home/dpark/Hazelcast/jdk1.8.0_212
    Java is not installed on the following VMs. The workspace will not be operational
    until you install Java on these VMs.
-       ubuntu1 ubuntu2 ubuntu3 ubuntu4
+       alpine1 alpine2 alpine3 alpine4
 
    To install Java on the above VMs, download the correct version of Java and execute 'vm_install'.
 
@@ -273,19 +274,19 @@ WARNING:
 /home/dpark/Hazelcast/hazelcast-enterprise-4.0.1
    Hazelcast is not installed on the following VMs. The workspace will not be operational
    until you install Hazelcast on these VMs.
-       ubuntu1 ubuntu2 ubuntu3 ubuntu4
+       alpine1 alpine2 alpine3 alpine4
 
    To install Hazelcast on the above VMs, download the correct version of Hazelcast and
    execute 'vm_install'.
 
    Example:
-      vm_install -padogrid hazelcast-enterprise-4.0.1.tar.gz
+      vm_install -product hazelcast-enterprise-4.0.1.tar.gz
 ------------------------------------------------------------------------------------------
 ------------------------------------------------------------------------------------------
 /home/dpark/Hazelcast/padogrid_0.9.1-SNAPSHOT
    padogrid is not installed on the following VMs. It will be automatically installed
    when you execute 'vm_sync'.
-       ubuntu1 ubuntu2 ubuntu3 ubuntu4
+       alpine1 alpine2 alpine3 alpine4
 ------------------------------------------------------------------------------------------
 ------------------------------------------------------------------------------------------
 Summary:
@@ -297,9 +298,9 @@ Network Issues:
    None.
 Software Issues:
    Java missing from the following VMs. Install Java with 'vm_install -java'.
-      ubuntu1 ubuntu2 ubuntu3 ubuntu4
+      alpine1 alpine2 alpine3 alpine4
    Hazelcast missing from the following VMs. Install Hazelcast with 'vm_install -product'.
-      ubuntu1 ubuntu2 ubuntu3 ubuntu4
+      alpine1 alpine2 alpine3 alpine4
 ------------------------------------------------------------------------------------------
 ```
 
@@ -307,7 +308,7 @@ Software Issues:
 
 ```console
 vm_install -java /home/dpark/Downloads/jdk-8u212-linux-x64.tar.gz \
-           -product /home/dpark/Downloads/hazelcast-enterprise-4.0.1.tgz
+           -product /home/dpark/Downloads/hazelcast-enterprise-4.0.1.tar.gz
 ```
 
 `vm_install` outputs the following:
@@ -316,26 +317,94 @@ vm_install -java /home/dpark/Downloads/jdk-8u212-linux-x64.tar.gz \
 Java installation
     Local Source: /home/dpark/Downloads/jdk-8u212-linux-x64.tar.gz
    Remote Target: /home/dpark/Hazelcast/jdk1.8.0_212
-   Installing ubuntu1...
-   Installing ubuntu2...
-   Installing ubuntu3...
-   Installing ubuntu4...
+   Installing alpine1...
+   Installing alpine2...
+   Installing alpine3...
+   Installing alpine4...
 Java installation complete.
 
 Hazelcast installation
-    Local Source: /home/dpark/Downloads/hazelcast-enterprise-4.0.1.tgz
+    Local Source: /home/dpark/Downloads/hazelcast-enterprise-4.0.1.tar.gz
    Remote Target: /home/dpark/Hazelcast/hazelcast-enterprise-4.0.1
-   Installing ubuntu1...
-   Installing ubuntu2...
-   Installing ubuntu3...
-   Installing ubuntu4...
+   Installing alpine1...
+   Installing alpine2...
+   Installing alpine3...
+   Installing alpine4...
 Hazelcast installation complete.
 
 Run 'vm_test' to check installation and configuration status.
 ```
 
-If you run `vm_test` after installing Java and Hazelcast, you should see no issues in the VM workspace. You can now proceed to sync the VM workspace.
+If you run `vm_test` after installing Java and Hazelcast, you should see no issues in the VM workspace.
 
+```console
+vm_test
+```
+
+**Output:**
+
+```console
+------------------------------------------------------------------------------------------
+Workspace: ws-hz
+
+Environment:
+                  VM_ENABLED=true
+                    VM_HOSTS=alpine1,alpine2,alpine3,alpine4
+                     VM_USER=dpark
+         VM_PRIVATE_KEY_FILE=
+                VM_JAVA_HOME=/home/dpark/Hazelcast/jdk1.8.0_212
+           VM_HAZELCAST_HOME=/home/dpark/Hazelcast/hazelcast-enterprise-4.0.1
+     VM_PADOGRID_HOME=/home/dpark/Hazelcast/padogrid_0.9.1-SNAPSHOT
+VM_PADOGRID_WORKSPACE=/home/dpark/Hazelcast/workspaces/myrwe/ws-hz
+------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------
+Network Test:
+   alpine1 - OK
+   alpine2 - OK
+   alpine3 - OK
+   alpine4 - OK
+------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------
+/home/dpark/Hazelcast/padogrid_0.9.1-SNAPSHOT
+   padogrid is not installed on the following VMs. It will be automatically installed
+   when you execute 'vm_sync'.
+       alpine1 alpine2 alpine3 alpine4
+------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------
+Summary:
+   No issues found. To sync the VM workspace, execute 'vm_sync'.
+
+Workspace Issues:
+   None.
+Network Issues:
+   None.
+Software Issues:
+   None.
+------------------------------------------------------------------------------------------
+```
+
+## Hazelcast License Keys
+
+For our example, we have installed Hazelcast Enterprise which requires a license key. The license keys are normally placed in the RWE `setenv.sh` file (`$PADOGRID_WORKSPACES_HOME/.hazelcastenv.sh`). This file is located outside the workspace directory, and therefore, the `vm_sync` command (see next section) will not upload it to the VMs. We need to place the license key(s) in the workspace's `setenv.sh` file instead.
+
+```console
+# Change directory to the 'ws-hz' workspace, i.e., $PADOGRID_WORKSPACE
+cd_workspace ws-hz
+vi setenv.sh
+```
+
+Add the license keys in `setenv.sh`:
+
+```bash
+# Hazelcast IMDG license
+IMDG_LICENSE_KEY=***
+#Jet license
+JET_LICENSE_KEY=***
+# Management Center
+MC_LICENSE_KEY=***
+```
+
+You can now proceed to sync the VM workspace.
 
 ## Synchronize VM Workspace
 
@@ -353,7 +422,7 @@ Deploying padogrid_0.9.1-SNAPSHOT to ubuntu2...
 Deploying padogrid_0.9.1-SNAPSHOT to ubuntu3...
 Deploying padogrid_0.9.1-SNAPSHOT to ubuntu4...
 
-Workspace sync: ws-vm
+Workspace sync: ws-hz
    Synchronizing ubuntu1...
    Synchronizing ubuntu2...
    Synchronizing ubuntu3...
@@ -391,18 +460,17 @@ myhz/
 
 ### `etc/cluster.properties`
 
-In the `myhz` directory, you will find `etc/cluster.properties` which defines cluster-level properties. In this file, by default, the `vm.locator.hosts` property is set to the first VM host you listed for the workspace and the `vm.hosts` property is set to the entire host list. Let's make some changes to see how the cluster gets affected. Edit this file and change the `vm.localtor.hosts` to `ubuntu4` and change the `vm.hosts` property to `ubuntu1,ubuntu2,ubuntu3`. The these changes, the locator will run on `ubuntu4` and the cache servers will run on `ubuntu1,ubuntu2,ubuntu3`.
+In the `myhz` directory, you will find `etc/cluster.properties` which defines cluster-level properties. Let's edit this file to set the Management Center host (`mc.host`) to `ubuntu4` and the cluster VMs (`vm.hosts`) to `ubuntu1,ubuntu2,ubuntu3`.
 
 ```console
 # Browse the cluster properties and change them as needed. 
 # Pay attention to the following two (2) properties:
-#   vm.locator.hosts=
+#   mc.host=
 #   vm.privateKeyFile=
-#   vm.hosts=
 vi etc/cluster.properties
 
-# A comma separated list of host names or addresses. IMPORANT: No spaces allowed.
-vm.locator.hosts=ubuntu4
+# Set Management Center host
+mc.host=ubuntu4
 
 # Set the private key file path. If this property is set then it overwrites the
 # VM_PRIVATE_KEY_FILE  environment variable set in the workspace's setenv.sh file. 
@@ -413,12 +481,12 @@ vm.locator.hosts=ubuntu4
 vm.hosts=ubuntu1,ubuntu2,ubuntu3
 ```
 
-### `etc/cache.xml`
+### `etc/hazelcast.xml`
 
-You can also update the `cache.xml` file at this time as needed.
+You can also update the `hazelcast.xml` file at this time as needed.
 
 ```console
-vi etc/cache.xml
+vi etc/hazelcast.xml
 ```
 
 ## Sync Changes
@@ -497,7 +565,7 @@ echo ". ~/Hazelcast/workspaces/myrwe/initenv.sh -quiet" >> ~/.bash_rc
 
 # Once you have initenv.sh sourced in you can then execute any of the PadoGrid
 # commands as before. The following starts the `myhz` cluster.
-switch_workspace ws-vm
+switch_workspace ws-hz
 swtich_cluster myhz
 start_cluster
 ```
@@ -515,10 +583,10 @@ remove_cluster -cluster myhz
 
 # Simulate removing workspace from all VMs. Displays removal steps but does not
 # actually remove the workspace.
-remove_workspace -workspace ws-vm -simulate
+remove_workspace -workspace ws-hz -simulate
 
 # Remove workspace from all VMs. Runs in interactive mode.
-remove_workspace -workspace ws-vm
+remove_workspace -workspace ws-hz
 ```
 
 ## References
