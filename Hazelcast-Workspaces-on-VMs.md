@@ -83,7 +83,7 @@ Enter VM workspaces path.
 /home/dpark/Hazelcast/workspaces/myrwe
 Enter VM host names or IP addresses separated by comma.
 []:
-alpine1,alpine2,alpine3,alpine4
+ubuntu1,ubuntu2,ubuntu3,ubuntu4
 Enter VM user name.
 []: dpark
 Enter VM SSH private key path. If you don't have the key file (.pem) then
@@ -103,7 +103,7 @@ You have entered the following.
               VM_PADOGRID_HOME: /home/dpark/Hazelcast/padogrid_0.9.1-SNAPSHOT
    VM_PADOGRID_WORKSPACES_HOME: /home/dpark/Hazelcast/workspaces/myrwe
          VM_PADOGRID_WORKSPACE: /home/dpark/Hazelcast/workspaces/myrwe/ws-hz
-                      VM_HOSTS: alpine1,alpine2,alpine3,alpine4
+                      VM_HOSTS: ubuntu1,ubuntu2,ubuntu3,ubuntu4
                        VM_USER: dpark
            VM_PRIVATE_KEY_FILE:
 Enter 'c' to continue, 'r' to re-enter, 'q' to quit: c
@@ -242,7 +242,7 @@ Workspace: ws-hz
 
 Environment:
                   VM_ENABLED=true
-                    VM_HOSTS=alpine1,alpine2,alpine3,alpine4
+                    VM_HOSTS=ubuntu1,ubuntu2,ubuntu3,ubuntu4
                      VM_USER=dpark
          VM_PRIVATE_KEY_FILE=
                 VM_JAVA_HOME=/home/dpark/Hazelcast/jdk1.8.0_212
@@ -252,17 +252,17 @@ VM_PADOGRID_WORKSPACE=/home/dpark/Hazelcast/workspaces/myrwe/ws-hz
 ------------------------------------------------------------------------------------------
 ------------------------------------------------------------------------------------------
 Network Test:
-   alpine1 - OK
-   alpine2 - OK
-   alpine3 - OK
-   alpine4 - OK
+   ubuntu1 - OK
+   ubuntu2 - OK
+   ubuntu3 - OK
+   ubuntu4 - OK
 ------------------------------------------------------------------------------------------
 ------------------------------------------------------------------------------------------
 WARNING:
 /home/dpark/Hazelcast/jdk1.8.0_212
    Java is not installed on the following VMs. The workspace will not be operational
    until you install Java on these VMs.
-       alpine1 alpine2 alpine3 alpine4
+       ubuntu1 ubuntu2 ubuntu3 ubuntu4
 
    To install Java on the above VMs, download the correct version of Java and execute 'vm_install'.
 
@@ -274,7 +274,7 @@ WARNING:
 /home/dpark/Hazelcast/hazelcast-enterprise-4.0.1
    Hazelcast is not installed on the following VMs. The workspace will not be operational
    until you install Hazelcast on these VMs.
-       alpine1 alpine2 alpine3 alpine4
+       ubuntu1 ubuntu2 ubuntu3 ubuntu4
 
    To install Hazelcast on the above VMs, download the correct version of Hazelcast and
    execute 'vm_install'.
@@ -286,7 +286,7 @@ WARNING:
 /home/dpark/Hazelcast/padogrid_0.9.1-SNAPSHOT
    padogrid is not installed on the following VMs. It will be automatically installed
    when you execute 'vm_sync'.
-       alpine1 alpine2 alpine3 alpine4
+       ubuntu1 ubuntu2 ubuntu3 ubuntu4
 ------------------------------------------------------------------------------------------
 ------------------------------------------------------------------------------------------
 Summary:
@@ -298,9 +298,9 @@ Network Issues:
    None.
 Software Issues:
    Java missing from the following VMs. Install Java with 'vm_install -java'.
-      alpine1 alpine2 alpine3 alpine4
+      ubuntu1 ubuntu2 ubuntu3 ubuntu4
    Hazelcast missing from the following VMs. Install Hazelcast with 'vm_install -product'.
-      alpine1 alpine2 alpine3 alpine4
+      ubuntu1 ubuntu2 ubuntu3 ubuntu4
 ------------------------------------------------------------------------------------------
 ```
 
@@ -317,19 +317,19 @@ vm_install -java /home/dpark/Downloads/jdk-8u212-linux-x64.tar.gz \
 Java installation
     Local Source: /home/dpark/Downloads/jdk-8u212-linux-x64.tar.gz
    Remote Target: /home/dpark/Hazelcast/jdk1.8.0_212
-   Installing alpine1...
-   Installing alpine2...
-   Installing alpine3...
-   Installing alpine4...
+   Installing ubuntu1...
+   Installing ubuntu2...
+   Installing ubuntu3...
+   Installing ubuntu4...
 Java installation complete.
 
 Hazelcast installation
     Local Source: /home/dpark/Downloads/hazelcast-enterprise-4.0.1.tar.gz
    Remote Target: /home/dpark/Hazelcast/hazelcast-enterprise-4.0.1
-   Installing alpine1...
-   Installing alpine2...
-   Installing alpine3...
-   Installing alpine4...
+   Installing ubuntu1...
+   Installing ubuntu2...
+   Installing ubuntu3...
+   Installing ubuntu4...
 Hazelcast installation complete.
 
 Run 'vm_test' to check installation and configuration status.
@@ -349,7 +349,7 @@ Workspace: ws-hz
 
 Environment:
                   VM_ENABLED=true
-                    VM_HOSTS=alpine1,alpine2,alpine3,alpine4
+                    VM_HOSTS=ubuntu1,ubuntu2,ubuntu3,ubuntu4
                      VM_USER=dpark
          VM_PRIVATE_KEY_FILE=
                 VM_JAVA_HOME=/home/dpark/Hazelcast/jdk1.8.0_212
@@ -359,16 +359,16 @@ VM_PADOGRID_WORKSPACE=/home/dpark/Hazelcast/workspaces/myrwe/ws-hz
 ------------------------------------------------------------------------------------------
 ------------------------------------------------------------------------------------------
 Network Test:
-   alpine1 - OK
-   alpine2 - OK
-   alpine3 - OK
-   alpine4 - OK
+   ubuntu1 - OK
+   ubuntu2 - OK
+   ubuntu3 - OK
+   ubuntu4 - OK
 ------------------------------------------------------------------------------------------
 ------------------------------------------------------------------------------------------
 /home/dpark/Hazelcast/padogrid_0.9.1-SNAPSHOT
    padogrid is not installed on the following VMs. It will be automatically installed
    when you execute 'vm_sync'.
-       alpine1 alpine2 alpine3 alpine4
+       ubuntu1 ubuntu2 ubuntu3 ubuntu4
 ------------------------------------------------------------------------------------------
 ------------------------------------------------------------------------------------------
 Summary:
