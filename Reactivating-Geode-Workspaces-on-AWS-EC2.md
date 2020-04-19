@@ -1,4 +1,4 @@
-# Reactivating Workspaces on AWS EC2
+# Reactivating Geode/GemFire Workspaces on AWS EC2
 
 This article describes how to reactivate VM workspaces that have been detached from AWS EC2 VMs. 
 
@@ -189,4 +189,4 @@ Reactivating a VM workspace with new EC2 instances requires a simple step of upd
 
 ---
 
-**[◀️ Geode/GemFire on AWS EC2](Geode-on-AWS-EC2) :link:**
+**[◀️ Hazelcast on AWS EC2](Geode-on-AWS-EC2) :link:**

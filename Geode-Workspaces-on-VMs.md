@@ -495,7 +495,7 @@ ssh ubuntu1
 # automatically initialized when you login next time. Make sure to include the '-quiet' option.
 echo ". ~/Geode/workspaces/myrwe/initenv.sh -quiet" >> ~/.bash_rc
 
-# Once you have initenv.sh souced in you can then execute any of the `geode-addon`
+# Once you have initenv.sh sourced in you can then execute any of the PadoGrid
 # commands as before. The following starts the `mygeode` cluster.
 switch_workspace ws-vm
 swtich_cluster mygeode

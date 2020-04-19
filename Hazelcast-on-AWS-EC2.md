@@ -462,3 +462,6 @@ remove_workspace -workspace ws-aws-hazelcast
 
 From the EC2 Dashboard terminate the EC2 instances.
 
+---
+
+**[◀️ Hazelcast Workspaces on VMs](Hazelcast-Workspaces-on-VMs) :link: [Reactivating Hazelcast Workspaces on AWS EC2 ▶️](Reactivating-Hazelcast-Workspaces-on-AWS-EC2)**
