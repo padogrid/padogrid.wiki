@@ -215,7 +215,7 @@ You can get the Pulse URL by running the `show_cluster -long` command. For our e
 
 You can view the members running in each redundancy zone from Pulse.
 
-![Pulse Screenshot](/images/pulse-redundancy-zone.png)
+![Pulse Screenshot](images/pulse-redundancy-zone.png)
 
 ## Test Cluster
 
