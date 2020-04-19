@@ -380,3 +380,6 @@ remove_workspace -workspace ws-aws-gemfire
 
 From the EC2 Dashboard remove the EC2 instances.
 
+---
+
+**[◀️ Geode Workspaces on VMs](Geode-Workspaces-on-VMs) :link: [Reactivating Geode Workspaces on AWS EC2 ▶️](Reactivating-Geode-Workspaces-on-AWS-EC2)**
