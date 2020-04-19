@@ -528,4 +528,4 @@ remove_workspace -workspace ws-vm
 
 ---
 
-**[◀️ Geode/GemFire Workspaces on VMs](Geode-Workspaces-on-VMs) :link: [Reactivating Geode Workspaces on AWS EC2 ▶️](Reactivating-Geode-Workspaces-on-AWS-EC2)**
+**[◀️ Geode/GemFire Workspaces on VMs](Geode-Workspaces-on-VMs) :link: [Geode-on-AWS-EC2 ▶️](Geode-on-AWS-EC2)**
