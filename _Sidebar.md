@@ -45,6 +45,7 @@
 - [Geode WAN Example](https://github.com/padogrid/padogrid/wiki/Geode-WAN-Example)
 - [Geode Workspaces on VMs](https://github.com/padogrid/padogrid/wiki/Geode-Workspaces-on-VMs)
 - [Geode on AWS EC2](https://github.com/padogrid/padogrid/wiki/Geode-on-AWS-EC2)
+- [Reactivating Geode Workspaces on AWS EC2](https://github.com/padogrid/padogrid/wiki/Reactivating-Geode-Workspaces-on-AWS-EC2)
 
 **Hazelcast**
 
