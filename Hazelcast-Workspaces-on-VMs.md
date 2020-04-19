@@ -516,7 +516,10 @@ The main difference between `vm_sync` and `vm_copy` is that `vm_sync` copies the
 You are now ready to start the `myhz` cluster.
 
 ```console
+# Start cluster
 start_cluster
+
+# Start mangement center
 ```
 
 ## Monitor Cluster
@@ -545,6 +548,7 @@ To stop or kill the cluster:
 
 ```console
 stop_cluster
+stop_mc
 kill_cluster
 ```
 
@@ -575,8 +579,9 @@ start_cluster
 If you want to remove the cluster from all the VMs, then you must first stop the cluster and execute the `remove_cluster` command. The workspace can be removed using the `remove_workspace` command. 
 
 ```console
-# Stop cluster including members and locators
-stop_cluster -all
+# Stop cluster & management center
+stop_cluster
+stop_mc
 
 # Remove cluster. Unlike other commands, this command requires the '-cluster' option.
 remove_cluster -cluster myhz
