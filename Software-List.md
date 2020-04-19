@@ -4,7 +4,7 @@ To run PadoGrid clusters and client apps on your local machine, PadoGrid require
 | ------- | --- | ----------- |
 | Grafana | Cluster monitoring| [https://grafana.com/grafana/download](https://grafana.com/grafana/download) |
 | Geode | Geode clusters | [https://geode.apache.org/releases/](https://geode.apache.org/releases/) |
-| GemFire |Pivotal GemFire clusters | [https://network.pivotal.io/products/pivotal-gemfire)](https://network.pivotal.io/products/pivotal-gemfire) |
+| GemFire |Pivotal GemFire clusters | [https://network.pivotal.io/products/pivotal-gemfire](https://network.pivotal.io/products/pivotal-gemfire) |
 | Hazelcast | Hazelcast clusters | [https://hazelcast.org/download/](https://hazelcast.org/download/) |
 | Hazelcast Enterprise | Hazelcast Enterprise clusters | [https://hazelcast.com/download/customer/](https://hazelcast.com/download/customer/) |
 | JDK | Hazelcast and apps | [https://www.oracle.com/technetwork/java/javase/downloads/index.html](https://www.oracle.com/technetwork/java/javase/downloads/index.html)|
