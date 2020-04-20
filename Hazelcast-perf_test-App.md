@@ -1,3 +1,7 @@
+**[◀️ Hazelcast `jet_demo` App](Hazelcast-jet_demo-App) :link:**
+
+---
+
 The `perf_test` app provides a pair of scripts to ingest and transact mock data for testing Hazelcast throughputs and latencies. It provides a quick way to run your performance tests by configuring a few properties such as the payload size, the number of objects (entries), and the number of worker threads. Out of the box, these properties have already been pre-configured in `etc/ingestion.properties` and `etc/tx.properties`, which you can modify as needed to meet your test criteria.
 
 The `perf_test` app also includes the `test_group` script that allows you to configure one or more groups of IMap operations and execute them in parallel. A group is analogous to a function that makes multiple IMap method calls in the order they are specified in the `etc/group.properties` file. The `etc` directory also contains the `group-put.properties` and `group-get.properties` files that have been preconfigured to invoke 22 put calls and 22 get calls on 22 different maps. You can configure the Near Cache in `etc/hazelcast-client.xml` to measure the throughput. 
