@@ -1,3 +1,7 @@
+**[◀️ Geode WAN Example](Geode-WAN-Example) :link: [Geode-on-AWS-EC2 ▶️](Geode-on-AWS-EC2)**
+
+---
+
 # Geode/GemFire Workspaces on VMs
 
 PadoGrid provides a simple way to manage Geode/GemFire clusters on laptop, Vagrant pods, and VMs. This article describes how to create and run a Geode/GemFire cluster on multiple VMs and/or PMs (Physical Machines). The instructions provided apply to any VMs and PMs including AWS, Azure, GCP, physical machines, VirtualBox, vSphere, Vagrant pods (VMs), etc.
