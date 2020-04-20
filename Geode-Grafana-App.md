@@ -1,3 +1,7 @@
+**[◀️ Geode Docker Compose](Geode-Docker-Compose) :link: [Geode `perf_test` App ▶️](Geode-perf_test-App)**
+
+---
+
 The `grafana` app provides a simple and quick way to integrate Geode with Grafana by including several commands for accessing Grafana along with pre-configured Geode dashboards. For example, you can import the included dashboards into Grafana with the `import_grafana` command and monitor the entire cluster in a single view.
 
 ## Enabling/Disabling Prometheus/Grafana
