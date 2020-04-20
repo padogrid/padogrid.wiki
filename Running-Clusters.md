@@ -1,3 +1,7 @@
+**[◀️ Understanding Clusters](Understanding-Clusters) :link: [Running Clusters Independent of PadoGrid ▶️](Running-Clusters-Independent-of-PadoGrid)**
+
+---
+
 Let's experiment some of the PadoGrid commands in the `myws` workspace we created earlier in our example. Please note that all the commands apply to all the supported data grid products.
 
 1. Create a new cluster. When you created a workspace, you also created the default cluster such as `mygeode` or `myhz`. Instead of using that cluster, let's create an additional cluster named `finance`.
