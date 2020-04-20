@@ -25,14 +25,14 @@ Our example outputs the following:
 |  |     /  _____  \  |  '--'  |  '--'  | |  |__| | |  |\  \----.|  | |  '--'  |
 | _|    /__/     \__\ |_______/ \______/   \______| | _| '._____||__| |_______/
 Copyright 2020 Netcrest Technologies, LLC. All rights reserved.
-v0.9.1-SNAPSHOT
+v0.9.1
 Manual: https://github.com/padogrid/padogrid/wiki
 
 Root Workspaces Environments (RWEs)
 -----------------------------------
 /home/dpark/Padogrid/workspaces
 └── myrwe
-    └── myws [imdg_3.12.6, padogrid_0.9.1-SNAPSHOT]
+    └── myws [imdg_3.12.6, padogrid_0.9.1]
 
 Current Workspace
 -----------------
@@ -57,7 +57,7 @@ show_rwe
 
 ```console
 /home/dpark/Padogrid/workspaces/myrwe
-└── myws [imdg_3.12.6, padogrid_0.9.1-SNAPSHOT]
+└── myws [imdg_3.12.6, padogrid_0.9.1]
     └── clusters
         └── mycluster
 ```
@@ -74,7 +74,7 @@ show_workspace
 
 ```console
 Workspace:
-   myws [imdg_3.12.6, padogrid_0.9.1-SNAPSHOT]
+   myws [imdg_3.12.6, padogrid_0.9.1]
 
 RWE Directory:
    /home/dpark/Padogrid/workspaces/myrwe

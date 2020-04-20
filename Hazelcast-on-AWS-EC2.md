@@ -48,7 +48,7 @@ create_workspace -quiet \
 -vm 3.19.14.241,3.135.241.115,52.14.100.181,3.135.226.150,18.216.40.10 \
 -vm-java /home/ec2-user/Hazelcast/jdk1.8.0_212 \
 -vm-product /home/ec2-user/Hazelcast/hazelcast-enterprise-3.12.6 \
--vm-addon /home/ec2-user/Hazelcast/hazelcast-addon_0.9.1-SNAPSHOT \
+-vm-addon /home/ec2-user/Hazelcast/hazelcast-addon_0.9.1 \
 -vm-workspaces /home/ec2-user/Hazelcast/workspaces \
 -vm-user ec2-user \
 -vm-key /home/dpark/Work/aws/dpark.pem
@@ -59,7 +59,7 @@ The above creates the workspace named `ws-aws-hazelcast` and places all the inst
 ```console
 /home/ec2-user/Hazelcast
 ├── hazelcast-enterprise-3.12.6
-├── hazelcast-addon_0.9.1-SNAPSHOT
+├── hazelcast-addon_0.9.1
 ├── jdk1.8.0_212
 └── workspaces
     ├── initenv.sh
@@ -82,7 +82,7 @@ The following table shows the breakdown of the options.
 | -vm            | 3.18.113.154,3.21.44.203,18.218.42.247, 18.222.225.117,18.188.216.237 | EC2 instance public IP addresses. Must be separated by command with no spaces |
 | -vm-java       | /home/ec2-user/Hazelcast/jdk1.8.0_212                   | JAVA_HOME, EC2 instances        |
 | -vm-product    | /home/ec2-user/Hazelcast/hazelcast-enterprise-3.12.     | HAZELCAST_HOME, EC2 instances       |
-| -vm-addon      | /home/ec2-user/Hazelcast/hazelcast-addon_0.9.1-SNAPSHOT | HAZELCAST_ADDON_HOME, EC2 instances |
+| -vm-addon      | /home/ec2-user/Hazelcast/hazelcast-addon_0.9.1 | HAZELCAST_ADDON_HOME, EC2 instances |
 | -vm-workspaces | /home/ecs2-user/Hazelcast/workspaces                    | HAZELCAST_ADDON_WORKSPACES_HOME, EC2 instances |
 | -vm-user       | ec2-user                                                | User name, EC2 instances        |
 | -vm-key        | /home/dpark/Work/aws/dpark.pem                          | Private key file, local file system |
@@ -183,11 +183,11 @@ vm_sync
 The above command reports the following:
 
 ```console
-Deploying hazelcast-addon_0.9.1-SNAPSHOT to 3.19.14.241...
-Deploying hazelcast-addon_0.9.1-SNAPSHOT to 3.135.241.115...
-Deploying hazelcast-addon_0.9.1-SNAPSHOT to 52.14.100.181...
-Deploying hazelcast-addon_0.9.1-SNAPSHOT to 3.135.226.150...
-Deploying hazelcast-addon_0.9.1-SNAPSHOT to 18.216.40.10...
+Deploying hazelcast-addon_0.9.1 to 3.19.14.241...
+Deploying hazelcast-addon_0.9.1 to 3.135.241.115...
+Deploying hazelcast-addon_0.9.1 to 52.14.100.181...
+Deploying hazelcast-addon_0.9.1 to 3.135.226.150...
+Deploying hazelcast-addon_0.9.1 to 18.216.40.10...
 
 Workspace sync: ws-aws-hazelcast
    Synchronizing 3.19.14.241...
@@ -361,7 +361,7 @@ vm_sync
 The `vm_sync` command output should be similar to what we have seen before.
 
 ```console
-Deploying hazelcast-addon_0.9.1-SNAPSHOT to 3.18.102.53...
+Deploying hazelcast-addon_0.9.1 to 3.18.102.53...
 
 Workspace sync: ws-aws-hazelcast
    Synchronizing 3.19.14.241...

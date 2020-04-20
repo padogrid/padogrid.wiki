@@ -54,6 +54,7 @@ tar -C ~/Padogrid/products -xzf ~/Downloads/hazelcast-jet-4.0.tar.gz
 mkdir ~/Padogrid/build
 cd ~/Padogrid/build
 git clone https://github.com/padogrid/padogrid.git
+git checkout padogrid_0.9.1
 cd padogrid
 chmod 755 *.sh
 ./build_dist.sh
@@ -65,7 +66,7 @@ chmod 755 *.sh
 # 2. Untar the padogrid distribution tarball you just created.
 mkdir ~/Padogrid/products
 tar -C ~/Padogrid/products \
--xzf ~/Padogrid/build/padogrid/padogrid-deployment/target/assembly/padogrid_0.9.1-SNAPSHOT.tar.gz
+-xzf ~/Padogrid/build/padogrid/padogrid-deployment/target/assembly/padogrid_0.9.1.tar.gz
 ```
 
 ## Initialize PadoGrid
@@ -78,7 +79,7 @@ tar -C ~/Padogrid/products \
 #    environment (RWE) where all the workspaces you create for the data grid 
 #    product you specified will be stored. We also specified the cluster name,
 #   'mycluster', which will be our first cluster.
-~/Padogrid/products/padogrid_0.9.1-SNAPSHOT/bin_sh/create_rwe \
+~/Padogrid/products/padogrid_0.9.1/bin_sh/create_rwe \
 -path ~/Padogrid/workspaces -rwe myrwe -cluster mycluster
 
 # 4. If you choosed Hazelcast Enterprise in the above step, then enter your Hazelcast
@@ -115,7 +116,7 @@ tree -L 2 ~/Padogrid/
 │   ├── hazelcast-enterprise-4.0
 │   ├── hazelcast-jet-4.0
 │   ├── hazelcast-jet-enterprise-4.0
-│   ├── padogrid_0.9.1-SNAPSHOT
+│   ├── padogrid_0.9.1
 │   └── pivotal-gemfire-9.10.0
 └── workspaces
     └── myrwe

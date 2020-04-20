@@ -80,8 +80,8 @@ Enter VM product home path.
 [/home/dpark/Padogrid/products/apache-geode-1.12.0]:
 /home/dpark/Geode/apache-geode-1.12.0
 Enter VM padogrid home path.
-[/home/dpark/Padogrid/products/padogrid_0.9.1-SNAPSHOT]:
-/home/dpark/Geode/padogrid_0.9.1-SNAPSHOT
+[/home/dpark/Padogrid/products/padogrid_0.9.1]:
+/home/dpark/Geode/padogrid_0.9.1
 Enter VM workspaces path.
 [/home/dpark/Padogrid/workspaces/myrwe]:
 /home/dpark/Geode/workspaces/myrwe
@@ -104,7 +104,7 @@ You have entered the following.
                     VM_ENABLED: true
                   VM_JAVA_HOME: /home/dpark/Geode/jdk1.8.0_212
                VM_PRODUCT_HOME: /home/dpark/Geode/apache-geode-1.12.0
-              VM_PADOGRID_HOME: /home/dpark/Geode/padogrid_0.9.1-SNAPSHOT
+              VM_PADOGRID_HOME: /home/dpark/Geode/padogrid_0.9.1
    VM_PADOGRID_WORKSPACES_HOME: /home/dpark/Geode/workspaces/myrwe
          VM_PADOGRID_WORKSPACE: /home/dpark/Geode/workspaces/myrwe/ws-vm
                       VM_HOSTS: ubuntu1,ubuntu2,ubuntu3,ubuntu4
@@ -202,7 +202,7 @@ create_workspace -quiet \
 -vm ubuntu1,ubuntu2,ubuntu3,ubuntu4 \
 -vm-java /home/dpark/Geode/jdk1.8.0_212 \
 -vm-product /home/dpark/Geode/apache-geode-1.12.0 \
--vm-padogrid /home/dpark/Geode/padogrid_0.9.1-SNAPSHOT \
+-vm-padogrid /home/dpark/Geode/padogrid_0.9.1 \
 -vm-workspaces /home/dpark/Geode/workspaces/myrwe \
 -vm-user dpark
 ```
@@ -250,7 +250,7 @@ Environment:
          VM_PRIVATE_KEY_FILE=
                 VM_JAVA_HOME=/home/dpark/Geode/jdk1.8.0_212
            VM_GEODE_HOME=/home/dpark/Geode/apache-geode-1.12.0
-     VM_PADOGRID_HOME=/home/dpark/Geode/padogrid_0.9.1-SNAPSHOT
+     VM_PADOGRID_HOME=/home/dpark/Geode/padogrid_0.9.1
 VM_PADOGRID_WORKSPACE=/home/dpark/Geode/workspaces/myrwe/ws-vm
 ------------------------------------------------------------------------------------------
 ------------------------------------------------------------------------------------------
@@ -286,7 +286,7 @@ WARNING:
       vm_install -padogrid apache-geode-1.12.0.tar.gz
 ------------------------------------------------------------------------------------------
 ------------------------------------------------------------------------------------------
-/home/dpark/Geode/padogrid_0.9.1-SNAPSHOT
+/home/dpark/Geode/padogrid_0.9.1
    padogrid is not installed on the following VMs. It will be automatically installed
    when you execute 'vm_sync'.
        ubuntu1 ubuntu2 ubuntu3 ubuntu4
@@ -352,10 +352,10 @@ vm_sync
 `vm_sync` outputs the following:
 
 ```console
-Deploying padogrid_0.9.1-SNAPSHOT to ubuntu1...
-Deploying padogrid_0.9.1-SNAPSHOT to ubuntu2...
-Deploying padogrid_0.9.1-SNAPSHOT to ubuntu3...
-Deploying padogrid_0.9.1-SNAPSHOT to ubuntu4...
+Deploying padogrid_0.9.1 to ubuntu1...
+Deploying padogrid_0.9.1 to ubuntu2...
+Deploying padogrid_0.9.1 to ubuntu3...
+Deploying padogrid_0.9.1 to ubuntu4...
 
 Workspace sync: ws-vm
    Synchronizing ubuntu1...

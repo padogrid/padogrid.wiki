@@ -19,15 +19,15 @@ Inflate one of the distribution files in your file system. For example,
 
 ```console
 mkdir -p ~/Padogrid/products
-tar -C ~/Padogrid/products/ -xzf padogrid_0.9.1-SNAPSHOT.tar.gz
+tar -C ~/Padogrid/products/ -xzf padogrid_0.9.1.tar.gz
 cd ~/Padogrid/products
-tree -L 1 padogrid_0.9.1-SNAPSHOT
+tree -L 1 padogrid_0.9.1
 ```
 
 **Output:**
 
 ```console
-padogrid_0.9.1-SNAPSHOT
+padogrid_0.9.1
 ├── LICENSE
 ├── NOTICE
 ├── README.md

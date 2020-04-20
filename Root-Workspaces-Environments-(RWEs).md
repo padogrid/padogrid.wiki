@@ -5,7 +5,7 @@
 Once you have PadoGrid installed, your next step is to create a workspaces environment by running the `create_rwe` command. Using the example in the previous section, the `create_rwe` command can be executed as follows.
 
 ```console
-~/Padogrid/products/padogrid_0.9.1-SNAPSHOT/bin_sh/create_rwe
+~/Padogrid/products/padogrid_0.9.1/bin_sh/create_rwe
 ``` 
 
 The `create_rwe` command is an interactive command that gathers Java and product (data grid) installation paths from your inputs to create a *root workspaces environment (RWE)* in which you will be able to create workspaces. By default, the parent directory of the first RWE you created becomes the root directory for all the subsequent RWEs you create. To verify valid RWEs, PadoGrid automatically checks each RWE directory. However, to better organize RWEs, needless to say, it is a good practice to exclude all non-RWE directories and keep only RWEs in the parent directory.
