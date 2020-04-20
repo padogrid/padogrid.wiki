@@ -1,3 +1,7 @@
+**[◀️ User Bundle Repos](User-Bundle-Repos) :link: [User Bundle Catalogs ▶️](User-Bundle-Catalogs)**
+
+---
+
 A bundle repo can be organized in any way you prefer but it must be constructable by Maven. Let's use the bundle, [`bundle-geode-1-app-perf_test_wan-cluster-ln-ny`](https://github.com/padogrid/bundle-geode-1-app-perf_test_wan-cluster-ln-ny), as our example.
 
 ```console
