@@ -1,3 +1,5 @@
+**[◀️ Managing-Workspaces](Managing-Workspaces) :link: [Understanding Clusters ▶️](Understanding-Clusters)**
+
 Once you switched into a workspace, you are able to run all the PadoGrid features completely isolated from other workspaces and PadoGrid versions. All of your work is stored in the workspace directory. You can think of a workspace as a sandbox in which you can safely create clusters, apps, and bundles without affecting other workspaces. Workspaces typically have the following directory structure.
 
 ```console
