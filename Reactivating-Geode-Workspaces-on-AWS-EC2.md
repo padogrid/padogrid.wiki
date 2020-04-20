@@ -1,4 +1,4 @@
-**[◀️ Hazelcast on AWS EC2](Geode-on-AWS-EC2) :link:**
+**[◀️ Geode on AWS EC2](Geode-on-AWS-EC2) :link:**
 
 ---
 
@@ -193,4 +193,4 @@ Reactivating a VM workspace with new EC2 instances requires a simple step of upd
 
 ---
 
-**[◀️ Hazelcast on AWS EC2](Geode-on-AWS-EC2) :link:**
+**[◀️ Geode on AWS EC2](Geode-on-AWS-EC2) :link:**
