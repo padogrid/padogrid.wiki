@@ -347,7 +347,7 @@ From your web browser, look for the following folders:
 
 Each folder contains a set of dashboards.
 
-[Go To Grafana](/hazelcast-addon-deployment/src/main/resources/apps/grafana)
+[Hazelcast Grafana App](Hazelcast-Grafana-App)
 
 ---
 
