@@ -54,8 +54,8 @@ tar -C ~/Padogrid/products -xzf ~/Downloads/hazelcast-jet-4.0.tar.gz
 mkdir ~/Padogrid/build
 cd ~/Padogrid/build
 git clone https://github.com/padogrid/padogrid.git
-git checkout padogrid_0.9.1
 cd padogrid
+git checkout padogrid_0.9.1
 chmod 755 *.sh
 ./build_dist.sh
 ```
