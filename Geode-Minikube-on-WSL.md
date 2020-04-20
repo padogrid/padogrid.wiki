@@ -1,3 +1,7 @@
+**[◀️ Geode-Minikube](Geode-Minikube) :link: [Geode Docker Compose ▶️](Geode-Docker-Compose)**
+
+---
+
 This article provides installation steps for setting up `kubectl` in Windows 10 WSL with bash auto-completion to deploy Geode. The steps described here are for Hyper-V and Docker Desktop.
 
 1. Install Docker Desktop for Windows
