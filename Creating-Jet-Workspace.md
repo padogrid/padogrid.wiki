@@ -1,3 +1,7 @@
+**[◀️ Hazelcast CLASSPATH](Hazelcast-CLASSPATH) :link: [Configuring Hazelcast Addon ▶️](Configuring-Hazelcast-Addon)**
+
+---
+
 To create a Jet workspace, first install Jet and run the `create_workspace` script as shown below. Note that, in the example, the `hazelcast-jet-enterprise-3.2` installation directory path is entered for the Hazelcast home directory path.
 
 ```console
