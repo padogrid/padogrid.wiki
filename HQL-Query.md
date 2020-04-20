@@ -1,3 +1,7 @@
+**[◀️ Configuring Hazelcast Addon](Configuring-Hazelcast-Addon) :link: [Hazelcast Kubernetes ▶️](Hazelcast-Kubernetes)**
+
+---
+
 HQL (Hazelcast Query Language) wraps Hazelcast's `SqlPredicate` and `PagingPredicate` to provide support for ad-hoc queries and result set pagination. 
 
 ## HQL Syntax
