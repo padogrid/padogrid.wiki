@@ -1,6 +1,7 @@
 **[◀️ PadoGrid Components](PadoGrid-Components) :link: [Root Workspaces Environments (RWEs) ▶️](Root-Workspaces-Environments-(RWEs))**
 
 ---
+
 Upon successful build (see [Building PadoGrid](Building-padogrid)), the following distribution files will be generated.
 
 ```console
