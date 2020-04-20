@@ -153,7 +153,7 @@ Hazecast provides an EC2 discovery service which discovers EC2 instances along w
 
 ## Hazelcast License Keys
 
-For our example, we have installed Hazelcast Enterprise which requires a license key. The license keys are normally placed in the RWE `.hazelcastenv.sh` file (`$PADOGRID_WORKSPACES_HOME/.hazelcastenv.sh`), which is also synchronized when you execute the `vm_sync` command (see next section). If you need to use license keys other than the ones set in this file then set them in the workspace's `setenv.sh` file, which overrides the environment variables set in the `.hazelcastenv.sh` file.
+For our example, we have installed Hazelcast Enterprise which requires a license key. The license keys are normally placed in the RWE `.hazelcastenv.sh` file (`$PADOGRID_WORKSPACES_HOME/.hazelcastenv.sh`), which is synchronized when you execute the `vm_sync` command (see next section). If you need to use license keys other than the ones set in this file then you can set them in the workspace's `setenv.sh` file, which overrides the environment variables set in the `.hazelcastenv.sh` file.
 
 ```console
 # Change directory to the current workspace, 'ws-hz', i.e., $PADOGRID_WORKSPACE
