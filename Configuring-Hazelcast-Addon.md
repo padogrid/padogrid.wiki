@@ -1,3 +1,7 @@
+**[◀️ Creating Jet Workspace](Creating-Jet-Workspace) :link: [HQL Query ▶️](HQL-Query)**
+
+---
+
 The PadoGrid includes the HQL (Hazelcast Query Language) addon for executing ad-hoc queries. Each Hazelcast cluster you create uses the template `hazelcast.xml` file that has HQL already configured. If want to include HQL services in your own `hazelcast.xml` and `hazelcast-client.xml` files then you must configure them as follows:
 
 ```xml
