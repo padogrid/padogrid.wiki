@@ -1,3 +1,7 @@
+**[◀️ Installing PadoGrid](Installing-PadoGrid) :link: [Initializing PadoGrid ▶️](Initializing-PadoGrid)**
+
+---
+
 Once you have PadoGrid installed, your next step is to create a workspaces environment by running the `create_rwe` command. Using the example in the previous section, the `create_rwe` command can be executed as follows.
 
 ```console
