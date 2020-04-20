@@ -1,3 +1,7 @@
+**[◀️ Hazelcast Desktop App](Hazelcast-Desktop-App) :link: [Hazelcast `jet_demo` App ▶️](Hazelcast-jet_demo-App)**
+
+---
+
 The `grafana` app provides a simple and quick way to integrate Hazelcast with Grafana by including several commands for accessing Grafana along with pre-configured Hazelcast dashboards. For example, you can import the included dashboards into Grafana with the `import_grafana` command and monitor the entire cluster in a single view.
 
 ## Enabling/Disabling Grafana
