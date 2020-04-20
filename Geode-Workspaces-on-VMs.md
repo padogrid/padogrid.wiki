@@ -199,7 +199,7 @@ create_workspace -quiet \
 -vm-java /home/dpark/Geode/jdk1.8.0_212 \
 -vm-product /home/dpark/Geode/apache-geode-1.12.0 \
 -vm-padogrid /home/dpark/Geode/padogrid_0.9.1-SNAPSHOT \
--vm-workspaces /home/dpark/Geode/workspaces \
+-vm-workspaces /home/dpark/Geode/workspaces/myrwe \
 -vm-user dpark
 ```
 

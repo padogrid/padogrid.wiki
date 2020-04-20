@@ -200,7 +200,7 @@ create_workspace -quiet \
 -vm-java /home/dpark/Hazelcast/jdk1.8.0_212 \
 -vm-product /home/dpark/Hazelcast/hazelcast-enterprise-4.0.1 \
 -vm-padogrid /home/dpark/Hazelcast/padogrid_0.9.1-SNAPSHOT \
--vm-workspaces /home/dpark/Hazelcast/workspaces \
+-vm-workspaces /home/dpark/Hazelcast/workspaces/myrwe \
 -vm-user dpark
 ```
 
