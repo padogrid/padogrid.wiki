@@ -1,4 +1,6 @@
-# Hazelcast Minikube on WSL
+**[◀️ Hazelcast Minikube](Hazelcast-Minikube) :link: [Hazelcast Docker Compose ▶️](Hazelcast-Docker-Compose)**
+
+---
 
 This article provides installation steps for setting up `kubectl` in Windows 10 WSL with bash auto-completion to deploy Hazelcast. The steps described here are for Hyper-V and Docker Desktop.
 
