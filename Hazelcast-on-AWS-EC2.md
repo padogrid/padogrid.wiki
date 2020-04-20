@@ -1,3 +1,7 @@
+**[◀️ Hazelcast Workspaces on VMs](Hazelcast-Workspaces-on-VMs) :link: [Reactivating Hazelcast Workspaces on AWS EC2 ▶️](Reactivating-Hazelcast-Workspaces-on-AWS-EC2)**
+
+---
+
 # Hazelcast/Jet on AWS EC2 Instances
 
 This article provides step-by-step instructions for creating and running a `hazelcast-addon` workspace on AWS EC2 instances.
