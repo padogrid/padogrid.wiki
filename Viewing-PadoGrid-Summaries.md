@@ -1,3 +1,7 @@
+**[◀️ Bash Auto Completion](Bash-Auto-Completion) :link: [Vagrant Pods ▶️](Vagrant-Pods)**
+
+---
+
 As you get familiar with PadoGrid, you will create create additional RWEs and workspaces. You can easily navigate through your accumulated environents with the `padogrid` and `show_*` commands.
 
 ```console
