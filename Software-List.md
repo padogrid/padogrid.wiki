@@ -1,3 +1,7 @@
+**[◀️ Apps](Apps) :link: [Workspace Lifecycle Management ▶️](Workspace-Lifecycle-Management)**
+
+---
+
 To run PadoGrid clusters and client apps on your local machine, PadoGrid requires only Java and a data grid product. If you want to take advantage of other features, you will need to install the additional software products listed below. *Note that in addition to this list, PadoGrid also supports the products included in bundles such as Kafka, databases, and etc.*
 
 | Product | For | URL |
