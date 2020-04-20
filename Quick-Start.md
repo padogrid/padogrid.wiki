@@ -1,3 +1,7 @@
+**[◀️ Home](Home) :link: [Introduction ▶️](Introduction)**
+
+---
+
 Before you install PadoGrid, make sure you have Java, Maven, and at least *one* of the data grid products installed.
 
 - [JDK 1.8 - JDK 1.11](https://www.oracle.com/technetwork/java/javase/downloads/index.html)
