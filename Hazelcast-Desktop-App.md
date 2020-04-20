@@ -1,5 +1,8 @@
-The Desktop app is an external app that contains the `build_app` installation script for building `hazlecast-desktop` in the `padogrid` environment. 
+**[◀️ Hazelcast Docker Compose](Hazelcast-Docker-Compose) :link: [Hazelcast Grafana App ▶️](Hazelcast-Grafana-App)**
 
+---
+
+The Desktop app is an external app that contains the `build_app` installation script for building `hazlecast-desktop` in the `padogrid` environment. 
 
 ## `hazelcast-desktop` Repo
 
