@@ -1,4 +1,4 @@
-**[◀️ Hazelcast on AWS EC2](Hazelcast-on-AWS-EC2) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH)**
+**[◀️ Hazelcast on AWS EC2](Hazelcast-on-AWS-EC2) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH) :link: [Home ▶️](Home)**
 
 ---
 
@@ -154,4 +154,4 @@ Reactivating a VM workspace with new EC2 instances is just a matter of updating 
 
 ---
 
-**[◀️ Hazelcast on AWS EC2](Hazelcast-on-AWS-EC2) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH)**
+**[◀️ Hazelcast on AWS EC2](Hazelcast-on-AWS-EC2) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH) :link: [Home ▶️](Home)**
