@@ -1,4 +1,4 @@
-**[◀️ Understanding-Vagrant-Pods](Understanding-Vagrant-Pods) :link: [Creating Jet Workspace ▶️](Creating-Jet-Workspace)**
+**[◀️ Understanding Vagrant Pods](Understanding-Vagrant-Pods) :link: [Creating Jet Workspace ▶️](Creating-Jet-Workspace)**
 
 ---
 
@@ -34,4 +34,4 @@ $PADOGRID_HOME/bin_sh/setenv.sh
 
 ---
 
-**[◀️ Understanding-Vagrant-Pods](Understanding-Vagrant-Pods) :link: [Creating Jet Workspace ▶️](Creating-Jet-Workspace)**
+**[◀️ Understanding Vagrant Pods](Understanding-Vagrant-Pods) :link: [Creating Jet Workspace ▶️](Creating-Jet-Workspace)**
