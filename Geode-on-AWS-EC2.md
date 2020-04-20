@@ -1,3 +1,7 @@
+**[◀️ Geode Workspaces on VMs](Geode-Workspaces-on-VMs) :link: [Reactivating Geode Workspaces on AWS EC2 ▶️](Reactivating-Geode-Workspaces-on-AWS-EC2)**
+
+---
+
 # Geode/GemFire on AWS EC2 Instances
 
 This article provides step-by-step instructions for creating and running a VM workspace on AWS EC2 instances.
