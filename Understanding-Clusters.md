@@ -1,3 +1,7 @@
+**[◀️ Understanding Workspaces](Understanding-Workspaces) :link: [Running Clusters ▶️](Running-Clusters)**
+
+---
+
 Under each workspace, you can create one or more data grid clusters. A cluster is created by running the `create_cluster` command which by default adds two (2) members. You can add more members by using the `add_member` command.
 
 You can set the default values for cluster and pod using environment variables in a login shell or in `<workspace-dir>/setenv.sh`. If the `-cluster` or `-pod` options are not specified then the PadoGrid commands default to these environment variables.
