@@ -1,3 +1,7 @@
+**[◀️ Hazelcast on AWS EC2](Hazelcast-on-AWS-EC2) :link:**
+
+---
+
 # Reactivating Hazelcast/Jet Workspaces on AWS EC2
 
 This article describes how to reactivate VM workspaces that have been detached from AWS EC2 VMs. 
