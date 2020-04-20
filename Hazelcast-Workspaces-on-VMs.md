@@ -1,3 +1,7 @@
+**[◀️ Hazelcast WAN Example](Hazelcast-WAN-Example) :link: [Hazelcast-on-AWS-EC2 ▶️](Hazelcast-on-AWS-EC2)**
+
+---
+
 # Hazelcast/Jet Workspaces on VMs
 
 PadoGrid provides a simple way to manage Hazelcast/Jet clusters on laptop, Vagrant pods, and VMs. This article describes how to create and run a Hazelcast/Jet cluster on multiple VMs and/or PMs (Physical Machines). The instructions provided apply to any VMs and PMs including AWS, Azure, GCP, physical machines, VirtualBox, vSphere, Vagrant pods (VMs), etc.
