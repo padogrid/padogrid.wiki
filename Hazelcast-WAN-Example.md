@@ -1,3 +1,7 @@
+**[◀️ Hazelcast perf_test App](Hazelcast-perf_test-App) :link: [Hazelcast Workspaces on VMs ▶️](Hazelcast-Workspaces-on-VMs)**
+
+---
+
 # Hazelcast WAN Example: Vagrant Pods
 
 This article describes a complete set of steps for creating a WAN environment. We'll create two (2) Hazelcast clusters named **`ny`** and **`ln`** running on two (2) separate subnets (pods). We'll then configure the `ny` cluster to replicate transactional data to the `ln` cluster, run the `perf_test` app to generate transactional data, and run the desktop to view the data in both clusters.
@@ -345,3 +349,6 @@ Each folder contains a set of dashboards.
 
 [Go To Grafana](/hazelcast-addon-deployment/src/main/resources/apps/grafana)
 
+---
+
+**[◀️ Hazelcast perf_test App](Hazelcast-perf_test-App) :link: [Hazelcast Workspaces on VMs ▶️](Hazelcast-Workspaces-on-VMs)**
