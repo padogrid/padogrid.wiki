@@ -1,3 +1,7 @@
+**[◀️ Bundle Repo Guidelines](Bundle-Repo-Guidelines) :link: [PadoGrid Addon Jars ▶️](PadoGrid-Addon-Jars)**
+
+---
+
 To provide bundle catalogs that list your online bundles, follow the layout of the PadoGrid's [catalog-bundles](https://github.com/padogrid/catalog-bundles) repo.
 
 - Create a repo names `catalog-bundles`.
