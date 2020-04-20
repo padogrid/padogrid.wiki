@@ -1,3 +1,7 @@
+**[◀️ Understanding Bundles](Understanding-Bundles) :link: [Bundle Repo Guidelines ▶️](Bundle-Repo-Guidelines)**
+
+---
+
 In addition to PadogGrid's bundle repos, you can also include your own GitHub repos and other users' GitHub repos as part of the PadoGrid's catalog service. This allows PadoGrid users to share their bundles with other users.
 
 
