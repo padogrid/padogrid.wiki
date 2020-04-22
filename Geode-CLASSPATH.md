@@ -10,7 +10,6 @@ $PADOGRID_WORKSPACE/plugins/*
 $PADOGRID_WORKSPACE/lib/*
 $PADOGRID_HOME/geode/plugins/*
 $PADOGRID_HOME/geode/lib/*
-$PADOGRID_HOME/plugins/*
 $PADOGRID_HOME/lib/*
 $GEODE_HOME/lib/*
 ```
@@ -21,7 +20,7 @@ To see member startup details, run the `start_member -simulate` command, which d
 start_member -simulate
 ```
 
-Note that `CLASSPATH` can be set in `setenv.sh` at each directory level to include additional paths or override any paths set in the subsequent directory levels. The `setenv.sh` files are located as follows:
+Note that `CLASSPATH` and `JAVA_OPTS` can be set in `setenv.sh` at each directory level to include additional paths or override any paths set in the subsequent directory levels. The `setenv.sh` files are located as follows:
 
 ```console
 $PADOGRID_WORKSPACE/clusters/$CLUSTER/bin_sh/setenv.sh

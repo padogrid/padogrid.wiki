@@ -47,7 +47,7 @@
 - [Geode on AWS EC2](https://github.com/padogrid/padogrid/wiki/Geode-on-AWS-EC2)
 - [Reactivating Geode Workspaces on AWS EC2](https://github.com/padogrid/padogrid/wiki/Reactivating-Geode-Workspaces-on-AWS-EC2)
 
-**Hazelcast**
+**Hazelcast/Jet**
 
 - [Hazelcast CLASSPATH](https://github.com/padogrid/padogrid/wiki/Hazelcast-CLASSPATH)
 - [Creating Jet Workspace](https://github.com/padogrid/padogrid/wiki/Creating-Jet-Workspace)
@@ -66,3 +66,7 @@
 - [Hazelcast Workspaces on VMs](https://github.com/padogrid/padogrid/wiki/Hazelcast-Workspaces-on-VMs)
 - [Hazelcast on AWS EC2](https://github.com/padogrid/padogrid/wiki/Hazelcast-on-AWS-EC2)
 - [Reactivating Hazelcast Workspaces on AWS EC2](https://github.com/padogrid/padogrid/wiki/Reactivating-Hazelcast-Workspaces-on-AWS-EC2)
+
+**ComputeDB/SnappyData**
+
+- [SnappyData CLASSPATH](https://github.com/padogrid/padogrid/wiki/SnappyData-CLASSPATH)
