@@ -1,4 +1,4 @@
-**[◀️ Understanding Vagrant Pods](Understanding-Vagrant-Pods) :link: [Creating Jet Workspace ▶️](Creating-Jet-Workspace)**
+**[◀️ Understanding Vagrant Pods](Understanding-Vagrant-Pods) :link: [Home ▶️](Home)**
 
 ---
 
