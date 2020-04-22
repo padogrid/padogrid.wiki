@@ -1,4 +1,4 @@
-**[◀️ PadoGrid-Addon-Jars](PadoGrid-Addon-Jars) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH) :link: [Hazelcast CLASSPATH ▶️](Hazelcast-CLASSPATH)**
+**[◀️ PadoGrid-Addon-Jars](PadoGrid-Addon-Jars) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH) :link: [Hazelcast CLASSPATH ▶️](Hazelcast-CLASSPATH) :link: [SnappyData CLASSPATH ▶️](SnappyData-CLASSPATH)**
 
 ---
 
@@ -432,4 +432,4 @@ remove_pod -pod mypod
 
 ---
 
-**[◀️ PadoGrid-Addon-Jars](PadoGrid-Addon-Jars) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH) :link: [Hazelcast CLASSPATH ▶️](Hazelcast-CLASSPATH)**
+**[◀️ PadoGrid-Addon-Jars](PadoGrid-Addon-Jars) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH) :link: [Hazelcast CLASSPATH ▶️](Hazelcast-CLASSPATH) :link: [SnappyData CLASSPATH ▶️](SnappyData-CLASSPATH)**
