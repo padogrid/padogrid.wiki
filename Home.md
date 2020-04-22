@@ -24,6 +24,14 @@ PadoGrid natively supports the following data grid products.
   <img src="images/jet.jpg" width="280" hspace="10" alt="Hazelcast Jet" />
   </a> 
 </p>
+<p align="center">
+  <a href="https://www.tibco.com/products/tibco-computedb">
+  <img src="images/computedb.jpg" width="300"  hspace="10" alt="ComputeDB" />
+  </a>
+  <a href="https://snappydatainc.github.io/snappydata/">
+  <img src="images/snappydata.jpg" width="280" hspace="10" alt="SnappyData" />
+  </a> 
+</p>
 
 ---
 
