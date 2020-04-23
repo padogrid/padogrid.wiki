@@ -4,7 +4,7 @@
 
 Let's experiment some of the PadoGrid commands in the `myws` workspace we created earlier in our example. Please note that all the commands apply to all the supported data grid products.
 
-1. Create a new cluster. When you created a workspace, you also created the default cluster such as `mygeode` or `myhz`. Instead of using that cluster, let's create an additional cluster named `finance`.
+1. Create a new cluster. When you created a workspace, you also created the default cluster such as `mygeode`,  `mygemfire`, `myhz`, `myjet`, or `mysnappy`. Instead of using the default cluster, let's create a new cluster named `finance`.
 
 ```console
 create_cluster -cluster finance
@@ -58,7 +58,7 @@ show_cluster -cluster finance
 switch_cluster finance
 ```
 
-5. With the switch_cluster command executed, you can now execute any commands without the `-cluster` option.
+5. With the `switch_cluster` command executed, if you execute any commands without the `-cluster` option, then they will only apply to the `finance` cluster. Try the `show_cluster` command, for example.
 
 ```console
 show_cluster
@@ -82,18 +82,21 @@ cat etc/cache.xml
 # Hazelcast/Jet
 cat etc/hazelcast.xml
 cat etc/hazelcast-jet.xml
+
+# SnappyData/ComputeDB
+cat etc/gemfire.properties
 ```
 
 8. If you have application jar files that need to be in the cluster (member) class path, then place them in the any of the `plugins` directory. See the [CLASSPATH](CLASSPATH) section for the class path order.
 
 ```console
 # View plugins directories
-ls $PADOGRID_WORKSPACE/clusters/$CLUSTER/plugins/
-ls $PADOGRID_WORKSPACE/plugins/
-
-# The above commands can also be executed as follows
 cd_cluster; ls plugins
 cd_workspace; ls plugins
+
+# The above commands can also be executed as follows
+ls $PADOGRID_WORKSPACE/clusters/$CLUSTER/plugins/
+ls $PADOGRID_WORKSPACE/plugins/
 ```
 
 9. Once you are satisfied with the cluster configuration, you can now start the cluster using the `start_cluster` command.
@@ -102,7 +105,7 @@ cd_workspace; ls plugins
 start_cluster
 ```
 
-10. You can execute the `show_cluster` command to see the cluster status.
+10. You can execute the `show_cluster` command to see the cluster status. Let's supply the `-long` option to see details.
 
 ```console
 show_cluster -long
@@ -111,7 +114,7 @@ show_cluster -long
 11. To view member log files, run the `show_log` command.
 
 ```console
-# "tail -f" the first member log (-num 0)
+# "tail -f" the first member log (-num 1)
 show_log
 
 # "tail -f" the second member log
@@ -140,7 +143,7 @@ show_cluster -long
 # To stop members only
 stop_cluster
 
-# To stop members and locators (Geode/GemFire only)
+# To stop members, leaders and locators (Geode/GemFire, SnappyData/ComputeDB only)
 stop_cluster -all
 ```
 
