@@ -23,6 +23,9 @@ Each app comes with `README.md` which provides detailed instructions. For some a
 create_app -app desktop
 cd_app desktop
 
+# View README.md for instructions
+less README.md
+
 # Build desktop
 cd bin_sh
 ./build_app
