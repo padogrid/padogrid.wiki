@@ -13,7 +13,7 @@ $PADOGRID_WORKSPACE/lib/*
 $PADOGRID_HOME/snappydata/plugins/*
 $PADOGRID_HOME/snappydata/lib/*
 $PADOGRID_HOME/lib/*
-$SNAPPYDATA_HOME/jars/&
+$SNAPPYDATA_HOME/jars/*
 ```
 
 To see member startup details, run the `start_member -simulate` command, which does not run the member but simulates the startup sequence that includes displaying the order of `CLASSPATH`, Java options, and arguments.
