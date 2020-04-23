@@ -10,6 +10,8 @@ Before you install PadoGrid, make sure you have Java, Maven, and at least *one* 
 - [GemFire](https://network.pivotal.io/products/pivotal-gemfire) - VMware GemFire
 - [Hazelcast](https://hazelcast.org/download/) - Open source, non-enterprise distribution. License not required.
 - [Hazelcast Enterprise](https://hazelcast.com/download/customer/) - Enterprise distribution. License required.
+- [SnappyData](https://snappydatainc.github.io/snappydata/install/)) - SnappyData open source
+- [Tibco ComputeDB](https://www.tibco.com/products/tibco-computedb)) - Enterprise distribution. License required.
 
 For our example, we'll install all the software components in the `~/Padogrid` directory. 
 
