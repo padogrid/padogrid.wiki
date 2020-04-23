@@ -8,8 +8,8 @@ You can set the default values for cluster and pod using environment variables i
 
 | Environment Variables     | Descriptions             | Default |
 | ------------------------- | ------------------------ | ------- |
-| PRODUCT                   | Product name. Valid values are `geode` and `hazelcast`. | N/A |
-| CLUSTER                   | Cluster name. If the `-cluster` is not specified then the PadoGrid commands default to this value. | Geode: `mygeode`, GemFire: `mygemfire`, Hazelcast IMDG: `myhz`, Hazelcast Jet: `myjet` |
+| PRODUCT                   | Product name. Valid values are `geode`, `hazelcast`, and `snappydata`. | N/A |
+| CLUSTER                   | Cluster name. If the `-cluster` is not specified then the PadoGrid commands default to this value. | Geode: `mygeode`, GemFire: `mygemfire`, Hazelcast IMDG: `myhz`, Hazelcast Jet: `myjet`, SnappyData: `mysnappy`, ComputeDB: `mysnappy` |
 | POD                       | Pod name. If the `-pod` option is not specified then the PadoGrid commands default to this value. | local |
 
 ## Cluster `setenv.sh`
@@ -21,6 +21,16 @@ Setting cluster specific environment variables such as `JAVA_OPTS` is done by ad
 vi $PADOGRID_WORKSPACE/clusters/$CLUSTER/setenv.sh
 ```
 
+### SnappyData `setenv.sh`
+
+In addition to `JAVA_OPTS`, for SnappyData clusters, the following environment variables are available for overriding the default bootstrap options or including additional bootstrap options.
+
+| Variable     | For      | Description                          |
+| ------------ | -------- | ------------------------------------ |
+| LOCATOR_OPTS | Locators | An argument list of locator options. |
+| LEAD_OPTS    | Leaders  | An argument list of leader options.  |
+| MEMBER_OPTS  | Servers  | An argument list of server (member) options. |
+
 ## Default Member Startup Classes
 
 By default, PadoGrid runs each member using the same default product commands and server classes as shown below.
@@ -28,7 +38,8 @@ By default, PadoGrid runs each member using the same default product commands an
 ### Geode/GemFire
 
 ```
- gfsh start server $GFSH_OPTS $JAVA_OPTS --classpath=$CLASSPATH
+gfsh start locator $GFSH_OPTS $JAVA_OPTS
+gfsh start server $GFSH_OPTS $JAVA_OPTS --classpath=$CLASSPATH
 ```
 
 ### Hazelcast IMDG 3.x
@@ -55,6 +66,18 @@ By default, PadoGrid runs each member using the same default product commands an
 "$JAVA" -server $JAVA_OPTS com.hazelcast.jet.server.JetMemberStarter
 ```
 
+### SnappyData 1.x
+
+```bash
+snappy locator start $SNAPPY_OPTS $JAVA_OPTS
+snappy server start $SNAPPY_OPTS $JAVA_OPTS -classpath=$CLASSPATH
+snappy leader start $SNAPPY_OPTS $JAVA_OPTS -classpath=$CLASSPATH
+```
+
+where 
+
+`GFSH_OPTS`, `SNAPPY_OPTS` and `JAVA_OPTS` are collections of bootstrap options provided in the workspace and cluster `setenv.sh` files.
+
 ## Custom Member Startup Classes: `RUN_SCRIPT`
 
 You can also use a custom class to start members by creating a script and setting the `RUN_SCRIPT` environment variable to the script's path in the `setenv.sh` file. You would normally place the script in the same cluster's `bin_sh/` directory where the `setenv.sh` is located. The custom script inherits all the PadoGrid environment variables.
@@ -71,7 +94,7 @@ The script can use the above environment variables to start the application as s
 "$JAVA" -server $JAVA_OPTS com.newco.mycluster.MyServer
 ```
 
-You would set the script path in the `setenv.sh` file as follows:
+You would set the script path in the cluster `setenv.sh` file as follows:
 
 ```bash
 # In setenv.sh
