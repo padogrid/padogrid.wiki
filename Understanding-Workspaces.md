@@ -30,9 +30,10 @@ In `setenv.sh`, you can override or introduce new environment variables. This fi
 | --------------------- | ------------ |
 | PADOGRID_HOME         | PadoGrid home directory path. This path is automatically set when you create a workspace. You can change this to another PadoGrid installation as needed. |
 | JAVA_HOME             | JDK home directory path. |
-| GEODE_HOME            | Geode/GemFire home directory path. |
+| GEODE_HOME            | Geode/GemFire home directory path. This variable is set if the workspace is created for Geode or GemFire. |
 | HAZELCAST_HOME        | Hazelcast home directory path. This variable is set if the workspace is created for Hazelcast. |
 | JET_HOME              | Jet home directory path. This variable is set if the workspace is created for Jet.|
+| SNAPPYDATA_HOME | SnappyData/ComputeDB home directory path. This variable is set if the workspace is created for SnappyData or ComputeDB.|
 | CLUSTER               | The default cluster. If the '-cluster' option is not specified then the default cluster is assumed. |
 | POD                   | The default pod. If the '-pod' option is not specified then the default pod is assumed. | |
 | JAVA_OPTS             | Additional Java options for running cluster members. |
@@ -49,8 +50,8 @@ This hidden file sets the `PADOGRID_WORKSPACE` environment variable to the works
 | Environment Variables     | Descriptions              |
 | ------------------------- | ------------------------- |
 | PADOGRID_WORKSPACE        | Workspace directory path. |
-| CLUSTER_TYPE              | Cluster type can be one of `imdg` or `jet`. If unspecified or an invalid value then defaults to `imdg`. |
-| PRODUCT                   | Product name. i.e., `geode` or `hazelcast`. |
+| CLUSTER_TYPE              | Cluster type can be one of `geode`, `gemfie`, `imdg`, `jet`, `snappydata`. If unspecified or an invalid value then defaults to `imdg`. |
+| PRODUCT                   | Product name. i.e., `geode`, `hazelcast`, or `snappydata`. |
 
 ---
 
