@@ -19,8 +19,6 @@ To run PadoGrid clusters and client apps on your local machine, PadoGrid require
 | Vagrant | Pod creation | [https://www.vagrantup.com/downloads.html](https://www.vagrantup.com/downloads.html) |
 | VirtualBox | VMs | [https://www.virtualbox.org](https://www.virtualbox.org) |
 
-For creating pods, it is recommended that you install the following products in the same directory. 
-
 ---
 
 **[◀️ Apps](Apps) :link: [Workspace Lifecycle Management ▶️](Workspace-Lifecycle-Management)**
