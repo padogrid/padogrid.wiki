@@ -13,7 +13,7 @@ Each bundle listed in the catalogs is fully tested and includes detailed archite
 - A bundle may run on PC, VMs, Kubernetes and/or Docker.
 - A bundle may contain apps along with complete end-to-end integration points such as database, Kafka, BI tools, etc.
 - A bundle may contain a prototype, demoware, examples, tests, a production system, etc.
-- A bundle always installs on a workspace.
+- A bundle always installs in a workspace.
 - *A bundle is a use case. Just install and run.*
 
 For bundle details, see the [Understanding Bundles](Understanding-Bundles) section.
