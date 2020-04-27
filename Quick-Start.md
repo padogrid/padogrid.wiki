@@ -49,6 +49,12 @@ tar -C ~/Padogrid/products -xzf ~/Downloads/hazelcast-4.0.tar.gz
 tar -C ~/Padogrid/products -xzf ~/Downloads/hazelcast-jet-4.0.tar.gz
 ```
 
+### SnappyData
+
+```console
+tar -C ~/Padogrid/products -xzf ~/Downloads/snappydata-1.2.0-bin.tar.gz
+```
+
 ## Build PadoGrid
 
 ```console
