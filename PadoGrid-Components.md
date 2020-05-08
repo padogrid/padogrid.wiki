@@ -7,9 +7,11 @@ PadoGrid includes the following components:
 1. Addon Library
    1. [Geode/GemFire](https://github.com/padogrid/padogrid/tree/develop/geode-addon-core/)
    2. [Hazelcast/Jet](https://github.com/padogrid/padogrid/tree/develop/hazelcast-addon-core-4/)
+   3. [SnappyData/ComputeDB](https://github.com/padogrid/padogrid/tree/develop/snappydata-addon-core/)
 2. Cluster Lifecycle Management Scripts
    1. [Geode/GemFire](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/geode)
    2. [Hazelcast/Jet](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/hazelcast)
+   3. [SnappyData/Computed](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/hazelcast)
 3. [Vagrant Pods](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/pods)
 4. [VMs (AWS, Azure, GCP, etc)](https://github.com/padogrid/padogrid/blob/develop/doc/geode/VMs.md)
    1. [Workspaces on AWS EC2 Instances](https://github.com/padogrid/padogrid/blob/develop/doc/geode/Workspaces-on-AWS-EC2-Instances.md)
@@ -20,6 +22,7 @@ PadoGrid includes the following components:
 6. Docker
    1. [Geode/GemFire](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/geode/docker/compose)
    2. [Hazelcast/Jet](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/hazelcast/docker/compose)
+   3. [SnappyData/ComputeDB](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/snappydata/docker/compose)
 7. Apps
    1. Desktop
       1. [Hazelcast](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/hazelcast/apps/desktop)
