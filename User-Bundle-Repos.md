@@ -53,7 +53,7 @@ bundle-<product_name>-<version>-<type>-<names>-<type>-<names>...
 
 where
 
-- `<product-name>` must be `gemfire`, `geode`, `hazelcast`, or `jet`. This is required.
+- `<product-name>` must be `gemfire`, `geode`, `hazelcast`, `jet`, `snappydata`, or `computedb`. This is required.
 
 - `<version>` - Product version. It can be a major, minor, full version or combo number. For example, `1`, `1.12`, `1.12.0`, `3n4`, `3.12n4.0`, `3.12n4.0n4.1` etc. Use the letter `n` if the bundle runs on multiple versions. If a major version is used then it is assumed that the bundle runs on all minor versions. Similarly, if a minor version is used then it is assumed that that the bundle runs on all update versions.
 
