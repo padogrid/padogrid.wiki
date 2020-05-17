@@ -28,7 +28,7 @@ catalog-bundles/
 └── snappydata-catalog.md
 ```
 
-If you properly created the `catalog-bundles` of your own then the following `show_bundle` command will display your Geode catalog in the browser.
+If you have properly created the `catalog-bundles` of your own then the following `show_bundle` command will display your Geode catalog in the browser.
 
 ```console
 show_bundle -user user1 -catalog -product geode
