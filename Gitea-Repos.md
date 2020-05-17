@@ -2,7 +2,7 @@
 
 ---
 
-In addition to GitHub, PadoGrid supports private Gitea repos. To connect to Gitea, you must set the following environment variables in the `~/.padogrid/setenv.sh` file. 
+In addition to GitHub, PadoGrid supports private repos in Gitea. To connect to Gitea, you must set the following environment variables in the `~/.padogrid/setenv.sh` file. 
 
 ```bash
 #
@@ -55,6 +55,36 @@ PadoGrid currently supports only `ssh` connection to Gitea. You must deploy your
 - Select the *Add Key** button to save the key.
 
 You can also allow other users to access your private repos by adding their public keys.
+
+## PadoGrid Bundle Commands
+
+Once you have Gitea configured in PadoGrid as described above, you will be able to list bundles in the Gitea user's repos by running the `show_bundle` command and install bundles by running the `install_bundle`.
+
+### `show_bundle` Examples
+
+To list all bundles with headers.
+
+```bash
+show_bundle -all -header
+```
+
+To show `user1`'s combined catalog in the browser:
+
+```bash
+show_bundle -githost gitea -user user1 -catalog -all 
+```
+
+❗ Note that you must always specify the `-githost gitea -user user1` options when viewing Gitea catalogs.
+
+## `install_bundle` Examples
+
+To install `user1`'s bundle:
+
+```bash
+install_bundle -githost gitea -user user1 -download bundle-hazelcast-4-k8s-minishift
+```
+
+❗ Note that you must always specify the `-githost gitea -user user1` options when installing Gitea bundles.
 
 ---
 
