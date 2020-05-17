@@ -1,4 +1,4 @@
-**[◀️ Bundle Repo Guidelines](Bundle-Repo-Guidelines) :link: [PadoGrid Addon Jars ▶️](PadoGrid-Addon-Jars)**
+**[◀️ Bundle Repo Guidelines](Bundle-Repo-Guidelines) :link: [Private Bundle Repos ▶️](Private-Bundle-Repos)**
 
 ---
 
@@ -36,4 +36,4 @@ show_bundle -user user1 -catalog -product geode
 
 ---
 
-**[◀️ Bundle Repo Guidelines](Bundle-Repo-Guidelines) :link: [PadoGrid Addon Jars ▶️](PadoGrid-Addon-Jars)**
+**[◀️ Bundle Repo Guidelines](Bundle-Repo-Guidelines) :link: [Private Bundle Repos ▶️](Private-Bundle-Repos)**
