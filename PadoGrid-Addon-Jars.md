@@ -1,4 +1,4 @@
-**[◀️ User Bundle Catalogs](User-Bundle-Catalogs) :link: [Understanding Vagrant Pods ▶️](Understanding-Vagrant-Pods)**
+**[◀️ Gitea Repos](Gitea-Repos) :link: [Understanding Vagrant Pods ▶️](Understanding-Vagrant-Pods)**
 
 ---
 
@@ -14,4 +14,4 @@ ls hazelcast/lib/v?/hazelcast-addon-*.jar
 
 ---
 
-**[◀️ User Bundle Catalogs](User-Bundle-Catalogs) :link: [Understanding Vagrant Pods ▶️](Understanding-Vagrant-Pods)**
+**[◀️ Gitea Repos](Gitea-Repos) :link: [Understanding Vagrant Pods ▶️](Understanding-Vagrant-Pods)**
