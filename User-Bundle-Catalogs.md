@@ -5,7 +5,7 @@
 To provide bundle catalogs that list your online bundles, follow the layout of the PadoGrid's [catalog-bundles](https://github.com/padogrid/catalog-bundles) repo.
 
 - Create a repo named `catalog-bundles`.
-- List each product's bundles in their `.md` file, which must begin with the product name followed by `-catalog.md` in lower case. For example, `geode-catalog.md` for Geode, `gemfire-catalog.md` for GemFire, `hazelcast-catalog.md` for Hazelcast IMDG, `jet-catalog.md` for Jet, and etc.
+- List each product's bundles in their `.md` file, which must begin with the product name followed by `-catalog.md` in lower case. For example, `geode-catalog.md` for Geode, `gemfire-catalog.md` for GemFire, `hazelcast-catalog.md` for Hazelcast IMDG, `jet-catalog.md` for Jet, `snappydata-catalog.md` for SnappyData, and etc.
 - You can also combine the related products into one file. For example, `geode-catalog.md` for both Geode and GemFire, `hazelcast-catalog.md` for both Hazelcast IMDG and Jet, and etc.
 - The catalog file layout can be a simple list with links to bundle documents or a list of diagrams with links to bundle documents. There are no file format requirements but it must include the `install_bundle` command for each bundle listed.
 
