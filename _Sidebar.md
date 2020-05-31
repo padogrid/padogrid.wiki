@@ -72,3 +72,7 @@
 **ComputeDB/SnappyData**
 
 - [SnappyData CLASSPATH](https://github.com/padogrid/padogrid/wiki/SnappyData-CLASSPATH)
+
+**Coherence**
+
+- [Coherence CLASSPATH](https://github.com/padogrid/padogrid/wiki/Coherence-CLASSPATH)
