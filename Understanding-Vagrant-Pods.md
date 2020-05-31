@@ -1,4 +1,4 @@
-**[◀️ PadoGrid-Addon-Jars](PadoGrid-Addon-Jars) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH) :link: [Hazelcast CLASSPATH ▶️](Hazelcast-CLASSPATH) :link: [SnappyData CLASSPATH ▶️](SnappyData-CLASSPATH)**
+**[◀️ PadoGrid-Addon-Jars](PadoGrid-Addon-Jars) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH) :link: [Hazelcast CLASSPATH ▶️](Hazelcast-CLASSPATH) :link: [SnappyData CLASSPATH ▶️](SnappyData-CLASSPATH) :link: [Coherence CLASSPATH ▶️](Coherence-CLASSPATH)**
 
 ---
 
