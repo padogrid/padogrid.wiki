@@ -72,6 +72,7 @@
 **ComputeDB/SnappyData**
 
 - [SnappyData CLASSPATH](https://github.com/padogrid/padogrid/wiki/SnappyData-CLASSPATH)
+- [SnappyData Docker Compose](https://github.com/padogrid/padogrid/wiki/SnappyData-Docker-Compose)
 
 **Coherence**
 
