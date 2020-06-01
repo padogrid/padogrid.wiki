@@ -1,3 +1,7 @@
+**[◀️ SnappyData CLASSPATH](SnappyData CLASSPATH) :link: [Home ▶️](Home)**
+
+---
+
 # SnappyData Docker Compose
 
 This article describes how to create a Docker environment and launch a SnappyData cluster using `docker-compose`.
@@ -113,3 +117,6 @@ docker container prune
 1. Install Docker, [https://docs.docker.com/install/](https://docs.docker.com/install/).
 2. Install Docker Compose, [https://docs.docker.com/compose/install/](https://docs.docker.com/compose/install/).
 
+---
+
+**[◀️ SnappyData CLASSPATH](SnappyData CLASSPATH) :link: [Home ▶️](Home)**
