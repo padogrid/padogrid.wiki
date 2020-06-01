@@ -77,3 +77,4 @@
 **Coherence**
 
 - [Coherence CLASSPATH](https://github.com/padogrid/padogrid/wiki/Coherence-CLASSPATH)
+- [Coherence perf_test App](https://github.com/padogrid/padogrid/wiki/Coherence-perf_test-App)
