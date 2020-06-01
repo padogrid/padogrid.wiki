@@ -17,21 +17,32 @@ To build PadoGrid, the following software must be installed first.
 - [Maven](https://maven.apache.org/download.cgi)
 
 ## Building `padogrid`
-If you want to generate man pages then execute `./build_dist.sh -man`. **This is the recommended way to build PadoGrid.**
 
-```bash
-chmod 755 build_dist.sh
-./build_dist.sh -man
-```
+If you want to generate man pages then execute `./build_dist.sh -man`.
 
-By default, Coherence is excluded in the build due to the lack of public Maven repositories. To build the Coherence module, you must manually install the Coherence package in your local Maven repository as described in the following link.
+
+
+By default, Coherence is excluded in the build due to the lack of public Maven repositories. To build the Coherence module, you must fist manually install the Coherence package in your local Maven repository as described in the following link.
 
 [Coherence Library](https://github.com/padogrid/padogrid/blob/develop/coherence-addon-core/README.md)
 
-Once you have installed the Coherence package in your local Maven repository, you can include the Coherence module in the build by specifying the `-coherence` option as shown below.
+Once you have installed the Coherence package in your local Maven repository, you can include the Coherence module in the build by specifying the `-coherence` option as shown below. The `-man` option generates man pages. Note that generating man pages may take a few minutes to complete.
 
 ```bash
 ./build_dist.sh -coherence -man
+```
+
+If you wan to exclude man pages and Coherence then run the `build_dist.sh` script without any options.
+
+```bash
+chmod 755 build_dist.sh
+./build_dist.sh
+```
+
+To see the usage, specify the `-?` option.
+
+```bash
+./build_dist.sh -?
 ```
 
 ## Building `padogrid` using `mvn`
@@ -57,6 +68,12 @@ The PadoGrid distribution includes external apps that must be built separately. 
 ```bash
 chmod 755 build_all.sh
 ./build_all.sh
+```
+
+To see the usage, specify the `-?` option.
+
+```bash
+./build_all.sh -?
 ```
 
 ## Building and Running on Windows - Cygwin
