@@ -8,10 +8,12 @@ PadoGrid includes the following components:
    1. [Geode/GemFire](https://github.com/padogrid/padogrid/tree/develop/geode-addon-core/)
    2. [Hazelcast/Jet](https://github.com/padogrid/padogrid/tree/develop/hazelcast-addon-core-4/)
    3. [SnappyData/ComputeDB](https://github.com/padogrid/padogrid/tree/develop/snappydata-addon-core/)
+   4. [Coherence](https://github.com/padogrid/padogrid/tree/develop/coherence-addon-core/)
 2. Cluster Lifecycle Management Scripts
    1. [Geode/GemFire](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/geode)
    2. [Hazelcast/Jet](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/hazelcast)
    3. [SnappyData/ComputeDB](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/snappydata)
+   4. [Coherence](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/coherence)
 3. [Vagrant Pods](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/pods)
 4. [VMs (AWS, Azure, GCP, etc)](https://github.com/padogrid/padogrid/blob/develop/doc/geode/VMs.md)
    1. [Workspaces on AWS EC2 Instances](https://github.com/padogrid/padogrid/blob/develop/doc/geode/Workspaces-on-AWS-EC2-Instances.md)
@@ -32,6 +34,7 @@ PadoGrid includes the following components:
    3. perf_test
       1. [Geode/GemFire](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/geode/apps/perf_test)
       2. [Hazelcast](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/hazelcast/apps/perf_test)
+      3. [Coherence](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/coherence/apps/perf_test)
    4. [jet_demo](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/hazelcast/apps/jet_demo)
 8. [Bundles](understanding-bundles)
 
