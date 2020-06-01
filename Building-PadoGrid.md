@@ -17,24 +17,42 @@ To build PadoGrid, the following software must be installed first.
 - [Maven](https://maven.apache.org/download.cgi)
 
 ## Building `padogrid`
-If you want to generate man pages then execute `build_dist`.sh. **This is the recommended way to build PadoGrid.**
+If you want to generate man pages then execute `./build_dist.sh -man`. **This is the recommended way to build PadoGrid.**
 
-```console
+```bash
 chmod 755 build_dist.sh
-./build_dist.sh
+./build_dist.sh -man
+```
+
+By default, Coherence is excluded in the build due to the lack of public Maven repositories. To build the Coherence module, you must manually install the Coherence package in your local Maven repository as described in the following link.
+
+[Coherence Library](https://github.com/padogrid/padogrid/blob/develop/coherence-addon-core/README.md)
+
+Once you have installed the Coherence package in your local Maven repository, you can include the Coherence module in the build by specifying the `-coherence` option as shown below.
+
+```bash
+./build_dist.sh -coherence -man
 ```
 
 ## Building `padogrid-all`
 
 You can also execute `mvn` as follows but it will not include man pages.
 
-```console
+**Exclude man pages and Coherence:**
+
+```bash
 mvn install
+```
+
+**Exclude man pages but include Coherence:**
+
+```bash
+mvn install -f pom-include-coherence.xml
 ```
 
 The PadoGrid distribution includes external apps that must be built separately. Instead of building them individually, you can use the `build_all.sh` script to build all of the supported external apps. This script generates the `padogrid-all_<version>.targ.gz` file that includes all of the apps that are fully compiled and packaged along with man pages.
 
-```console
+```bash
 chmod 755 build_all.sh
 ./build_all.sh
 ```
@@ -47,7 +65,7 @@ PadoGrid fully supports Cygwin. Make sure to include the `curl` command when ins
 
 The `padogrid_<version>` distribution contains external apps which you must separately build before you can use them. The `padogrid-all_<version>`, on the other hand, contains fully built external apps. The external apps are identifiable if their `bin_sh` directory contains the `build_app` command. You can simply run `build_app` to build the external apps as shown below.
 
-```console
+```bash
 cd apps/desktop/bin_sh
 ./build_app
 ```
