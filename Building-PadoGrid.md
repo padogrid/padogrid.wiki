@@ -18,10 +18,6 @@ To build PadoGrid, the following software must be installed first.
 
 ## Building `padogrid`
 
-If you want to generate man pages then execute `./build_dist.sh -man`.
-
-
-
 By default, Coherence is excluded in the build due to the lack of public Maven repositories. To build the Coherence module, you must fist manually install the Coherence package in your local Maven repository as described in the following link.
 
 [Coherence Library](https://github.com/padogrid/padogrid/blob/develop/coherence-addon-core/README.md)
