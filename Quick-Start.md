@@ -62,7 +62,7 @@ Follow the installation steps provided in the following Coherence link:
 
 [Installing Oracle Coherence for Java](https://docs.oracle.com/en/middleware/standalone/coherence/14.1.1.0/install/installing-oracle-coherence-java.html#GUID-1E5D2FA7-579E-49DB-A23E-E4F63AAE3F46)
 
-For our example, we will assume you installed Coherence in the following directory:
+For our example, we will assume you have installed Coherence in the following directory:
 
 ```console
 ~/Padogrid/products/Oracle/Middleware/Oracle_Home/coherence
