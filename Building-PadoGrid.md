@@ -34,7 +34,7 @@ Once you have installed the Coherence package in your local Maven repository, yo
 ./build_dist.sh -coherence -man
 ```
 
-## Building `padogrid-all`
+## Building `padogrid` using `mvn`
 
 You can also execute `mvn` as follows but it will not include man pages.
 
@@ -49,6 +49,8 @@ mvn install
 ```bash
 mvn install -f pom-include-coherence.xml
 ```
+
+## Building `padogrid-all`
 
 The PadoGrid distribution includes external apps that must be built separately. Instead of building them individually, you can use the `build_all.sh` script to build all of the supported external apps. This script generates the `padogrid-all_<version>.targ.gz` file that includes all of the apps that are fully compiled and packaged along with man pages.
 
