@@ -119,4 +119,4 @@ docker container prune
 
 ---
 
-**[◀️ SnappyData CLASSPATH](SnappyData CLASSPATH) :link: [Home ▶️](Home)**
+**[◀️ SnappyData CLASSPATH](SnappyData-CLASSPATH) :link: [Home ▶️](Home)**
