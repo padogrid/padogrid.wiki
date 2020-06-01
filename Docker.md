@@ -12,7 +12,7 @@ docker-compose up
 
 - [Geode Docker Compose](Geode-Docker-Compose)
 - [Hazelcast Docker Compose](Hazelcast-Docker-Compose)
-
+- [SnappyData Docker Compose](SnappyData-Docker-Compose)
 ---
 
 **[◀️ Kubernetes](Kubernetes) :link: [Apps▶️](Apps)**
