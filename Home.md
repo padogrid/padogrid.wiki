@@ -32,6 +32,11 @@ PadoGrid natively supports the following data grid products.
   <img src="images/snappydata.jpg" width="280" hspace="10" alt="SnappyData" />
   </a> 
 </p>
+<p align="center">
+  <a href="https://www.oracle.com/middleware/technologies/coherence.html">
+  <img src="images/coherence.jpg" width="200"  hspace="10" alt="Oracle Coherence" />
+  </a>
+</p>
 
 ---
 
