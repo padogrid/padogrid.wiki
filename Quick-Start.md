@@ -6,12 +6,13 @@ Before you install PadoGrid, make sure you have Java, Maven, and at least *one* 
 
 - [JDK 1.8 - JDK 1.11](https://www.oracle.com/technetwork/java/javase/downloads/index.html)
 - [Maven](https://maven.apache.org/download.cgi)
-- [Geode](https://geode.apache.org/releases/) - Apache open source
-- [GemFire](https://network.pivotal.io/products/pivotal-gemfire) - VMware GemFire
+- [Apache Geode](https://geode.apache.org/releases/) - Apache open source
+- [VMware GemFire](https://network.pivotal.io/products/pivotal-gemfire) - VMware GemFire
 - [Hazelcast](https://hazelcast.org/download/) - Open source, non-enterprise distribution. License not required.
 - [Hazelcast Enterprise](https://hazelcast.com/download/customer/) - Enterprise distribution. License required.
 - [SnappyData](https://snappydatainc.github.io/snappydata/install/) - SnappyData open source
 - [Tibco ComputeDB](https://www.tibco.com/products/tibco-computedb) - Enterprise distribution. License required.
+- [Oracle Coherence](https://www.oracle.com/middleware/technologies/coherence-downloads.html) - Enterprise distribution.
 
 For our example, we'll install all the software components in the `~/Padogrid` directory. 
 
@@ -53,6 +54,18 @@ tar -C ~/Padogrid/products -xzf ~/Downloads/hazelcast-jet-4.0.tar.gz
 
 ```console
 tar -C ~/Padogrid/products -xzf ~/Downloads/snappydata-1.2.0-bin.tar.gz
+```
+
+### Coherence
+
+Follow the installation steps provided in the following Coherence link:
+
+[Installing Oracle Coherence for Java](https://docs.oracle.com/en/middleware/standalone/coherence/14.1.1.0/install/installing-oracle-coherence-java.html#GUID-1E5D2FA7-579E-49DB-A23E-E4F63AAE3F46)
+
+For our example, we will assume you installed Coherence in the following directory:
+
+```console
+~/Padogrid/products/Oracle/Middleware/Oracle_Home/coherence
 ```
 
 ## Build PadoGrid
@@ -124,6 +137,7 @@ tree -L 2 ~/Padogrid/
 │   ├── hazelcast-enterprise-4.0
 │   ├── hazelcast-jet-4.0
 │   ├── hazelcast-jet-enterprise-4.0
+│   ├── Oracle/Middleware/Oracle_Home/coherence
 │   ├── padogrid_0.9.1
 │   └── pivotal-gemfire-9.10.0
 └── workspaces
