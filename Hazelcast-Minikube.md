@@ -2,6 +2,8 @@
 
 ---
 
+# Hazelcast on Minikube using `kustomize`
+
 PadoGrid includes support for Minikube by providing a set of Kubernetes configuration files for deploying Hazelcast, Prometheus, custom metrics API, and Horizontal Pod Autoscaler (HPA) on **Minikube**. The configuration files are to be used with the `kustomize` or `kubectl apply -k` command.
 
 ## WSL Users
