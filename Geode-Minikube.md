@@ -2,7 +2,7 @@
 
 # Geode on Minikube using `kustomize`
 
-This directory contains Kubernetes configuration files for deploying Geode, Prometheus, custom metrics API, and Horizontal Pod Autoscaler (HPA) on **Minikube**. The configuration files are to be used with the `kustomize` or `kubectl apply -k` command.
+PadoGrid includes support for OpenShift by providing a set of Kubernetes configuration files for deploying Geode, Prometheus, custom metrics API, and Horizontal Pod Autoscaler (HPA) on **Minikube**. The configuration files are to be used with the `kustomize` or `kubectl apply -k` command.
 
 ## WSL Users
 
