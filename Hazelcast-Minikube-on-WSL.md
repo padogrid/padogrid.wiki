@@ -1,4 +1,4 @@
-**[◀️ Hazelcast Minikube](Hazelcast-Minikube) :link: [Hazelcast Docker Compose ▶️](Hazelcast-Docker-Compose)**
+**[◀️ Hazelcast Minikube](Hazelcast-Minikube) :link: [Hazelcast Minishift/CDK ▶️](Hazelcast-Minishift-CDK)**
 
 ---
 
@@ -161,4 +161,4 @@ minikube start --extra-config=kubelet.authentication-token-webhook=true --memory
 
 ---
 
-**[◀️ Hazelcast Minikube](Hazelcast-Minikube) :link: [Hazelcast Docker Compose ▶️](Hazelcast-Docker-Compose)**
+**[◀️ Hazelcast Minikube](Hazelcast-Minikube) :link: [Hazelcast Minishift/CDK ▶️](Hazelcast-Minishift-CDK)**
