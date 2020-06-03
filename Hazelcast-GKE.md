@@ -4,7 +4,7 @@
 
 # Hazelcast on GKE using `kustomize`
 
-This directory contains Kubernetes configuration files for deploying Hazelcast, Prometheus, custom metrics API, and Horizontal Pod Autoscaler (HPA) on **GKE**. The configuration files are to be used with the `kustomize` or `kubectl apply -k` command.
+PadoGrid includes support for GKE by providing a set of Kubernetes configuration files for deploying Hazelcast, Prometheus, custom metrics API, and Horizontal Pod Autoscaler (HPA) on **GKE**. The configuration files are to be used with the `kustomize` or `kubectl apply -k` command.
 
 ## Creating Workspace
 
