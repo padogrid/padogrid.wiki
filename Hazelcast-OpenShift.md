@@ -1,4 +1,4 @@
-This directory contains Kubernetes configuration files for deploying Hazelcast, Prometheus, custom metrics API, and Horizontal Pod Autoscaler (HPA) on **OpenShift**. The configuration files are to be used with the `oc apply -k` or `kubectl apply -k` command.
+PadoGrid includes support for OpenShift by providing a set of Kubernetes configuration files for deploying Hazelcast, Prometheus, custom metrics API, and Horizontal Pod Autoscaler (HPA) on **OpenShift**. The configuration files are to be used with the `oc apply -k` or `kubectl apply -k` command.
 
 ## Initializing Workspace
 
