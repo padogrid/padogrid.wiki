@@ -1,3 +1,7 @@
+**[◀️ Hazelcast Minishift CDK](Hazelcast-Minishift-CDK) :link: [Hazelcast Docker Compose ▶️](Hazelcast-Docker-Compose)**
+
+---
+
 # Hazelcast on OpenShift using `kustomize`
 
 PadoGrid includes support for OpenShift by providing a set of Kubernetes configuration files for deploying Hazelcast, Prometheus, custom metrics API, and Horizontal Pod Autoscaler (HPA) on **OpenShift**. The configuration files are to be used with the `oc apply -k` or `kubectl apply -k` command.
@@ -582,3 +586,7 @@ kubectl delete -k hazelcast/init
 8. Querying Prometheus, [https://prometheus.io/docs/prometheus/latest/querying/basics/](https://prometheus.io/docs/prometheus/latest/querying/basics/).
 9. Horizontal Pod Autoscaler, [https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/).
 10. k8s-prom-hpa, *Custom Autoscaling Example*, [https://github.com/stefanprodan/k8s-prom-hpa](https://github.com/stefanprodan/k8s-prom-hpa).
+
+---
+
+**[◀️ Hazelcast Minishift CDK](Hazelcast-Minishift-CDK) :link: [Hazelcast Docker Compose ▶️](Hazelcast-Docker-Compose)**
