@@ -1,4 +1,4 @@
-**[◀️ Hazelcast Minikube on WSL](Hazelcast-Minikube-on-WSL) :link: [Hazelcast Desktop App ▶️](Hazelcast-Desktop-App)**
+**[◀️ Hazelcast OpenShift](Hazelcast-OpenShift) :link: [Hazelcast Desktop App ▶️](Hazelcast-Desktop-App)**
 
 ---
 
@@ -106,4 +106,4 @@ docker container prune
 
 ---
 
-**[◀️ Hazelcast Minikube on WSL](Hazelcast-Minikube-on-WSL) :link: [Hazelcast Desktop App ▶️](Hazelcast-Desktop-App)**
+**[◀️ Hazelcast OpenShift](Hazelcast-OpenShift) :link: [Hazelcast Desktop App ▶️](Hazelcast-Desktop-App)**
