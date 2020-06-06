@@ -79,5 +79,5 @@
 **Coherence**
 
 - [Coherence CLASSPATH](https://github.com/padogrid/padogrid/wiki/Coherence-CLASSPATH)
-- [Coherence Workspaces on VMs](https://github.com/padogrid/padogrid/wiki/Coherence-Workspaces-on-VMs)
 - [Coherence perf_test App](https://github.com/padogrid/padogrid/wiki/Coherence-perf_test-App)
+- [Coherence Workspaces on VMs](https://github.com/padogrid/padogrid/wiki/Coherence-Workspaces-on-VMs)
