@@ -395,7 +395,7 @@ mygeode/
 
 ### `etc/cluster.properties`
 
-In the `mygeode` directory, you will find `etc/cluster.properties` which defines cluster-level properties. In this file, by default, the `vm.locator.hosts` property is set to the first VM host you listed for the workspace and the `vm.hosts` property is set to the entire host list. Let's make some changes to see how the cluster gets affected. Edit this file and change the `vm.localtor.hosts` to `ubuntu4` and change the `vm.hosts` property to `ubuntu1,ubuntu2,ubuntu3`. The these changes, the locator will run on `ubuntu4` and the cache servers will run on `ubuntu1,ubuntu2,ubuntu3`.
+In the `mygeode` directory, you will find `etc/cluster.properties` which defines cluster-level properties. In this file, by default, the `vm.locator.hosts` property is set to the first VM host you listed for the workspace and the `vm.hosts` property is set to the entire host list. Let's make some changes to see how the cluster gets affected. Edit this file and change the `vm.locator.hosts` to `ubuntu4` and change the `vm.hosts` property to `ubuntu1,ubuntu2,ubuntu3`. The these changes, the locator will run on `ubuntu4` and the cache servers will run on `ubuntu1,ubuntu2,ubuntu3`.
 
 ```console
 # Browse the cluster properties and change them as needed. 
