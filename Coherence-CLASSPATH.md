@@ -1,4 +1,4 @@
-**[◀️ Understanding Vagrant Pods](Understanding-Vagrant-Pods) :link: [Coherence perf_test App ▶️](Coherence-perf_test-App)**
+**[◀️ Understanding Vagrant Pods](Understanding-Vagrant-Pods) :link: [Coherence Workspaces on VMs ▶️](Coherence-Workspaces-on-VMs)**
 
 ---
 
@@ -32,4 +32,4 @@ $PADOGRID_HOME/bin_sh/setenv.sh
 
 ---
 
-**[◀️ Understanding Vagrant Pods](Understanding-Vagrant-Pods) :link: [Coherence perf_test App ▶️](Coherence-perf_test-App)**
+**[◀️ Understanding Vagrant Pods](Understanding-Vagrant-Pods) :link: [Coherence Workspaces on VMs ▶️](Coherence-Workspaces-on-VMs)**
