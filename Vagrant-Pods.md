@@ -1,4 +1,4 @@
-**[◀️ Viewing PadoGrid Summaries](Viewing-PadoGrid-Summaries) :link: [Kubernetes ▶️](Kubernetes)**
+**[◀️ Upgrading PadoGrid](Upgrading-PadoGrid) :link: [Kubernetes ▶️](Kubernetes)**
 
 ---
 
@@ -10,4 +10,4 @@ Note that we define the term *addon pod* as a collection of VMs, whereas Kuberne
 
 ---
 
-**[◀️ Viewing PadoGrid Summaries](Viewing-PadoGrid-Summaries) :link: [Kubernetes ▶️](Kubernetes)**
+**[◀️ Upgrading PadoGrid](Upgrading-PadoGrid) :link: [Kubernetes ▶️](Kubernetes)**
