@@ -1,3 +1,7 @@
+**[◀️ Viewing PadoGrid Summaries](Viewing-PadoGrid-Summaries) :link: [Vagrant Pods ▶️](Vagrant-Pods)**
+
+---
+
 To create a sandbox environment, PadoGrid configures each workspace independently with Java, PadoGrid, and data grid product paths. This allows you to upgrade only select workspaces without disrupting others. This also means you would need to upgrade each workspace individually.
 
 ## Upgrading Workspaces
@@ -97,3 +101,6 @@ vm_exec "rm $VM_PADOGRID_WORKSPACES_HOME/setenv.sh"
 vm_sync
 ```
 
+---
+
+**[◀️ Viewing PadoGrid Summaries](Viewing-PadoGrid-Summaries) :link: [Vagrant Pods ▶️](Vagrant-Pods)**
