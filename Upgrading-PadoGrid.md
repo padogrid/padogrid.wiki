@@ -91,7 +91,7 @@ vm_sync
 
 ## Upgrading VM RWEs
 
-To upgrade a VM RWE, you must first remove the RWE's `setenv.sh` file from all the VMs before executing the `vm_sync` command. This is because RWEs on VMs are independently managed. For example, you can login to a VM and switch into an RWE, and then create workspaces from there. The workspaces you created from the VM are not visible to the local RWE and they are completely isolated and managed from the VM. If we allow `vm_sync` to upgrade the RWE's `setenv.sh` file then it will disrupt these workspaces, and therefore, as as a safety measure, PadoGrid does not auto-upgrade RWEs.
+To upgrade a VM RWE, you must first remove the RWE's `setenv.sh` file from all the VMs before executing the `vm_sync` command. This is because RWEs on VMs are independently managed. For example, you can login to a VM and switch into an RWE, and then create workspaces from there. The workspaces you created from the VM are not visible to the local RWE and they are completely isolated and managed from the VM. If we allow `vm_sync` to upgrade the RWE's `setenv.sh` file then it will disrupt these workspaces, and therefore, as a safety measure, PadoGrid does not auto-upgrade RWEs.
 
 ❗ Note that the RWE's `setenv.sh` file does not contain VM environment variables. PadoGrid uses the workspace's VM variables instead to configure the remote RWE, hence you must switch into the workspace, and not the RWE as shown in the example below. The `VM_PADOGRID_WORKSPACES_HOME` is set in the workspace's `setenv.sh`.
 
