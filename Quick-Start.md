@@ -5,7 +5,7 @@
 Before you install PadoGrid, make sure you have Java, Maven, and at least *one* of the data grid products installed.
 
 - [JDK 1.8 - JDK 1.11](https://www.oracle.com/technetwork/java/javase/downloads/index.html)
-- [Maven](https://maven.apache.org/download.cgi)
+- [Maven 3.x+](https://maven.apache.org/download.cgi)
 - [Apache Geode](https://geode.apache.org/releases/) - Apache open source
 - [VMware GemFire](https://network.pivotal.io/products/pivotal-gemfire) - VMware GemFire
 - [Hazelcast](https://hazelcast.org/download/) - Open source, non-enterprise distribution. License not required.
