@@ -84,7 +84,12 @@ To install `user1`'s bundle:
 install_bundle -githost gitea -user user1 -download bundle-hazelcast-4-k8s-minishift
 ```
 
-❗ Note that you must always specify the `-githost gitea -user user1` options when installing Gitea bundles.
+❗ Note that you must always specify the `-githost gitea -user user1` options when installing Gitea bundles. There is one exception to this requirement. If the user name is `padogrid` then it `-user` is not required.
+
+```bash
+# If the user name is 'padogrid' then you can run 'install_bundle' without the '-user' option:
+install_bundle -githost gitea -download bundle-hazelcast-4-k8s-minishift
+```
 
 ---
 
