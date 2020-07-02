@@ -18,7 +18,7 @@ For our example, we'll install all the software components in the `~/Padogrid` d
 
 ## Install Data Grid Product(s)
 
-Download one of the data grid products listed above by following the link and install it in the `~/Padogrid/product` directory. 
+Download one of the data grid products listed above by following the link and install it in the `~/Padogrid/products` directory. 
 
 You can install them anywhere in the file system but for our example, let's install them in the `~/Padogrid/products` directory. We only need one of them installed but you may want to install all of them if you are planning to try out the tutorials and/or run the online bundles (See [Bundle Catalogs](Bundle-Catalogs).)
 
