@@ -7,7 +7,7 @@ The first RWE you create initializes PadoGrid for all the subsequent RWEs you cr
 1. Initialize PadoGrid environment. This is an interactive command. Enter valid values for all prompts.
 
 ```console
-~/Padogrid/products/padogrid_0.9.1/bin_sh/create_rwe \
+~/Padogrid/products/padogrid_0.9.2/bin_sh/create_rwe \
 -path ~/Padogrid/workspaces -rwe myrwe -cluster mycluster
 ```
 

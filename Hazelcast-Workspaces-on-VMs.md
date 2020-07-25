@@ -80,8 +80,8 @@ Enter VM product home path.
 [/home/dpark/Padogrid/products/hazelcast-enterprise-4.0.1]:
 /home/dpark/Hazelcast/hazelcast-enterprise-4.0.1
 Enter VM padogrid home path.
-[/home/dpark/Padogrid/products/padogrid_0.9.1]:
-/home/dpark/Hazelcast/padogrid_0.9.1
+[/home/dpark/Padogrid/products/padogrid_0.9.2]:
+/home/dpark/Hazelcast/padogrid_0.9.2
 Enter VM workspaces path.
 [/home/dpark/Padogrid/workspaces/myrwe]:
 /home/dpark/Hazelcast/workspaces/myrwe
@@ -104,7 +104,7 @@ You have entered the following.
                     VM_ENABLED: true
                   VM_JAVA_HOME: /home/dpark/Hazelcast/jdk1.8.0_212
                VM_PRODUCT_HOME: /home/dpark/Hazelcast/hazelcast-enterprise-4.0.1
-              VM_PADOGRID_HOME: /home/dpark/Hazelcast/padogrid_0.9.1
+              VM_PADOGRID_HOME: /home/dpark/Hazelcast/padogrid_0.9.2
    VM_PADOGRID_WORKSPACES_HOME: /home/dpark/Hazelcast/workspaces/myrwe
          VM_PADOGRID_WORKSPACE: /home/dpark/Hazelcast/workspaces/myrwe/ws-hz
                       VM_HOSTS: ubuntu1,ubuntu2,ubuntu3,ubuntu4
@@ -203,7 +203,7 @@ create_workspace -quiet \
 -vm ubuntu1,ubuntu2,ubuntu3,ubuntu4 \
 -vm-java /home/dpark/Hazelcast/jdk1.8.0_212 \
 -vm-product /home/dpark/Hazelcast/hazelcast-enterprise-4.0.1 \
--vm-padogrid /home/dpark/Hazelcast/padogrid_0.9.1 \
+-vm-padogrid /home/dpark/Hazelcast/padogrid_0.9.2 \
 -vm-workspaces /home/dpark/Hazelcast/workspaces/myrwe \
 -vm-user dpark
 ```
@@ -251,7 +251,7 @@ Environment:
          VM_PRIVATE_KEY_FILE=
                 VM_JAVA_HOME=/home/dpark/Hazelcast/jdk1.8.0_212
            VM_HAZELCAST_HOME=/home/dpark/Hazelcast/hazelcast-enterprise-4.0.1
-     VM_PADOGRID_HOME=/home/dpark/Hazelcast/padogrid_0.9.1
+     VM_PADOGRID_HOME=/home/dpark/Hazelcast/padogrid_0.9.2
 VM_PADOGRID_WORKSPACE=/home/dpark/Hazelcast/workspaces/myrwe/ws-hz
 ------------------------------------------------------------------------------------------
 ------------------------------------------------------------------------------------------
@@ -287,7 +287,7 @@ WARNING:
       vm_install -product hazelcast-enterprise-4.0.1.tar.gz
 ------------------------------------------------------------------------------------------
 ------------------------------------------------------------------------------------------
-/home/dpark/Hazelcast/padogrid_0.9.1
+/home/dpark/Hazelcast/padogrid_0.9.2
    padogrid is not installed on the following VMs. It will be automatically installed
    when you execute 'vm_sync'.
        ubuntu1 ubuntu2 ubuntu3 ubuntu4
@@ -358,7 +358,7 @@ Environment:
          VM_PRIVATE_KEY_FILE=
                 VM_JAVA_HOME=/home/dpark/Hazelcast/jdk1.8.0_212
            VM_HAZELCAST_HOME=/home/dpark/Hazelcast/hazelcast-enterprise-4.0.1
-     VM_PADOGRID_HOME=/home/dpark/Hazelcast/padogrid_0.9.1
+     VM_PADOGRID_HOME=/home/dpark/Hazelcast/padogrid_0.9.2
 VM_PADOGRID_WORKSPACE=/home/dpark/Hazelcast/workspaces/myrwe/ws-hz
 ------------------------------------------------------------------------------------------
 ------------------------------------------------------------------------------------------
@@ -369,7 +369,7 @@ Network Test:
    ubuntu4 - OK
 ------------------------------------------------------------------------------------------
 ------------------------------------------------------------------------------------------
-/home/dpark/Hazelcast/padogrid_0.9.1
+/home/dpark/Hazelcast/padogrid_0.9.2
    padogrid is not installed on the following VMs. It will be automatically installed
    when you execute 'vm_sync'.
        ubuntu1 ubuntu2 ubuntu3 ubuntu4
@@ -421,10 +421,10 @@ vm_sync
 `vm_sync` outputs the following:
 
 ```console
-Deploying padogrid_0.9.1 to ubuntu1...
-Deploying padogrid_0.9.1 to ubuntu2...
-Deploying padogrid_0.9.1 to ubuntu3...
-Deploying padogrid_0.9.1 to ubuntu4...
+Deploying padogrid_0.9.2 to ubuntu1...
+Deploying padogrid_0.9.2 to ubuntu2...
+Deploying padogrid_0.9.2 to ubuntu3...
+Deploying padogrid_0.9.2 to ubuntu4...
 
 Workspace sync: ws-hz
    Synchronizing ubuntu1...
