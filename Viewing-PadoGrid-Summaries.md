@@ -1,4 +1,4 @@
-**[◀️ Bash Auto Completion](Bash-Auto-Completion) :link: [Vagrant Pods ▶️](Vagrant-Pods)**
+**[◀️ Bash Auto Completion](Bash-Auto-Completion) :link: [Upgrading PadoGrid ▶️](Upgrading-PadoGrid)**
 
 ---
 
@@ -91,4 +91,4 @@ clusters
 
 ---
 
-**[◀️ Bash Auto Completion](Bash-Auto-Completion) :link: [Vagrant Pods ▶️](Vagrant-Pods)**
+**[◀️ Bash Auto Completion](Bash-Auto-Completion) :link: [Upgrading PadoGrid ▶️](Upgrading-PadoGrid)**

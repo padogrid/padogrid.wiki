@@ -1,4 +1,4 @@
-**[◀️ Coherence CLASSPATH](Coherence-CLASSPATH) :link: [Coherence Workspaces on VMs ▶️](Coherence-Workspaces-on-VMs)**
+**[◀️ Monitoring Coherence](Monitoring-Coherence) :link: [Coherence Workspaces on VMs ▶️](Coherence-Workspaces-on-VMs)**
 
 ---
 
@@ -186,4 +186,4 @@ Stop Time: Sun May 31 15:38:47 EDT 2020
 
 ---
 
-**[◀️ Coherence CLASSPATH](Coherence-CLASSPATH) :link: [Coherence Workspaces on VMs ▶️](Coherence-Workspaces-on-VMs)**
+**[◀️ Monitoring Coherence](Monitoring-Coherence) :link: [Coherence Workspaces on VMs ▶️](Coherence-Workspaces-on-VMs)**
