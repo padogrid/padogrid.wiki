@@ -116,7 +116,7 @@ The build script creates a PadoGrid distribution tarball in the `padogrid-deploy
 cp padogrid-deployment/target/assembly/padogrid_0.9.2.tar.gz ~/Downloads
 ```
 
-For Coherence installation instructions, see the following section.
+For Coherence installation details, please see the following section.
 
 [Building Padogrid](https://github.com/padogrid/padogrid/wiki/Building-padogrid#building-padogrid)
 
