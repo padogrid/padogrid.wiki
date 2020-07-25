@@ -70,7 +70,7 @@ For our example, we will assume you have installed Coherence in the following di
 
 ## Install PadoGrid
 
-You can download or build a PadoGrid distribution file. 
+You can download or build a PadoGrid distribution file as described below. 
 
 ### Download PadoGrid
 
