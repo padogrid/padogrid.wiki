@@ -68,7 +68,26 @@ For our example, we will assume you have installed Coherence in the following di
 ~/Padogrid/products/Oracle/Middleware/Oracle_Home/coherence
 ```
 
-## Build PadoGrid
+## Install PadoGrid
+
+You can download or build a PadoGrid distribution file. 
+
+### Download PadoGrid
+
+You can download a PadoGrid release from the following link:
+
+[https://github.com/padogrid/padogrid/releases](https://github.com/padogrid/padogrid/releases)
+
+To download from shell:
+
+```console
+curl -sL -o ~/Downloads/padogrid_0.9.2.tar.gz \
+     https://github.com/padogrid/padogrid/releases/download/padogrid_0.9.2/padogrid_0.9.2.tar.gz
+```
+
+### Build PadoGrid
+
+Instead of downloading a binary distribution, you can build it yourself as follows.
 
 ```console
 # 1. Build PadoGrid
@@ -78,16 +97,31 @@ git clone https://github.com/padogrid/padogrid.git
 cd padogrid
 git checkout padogrid_0.9.2
 chmod 755 *.sh
+
+# To exclude Coherence:
 ./build_dist.sh
+
+# To include Coherance:
+# (You must first install the Coherence package in your local Maven repository.)
+./build_dist.sh -coherence
+
+# To include Coherence and man pages:
+# (Downloads are built with this command.)
+./build_dist.sh -coherence -man
+```
+
+The build script creates a PadoGrid distribution tarball in the `padogrid-deployment/target/assembly` directory. Let's copy it to the `~/Downloads` directory.
+
+```console
+cp padogrid-deployment/target/assembly/padogrid_0.9.2.tar.gz ~/Downloads
 ```
 
 ## Install PadoGrid
 
 ```console
-# 2. Untar the padogrid distribution tarball you just created.
+# 2. Untar the padogrid distribution tarball.
 mkdir ~/Padogrid/products
-tar -C ~/Padogrid/products \
--xzf ~/Padogrid/build/padogrid/padogrid-deployment/target/assembly/padogrid_0.9.2.tar.gz
+tar -C ~/Padogrid/products -xzf ~/Downloads/padogrid_0.9.2.tar.gz
 ```
 
 ## Initialize PadoGrid
