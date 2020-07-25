@@ -82,7 +82,7 @@ To download from shell:
 
 ```console
 curl -sL -o ~/Downloads/padogrid_0.9.2.tar.gz \
-     https://github.com/padogrid/padogrid/releases/download/padogrid_0.9.2/padogrid_0.9.2.tar.gz
+https://github.com/padogrid/padogrid/releases/download/padogrid_0.9.2/padogrid_0.9.2.tar.gz
 ```
 
 ### Build PadoGrid
