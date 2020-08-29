@@ -68,6 +68,10 @@ For our example, we will assume you have installed Coherence in the following di
 ~/Padogrid/products/Oracle/Middleware/Oracle_Home/coherence
 ```
 
+You must now install the Coherence library files in the local Maven repository as described in the following link.
+
+[Installing Coherence Library to Local Maven Repo](https://github.com/padogrid/padogrid/tree/develop/coherence-addon-core)
+
 ## Install PadoGrid
 
 You can download or build a PadoGrid distribution file as described below. 
