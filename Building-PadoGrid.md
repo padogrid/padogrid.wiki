@@ -1,4 +1,4 @@
-**[◀️ Bundle Catalogs](Bundle-Catalogs) :link: [Supported Data Grid Products ▶️](Supported-Data-Grid-Products-and-Downloads)**
+**[◀️ Bundle Catalogs](Bundle-Catalogs) :link: [Supported Data Grid Products and Downloads ▶️](Supported-Data-Grid-Products-and-Downloads)**
 
 ---
 
@@ -89,4 +89,4 @@ cd apps/desktop/bin_sh
 
 ---
 
-**[◀️ Bundle Catalogs](Bundle-Catalogs) :link: [Supported Data Grid Products ▶️](Supported-Data-Grid-Products-and-Downloads)**
+**[◀️ Bundle Catalogs](Bundle-Catalogs) :link: [Supported Data Grid Products and Downloads ▶️](Supported-Data-Grid-Products-and-Downloads)**
