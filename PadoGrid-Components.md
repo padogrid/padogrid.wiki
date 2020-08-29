@@ -1,4 +1,4 @@
-**[◀️ Supported Data Grid Products](Supported-Data-Grid-Products) :link: [Installing PadoGrid ▶️](Installing-PadoGrid)**
+**[◀️ Supported Data Grid Products and Downloads](Supported-Data-Grid-Products-and-Downloads) :link: [Installing PadoGrid ▶️](Installing-PadoGrid)**
 
 ---
 
@@ -40,4 +40,4 @@ PadoGrid includes the following components:
 
 ---
 
-**[◀️ Supported Data Grid Products](Supported-Data-Grid-Products) :link: [Installing PadoGrid ▶️](Installing-PadoGrid)**
+**[◀️ Supported Data Grid Products and Downloads](Supported-Data-Grid-Products-and-Downloads) :link: [Installing PadoGrid ▶️](Installing-PadoGrid)**
