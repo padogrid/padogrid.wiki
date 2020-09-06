@@ -29,6 +29,7 @@
 - [Running Apps](https://github.com/padogrid/padogrid/wiki/Running-Apps)
 - [Understanding Bundles](https://github.com/padogrid/padogrid/wiki/Understanding-Bundles)
 - [User Bundle Repos](https://github.com/padogrid/padogrid/wiki/User-Bundle-Repos)
+- [Using Bundle Templates](https://github.com/padogrid/padogrid/wiki/Using-Bundle-Templates)
 - [Bundle Repo Guidelines](https://github.com/padogrid/padogrid/wiki/Bundle-Repo-Guidelines)
 - [User Bundle Catalogs](https://github.com/padogrid/padogrid/wiki/User-Bundle-Catalogs)
 - [Private Bundle Repos](https://github.com/padogrid/padogrid/wiki/Private-Bundle-Repos)
