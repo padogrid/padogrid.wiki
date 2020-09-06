@@ -76,10 +76,10 @@ bundle-geode-1-app-perf_test_wan-cluster-ln-ny
 - bundle-geode-1-app-perf_test_wan- **cluster-ln-ny**
   - Two (2) clusters named, `ln` and `ny`
 
-To install this bundle maintained by the GitHub user `user1`, you run the following:
+To install this bundle maintained by the GitHub user, `user1`, you run the following:
 
 ```console
-install_bundle -user bundle-geode-1-app-perf_test_wan-cluster-ln-ny
+install_bundle -user user1 bundle-geode-1-app-perf_test_wan-cluster-ln-ny
 ```
 
 ### Example 2
