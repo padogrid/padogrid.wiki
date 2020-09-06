@@ -1,4 +1,4 @@
-**[◀️ User Bundle Repos](User-Bundle-Repos) :link: [User Bundle Catalogs ▶️](User-Bundle-Catalogs)**
+**[◀️ Using Bundle Templates](Using-Bundle-Templates) :link: [User Bundle Catalogs ▶️](User-Bundle-Catalogs)**
 
 ---
 
@@ -132,4 +132,4 @@ The `README.md` file should have the following sections:
 
 ---
 
-**[◀️ User Bundle Repos](User-Bundle-Repos) :link: [User Bundle Catalogs ▶️](User-Bundle-Catalogs)**
+**[◀️ Using Bundle Templates](Using-Bundle-Templates) :link: [User Bundle Catalogs ▶️](User-Bundle-Catalogs)**
