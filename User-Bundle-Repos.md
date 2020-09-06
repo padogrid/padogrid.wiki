@@ -1,4 +1,4 @@
-**[◀️ Understanding Bundles](Understanding-Bundles) :link: [Bundle Repo Guidelines ▶️](Bundle-Repo-Guidelines)**
+**[◀️ Understanding Bundles](Understanding-Bundles) :link: [Using Bundle Templates ▶️](Using-Bundle-Templates)**
 
 ---
 
@@ -103,4 +103,4 @@ install_bundle -user user1 bundle-hazelcast-3-app-pado_dbsched-perf_test_dbsched
 
 ---
 
-**[◀️ Understanding Bundles](Understanding-Bundles) :link: [Bundle Repo Guidelines ▶️](Bundle-Repo-Guidelines)**
+**[◀️ Understanding Bundles](Understanding-Bundles) :link: [Using Bundle Templates ▶️](Using-Bundle-Templates)**
