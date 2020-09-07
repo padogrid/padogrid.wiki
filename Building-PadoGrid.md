@@ -14,7 +14,7 @@
 To build PadoGrid, the following software must be installed first.
 
 - [JDK 1.8 - JDK 1.11](https://www.oracle.com/technetwork/java/javase/downloads/index.html)
-- [Maven](https://maven.apache.org/download.cgi)
+- [Maven 3.x](https://maven.apache.org/download.cgi)
 
 ## Building `padogrid`
 
