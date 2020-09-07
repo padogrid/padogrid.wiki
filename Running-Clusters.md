@@ -85,6 +85,10 @@ cat etc/hazelcast-jet.xml
 
 # SnappyData/ComputeDB
 cat etc/gemfire.properties
+
+# Coherence
+cat etc/cache-config.xml
+cat tangosol-coherence-override.xml
 ```
 
 8. If you have application jar files that need to be in the cluster (member) class path, then place them in the any of the `plugins` directory. See the [CLASSPATH](CLASSPATH) section for the class path order.
