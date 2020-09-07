@@ -240,7 +240,7 @@ Dashboard: [http://localhost:5050/dashboard](http://localhost:5050/dashboard)
 
 Coherence does not provide a web console but provides a JVisualVM plug-in for monitoring Coherence cluster members. Please follow the instructions in the following link.
 
-[Monitoring Coherence](#Monitoring-Coherence)
+[Monitoring Coherence](Monitoring-Coherence)
 
 ## Tear Down
 
