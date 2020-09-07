@@ -54,7 +54,7 @@ mvn install
 **Exclude man pages but include Coherence:**
 
 ```bash
-mvn install -f pom-include-coherence.xml
+mvn install -Pcoherence
 ```
 
 ## Building `padogrid-all`
