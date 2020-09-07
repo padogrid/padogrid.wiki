@@ -230,10 +230,22 @@ The `show_mc` command should display the Management Center URL shown below. Ente
 
 Management Center URL: [http://localhost:8080/hazelcast-mancenter](http://localhost:8080/hazelcast-mancenter)
 
+## SnappyData
+
+If you created a workspace for SnappyData or ComputeDB then the `show_cluster` should display the Dashboard URL as shown below. Enter the URL in the browser to monitor the cluster.
+
+Dashboard: [http://localhost:5050/dashboard](http://localhost:5050/dashboard)
+
+## Coherence
+
+Coherence does not provide a web console but provides a JVisualVM plug-in for monitoring Coherence cluster members. Please follow the instructions in the following link.
+
+[Monitoring Coherence](#Monitoring-Coherence)
+
 ## Tear Down
 
 ```console
-# Tear down. Stop members (and locators for Geode/GemFire)
+# Tear down. Stop all members
 stop_cluster -all
 
 # For Hazelcast, stop management center
