@@ -24,7 +24,7 @@ install_bundle -download bundle-hazelcast-3-app-perf_test_sb-cluster-sb
 ```
 The `-workspace` option checks out the bundle repo in the form of a workspace in which you can make changes to your bundle, test and check in. Note that to check in, you would need write permissions to the bundle repo. This option is particularly useful if you are maintaining your own bundles. PadoGrid supports any user's public and private repos. Please see the subsequent sections for details.
 
-```bash
+```consle
 # Checkout bundle as workspace. For development only.
 install_bundle -download -workspace bundle-hazelcast-3-app-perf_test_sb-cluster-sb
 ```
