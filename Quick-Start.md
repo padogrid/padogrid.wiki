@@ -85,8 +85,8 @@ You can download a PadoGrid release from the following link:
 To download from shell:
 
 ```console
-curl -sL -o ~/Downloads/padogrid_0.9.2.tar.gz \
-https://github.com/padogrid/padogrid/releases/download/padogrid_0.9.2/padogrid_0.9.2.tar.gz
+curl -sL -o ~/Downloads/padogrid_0.9.3.tar.gz \
+https://github.com/padogrid/padogrid/releases/download/padogrid_0.9.3/padogrid_0.9.3.tar.gz
 ```
 
 ### Build PadoGrid
@@ -99,7 +99,7 @@ mkdir ~/Padogrid/build
 cd ~/Padogrid/build
 git clone https://github.com/padogrid/padogrid.git
 cd padogrid
-git checkout padogrid_0.9.2
+git checkout padogrid_0.9.3
 chmod 755 *.sh
 
 # To exclude Coherence:
@@ -117,7 +117,7 @@ chmod 755 *.sh
 The build script creates a PadoGrid distribution tarball in the `padogrid-deployment/target/assembly` directory. Let's copy it to the `~/Downloads` directory.
 
 ```console
-cp padogrid-deployment/target/assembly/padogrid_0.9.2.tar.gz ~/Downloads
+cp padogrid-deployment/target/assembly/padogrid_0.9.3.tar.gz ~/Downloads
 ```
 
 For Coherence installation details, please see the following section.
@@ -129,7 +129,7 @@ For Coherence installation details, please see the following section.
 ```console
 # 2. Untar the padogrid distribution tarball.
 mkdir ~/Padogrid/products
-tar -C ~/Padogrid/products -xzf ~/Downloads/padogrid_0.9.2.tar.gz
+tar -C ~/Padogrid/products -xzf ~/Downloads/padogrid_0.9.3.tar.gz
 ```
 
 ## Initialize PadoGrid
@@ -142,7 +142,7 @@ tar -C ~/Padogrid/products -xzf ~/Downloads/padogrid_0.9.2.tar.gz
 #    environment (RWE) where all the workspaces you create for the data grid 
 #    product you specified will be stored. We also specified the cluster name,
 #   'mycluster', which will be our first cluster.
-~/Padogrid/products/padogrid_0.9.2/bin_sh/create_rwe \
+~/Padogrid/products/padogrid_0.9.3/bin_sh/create_rwe \
 -path ~/Padogrid/workspaces -rwe myrwe -cluster mycluster
 
 # 4. If you choosed Hazelcast Enterprise in the above step, then enter your Hazelcast
@@ -180,7 +180,7 @@ tree -L 2 ~/Padogrid/
 │   ├── hazelcast-jet-4.0
 │   ├── hazelcast-jet-enterprise-4.0
 │   ├── Oracle/Middleware/Oracle_Home/coherence
-│   ├── padogrid_0.9.2
+│   ├── padogrid_0.9.3
 │   └── pivotal-gemfire-9.10.0
 └── workspaces
     └── myrwe

@@ -47,7 +47,7 @@ mydocker
 │   ├── jmx_prometheus_javaagent-0.11.0.jar
 │   ├── log4j-api-2.11.2.jar
 │   ├── log4j-core-2.11.2.jar
-│   └── snappydata-addon-core-0.9.2-SNAPSHOT.jar
+│   └── snappydata-addon-core-0.9.3-SNAPSHOT.jar
 ├── log
 └── stats
 ```

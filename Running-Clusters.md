@@ -23,7 +23,7 @@ of the following files. The higher in the list the wider it is applied. For exam
 setting it in '/home/dpark/workspaces/wsl-hazelcast/setenv.sh', applies to all workspaces
 in that directory.
 
-   /home/dpark/products/padogrid_0.9.2/setenv.sh
+   /home/dpark/products/padogrid_0.9.3/setenv.sh
    /home/dpark/workspaces/myrwe/myws/setenv.sh
    /home/dpark/workspaces/myrwe/myws/setenv.sh
    /home/dpark/workspaces/myrwe/myws/clusters/finance/bin_sh/setenv.sh
