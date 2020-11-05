@@ -23,7 +23,7 @@ cp_sub              list_clusters       remove_pod          stop_cluster        
 create_app          list_docker         remove_workspace    stop_mc
 ```
 
-:exclamation: There is a well-known bash auto-completion bug in macOS that prepends a backslash if you hit the tab key followed by an environment variable. If this happens to you then a workaround is to add the following command in `.bashrc` or `.bash_profile`. *Note that this is a macOS bash bug and is NOT contributed by PadoGrid.*
+:exclamation: There is a well-known bash auto-completion bug in macOS and RHEL that prepends a backslash if you hit the tab key followed by an environment variable. If this happens to you then a workaround is to add the following command in `.bashrc` or `.bash_profile`. *Note that this is a macOS bash bug and is NOT contributed by PadoGrid.*
 
 ```bash
 # Fixes bash auto-complete bug that prepends '\' to env variables
