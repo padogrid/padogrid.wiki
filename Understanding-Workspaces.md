@@ -33,7 +33,8 @@ In `setenv.sh`, you can override or introduce new environment variables. This fi
 | GEODE_HOME            | Geode/GemFire home directory path. This variable is set if the workspace is created for Geode or GemFire. |
 | HAZELCAST_HOME        | Hazelcast home directory path. This variable is set if the workspace is created for Hazelcast. |
 | JET_HOME              | Jet home directory path. This variable is set if the workspace is created for Jet.|
-| SNAPPYDATA_HOME | SnappyData/ComputeDB home directory path. This variable is set if the workspace is created for SnappyData or ComputeDB.|
+| SNAPPYDATA_HOME       | SnappyData/ComputeDB home directory path. This variable is set if the workspace is created for SnappyData or ComputeDB.|
+| COHERENCE_HOME        | Coherence home directory path. This variable is set if the workspace is created for Coherence. |
 | CLUSTER               | The default cluster. If the '-cluster' option is not specified then the default cluster is assumed. |
 | POD                   | The default pod. If the '-pod' option is not specified then the default pod is assumed. | |
 | JAVA_OPTS             | Additional Java options for running cluster members. |
@@ -43,15 +44,15 @@ In `setenv.sh`, you can override or introduce new environment variables. This fi
 
 This file imports `setenv.sh` to set the environment variables and enables bash command completion. The `switch_workspace` command sources in this file to set the workspace environment variables. **Do not modify this file.**
 
-### `.addenv.sh`
+### `.addonenv.sh`
 
 This hidden file sets the `PADOGRID_WORKSPACE` environment variable to the workspace directory path. This is the single most important environment variable for managing workspaces. You should never modify this file. **Do not modify this file.**
 
 | Environment Variables     | Descriptions              |
 | ------------------------- | ------------------------- |
 | PADOGRID_WORKSPACE        | Workspace directory path. |
-| CLUSTER_TYPE              | Cluster type can be one of `geode`, `gemfie`, `imdg`, `jet`, `snappydata`. If unspecified or an invalid value then defaults to `imdg`. |
-| PRODUCT                   | Product name. i.e., `geode`, `hazelcast`, or `snappydata`. |
+| CLUSTER_TYPE              | Cluster type is one of `geode`, `gemfire`, `imdg`, `jet`, `snappydata`, and `coherence`. |
+| PRODUCT                   | Product name. i.e., `geode`, `hazelcast`, `snappydata`, or `coherence`. |
 
 ---
 
