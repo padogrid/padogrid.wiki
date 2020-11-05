@@ -52,7 +52,7 @@ if [ "$POD" == "" ] || [ "$POD" == "local" ]; then
 fi
 ```
 
-Note that this example also includes `JET_HOME`. For Hazelcast, you can set both `HAZELCAST_HOME` and `JET_HOME` in this file but only one of them can be set to `PRODUCT_HOME` as the default data grid product path. For other data grid products, only one environment variable is in use.
+Note that this example also includes `JET_HOME`. For Hazelcast, you can set both `HAZELCAST_HOME` and `JET_HOME` in this file but only one of them can be set to `PRODUCT_HOME` as the default data grid product path. For other data grid products, only one environment variable is used.
 
 ## Upgrading VM Workspaces
 
