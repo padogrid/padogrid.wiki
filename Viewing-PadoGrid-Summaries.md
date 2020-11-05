@@ -2,7 +2,7 @@
 
 ---
 
-As you get familiar with PadoGrid, you will create create additional RWEs and workspaces. You can easily navigate through your accumulated environents with the `padogrid` and `show_*` commands.
+As you get familiar with PadoGrid, you will create more and more additional RWEs and workspaces. You can easily navigate through your accumulated environments with the `padogrid` and `show_*` commands.
 
 ```console
 padogrid show_rwe  show_workspace show_bundle  show_cluster  show_log  show_mc  show_pod  
