@@ -31,6 +31,7 @@ You can also use the `change_version` command to update the Java and PadoGrid ve
 change_version -java java_home_path -path padogrid_home_path -workspace myworkspace
 
 # Change PadoGrid path in all workspaces in the current RWE
+# (Note that the '-all' option also changes RWE's setenv.sh)
 change_version -path padogrid__home_path -all
 ```
 
