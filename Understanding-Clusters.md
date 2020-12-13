@@ -74,6 +74,12 @@ snappy server start $SNAPPY_OPTS $JAVA_OPTS -classpath=$CLASSPATH
 snappy leader start $SNAPPY_OPTS $JAVA_OPTS -classpath=$CLASSPATH
 ```
 
+### Coherence 14.x
+
+```bash
+"$JAVA" -server -showversion $JAVA_OPTS com.tangosol.net.DefaultCacheServer
+```
+
 where 
 
 `GFSH_OPTS`, `SNAPPY_OPTS` and `JAVA_OPTS` are collections of bootstrap options provided in the workspace and cluster `setenv.sh` files.
