@@ -6,7 +6,7 @@ To create a sandbox environment, PadoGrid configures each workspace independentl
 
 ## Upgrading Workspaces
 
-You upgrade workspaces by changing the product paths in the workspace's `setenv.sh` file. For example, the following shows the installed product paths for a Geode workspace.
+You can upgrade workspaces by changing the product paths in the workspace's `setenv.sh` file. For example, the following shows the installed product paths for a Geode workspace.
 
 ```bash
 switch_workspace ws-geode
@@ -24,7 +24,17 @@ if [ "$POD" == "" ] || [ "$POD" == "local" ]; then
 fi
 ```
 
-Upon changing paths in the `setenv.sh` file, to make the changes in effect, you need to switch to the workspace once.
+You can also use the `change_version` command to update the Java and PadoGrid versions as shown in the following examples.
+
+```bash
+# Change Java and PadoGrid paths in the 'myws' workspace
+change_version -java java_home_path -path padogrid_home_path -workspace myworkspace
+
+# Change PadoGrid path in all workspaces in the current RWE
+change_version -path padogrid__home_path -all
+```
+
+Upon changing paths, to make the changes to take effect, you need to switch to the workspace once.
 
 ```bash
 # Set the changes
@@ -33,7 +43,7 @@ switch_workspace
 
 ## Upgrading RWEs
 
-You upgrade workspaces by changing the product paths in the RWE's`setenv.sh` file. The product paths set in the RWE's `setenv.sh` file are used as the default paths which may be applied when you create new workspaces. They are similarly configured as in the workspace's `setenv.sh` file. The following shows the default paths set in an example RWE `setenv.sh` file.
+You can upgrade workspaces by changing the product paths in the RWE's`setenv.sh` file. The product paths set in the RWE's `setenv.sh` file are used as the default paths which may be applied when you create new workspaces. They are similarly configured as in the workspace's `setenv.sh` file. The following shows the default paths set in an example RWE `setenv.sh` file.
 
 ```bash
 switch_rwe myrwe
