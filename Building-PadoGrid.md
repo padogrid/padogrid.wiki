@@ -28,6 +28,12 @@ Once you have installed the Coherence package in your local Maven repository, yo
 ./build_dist.sh -coherence -man
 ```
 
+You can include all the options by specifying the `-all` option. The following command has the same effect as the above command.
+
+```bash
+./build_dist.sh -all
+```
+
 If you wan to exclude man pages and Coherence then run the `build_dist.sh` script without any options.
 
 ```bash
@@ -76,6 +82,8 @@ To see the usage, specify the `-?` option.
 
 PadoGrid fully supports Cygwin. Make sure to include the `curl` command when installing Cygwin. Some of the commands and apps relying on `curl` to make REST API calls.
 
+[Cygwin](https://cygwin.com/)
+
 ## Building External Apps
 
 The `padogrid_<version>` distribution contains external apps which you must separately build before you can use them. The `padogrid-all_<version>`, on the other hand, contains fully built external apps. The external apps are identifiable if their `bin_sh` directory contains the `build_app` command. You can simply run `build_app` to build the external apps as shown below.
@@ -84,8 +92,6 @@ The `padogrid_<version>` distribution contains external apps which you must sepa
 cd apps/desktop/bin_sh
 ./build_app
 ```
-
-[Cygwin](https://cygwin.com/)
 
 ---
 
