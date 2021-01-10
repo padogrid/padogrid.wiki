@@ -80,7 +80,7 @@ The following table shows the breakdown of the options.
 | -cluster       | myhz                                                    | Cluster name                    |
 | -java          | /Library/Java/JavaVirtualMachines/jdk1.8.0_261.jdk/Contents/Home | JAVA_HOME, local file system |
 | -product       | /Users/dpark/Padogrid/products/hazelcast-enterprise-4.1.1 | HAZELCAST_HOME, local file system   |
-| -vm            | 3.18.113.154,3.21.44.203,18.218.42.247, 18.222.225.117,18.188.216.237 | EC2 instance public IP addresses. Must be separated by command with no spaces |
+| -vm            | 3.18.113.154,3.21.44.203,18.218.42.247, 18.222.225.117,18.188.216.237 | EC2 instance public IP addresses. Must be separated by comma with no spaces |
 | -vm-java       | /home/ec2-user/Hazelcast/jdk1.8.0_271                   | JAVA_HOME, EC2 instances        |
 | -vm-product    | /home/ec2-user/Hazelcast/hazelcast-enterprise-4.1.1     | HAZELCAST_HOME, EC2 instances   |
 | -vm-padogrid   | /home/ec2-user/Hazelcast/padogrid_0.9.4-SNAPSHOT        | PADOGRID_HOME, EC2 instances    |
