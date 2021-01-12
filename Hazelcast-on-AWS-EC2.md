@@ -24,7 +24,7 @@ We also created the key-value tag of `hzaddon` and `aws-cluster` which we will u
 
 For our example, the security group for the EC2 instances should have the following rules defined for both inbound and outbound traffics.
 
-Type             | Protocol | Port Range | Source           | Description  |
+| Type             | Protocol | Port Range | Source           | Description  |
 | -------------- | -------- | ---------- | ---------------- | ------------ |
 | HTTP           | TCP      | 80         | Custom 0.0.0.0/0 | HTTP required by AWS discovery service |
 | HTTP           | TCP      | 80         | Custom ::/0      | HTTP required by AWS discovery service |
@@ -151,6 +151,74 @@ Hazelcast provides an EC2 discovery service which discovers EC2 instances along 
 				<connection-retries>3</connection-retries>
 			</aws>
 		</join>
+        ...
+    </network>
+    <partition-group enabled="true" group-type="ZONE_AWARE"></partition-group>
+    ...
+</hazelcast>
+```
+
+## Optional: EncryptionReplacer
+
+Hazelcast EncryptionReplacer allows you to replace encrypted variables. We can use it to optionally encrypt the AWS access and secret keys. For our exexample, let's supply a password file and use its content as a part of the encryption password. The `my-password.txt` file used in the following example can contain any text that you want to make a part of the encryption password. You can find further details from the [Hazelcast manual](https://docs.hazelcast.org/docs/latest/manual/html-single/).
+
+```bash
+# Encrypt "your-access-key"
+java -cp hazelcast-enterprise-all-4.1.1.jar \
+-DpasswordFile=my-password.txt \
+-DpasswordUserProperties=false \
+com.hazelcast.config.replacer.EncryptionReplacer "your-access-key"
+```
+
+Output:
+
+```console
+$ENC{mHxl92a2Bwo=:531:QFfLsv3cLkytFssIlyTD8w==}
+```
+
+```bash
+# Encrypt "your-secret-key"
+java -cp hazelcast-enterprise-all-4.1.1.jar \
+-DpasswordFile=my-password.txt \
+-DpasswordUserProperties=false \
+com.hazelcast.config.replacer.EncryptionReplacer "your-secret-key"
+```
+
+Output:
+
+```console
+$ENC{kFhAZFHzMtU=:531:Q4nLcHpGb5i01blExoUXog==}
+```
+
+The encrypted keys are then placed in the configuration file along with the EncryptionReplacer properties as follows.
+
+```xml
+<hazelcast ...>
+    ...
+    <config-replacers>
+        <replacer class-name="com.hazelcast.config.replacer.EncryptionReplacer">
+            <properties>
+                <property name="passwordFile">/home/ec2-user/Hazelcast/workspaces/ws-aws-hazelcast/clusters/myhz/etc/my-password.txt</property>
+                <property name="passwordUserProperties">false</property>
+            </properties>
+        </replacer>
+    </config-replacers>
+
+	<network>
+        ...
+        <join>
+            <multicast enabled="false"></multicast>
+            <aws enabled="true">
+                <access-key>$ENC{mHxl92a2Bwo=:531:QFfLsv3cLkytFssIlyTD8w==}</access-key>
+                <secret-key>$ENC{kFhAZFHzMtU=:531:Q4nLcHpGb5i01blExoUXog==}</secret-key>
+                <region>us-east-2</region>
+                <security-group-name>hazelcast-cluster</security-group-name>
+                <tag-key>hzaddon</tag-key>
+                <tag-value>aws-cluster</tag-value>
+                <hz-port>5701</hz-port>
+                <connection-retries>3</connection-retries>
+            </aws>
+        </join>
         ...
     </network>
     <partition-group enabled="true" group-type="ZONE_AWARE"></partition-group>
