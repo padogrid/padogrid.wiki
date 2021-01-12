@@ -160,7 +160,7 @@ Hazelcast provides an EC2 discovery service which discovers EC2 instances along 
 
 ## Optional: EncryptionReplacer
 
-Hazelcast EncryptionReplacer allows you to replace encrypted variables. We can use it to optionally encrypt the AWS access and secret keys. For our exexample, let's supply a password file and use its content as a part of the encryption password. The `my-password.txt` file used in the following example can contain any text that you want to make a part of the encryption password. You can find further details from the [Hazelcast manual](https://docs.hazelcast.org/docs/latest/manual/html-single/).
+Hazelcast EncryptionReplacer allows you to replace encrypted variables. We can use it to optionally encrypt the AWS access and secret keys. For our example, let's supply a password file and use its content as a part of the encryption password. The `my-password.txt` file used in the following example can contain any text that you want to make a part of the encryption password. You can find further details from the [Hazelcast manual](https://docs.hazelcast.org/docs/latest/manual/html-single/).
 
 ```bash
 # Encrypt "your-access-key"
