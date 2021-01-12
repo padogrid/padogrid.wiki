@@ -40,7 +40,7 @@ For our example, the security group for the EC2 instances should have the follow
 
 To create a workspace, run `create_workspace`, which by default runs in the interactive mode. For our example, let's run it in the non-interactive mode by specifying the `-quiet` option as shown below. (Change the option values to your settings.)
 
-```console
+```bash
 create_workspace -quiet \
 -name ws-aws-hazelcast \
 -cluster myhz \
@@ -230,7 +230,7 @@ The encrypted keys are then placed in the configuration file along with the Encr
 
 For our example, we have installed Hazelcast Enterprise which requires a license key. The license keys are normally placed in the RWE `.hazelcastenv.sh` file (`$PADOGRID_WORKSPACES_HOME/.hazelcastenv.sh`), which is synchronized when you execute the `vm_sync` command (see next section). If you need to use license keys other than the ones set in the `.hazelcastenv.sh` file then you can set them in the workspace's `setenv.sh` file, which overrides the environment variables set in the `.hazelcastenv.sh` file.
 
-```console
+```bash
 # Change directory to the current workspace, 'ws-aws-hazelcast', i.e., $PADOGRID_WORKSPACE
 cd_workspace
 vi setenv.sh
@@ -251,7 +251,7 @@ MC_LICENSE_KEY=***
 
 Run `vm_sync` to synchronize the workspace.
 
-```console
+```bash
 vm_sync
 ```
 
@@ -304,7 +304,7 @@ Workspace sync complete.
 
 `vm_sync` will display warning messages similar to the output shown above since the new EC2 instances do not have the required software installed. Download the required software and install them by running the `vm_install` command as shown in the following example.
 
-```console
+```bash
 vm_install -java ~/Downloads/jdk-8u271-linux-x64.tar.gz \
            -product ~/Downloads/hazelcast-enterprise-4.1.1.tar.gz
 ```
@@ -313,7 +313,7 @@ vm_install -java ~/Downloads/jdk-8u271-linux-x64.tar.gz \
 
 Start the cluster.
 
-```console
+```bash
 start_cluster
 ```
 
@@ -321,7 +321,7 @@ start_cluster
 
 To monitor the cluster:
 
-```console
+```bash
 show_cluster
 ```
 
@@ -329,7 +329,7 @@ show_cluster
 
 To view logs:
 
-```console
+```bash
 # member1
 show_log
 
@@ -343,13 +343,13 @@ We've configured PadoGrid to run the Management Center on one of the VMs.
 
 Start the Management Center.
 
-```console
+```bash
 start_mc
 ```
 
 The `start_mc` command will display the Management Center URL with the internal host name. To get the URL with the public IP address, run the `show_mc` command.
 
-```console
+```bash
 show_mc
 ```
 
@@ -373,7 +373,7 @@ You can run the `perf_test` app to ingest data into the cluster and monitor the 
 
 First, create the `perf_test` app and edit its configuration file.
 
-```console
+```bash
 create_app
 cd_app perf_test
 vi etc/hazelcast-client.xml
@@ -404,7 +404,7 @@ Add the same EC2 discovery settings in the `client-cache.xml` file as we did for
 
 Ingest data into the cluster.
 
-```console
+```bash
 cd bin_sh
 ./test_ingestion -run
 ```
@@ -421,7 +421,7 @@ You can include additional EC2 instances to the workspace by entering the new in
 
 Let's add the IP address to the workspace `setenv.sh` file.
 
-```console
+```bash
 cd_workspace
 vi setenv.sh
 ```
@@ -434,7 +434,7 @@ VM_HOSTS="3.18.113.154 3.21.44.203 18.218.42.247 18.222.225.117 18.188.216.237,3
 
 After saving the `setenv.sh` file, run `vm_sync` to synchronize the VMs so that the new instance will have `hazelcast-addon` installed.
 
-```console
+```bash
 vm_sync
 ```
 
@@ -482,7 +482,7 @@ Workspace sync complete.
 
 Let's install Java and Hazelcast as before.
 
-```console
+```bash
 vm_install -java ~/Downloads/jdk-8u271-linux-x64.tar.gz \
            -product ~/Downloads/hazelcast-enterprise-4.1.1.tar.gz
 ```
@@ -491,7 +491,7 @@ vm_install -java ~/Downloads/jdk-8u271-linux-x64.tar.gz \
 
 Let's login to the new EC2 instance and run the `perf_test` app from there.
 
-```console
+```bash
 # First change directory to the workspace where the key file (dpark.pem) is located.
 cd_workspace
 
@@ -501,7 +501,7 @@ ssh -i dpark.pem ec2-user@3.18.102.53
 
 We need to initialize PadoGrid before we can run apps. Let's do this in `.bashrc` so that it is done automatically when we login next time.
 
-```console
+```bash
 echo ". /home/ec2-user/Hazelcast/workspaces/initenv.sh -quiet" >> ~/.bashrc
 . ~/.bashrc
 ```
@@ -510,7 +510,7 @@ When we ran `vm_sync` earlier, it also deployed the `perf_test` app to all the V
 
 Edit `etc/hazelcast-client.xml`
 
-```console
+```bash
 cd_app perf_test
 vi etc/hazelcast-client.xml
 ```
@@ -550,7 +550,7 @@ If you terminate the EC2 instances without removing the workspace, then your wor
 
 If you want to remove the cluster from all the VMs, then you must first stop the cluster and execute the `remove_cluster` command.
 
-```console
+```bash
 # Stop cluster and management center
 stop_cluster 
 stop_mc
@@ -560,7 +560,7 @@ stop_mc
 
 If you want to preserve the workspace so that you can later reactivate it then skip this step.
 
-```console
+```bash
 # Simulate removing workspace from all VMs. Displays removal steps but does not
 # actually remove the workspace.
 remove_workspace -workspace ws-aws-hazelcast -simulate
