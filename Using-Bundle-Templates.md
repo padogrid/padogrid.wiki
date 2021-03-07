@@ -9,17 +9,19 @@ You can quickly create online bundles by following the instructions in the follo
 - [SnappyData Bundle Template](https://github.com/padogrid/bundle-snappydata-template)
 - [Coherence Bundle Template](https://github.com/padogrid/bundle-coherence-template)
 
-These templates allow you to create bundle repos equipped with all the required files. Once a repo is created using one of the templates, you can check out your bundle repo using the `install_bundle -download -workspace` command as shown below.
+These templates allow you to create bundle repos equipped with all the required files. Once a repo is created, using one of the templates, you can check out your bundle repo using the `install_bundle -download -workspace <workspace-name>` command as shown below.
 
 ```bash
-install_bundle -download -workspace <bundle-repo-name>
+install_bundle -download -workspace <workspace-name> <bundle-repo-name>
 ```
 
 With the `-workspace` option specified, PaodGrid checks out your bundle in the form of a workspace in which you can test your bundle. You can freely make changes as you test your bundle and commit and push the changes directly into the bundle repo. Please see the template links for detailed instructions.
 
+To use the bundle repo name as the workspace name specify the `-workspace default` option. If you specify other than `default`, then that name will be used as as the workspace name. For example, `-workspace mybundle` creates a new workspace named, `mybundle`, if it does not exist.
+
 ```bash
 # Switch workspace to the check out bundle
-switch_workspace <bunde-repo-name>
+switch_workspace <workspace-name>
 
 # After you made changes to the bundle, check in.
 git commit -a -m "Made changes to ..."
