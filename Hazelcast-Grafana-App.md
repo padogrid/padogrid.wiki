@@ -197,7 +197,7 @@ The `hazelcast-addon-perf_test` folder includes the `perf_test` app dashboards. 
 create_app
 ```
 
-[Go to perf_test](../Hazelcast-perf_test-App)
+[Go to perf_test](Hazelcast-perf_test-App)
 
 ## Exporting Dashboards
 
