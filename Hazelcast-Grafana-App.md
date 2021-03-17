@@ -87,16 +87,36 @@ Using our example in the [Enabling Prometheus for Management Center](#Enabling-P
   scrape_configs:
 ...
       static_configs:
-        - targets: [localhost:8091, localhost:8092, localhost:8093, localhost:8094, localhost:8095, localhost:8096, localhost:8097, localhost:8098, localhost:8099, localhost:8100, localhost:2222]
+        - targets: [localhost:2222, localhost:8091, localhost:8092, localhost:8093, localhost:8094, localhost:8095, localhost:8096, localhost:8097, localhost:8098, localhost:8099, localhost:8100]
 ...
 ```
 
 To run Prometheus, include its home directory in your `PATH` and run the `prometheus` executable as follows:
 
+**Unix:**
+
 ```shell
 export PATH=$PATH:<path to Prometheus installation directory>
+
+# Using relative path:
 cd_app grafana
 prometheus --config.file=etc/prom-hazelcast.yml
+
+# Using absolute path
+prometheus --config.file=$(cygpath -wp "$PADOGRID_WORKSPACE/apps/grafana/etc/prom-hazelcast.yml")
+```
+
+**Cygwin:**
+
+```
+export PATH=$PATH:<path to Prometheus installation directory>
+
+# Using relative path:
+cd_app grafana
+prometheus.exe --config.file=$(cygpath -wp etc/prom-hazelcast.yml)
+
+# Using absolute path
+prometheus --config.file=$(cygpath -wp "$PADOGRID_WORKSPACE/apps/grafana/etc/prom-hazelcast.yml")
 ```
 
 You can monitor Prometheus from your browser:
