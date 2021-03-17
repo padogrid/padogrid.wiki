@@ -103,7 +103,7 @@ cd_app grafana
 prometheus --config.file=etc/prom-hazelcast.yml
 
 # Using absolute path
-prometheus --config.file=$(cygpath -wp "$PADOGRID_WORKSPACE/apps/grafana/etc/prom-hazelcast.yml")
+prometheus --config.file=$PADOGRID_WORKSPACE/apps/grafana/etc/prom-hazelcast.yml
 ```
 
 **Cygwin:**
