@@ -14,6 +14,30 @@ Support for Grafana is enabled by default for all Hazelcast clusters created by 
 grafana.enabled=true
 ```
 
+## Enabling Prometheus for Management Center
+
+By default, the clusters created by `create_cluster` also enables Clustered JMX for Management Center, which acts as a JMX aggregator. To enable Prometheus for Management Center, however, you must explicitly configure the Management Center as shown below. Note that 
+
+```bash
+# Change directory to the cluster's directory
+cd_cluster
+vi bash_sh/setenv.sh
+```
+
+Add the following in the `bin_sh/setenv.sh` file.
+
+```bash
+MC_JAVA_OPTS="-Dhazelcast.mc.prometheusExporter.enabled=true \
+-Dhazelcast.mc.prometheusExporter.port=2222"
+```
+
+Restart the Management Center.
+
+```bash
+stop_mc
+start_mc
+```
+
 ## JMX Exporter Agent
 
 Grafana is supported via the JMX exporter provided by Prometheus. It is already included in the distribution and fully integrated with Hazelcast out of the box. You can learn more about the exporter from the following site:
