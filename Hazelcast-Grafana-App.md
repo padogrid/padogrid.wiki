@@ -4,6 +4,14 @@
 
 The `grafana` app provides a simple and quick way to integrate Hazelcast with Grafana by including several commands for accessing Grafana along with pre-configured Hazelcast dashboards. For example, you can import the included dashboards into Grafana with the `import_grafana` command and monitor the entire cluster in a single view.
 
+## Installing Grafana App
+
+The Grafana app is part of the padogrid distribution. Run the create_app to install it in your workspace.
+
+```bash
+create_app -app grafana
+```
+
 ## Enabling/Disabling Grafana
 
 Support for Grafana is enabled by default for all Hazelcast clusters created by the `create_cluster` command. You can enable or disable it by setting the `grafana.enabled` property in each cluster's `etc/cluster.properties` file as follows:
