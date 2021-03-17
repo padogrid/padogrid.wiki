@@ -178,7 +178,7 @@ The `grafana` app has been preconfigured with the above user name and password. 
 
 The dashboards are organized by Grafana folders and they can be found in the following directory:
 
-```console
+```bash
 cd_app grafana
 ls etc/dashboards
 ```
