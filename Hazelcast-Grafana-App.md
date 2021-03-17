@@ -24,9 +24,11 @@ cd_cluster
 vi bash_sh/setenv.sh
 ```
 
-Add the following in the `bin_sh/setenv.sh` file.
+Add the following in the `bin_sh/setenv.sh` file. Note that you also need to configure Prometheus to include the Management Center as one of its targets as described in the [Prometheus](#Prometheus) section.
 
 ```bash
+# Port number can be arbitrary but the same port number must
+# be included in the Prometheus configuration file.
 MC_JAVA_OPTS="-Dhazelcast.mc.prometheusExporter.enabled=true \
 -Dhazelcast.mc.prometheusExporter.port=2222"
 ```
@@ -43,7 +45,6 @@ start_mc
 Grafana is supported via the JMX exporter provided by Prometheus. It is already included in the distribution and fully integrated with Hazelcast out of the box. You can learn more about the exporter from the following site:
 
 **URL:** [https://github.com/prometheus/jmx_exporter](https://github.com/prometheus/jmx_exporter)
-
 
 ## Required Software
 
@@ -72,10 +73,30 @@ Download and install Prometheus:
 
 **URL:** [https://prometheus.io/download](https://prometheus.io/download/)
 
-Include Prometheus in your `PATH` and run the following:
+If you have enabled Prometheus for Management Center, then you must also include the Management Center as one of the targets in the Prometheus configuration files.
+
+```bash
+cd_app grafana
+vi etc/prom-hazelcast.yaml
+```
+
+Using our example in the [Enabling Prometheus for Management Center](#Enabling-Prometheus-for-Management-Center) section, add `localhost:2222` in the `targets` parameter.
+
+```yaml
+...
+  scrape_configs:
+...
+      static_configs:
+        - targets: [localhost:8091, localhost:8092, localhost:8093, localhost:8094, localhost:8095, localhost:8096, localhost:8097, localhost:8098, localhost:8099, localhost:8100, localhost:2222]
+...
+```
+
+To run Prometheus, include its home directory in your `PATH` and run the `prometheus` executable as follows:
 
 ```shell
-prometheus --config.file=$PADOGRID_HOME/hazelcast/apps/grafana/etc/prom-hazelcast.yml
+export PATH=$PATH:<path to Prometheus installation directory>
+cd_app grafana
+prometheus --config.file=etc/prom-hazelcast.yml
 ```
 
 You can monitor Prometheus from your browser:
