@@ -30,7 +30,7 @@ Add the following in the `bin_sh/setenv.sh` file. Note that you also need to con
 # Port number can be arbitrary but the same port number must
 # be included in the Prometheus configuration file.
 MC_JAVA_OPTS="-Dhazelcast.mc.prometheusExporter.enabled=true \
--Dhazelcast.mc.prometheusExporter.port=2222"
+              -Dhazelcast.mc.prometheusExporter.port=2222"
 ```
 
 Restart the Management Center.
