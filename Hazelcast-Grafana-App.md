@@ -191,9 +191,13 @@ To import other folders, specify the `-folder` or `-all` option.
 
 ### App: perf_test
 
-The `hazelcast-addon-perf_test` folder includes the `perf_test` app dashboards. To view data in these dashboards, you must run the `perf_test` ingestion and transaction scripts.
+The `hazelcast-addon-perf_test` folder includes the `perf_test` app dashboards. To view data in these dashboards, you must run the `perf_test` ingestion and transaction scripts. The following command creates the default app, perf_test, in your workspace.
 
-[Go to perf_test](../perf_test)
+```bash
+create_app
+```
+
+[Go to perf_test](../Hazelcast-perf_test-App)
 
 ## Exporting Dashboards
 
