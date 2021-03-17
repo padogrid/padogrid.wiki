@@ -16,7 +16,7 @@ grafana.enabled=true
 
 ## Enabling Prometheus for Management Center
 
-By default, the clusters created by `create_cluster` also enables Clustered JMX for Management Center, which acts as a JMX aggregator. To enable Prometheus for Management Center, however, you must explicitly configure the Management Center as shown below. Note that 
+By default, the clusters created by `create_cluster` also enable **Clustered JMX** for Management Center. To enable Prometheus for Management Center, however, you must explicitly configure the Management Center as shown below.
 
 ```bash
 # Change directory to the cluster's directory
