@@ -131,6 +131,9 @@ You can monitor Prometheus from your browser:
 
 **URL:** [http://localhost:9090](http://localhost:9090)
 
+To view a complete list of metrics:
+
+URL: [http://localhost:9090/metrics](http://localhost:9090/metrics)
 
 ### Grafana
 
@@ -142,13 +145,17 @@ Include Grafana in your `PATH` and run the following (`GRAFANA_HOME` is the Graf
 
 **Unix**
 
-```console
+```bash
+export GRAFANA_HOME=<grafana-installation-directory>
+export PATH=$PATH:$GRAFANA_HOME
 grafana-server -homepath $GRAFANA_HOME
 ```
 
 **Cygwin**
 
-```console
+```bash
+export GRAFANA_HOME=<grafana-installation-directory>
+export PATH=$PATH:$GRAFANA_HOME/bin
 grafana-server -homepath $(cygpath -wp "$GRAFANA_HOME")
 ```
 
