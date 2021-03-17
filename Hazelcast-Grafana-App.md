@@ -8,7 +8,7 @@ The `grafana` app provides a simple and quick way to integrate Hazelcast with Gr
 
 Support for Grafana is enabled by default for all Hazelcast clusters created by the `create_cluster` command. You can enable or disable it by setting the `grafana.enabled` property in each cluster's `etc/cluster.properties` file as follows:
 
-```shell
+```bash
 # etc/cluster.properties
 # By default, Grafana is enabled.
 grafana.enabled=true
@@ -95,7 +95,7 @@ To run Prometheus, include its home directory in your `PATH` and run the `promet
 
 **Unix:**
 
-```shell
+```bash
 export PATH=$PATH:<path to Prometheus installation directory>
 
 # Using relative path:
@@ -108,7 +108,7 @@ prometheus --config.file=$PADOGRID_WORKSPACE/apps/grafana/etc/prom-hazelcast.yml
 
 **Cygwin:**
 
-```
+```bash
 export PATH=$PATH:<path to Prometheus installation directory>
 
 # Using relative path:
@@ -148,7 +148,7 @@ Once Grafana is running, use your web browser to set the user account as follows
 
 **URL:** [http://localhost:3000](http://localhost:3000)
 
-```shell
+```console
 User Name: admin
 Password: admin
 ```
@@ -174,14 +174,14 @@ The following folders of dashboards are bundled with this distribution.
 
 To import the default folder, i.e., `hazelcast-addon-perf_test`, first, make sure Grafana is running, and run the `import_folder` command as follows:
 
-```shell
+```bash
 cd bin_sh
 ./import_folder
 ```
 
 To import other folders, specify the `-folder` or `-all` option.
 
-```shell
+```bash
 # To import a folder in 'etc/dashboards'
 ./import_folder -folder hazelcast-addon-perf_test
 
@@ -199,7 +199,7 @@ The `hazelcast-addon-perf_test` folder includes the `perf_test` app dashboards. 
 
 You can also export your dashboards to use them as backup or templates by executing the `export_folder` command.
 
-```shell
+```bash
 # Export all folders found in Grafana. By default, the dashboards are 
 # exported in the export/ directory. You can change it in setenv.sh.
 ./export_folder -all
@@ -209,7 +209,7 @@ You can also export your dashboards to use them as backup or templates by execut
 
 You must convert the exported dashboards to templates by executing the `export_to_template` command before you can import them back to Grafana. This is due to the Grafana dependency of non-unique local IDs. The generated templates are portable and can be imported into any instance of Grafana using the `import_folder` command.
 
-```shell
+```bash
 # Convert the exported folders to templates. The templates are placed in
 # the templates/ directory. See the usage for details.
 ./export_to_template
@@ -219,7 +219,7 @@ You must convert the exported dashboards to templates by executing the `export_t
 
 The `bin_sh` directory contains several other useful commands. You can display the usage of each command by specifying the `-?` option as shown below.
 
-```shell
+```bash
 ./create_folder -?
 Usage:
    ./create_folder [-folder <folder-name>] [-?]
