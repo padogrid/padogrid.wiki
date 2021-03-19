@@ -20,7 +20,7 @@ if [ "$POD" == "" ] || [ "$POD" == "local" ]; then
    export JAVA_HOME="/home/dpark/Padogrid/products/jdk1.8.0_212"
    export PRODUCT_HOME="/home/dpark/Padogrid/products/apache-geode-1.12.0"
    export GEODE_HOME="$PRODUCT_HOME"
-   export PADOGRID_HOME="/home/dpark/PadoGrid/products/padogrid_0.9.3"
+   export PADOGRID_HOME="/home/dpark/PadoGrid/products/padogrid_0.9.5"
 fi
 ```
 
@@ -59,7 +59,7 @@ if [ "$POD" == "" ] || [ "$POD" == "local" ]; then
    export PRODUCT_HOME="/home/dpark/Padogrid/products/hazelcast-enterprise-3.12.6"
    export HAZELCAST_HOME="$PRODUCT_HOME"
    export JET_HOME=""
-   export PADOGRID_HOME="/home/dpark/Padogrid/products/padogrid_0.9.3"
+   export PADOGRID_HOME="/home/dpark/Padogrid/products/padogrid_0.9.5"
 fi
 ```
 
@@ -86,7 +86,7 @@ VM_HAZELCAST_HOME="$VM_PRODUCT_HOME"
 # VM Jet home directory path.
 VM_JET_HOME=""
 # VM hosts may have the padogrid home path different from the local path.
-VM_PADOGRID_HOME="/home/dpark/Padogrid/products/padogrid_0.9.3"
+VM_PADOGRID_HOME="/home/dpark/Padogrid/products/padogrid_0.9.5"
 ```
 
 Upon changing VM paths in the `setenv.sh` file, to make the changes in effect, you need to switch to the workspace once and execute the `vm_sync` command.

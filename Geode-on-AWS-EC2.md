@@ -32,7 +32,7 @@ create_workspace -quiet \
 -vm 3.135.221.186,18.191.168.36,3.135.186.150,3.135.232.83,18.218.40.90,18.217.250.90 \
 -vm-java /home/ec2-user/Geode/jdk1.8.0_212 \
 -vm-product /home/ec2-user/Geode/pivotal-gemfire-9.10.0 \
--vm-padogrid /home/ec2-user/Geode/padogrid_0.9.3 \
+-vm-padogrid /home/ec2-user/Geode/padogrid_0.9.5 \
 -vm-workspaces /home/ec2-user/Geode/workspaces \
 -vm-user ec2-user \
 -vm-key /home/dpark/Work/aws/dpark.pem
@@ -43,7 +43,7 @@ The above creates the workspace named `ws-aws-gemfire` and places all the instal
 ```console
 /home/ec2-user/Geode
 ├── pivotal-gemfire-9.10.0
-├── padogrid_0.9.3
+├── padogrid_0.9.5
 ├── jdk1.8.0_212
 └── workspaces
     ├── initenv.sh
@@ -66,7 +66,7 @@ The following table shows the breakdown of the options.
 | -vm            | 3.135.221.186,18.191.168.36,3.135.186.150,3.135.232.83, 18.218.40.90,18.217.250.90 | EC2 instance public IP addresses. Must be separated by comma with no spaces |
 | -vm-java       | /home/ec2-user/Geode/jdk1.8.0_212                        | JAVA_HOME, EC2 instances        |
 | -vm-product    | /home/ec2-user/Geode/pivotal-gemfire-9.10.0              | GEODE_HOME, EC2 instances       |
-| -vm-padogrid   | /home/ec2-user/Geode/padogrid_0.9.3             | PADOGRID_HOME, EC2 instances |
+| -vm-padogrid   | /home/ec2-user/Geode/padogrid_0.9.5             | PADOGRID_HOME, EC2 instances |
 | -vm-workspaces | /home/ecs2-user/Geode/workspaces                         | PADOGRID_WORKSPACES_HOME, EC2 instances |
 | -vm-user       | ec2-user                                                 | User name, EC2 instances        |
 | -vm-key        | /home/dpark/Work/aws/dpark.pem                           | Private key file, local file system |
@@ -128,12 +128,12 @@ vm_sync
 The above command reports the following:
 
 ```console
-Deploying padogrid_0.9.3 to 3.135.221.186...
-Deploying padogrid_0.9.3 to 18.191.168.36...
-Deploying padogrid_0.9.3 to 3.135.186.150...
-Deploying padogrid_0.9.3 to 3.135.232.83...
-Deploying padogrid_0.9.3 to 18.218.40.90...
-Deploying padogrid_0.9.3 to 18.217.250.90...
+Deploying padogrid_0.9.5 to 3.135.221.186...
+Deploying padogrid_0.9.5 to 18.191.168.36...
+Deploying padogrid_0.9.5 to 3.135.186.150...
+Deploying padogrid_0.9.5 to 3.135.232.83...
+Deploying padogrid_0.9.5 to 18.218.40.90...
+Deploying padogrid_0.9.5 to 18.217.250.90...
 
 Workspace sync: ws-aws-gemfire
    Synchronizing 3.135.221.186...
@@ -279,7 +279,7 @@ vm_sync
 The `vm_sync` command output should be similar to what we have seen before.
 
 ```console
-Deploying padogrid_0.9.3 to 18.219.75.145...
+Deploying padogrid_0.9.5 to 18.219.75.145...
 
 Workspace sync: ws-aws-gemfire
    Synchronizing 3.135.221.186...
