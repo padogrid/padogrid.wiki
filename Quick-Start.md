@@ -195,17 +195,18 @@ switch_workspace myws
 switch_cluster mycluster
 start_cluster
 
-# 7. Create (or install) the perf_test app. To install other apps, use the '-app' option.
+# 7. Check cluster status and member log
+show_cluster -long
+show_log
+
+# 8. Create (or install) the perf_test app. To install other apps, use the '-app' option.
 #    To install the same app under different name, use the '-name' option.
 create_app
 
-# 8. Change directory to perf_test and run its scripts to ingest mock data.
+# 9. Change directory to perf_test and run its scripts to ingest mock data.
 cd_app perf_test; cd bin_sh
 ./test_ingestion -run
 ./test_tx -run
-
-# 9. Check cluster status
-show_cluster -long
 ```
 
 ## Geode/GemFire
