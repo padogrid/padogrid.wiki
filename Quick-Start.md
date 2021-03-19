@@ -95,7 +95,7 @@ Instead of downloading a binary distribution, you can build it yourself as follo
 
 ```console
 # 1. Build PadoGrid
-mkdir ~/Padogrid/build
+mkdir -p ~/Padogrid/build
 cd ~/Padogrid/build
 git clone https://github.com/padogrid/padogrid.git
 cd padogrid
@@ -128,7 +128,7 @@ For Coherence installation details, please see the following section.
 
 ```console
 # 2. Untar the padogrid distribution tarball.
-mkdir ~/Padogrid/products
+mkdir -p ~/Padogrid/products
 tar -C ~/Padogrid/products -xzf ~/Downloads/padogrid_0.9.5.tar.gz
 ```
 
