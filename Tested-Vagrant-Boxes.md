@@ -8,23 +8,12 @@ The following Vagrant boxes have been tested with PadoGrid.
 
 | Box                  | Version    | Size   | Description                               |
 | -------------------- | ---------- | ------ | ----------------------------------------- |
-| ubuntu/bionic64      | 18.04 LTS  | 323 MB | Official Ubuntu Bionic Beaver build       |
 | ubuntu/trusty64      | 14.04 LTS  | 428 MB | Official Ubuntu Server Trusty Tahr build  |
 | hashicorp/bionic64   | 18.04 LTS  | 494 MB | A standard Ubuntu 64-bit box              |
 | ARTACK/debian-jessie | 8.11.1     | 692 MB | A generic Debeian Jessie image 64-bit     | 
 
 
 ## Examples
-
-### Ubuntu 18.04 LTS
-
-```bash
-create_pod -quiet \
-  -box ubuntu/bionic64 \
-  -pod ubuntu_bionic \
-  -pm 1024 -nm 1024 -count 2 \
-  -dir /Users/dpark/Padogrid/products/linux
-```
 
 ### Ubuntu 14.04 LTS
 
