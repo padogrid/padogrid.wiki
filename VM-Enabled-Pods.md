@@ -61,8 +61,6 @@ create_pod -quiet \
   -count 2 \
   -box hashicorp/bionic64 \
   -dir /Users/dpark/Padogrid/products/linux
-
-  #-box ARTACK/debian-jessie \
 ```
 
 The `create_pod` command above creates a pod as follows. Note that you can replaced the default node names using the `-primary` and `-prefix` options. Run `create_pod -?` see the usage.
