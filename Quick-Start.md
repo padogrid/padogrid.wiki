@@ -10,7 +10,7 @@ Before you install PadoGrid, make sure you have Java, Maven, and at least *one* 
 - [VMware GemFire](https://network.pivotal.io/products/pivotal-gemfire) - VMware GemFire
 - [Hazelcast](https://hazelcast.org/download/) - Open source, non-enterprise distribution. License not required.
 - [Hazelcast Enterprise](https://hazelcast.com/download/customer/) - Enterprise distribution. License required.
-- [SnappyData](https://github.com/TIBCOSoftware/snappydata) - SnappyData open source
+- [SnappyData](https://github.com/TIBCOSoftware/snappydata/releases) - SnappyData open source
 - [Tibco ComputeDB](https://www.tibco.com/products/tibco-computedb) - Enterprise distribution. License required.
 - [Oracle Coherence](https://www.oracle.com/middleware/technologies/coherence-downloads.html) - Enterprise distribution.
 

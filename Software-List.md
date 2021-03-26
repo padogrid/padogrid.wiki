@@ -15,7 +15,7 @@ To run PadoGrid clusters and client apps on your local machine, PadoGrid require
 | JDK | Hazelcast and apps | [https://www.oracle.com/technetwork/java/javase/downloads/index.html](https://www.oracle.com/technetwork/java/javase/downloads/index.html)|
 | JQ | Grafana scripts that require JSON string parsing | [https://stedolan.github.io/jq](https://stedolan.github.io/jq) |
 | Prometheus | Hazelcast JMX metrics streaming to Granfana | [ https://prometheus.io/download]( https://prometheus.io/download) |
-| SnappyData | Tibco SnappyData clusters | [https://github.com/TIBCOSoftware/snappydata](https://github.com/TIBCOSoftware/snappydata) |
+| SnappyData | Tibco SnappyData clusters | [https://github.com/TIBCOSoftware/snappydata/releases](https://github.com/TIBCOSoftware/snappydata/releases) |
 | Tibco ComputeDB | Tibco ComputeDB clusters | [https://www.tibco.com/products/tibco-computedb](https://www.tibco.com/products/tibco-computedb) |
 | Vagrant | Pod creation | [https://www.vagrantup.com/downloads.html](https://www.vagrantup.com/downloads.html) |
 | VirtualBox | VMs | [https://www.virtualbox.org](https://www.virtualbox.org) |
