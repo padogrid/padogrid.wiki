@@ -1,4 +1,4 @@
-**[◀️ Vagrant-Pods](Vagrant-Pods) :link: [Docker ▶️](Docker)**
+**[◀️ PadoGrid-Pods](Padogrid-Pods) :link: [Docker ▶️](Docker)**
 
 ---
 
@@ -10,4 +10,4 @@ In addition to Vagrant pods described in the previous section, PadoGrid also inc
 
 ---
 
-**[◀️ Vagrant-Pods](Vagrant-Pods) :link: [Docker ▶️](Docker)**
+**[◀️ PadoGrid-Pods](Padogrid-Pods) :link: [Docker ▶️](Docker)**
