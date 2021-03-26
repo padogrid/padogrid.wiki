@@ -20,7 +20,7 @@ The following Vagrant boxes have been tested with PadoGrid.
 
 ```bash
 create_pod -quiet \
-  -box hashicorp/bionic64 \
+  -box ubuntu/bionic64 \
   -pod ubuntu_bionic \
   -pm 1024 -nm 1024 -count 2 \
   -dir /Users/dpark/Padogrid/products/linux
