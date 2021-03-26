@@ -6,7 +6,7 @@ PadoGrid brings the *pod* concept to your local environment by including support
 
 Note that we define the term *PadoGrid pod* as a collection of VMs, whereas Kubernete's pod is a group of one or more containers. We typically run one data grid member per VM and therefore a single PadoGrid pod represents a cluster of data grid members. Similarly, on Kubernetes, we typically run one data grid member (or container) per Kubernetes pod and therefore a group of pods represents a cluster of data grid members.
 
-[Go To Understanding Vagrant Pods](Understanding-Vagrant-Pods)
+[Go To Understanding PadoGrid Pods](Understanding-Padogrid-Pods)
 
 ---
 
