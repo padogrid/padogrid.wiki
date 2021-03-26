@@ -35,7 +35,7 @@
 - [Private Bundle Repos](https://github.com/padogrid/padogrid/wiki/Private-Bundle-Repos)
 - [Gitea Repos](https://github.com/padogrid/padogrid/wiki/Gitea-Repos)
 - [PadoGrid Addon Jars](https://github.com/padogrid/padogrid/wiki/PadoGrid-Addon-Jars)
-- [Understanding Vagrant Pods](https://github.com/padogrid/padogrid/wiki/Understanding-Vagrant-Pods)
+- [Understanding PadoGrid Pods](https://github.com/padogrid/padogrid/wiki/Understanding-Padogrid-Pods)
 
 **Geode/GemFire**
 
