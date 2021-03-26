@@ -10,7 +10,7 @@ Once you have PadoGrid installed, your next step is to create a workspaces envir
 
 The `create_rwe` command is an interactive command that gathers Java and product (data grid) installation paths from your inputs to create a *root workspaces environment (RWE)* in which you will be able to create workspaces. By default, the parent directory of the first RWE you created becomes the root directory for all the subsequent RWEs you create. To verify valid RWEs, PadoGrid automatically checks each RWE directory. However, to better organize RWEs, needless to say, it is a good practice to exclude all non-RWE directories and keep only RWEs in the parent directory.
 
-If you initialize another workspaces environment by executing the `create_rwe` command once again under the same parent directory then you would have two (2) RWEs. You can continue to create as many RWEs as you want under the same parent directory as shown in the diagram below. Each RWE has their own set of workspaces and each workspace may contain apps, clusters, Docker instances, Kubernetes, and Vagrant pods. You can independently create or install bundles per workspace providing portability across RWEs.
+If you initialize another workspaces environment by executing the `create_rwe` command once again under the same parent directory then you would have two (2) RWEs. You can continue to create as many RWEs as you want under the same parent directory as shown in the diagram below. Each RWE has their own set of workspaces and each workspace may contain apps, clusters, Docker instances, Kubernetes, and PadoGrid pods. You can independently create or install bundles per workspace providing portability across RWEs.
 
 ![RWEs Screen](images/rwes.png)
 

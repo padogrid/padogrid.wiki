@@ -14,7 +14,7 @@ PadoGrid includes the following components:
    2. [Hazelcast/Jet](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/hazelcast/bin_sh)
    3. [SnappyData/ComputeDB](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/snappydata/bin_sh)
    4. [Coherence](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/coherence/bin_sh)
-3. [Vagrant Pods](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/pods)
+3. [PadoGrid Pods](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/pods)
 4. [VMs (AWS, Azure, GCP, etc)](https://github.com/padogrid/padogrid/blob/develop/doc/geode/VMs.md)
    1. [Workspaces on AWS EC2 Instances](https://github.com/padogrid/padogrid/blob/develop/doc/geode/Workspaces-on-AWS-EC2-Instances.md)
    2. [Reactivating Workspaces on AWS EC2](https://github.com/padogrid/padogrid/blob/develop/doc/geode/Reactivating-Workspaces-on-AWS-EC2.md)

@@ -2,7 +2,7 @@
 
 ---
 
-# Hazelcast WAN Example: Vagrant Pods
+# Hazelcast WAN Example: PadoGrid Pods
 
 This article describes a complete set of steps for creating a WAN environment. We'll create two (2) Hazelcast clusters named **`ny`** and **`ln`** running on two (2) separate subnets (pods). We'll then configure the `ny` cluster to replicate transactional data to the `ln` cluster, run the `perf_test` app to generate transactional data, and run the desktop to view the data in both clusters.
 
@@ -21,8 +21,8 @@ The steps we'll take are typical steps that you would take when preparing PadoGr
 
 Using the VirtualBox Manager, create two (2) host-only network adapters. For our example, let's create two (2) adatpers with the IP addresses `192.168.56.1` and `192.168.57.1`. For instructions, click on your host OS link below.
 
-- [Linux/MacOS](https://github.com/padogrid/padogrid/wiki/Understanding-Vagrant-Pods#linuxmacos)
-- [Windows](https://github.com/padogrid/padogrid/wiki/Understanding-Vagrant-Pods#windows)
+- [Linux/MacOS](https://github.com/padogrid/padogrid/wiki/Understanding-PadoGrid-Pods#linuxmacos)
+- [Windows](https://github.com/padogrid/padogrid/wiki/Understanding-PadoGrid-Pods#windows)
 
 ## Create Pods
 
@@ -85,7 +85,7 @@ ping ln-node-01.local
 
 If the ping command fails then follow the instructions in the following link:
 
-[Multicast DNS (mDNS)](https://github.com/padogrid/padogrid/wiki/Understanding-Vagrant-Pods#multicast-dns-mdns)
+[Multicast DNS (mDNS)](https://github.com/padogrid/padogrid/wiki/Understanding-PadoGrid-Pods#multicast-dns-mdns)
 
 ## Create Clusters
 

@@ -1,4 +1,4 @@
-**[◀️ PadoGrid-Addon-Jars](PadoGrid-Addon-Jars) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH) :link: [Hazelcast CLASSPATH ▶️](Hazelcast-CLASSPATH) :link: [SnappyData CLASSPATH ▶️](SnappyData-CLASSPATH) :link: [Coherence CLASSPATH ▶️](Coherence-CLASSPATH)**
+**[◀️ PadoGrid-Addon-Jars](PadoGrid-Addon-Jars) :link: [VM-Enabled Pods ▶️](VM-Enabled-Pods)**
 
 ---
 
@@ -230,7 +230,7 @@ create_cluster -pod mypod -cluster finance
 We are now ready to build the pod by executing the `build_pod` command, which downloads and configures the Vagrant image.
 
 ```console
-# Build the pod. This command builds and launches the Vagrant pod environment with
+# Build the pod. This command builds and launches the PadoGrid pod environment with
 # one (1) primary node and three (3) data nodes.
 build_pod -pod mypod
 ```
@@ -432,4 +432,4 @@ remove_pod -pod mypod
 
 ---
 
-**[◀️ PadoGrid-Addon-Jars](PadoGrid-Addon-Jars) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH) :link: [Hazelcast CLASSPATH ▶️](Hazelcast-CLASSPATH) :link: [SnappyData CLASSPATH ▶️](SnappyData-CLASSPATH)**
+**[◀️ PadoGrid-Addon-Jars](PadoGrid-Addon-Jars) :link: [VM-Enabled Pods ▶️](VM-Enabled-Pods)**
