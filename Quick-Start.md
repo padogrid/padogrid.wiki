@@ -29,25 +29,25 @@ mkdir -p ~/Padogrid/products
 ### GemFire
 
 ```console
-tar -C ~/Padogrid/products -xzf ~/Downloads/pivotal-gemfire-9.10.0.tgz
+tar -C ~/Padogrid/products -xzf ~/Downloads/pivotal-gemfire-9.10.6.tgz
 ```
 
 ### Geode
 
 ```console
-tar -C ~/Padogrid/products -xzf ~/Downloads/apache-geode-1.12.0.tgz
+tar -C ~/Padogrid/products -xzf ~/Downloads/apache-geode-1.13.1.tgz
 ```
 
 ### Hazelcast
 
 ```console
-tar -C ~/Padogrid/products -xzf ~/Downloads/hazelcast-4.0.tar.gz 
+tar -C ~/Padogrid/products -xzf ~/Downloads/hazelcast-4.2.tar.gz 
 ```
 
 ### Jet
 
 ```console
-tar -C ~/Padogrid/products -xzf ~/Downloads/hazelcast-jet-4.0.tar.gz
+tar -C ~/Padogrid/products -xzf ~/Downloads/hazelcast-jet-4.4.tar.gz
 ```
 
 ### SnappyData
@@ -174,14 +174,14 @@ tree -L 2 ~/Padogrid/
 ├── build
 │   └── padogrid
 ├── products
-│   ├── apache-geode-1.12.0
-│   ├── hazelcast-4.0
-│   ├── hazelcast-enterprise-4.0
-│   ├── hazelcast-jet-4.0
-│   ├── hazelcast-jet-enterprise-4.0
+│   ├── apache-geode-1.13.1
+│   ├── hazelcast-4.2
+│   ├── hazelcast-enterprise-4.2
+│   ├── hazelcast-jet-4.4
+│   ├── hazelcast-jet-enterprise-4.4
 │   ├── Oracle/Middleware/Oracle_Home/coherence
 │   ├── padogrid_0.9.5
-│   └── pivotal-gemfire-9.10.0
+│   └── pivotal-gemfire-9.10.6
 └── workspaces
     └── myrwe
 ```
