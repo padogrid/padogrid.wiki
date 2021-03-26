@@ -6,7 +6,7 @@ We define a *pod* as a collection of VMs configured to run one ore more data gri
 
 ## Pod Type
 
-There are two types of pods: *local* and *non-local*. The local pod runs on your host OS and non-local pods run on guest OS's. By default, PadoGrid creates data grid clusters on the local pod, which gets implicitly created for you when you install PadoGrid. The non-local pods, on the other hand, must explicitly be created by running the `create_pod` command.
+There are two types of pods: *local* and *non-local*. The local pod runs on your host OS and non-local pods run on guest OS VMs. By default, PadoGrid creates data grid clusters on the local pod, which gets implicitly created for you when you install PadoGrid. The non-local pods, on the other hand, must explicitly be created by running the `create_pod` command.
 
 ## Pod Name
 
