@@ -1,4 +1,4 @@
-**[◀️ Understanding PadoGrid Pods](Understanding-Padogrid-Pods) :link: [Creating Jet Workspace ▶️](Creating-Jet-Workspace)**
+**[◀️ VM Enabled Pods](VM-Enabled-Pods) :link: [Creating Jet Workspace ▶️](Creating-Jet-Workspace)**
 
 ---
 
@@ -33,4 +33,4 @@ $PADOGRID_HOME/bin_sh/setenv.sh
 
 ---
 
-**[◀️ Understanding PadoGrid Pods](Understanding-Padogrid-Pods) :link: [Creating Jet Workspace ▶️](Creating-Jet-Workspace)**
+**[◀️ VM Enabled Pods](VM-Enabled-Pods) :link: [Creating Jet Workspace ▶️](Creating-Jet-Workspace)**

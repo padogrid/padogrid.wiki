@@ -1,4 +1,4 @@
-**[◀️ Understanding PadoGrid Pods](Understanding-PadoGrid-Pods) :link: [Monitoring Coherence ▶️](Monitoring-Coherence)**
+**[◀️ VM Enabled Pods](VM-Enabled-Pods) :link: [Monitoring Coherence ▶️](Monitoring-Coherence)**
 
 ---
 
@@ -32,4 +32,4 @@ $PADOGRID_HOME/bin_sh/setenv.sh
 
 ---
 
-**[◀️ Understanding PadoGrid Pods](Understanding-PadoGrid-Pods) :link: [Monitoring Coherence ▶️](Monitoring-Coherence)**
+**[◀️ VM Enabled Pods](VM-Enabled-Pods) :link: [Monitoring Coherence ▶️](Monitoring-Coherence)**

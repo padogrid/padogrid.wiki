@@ -1,4 +1,4 @@
-**[◀️ Understanding PadoGrid Pods](Understanding-Padogrid-Pods) :link: [Geode Kubernetes ▶️](Geode-Kubernetes)**
+**[◀️ VM Enabled Pods](VM-Enabled-Pods) :link: [Geode Kubernetes ▶️](Geode-Kubernetes)**
 
 The Geode/GemFire class path is defined in the following order:
 
@@ -30,4 +30,4 @@ $PADOGRID_HOME/bin_sh/setenv.sh
 
 ---
 
-**[◀️ Understanding PadoGrid Pods](Understanding-Padogrid-Pods) :link: [Geode Kubernetes ▶️](Geode-Kubernetes)**
+**[◀️ VM Enabled Pods](VM-Enabled-Pods) :link: [Geode Kubernetes ▶️](Geode-Kubernetes)**

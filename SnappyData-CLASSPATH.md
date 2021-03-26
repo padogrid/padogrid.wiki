@@ -1,4 +1,4 @@
-**[◀️ Understanding PadoGrid Pods](Understanding-PadoGrid-Pods) :link: [SnappyData Docker Compose▶️](SnappyData-Docker-Compose)**
+**[◀️ VM Enabled Pods](VM-Enabled-Pods) :link: [SnappyData Docker Compose▶️](SnappyData-Docker-Compose)**
 
 ---
 
@@ -47,4 +47,4 @@ MEMBER_OPTS=""
 
 ---
 
-**[◀️ Understanding PadoGrid Pods](Understanding-PadoGrid-Pods) :link: [SnappyData Docker Compose▶️](SnappyData-Docker-Compose)**
+**[◀️ VM Enabled Pods](VM-Enabled-Pods) :link: [SnappyData Docker Compose▶️](SnappyData-Docker-Compose)**
