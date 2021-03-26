@@ -1,4 +1,4 @@
-**[◀️ Gitea Repos](Gitea-Repos) :link: [Understanding Vagrant Pods ▶️](Understanding-Vagrant-Pods)**
+**[◀️ Gitea Repos](Gitea-Repos) :link: [Understanding PadoGrid Pods ▶️](Understanding-Padogrid-Pods)**
 
 ---
 
@@ -14,4 +14,4 @@ ls hazelcast/lib/v?/hazelcast-addon-*.jar
 
 ---
 
-**[◀️ Gitea Repos](Gitea-Repos) :link: [Understanding Vagrant Pods ▶️](Understanding-Vagrant-Pods)**
+**[◀️ Gitea Repos](Gitea-Repos) :link: [Understanding PadoGrid Pods ▶️](Understanding-Padogrid-Pods)**
