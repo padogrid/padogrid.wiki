@@ -1,4 +1,4 @@
-**[◀️ Viewing PadoGrid Summaries](Viewing-PadoGrid-Summaries) :link: [Vagrant Pods ▶️](Padogrid-Pods)**
+**[◀️ Viewing PadoGrid Summaries](Viewing-PadoGrid-Summaries) :link: [PadoGrid Pods ▶️](Padogrid-Pods)**
 
 ---
 
@@ -114,4 +114,4 @@ vm_sync
 
 ---
 
-**[◀️ Viewing PadoGrid Summaries](Viewing-PadoGrid-Summaries) :link: [Vagrant Pods ▶️](Padogrid-Pods)**
+**[◀️ Viewing PadoGrid Summaries](Viewing-PadoGrid-Summaries) :link: [PadoGrid Pods ▶️](Padogrid-Pods)**
