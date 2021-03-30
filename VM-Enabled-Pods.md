@@ -2,13 +2,13 @@
 
 ---
 
-A VM-enabled pod is a PadoGrid pod created in a VM-enabled workspace. The clusters created with any of the VM-enabled pods automatically inherit the workspace VM configuration. This means any cluster you created with or without pod association in a VM-enabled workspace is automatically wired to run in a PadoGrid VM environment, allowing you to **manage them from your host OS or any of the guest OS VMs.**
+*A VM-enabled pod* is a PadoGrid pod created in a VM-enabled workspace. The clusters created with any of the VM-enabled pods automatically inherit the workspace VM configuration. This means any cluster you created with or without pod association in a VM-enabled workspace is automatically wired to run in a PadoGrid VM environment, allowing you to **manage them from your host OS or any of the guest OS VMs.**
 
 In this section, we show how to create a VM-enabled pod and attach it to a cluster.
 
 ## Required Software
 
-- PadoGrid 0.9.6-SNAPSHOT+ (03/27/2021)
+- PadoGrid 0.9.6-SNAPSHOT+ (03/29/2021)
 - Vagrant
 - VirtualBox
 - JDK (Linux)
@@ -54,10 +54,13 @@ switch_workspace ws-geode
 
 ```bash
 # Directory specified by '-dir' is the host OS directory where the JDK and IMDG are installed.
+# Configure 1024 MiB for primary node and 2048 MiB for data nodes. Enable Avahi to allow hostname
+# lookup of *.local hostnames via mDNS, i.e., pnode.local, node-01.local, etc.
 create_pod -quiet \
+  -avahi \
   -pod mypod \
   -pm 1024 \
-  -nm 1024 \
+  -nm 2048 \
   -count 2 \
   -box hashicorp/bionic64 \
   -dir /Users/dpark/Padogrid/products/linux
@@ -67,14 +70,17 @@ The `create_pod` command above creates a pod as follows. Note that you can repla
 
 | Item                      | Value                                      |         
 | ------------------------- | ------------------------------------------ |
+| Avahi Enabled             | true                                       |
 | Pod Name                  | mypod                                      |
 | VM Names                  | mypod.pnode, mypod.node-01, mypod.node-02  |
 | Primary Node              | pnode.local                                |
 | Primary Node Memory       | 1024 MiB                                   |
 | Data Nodes                | node-01.local,node-02.local                |
-| Data Node Memory          | 1024 MiB                                   |
+| Data Node Memory          | 2048 MiB                                   |
 | Vagrant Box               | ARTACK/debian-jessie                       |
 | Host OS Product Directory | /Users/dpark/Padogrid/products/linux       |
+
+:exclamation: If Avahi is disabled (default) then you need to use the IP addresses instead.
 
 4. Build and start pod (Vagrant VMs).
 
