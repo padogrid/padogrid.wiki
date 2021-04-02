@@ -80,7 +80,7 @@ vagrant plugin install vagrant-vbguest
 vagrant plugin list
 ```
 
-## Unsuccessful Box Installtions
+## Unsuccessful Boxes
 
 | Box                  | Version    | Size   | Description                               |
 | -------------------- | ---------- | ------ | ----------------------------------------- |
