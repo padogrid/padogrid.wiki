@@ -96,7 +96,7 @@ create_pod -quiet \
   -dir /Users/dpark/Padogrid/products/linux
 ```
 
-The `debian/jessie64` box does not include the Guest Additon plugin. Even after installing the `vagrant-vbguest` plugin as described in the previous section, unforunately, this box fails with the following error messages.
+The `debian/jessie64` box does not include the Guest Addition plugin. Even after installing the `vagrant-vbguest` plugin as described in the previous section, unfortunately, this box fails with the following error messages.
 
 ```console
 The following SSH command responded with a non-zero exit status.
