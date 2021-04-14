@@ -35,6 +35,7 @@ In `setenv.sh`, you can override or introduce new environment variables. This fi
 | JET_HOME              | Jet home directory path. This variable is set if the workspace is created for Jet.|
 | SNAPPYDATA_HOME       | SnappyData/ComputeDB home directory path. This variable is set if the workspace is created for SnappyData or ComputeDB.|
 | COHERENCE_HOME        | Coherence home directory path. This variable is set if the workspace is created for Coherence. |
+| SPARK_HOME            | Spark home directory path. This variable is set if the workspace is created for Spark. |
 | CLUSTER               | The default cluster. If the '-cluster' option is not specified then the default cluster is assumed. |
 | POD                   | The default pod. If the '-pod' option is not specified then the default pod is assumed. | |
 | JAVA_OPTS             | Additional Java options for running cluster members. |
@@ -51,8 +52,8 @@ This hidden file sets the `PADOGRID_WORKSPACE` environment variable to the works
 | Environment Variables     | Descriptions              |
 | ------------------------- | ------------------------- |
 | PADOGRID_WORKSPACE        | Workspace directory path. |
-| CLUSTER_TYPE              | Cluster type is one of `geode`, `gemfire`, `imdg`, `jet`, `snappydata`, and `coherence`. |
-| PRODUCT                   | Product name. i.e., `geode`, `hazelcast`, `snappydata`, or `coherence`. |
+| CLUSTER_TYPE              | Cluster type is one of `geode`, `gemfire`, `imdg`, `jet`, `snappydata`, `coherence`, and `standalone`. |
+| PRODUCT                   | Product name. i.e., `geode`, `hazelcast`, `snappydata`, `coherence`, or `spark`. |
 
 ---
 

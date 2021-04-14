@@ -117,8 +117,11 @@ lrwxr-xr-x  1 dpark  staff    23 Dec 25 17:02 products -> /Users/dpark/Padogrid/
 When you create a pod, the `create_pod` command will prompt for a host private IP address. This address must be a host-only network address. For our example in the previous section, that address would be `192.168.56.1`. Note that you can create multiple host-only networks and configure pods with different networks. Having pods on different networks enables WAN replication tests, for example.
 
 ```console
-# By default, create_pod adds the primary node and two (2) data nodes.
-create_pod -pod mypod
+# Create pod VMs with Avahi enabled. Avahi provides local network discovery
+# service that resolves hostnames to their IP addresses. Note that Avahi
+# may not work for some Vagrant boxes. See 'Tested Vagrant Boxes' section
+# details. By default, create_pod adds the primary node and two (2) data nodes.
+create_pod -avahi -pod mypod
 ```
 
 The `create_pod` prompts for your inputs. Each prompt includes the default value enclosed in square brackets. Take the default values by hitting the *Enter* key.

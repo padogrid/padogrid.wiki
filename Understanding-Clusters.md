@@ -8,8 +8,8 @@ You can set the default values for cluster and pod using environment variables i
 
 | Environment Variables     | Descriptions             | Default |
 | ------------------------- | ------------------------ | ------- |
-| PRODUCT                   | Product name. Valid values are `geode`, `hazelcast`, and `snappydata`. | N/A |
-| CLUSTER                   | Cluster name. If the `-cluster` is not specified then the PadoGrid commands default to this value. | Geode: `mygeode`, GemFire: `mygemfire`, Hazelcast IMDG: `myhz`, Hazelcast Jet: `myjet`, SnappyData: `mysnappy`, ComputeDB: `mysnappy` |
+| PRODUCT                   | Product name. Valid values are `geode`, `hazelcast`, `snappydata`, `coherence`, and `spark`. | N/A |
+| CLUSTER                   | Cluster name. If the `-cluster` is not specified then the PadoGrid commands default to this value. | Geode: `mygeode`, GemFire: `mygemfire`, Hazelcast IMDG: `myhz`, Hazelcast Jet: `myjet`, SnappyData: `mysnappy`, ComputeDB: `mysnappy`, Spark: `myspark` |
 | POD                       | Pod name. If the `-pod` option is not specified then the PadoGrid commands default to this value. | local |
 
 ## Cluster `setenv.sh`
@@ -78,6 +78,12 @@ snappy leader start $SNAPPY_OPTS $JAVA_OPTS -classpath=$CLASSPATH
 
 ```bash
 "$JAVA" -server -showversion $JAVA_OPTS com.tangosol.net.DefaultCacheServer
+```
+
+### Spark 3.x
+
+```bash
+SPARK_WORKER_OPTS=... start-daemon.sh start ...
 ```
 
 where 
