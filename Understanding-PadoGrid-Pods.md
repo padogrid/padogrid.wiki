@@ -120,7 +120,8 @@ When you create a pod, the `create_pod` command will prompt for a host private I
 # Create pod VMs with Avahi enabled. Avahi provides local network discovery
 # service that resolves hostnames to their IP addresses. Note that Avahi
 # may not work for some Vagrant boxes. See 'Tested Vagrant Boxes' section
-# details. By default, create_pod adds the primary node and two (2) data nodes.
+# for details. By default, create_pod adds the primary node and two (2)
+# data nodes.
 create_pod -avahi -pod mypod
 ```
 
