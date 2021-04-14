@@ -4,7 +4,7 @@
 
 Let's experiment some of the PadoGrid commands in the `myws` workspace we created earlier in our example. Please note that all the commands apply to all the supported data grid products.
 
-1. Create a new cluster. When you created a workspace, you also created the default cluster such as `mygeode`,  `mygemfire`, `myhz`, `myjet`, or `mysnappy`. Instead of using the default cluster, let's create a new cluster named `finance`.
+1. Create a new cluster. When you created a workspace, you also created the default cluster such as `mygeode`,  `mygemfire`, `myhz`, `myjet`, `mysnappy`, or `myspark`. Instead of using the default cluster, let's create a new cluster named `finance`.
 
 ```console
 create_cluster -cluster finance
@@ -25,7 +25,6 @@ in that directory.
 
    /home/dpark/products/padogrid_0.9.5/setenv.sh
    /home/dpark/workspaces/myrwe/myws/setenv.sh
-   /home/dpark/workspaces/myrwe/myws/setenv.sh
    /home/dpark/workspaces/myrwe/myws/clusters/finance/bin_sh/setenv.sh
 
 The recommended file to place your license key(s) is the following file. This allows
@@ -33,7 +32,21 @@ all workspaces to inherit the license key(s).
 
 /home/dpark/workspaces/myrwe/myws/setenv.sh
 
-----------------------------------------------------------------
+-----------------------------------------------------------------------------------
+LICENSE KEY WARNING:
+It seems you have not entered the enterprise license key. You can enter it in any
+of the following files. The higher in the list the wider it is applied. For example,
+setting it in '.hazecastenv.sh', applies to all workspaces in that directory.
+
+   /Users/dpark/workspace/myrwe/.hazelcastenv.sh
+   /home/dpark/workspaces/myrwe/myws/setenv.sh
+   /home/dpark/workspaces/myrwe/myws/clusters/finance/bin_sh/setenv.sh
+
+The following is the recommended file to place your license key(s). This allows
+all workspaces to inherit the license key(s).
+
+/Users/dpark/workspace/myrwe/.hazelcastenv.sh
+-----------------------------------------------------------------------------------
 ```
 
 :key: If you see the above message, then you should enter your license key in one of the listed files. You won't be able to run the cluster without a valid license key. This message appears only if you have Hazelcast Enterprise or Jet Enterprise installed.
