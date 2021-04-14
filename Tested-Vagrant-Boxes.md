@@ -6,6 +6,10 @@
 
 The following Vagrant boxes have been tested with PadoGrid.
 
+### Supported: Avahi Disabled (default)
+
+The following boxes have successfully been tested with Avahi disabled.
+
 | Box                  | Version    | Size   | Description                                  |
 | -------------------- | ---------- | ------ | -------------------------------------------- |
 | ubuntu/trusty64      | 14.04 LTS  | 428 MB | Official Ubuntu Server Trusty Tahr build     |
@@ -14,11 +18,57 @@ The following Vagrant boxes have been tested with PadoGrid.
 | ARTACK/debian-jessie | 8.11.1     | 692 MB | A generic Debeian Jessie image 64-bit        | 
 | generic/centos8      | 8.3        | 975 MB | A generic CentOS image                       |
 
+### Supported: Avahi Enabled
+
+The following boxes have successfully been tested with Avahi enabled.
+
+| Box                  | Version    | Size   | Description                                  |
+| -------------------- | ---------- | ------ | -------------------------------------------- |
+| ubuntu/trusty64      | 14.04 LTS  | 428 MB | Official Ubuntu Server Trusty Tahr build     |
+| ubuntu/bionic64      | 18.04 LTS  | 323 MB | Official Ubuntu Bionic Beaver build          |
+| hashicorp/bionic64   | 18.04 LTS  | 494 MB | A standard Ubuntu 64-bit box                 |
+| ARTACK/debian-jessie | 8.11.1     | 692 MB | A generic Debeian Jessie image 64-bit        | 
+
+
+### Unsupported: Avahi Enabled
+
+The following boxes properly install Avahi and the host OS is able to resolve the guest host names but the guest OS is unable to resolve any of the guest host names including its own host name. Note that Alpine also has a shared folder permission issue described in the [Generic Alpine](#Generic-Alpine) section.
+
+| Box                  | Version    | Size   | Description                                  |
+| -------------------- | ---------- | ------ | -------------------------------------------- |
+| generic/centos8      | 8.3        | 975 MB | A generic CentOS image                       |
+| generic/alpine38     | v3.2.12    |  94 MB | A generic Alpine Linux image                 |
+
+  ## Linux JDK Downloads
+
+## Azul Zulu
+
+Azul Zulu maintains OpenJDK distributions for multiple Linux builds 
+
+- Zulu Open JDK: https://www.azul.com/downloads/zulu-community/
+- All Linux varients, x86 64-bit, 32-bit, ARM 64-bit, glibc v2.5+, glibc v3.5+.
+- Ubuntu, RHEL, CentOS, Alpine, Debian, Fedora, Amazon Linux, Oracle Linux, etc.
+
+### Oracle JDK
+
+Oracle JDK distributions have no restrictions for development but require a license for production use.
+
+- Oracle JDK: https://www.oracle.com/java/technologies/javase-downloads.html
+- x86 64-bit
+
+### CentOS
+
+CentOS requires
+
+- OpenJDK RI: https://jdk.java.net/
+- Ubuntu, CentOS, RHEL
+
 ## Examples
 
 ### Ubuntu 14.04 LTS
 
 ```bash
+# 428 MB
 create_pod -quiet \
   -box ubuntu/trusty64 \
   -pod ubuntu_trusty \
@@ -29,6 +79,7 @@ create_pod -quiet \
 ### Ubuntu 18.04 LTS
 
 ```bash
+# 323 MB
 create_pod -quiet \
   -box ubuntu/bionic64 \
   -pod ubuntu_bionic \
@@ -39,6 +90,7 @@ create_pod -quiet \
 ### Hashicorp Ubuntu 18.04 LTS
 
 ```bash
+# 494 MB
 create_pod -quiet \
   -box hashicorp/bionic64 \
   -pod ubuntu_bionic \
@@ -49,6 +101,7 @@ create_pod -quiet \
 ### ARTACK Debian 8.11.1
 
 ```bash
+# 692 MB
 create_pod -quiet \
   -box ARTACK/debian-jessie \
   -pod debian_jessie \
@@ -56,21 +109,23 @@ create_pod -quiet \
   -dir /Users/dpark/Padogrid/products/linux
 ```
 
+
 ### Generic CentOS8
 
 The generic/centos8 box is large and takes more time to install.
 
 ```bash
+# 975 MB
 create_pod -quiet \
   -box generic/centos8 \
-  -pod centos8 \
+  -pod pod_centos8 \
   -count 2 \
-  -dir /Users/dpark/Padogrid/products/linux
+  -dir /Users/dpark/Padogrid/products/linux-centos
 ```
 
 ## VirtualBox Guest Addition
 
-PadoGrid pods mount shared directories and therefore require the VirtualBox Guest Addition plugin installed. If the Vagrant box does not include the Guest Addition plugin then install the **vbguest** plugin as shown below before running the `build_pod` command. This plugin allows PadoGrid to automatically install the Guest Addtion plugin if it is not installed.
+PadoGrid pods mount shared folders and therefore require the VirtualBox Guest Addition plugin installed. If the Vagrant box does not include the Guest Addition plugin then install the **vbguest** plugin as shown below before running the `build_pod` command. This plugin allows PadoGrid to automatically install the Guest Addtion plugin if it is not installed.
 
 ```bash
 # Install vbguest plugin
@@ -85,6 +140,7 @@ vagrant plugin list
 | Box                  | Version    | Size   | Description                               |
 | -------------------- | ---------- | ------ | ----------------------------------------- |
 | debian/jessie64      | 8.11.1     | 391 MB | A generic Debeian Jessie image 64-bit     | 
+| generic/alpine38     | v3.2.12    |  94 MB | A generic Alpine Linux image                 |
 
 ### Debian 8.11.1
 
@@ -106,6 +162,18 @@ Stdout from the command:
 Stderr from the command:
 umount: /mnt: not mounted
 ```
+
+### Generic Alpine
+
+```bash
+create_pod -quiet \
+  -box generic/alpine38 \
+  -pod pod_alpine \
+  -count 2 \
+  -dir /Users/dpark/Padogrid/products/linux-alpine
+```
+
+The `generic/alpine38` box is compact and takes less time to install but it mounts shared folders with the root user. There is no way to change the ownership of the shared folders.
 
 ---
 
