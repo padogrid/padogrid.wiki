@@ -56,6 +56,12 @@ tar -C ~/Padogrid/products -xzf ~/Downloads/hazelcast-jet-4.4.tar.gz
 tar -C ~/Padogrid/products -xzf ~/Downloads/snappydata-1.2.0-bin.tar.gz
 ```
 
+### Spark
+
+```console
+tar -C ~/Padogrid/products -xzf ~/Downloads/spark-3.1.1-bin-hadoop3.2.tgz
+```
+
 ### Coherence
 
 Follow the installation steps provided in the following Coherence link:
@@ -181,7 +187,8 @@ tree -L 2 ~/Padogrid/
 │   ├── hazelcast-jet-enterprise-4.4
 │   ├── Oracle/Middleware/Oracle_Home/coherence
 │   ├── padogrid_0.9.5
-│   └── pivotal-gemfire-9.10.6
+│   ├── pivotal-gemfire-9.10.6
+│   └── spark-3.1.1-bin-hadoop3.2
 └── workspaces
     └── myrwe
 ```
@@ -211,7 +218,7 @@ cd_app perf_test; cd bin_sh
 
 ## Geode/GemFire
 
-If you created a workspace for Geode or GemFire then the `show_cluster` should display the Pulse URL as shown below. Enter the URL in the browser to monitor the cluster.
+If you created a workspace for Geode or GemFire then the `show_cluster` command should display the Pulse URL as shown below. Enter the URL in the browser to monitor the cluster.
 
 Pulse URL: [http://localhost:7070/pulse](http://localhost:7070/pulse)
 
@@ -233,9 +240,15 @@ Management Center URL: [http://localhost:8080/hazelcast-mancenter](http://localh
 
 ## SnappyData
 
-If you created a workspace for SnappyData or ComputeDB then the `show_cluster` should display the Dashboard URL as shown below. Enter the URL in the browser to monitor the cluster.
+If you created a workspace for SnappyData or ComputeDB then the `show_cluster` command should display the Dashboard URL as shown below. Enter the URL in the browser to monitor the cluster.
 
 Dashboard: [http://localhost:5050/dashboard](http://localhost:5050/dashboard)
+
+## Spark
+
+If you created a workspace for Spark then the `show_cluster` command should display the Master Web UI URL as shown below. Enter the URL in the browser to monitor the cluster.
+
+Master Web UI: [http://localhost:8080](http://localhost:8080)
 
 ## Coherence
 
