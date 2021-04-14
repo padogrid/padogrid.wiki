@@ -80,7 +80,7 @@ snappy leader start $SNAPPY_OPTS $JAVA_OPTS -classpath=$CLASSPATH
 "$JAVA" -server -showversion $JAVA_OPTS com.tangosol.net.DefaultCacheServer
 ```
 
-### Spark 3.x
+### Spark 2.x, 3.x
 
 ```bash
 SPARK_WORKER_OPTS=... start-daemon.sh start ...
@@ -88,7 +88,7 @@ SPARK_WORKER_OPTS=... start-daemon.sh start ...
 
 where 
 
-`GFSH_OPTS`, `SNAPPY_OPTS` and `JAVA_OPTS` are collections of bootstrap options provided in the workspace and cluster `setenv.sh` files.
+`GFSH_OPTS`, `SNAPPY_OPTS` and `JAVA_OPTS`, and SPARK_WORKER_OPTS are collections of bootstrap options provided in the workspace and cluster `setenv.sh` files. Note that there are additional Spark specific environment variables not shown in the above example.
 
 ## Custom Member Startup Classes: `RUN_SCRIPT`
 
