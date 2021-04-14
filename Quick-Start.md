@@ -12,6 +12,7 @@ Before you install PadoGrid, make sure you have Java, Maven, and at least *one* 
 - [Hazelcast Enterprise](https://hazelcast.com/download/customer/) - Enterprise distribution. License required.
 - [SnappyData](https://github.com/TIBCOSoftware/snappydata/releases) - SnappyData open source
 - [Tibco ComputeDB](https://www.tibco.com/products/tibco-computedb) - Enterprise distribution. License required.
+- [Spark](https://spark.apache.org/downloads.html) - Spark open source
 - [Oracle Coherence](https://www.oracle.com/middleware/technologies/coherence-downloads.html) - Enterprise distribution.
 
 For our example, we'll install all the software components in the `~/Padogrid` directory. 
