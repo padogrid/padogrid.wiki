@@ -4,7 +4,7 @@
 
 To run PadoGrid clusters and client apps on your local machine, PadoGrid requires only Java and a data grid product. If you want to take advantage of other features natively supported by PadoGrid, you will need to install the additional software products listed below. *Note that in addition to this list, PadoGrid also supports the products included in bundles such as Kafka, databases, BI tools, and etc.*
 
-| Product | For | URL |
+| Product | For | URL         |
 | ------- | --- | ----------- |
 | Coherence | Coherence clusters | [https://www.oracle.com/middleware/technologies/coherence-downloads.html](https://www.oracle.com/middleware/technologies/coherence-downloads.html) |
 | Grafana | Cluster monitoring| [https://grafana.com/grafana/download](https://grafana.com/grafana/download) |
@@ -16,6 +16,7 @@ To run PadoGrid clusters and client apps on your local machine, PadoGrid require
 | JQ | Grafana scripts that require JSON string parsing | [https://stedolan.github.io/jq](https://stedolan.github.io/jq) |
 | Prometheus | Hazelcast JMX metrics streaming to Granfana | [ https://prometheus.io/download]( https://prometheus.io/download) |
 | SnappyData | Tibco SnappyData clusters | [https://github.com/TIBCOSoftware/snappydata/releases](https://github.com/TIBCOSoftware/snappydata/releases) |
+| Spark | Spark clusters | [https://spark.apache.org/downloads.html](https://spark.apache.org/downloads.html) |
 | Tibco ComputeDB | Tibco ComputeDB clusters | [https://www.tibco.com/products/tibco-computedb](https://www.tibco.com/products/tibco-computedb) |
 | Vagrant | Pod creation | [https://www.vagrantup.com/downloads.html](https://www.vagrantup.com/downloads.html) |
 | VirtualBox | VMs | [https://www.virtualbox.org](https://www.virtualbox.org) |

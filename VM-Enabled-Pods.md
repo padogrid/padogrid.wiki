@@ -1,4 +1,4 @@
-**[◀️ Tested Vagrant Boxes](Tested-Vagrant-Boxes) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH) :link: [Hazelcast CLASSPATH ▶️](Hazelcast-CLASSPATH) :link: [SnappyData CLASSPATH ▶️](SnappyData-CLASSPATH) :link: [Coherence CLASSPATH ▶️](Coherence-CLASSPATH)**
+**[◀️ Tested Vagrant Boxes](Tested-Vagrant-Boxes) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH) :link: [Hazelcast CLASSPATH ▶️](Hazelcast-CLASSPATH) :link: [SnappyData CLASSPATH ▶️](SnappyData-CLASSPATH) :link: [Coherence CLASSPATH ▶️](Coherence-CLASSPATH) :link: [Spark CLASSPATH ▶️](Spark-CLASSPATH)**
 
 ---
 
@@ -167,4 +167,4 @@ Host key verification failed.
 
 ---
 
-**[◀️ Tested Vagrant Boxes](Tested-Vagrant-Boxes) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH) :link: [Hazelcast CLASSPATH ▶️](Hazelcast-CLASSPATH) :link: [SnappyData CLASSPATH ▶️](SnappyData-CLASSPATH) :link: [Coherence CLASSPATH ▶️](Coherence-CLASSPATH)**
+**[◀️ Tested Vagrant Boxes](Tested-Vagrant-Boxes) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH) :link: [Hazelcast CLASSPATH ▶️](Hazelcast-CLASSPATH) :link: [SnappyData CLASSPATH ▶️](SnappyData-CLASSPATH) :link: [Coherence CLASSPATH ▶️](Coherence-CLASSPATH) :link: [Spark CLASSPATH ▶️](Spark-CLASSPATH)**

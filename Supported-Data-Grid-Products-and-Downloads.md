@@ -13,6 +13,7 @@ PadoGrid supports the following data products. To use PadoGrid, at least one of 
 - [SnappyData 1.x](https://github.com/SnappyDataInc/snappydata/releases)
 - [ComputeDB 1.x](https://edelivery.tibco.com/storefront/index.ep)
 - [Oracle Coherence 1.14.x](https://www.oracle.com/middleware/technologies/coherence-downloads.html)
+- [Spark 3.x](https://spark.apache.org/downloads.html)
 ---
 
 **[◀️ Building PadoGrid](Building-PadoGrid) :link: [PadoGrid Components ▶️](PadoGrid-Components)**
