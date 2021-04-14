@@ -16,22 +16,6 @@ create_cluster -cluster finance
 WORKSPACE
    /home/dpark/workspaces/wsl-hazelcast/myws
 
-LICENSE KEY WARNING:
------------------------------------------------------------------------------------
-It seems you have not entered the enterprise license key. You can enter it in any
-of the following files. The higher in the list the wider it is applied. For example,
-setting it in '/home/dpark/workspaces/wsl-hazelcast/setenv.sh', applies to all workspaces
-in that directory.
-
-   /home/dpark/products/padogrid_0.9.5/setenv.sh
-   /home/dpark/workspaces/myrwe/myws/setenv.sh
-   /home/dpark/workspaces/myrwe/myws/clusters/finance/bin_sh/setenv.sh
-
-The recommended file to place your license key(s) is the following file. This allows
-all workspaces to inherit the license key(s).
-
-/home/dpark/workspaces/myrwe/myws/setenv.sh
-
 -----------------------------------------------------------------------------------
 LICENSE KEY WARNING:
 It seems you have not entered the enterprise license key. You can enter it in any
