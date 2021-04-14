@@ -86,3 +86,7 @@
 - [Monitoring Coherence](https://github.com/padogrid/padogrid/wiki/Monitoring-Coherence)
 - [Coherence perf_test App](https://github.com/padogrid/padogrid/wiki/Coherence-perf_test-App)
 - [Coherence Workspaces on VMs](https://github.com/padogrid/padogrid/wiki/Coherence-Workspaces-on-VMs)
+
+**Spark**
+
+- [Spark CLASSPATH](https://github.com/padogrid/padogrid/wiki/Spark-CLASSPATH)
