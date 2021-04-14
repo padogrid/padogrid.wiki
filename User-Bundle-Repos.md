@@ -82,7 +82,7 @@ To install this bundle maintained by the GitHub user, `user1`, you run the follo
 install_bundle -user user1 bundle-geode-1-app-perf_test_wan-cluster-ln-ny
 ```
 
-### Example 2
+#### Example 2
 
 ```console
 bundle-hazelcast-3-app-pado_dbsched-perf_test_dbsched-cluster-dbsched
