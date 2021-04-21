@@ -77,7 +77,7 @@ The `create_pod` command above creates a pod as follows. Note that you can repla
 | Primary Node Memory       | 1024 MiB                                   |
 | Data Nodes                | node-01.local,node-02.local                |
 | Data Node Memory          | 2048 MiB                                   |
-| Vagrant Box               | ARTACK/debian-jessie                       |
+| Vagrant Box               | hashicorp/bionic64                         |
 | Host OS Product Directory | /Users/dpark/Padogrid/products/linux       |
 
 :exclamation: If Avahi is disabled (default) then you need to use the IP addresses instead.
