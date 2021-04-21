@@ -1,4 +1,4 @@
-**[◀️  Running Clusters Independent of PadoGrid ▶️](Running-Clusters-Independent-of-PadoGrid) :link: [Running Apps ▶️](Running-Apps)**
+**[◀️  Running Clusters ▶️](Running-Clusters) :link: [Running Clusters Independent of PadoGrid ▶️](Running-Clusters-Independent-of-PadoGrid)**
 
 ----
 
@@ -129,4 +129,4 @@ start_workspace
 
 ----
 
-**[◀️  Running Clusters Independent of PadoGrid ▶️](Running-Clusters-Independent-of-PadoGrid) :link: [Running Apps ▶️](Running-Apps)**
+**[◀️  Running Clusters ▶️](Running-Clusters) :link: [Running Clusters Independent of PadoGrid ▶️](Running-Clusters-Independent-of-PadoGrid)**
