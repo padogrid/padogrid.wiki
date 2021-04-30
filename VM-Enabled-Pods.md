@@ -33,7 +33,7 @@ In this section, we show how to create a VM-enabled pod and attach it to a clust
 | -vm-java     | Guest host OS JDK apsolute path, i.e., JAVA_HOME                |
 | -vm-product  | Guest host OS IMDG apsolute path                                |
 | -vm-padogrid | Guest host OS PadoGrid apsolute path                            |
-| -vm-user     | Guest host OS user. The user name is alway 'vagrant'.           |
+| -vm-user     | Guest host OS user. The user name is always 'vagrant'.           |
 
 ```bash
 # Create workspace named 'ws-geode'
