@@ -30,9 +30,9 @@ In this section, we show how to create a VM-enabled pod and attach it to a clust
 | -name        | Worspace name                                                   |
 | -product     | Absolute path of IMDG home directory in the host OS file system |
 | -vm          | Specify it to enable VM. Do not enter values.                   |
-| -vm-java     | Guest host OS JDK apsolute path, i.e., JAVA_HOME                |
-| -vm-product  | Guest host OS IMDG apsolute path                                |
-| -vm-padogrid | Guest host OS PadoGrid apsolute path                            |
+| -vm-java     | Guest host OS JDK absolute path, i.e., JAVA_HOME                |
+| -vm-product  | Guest host OS IMDG absolute path                                |
+| -vm-padogrid | Guest host OS PadoGrid absolute path                            |
 | -vm-user     | Guest host OS user. The user name is always 'vagrant'.           |
 
 ```bash
