@@ -35,11 +35,11 @@ change_version -java java_home_path -path padogrid_home_path -workspace myworksp
 change_version -path padogrid__home_path -all
 ```
 
-Upon changing paths, to make the changes to take effect, you need to switch to the rwe once.
+Upon changing paths, to make the changes to take effect, you need to switch to the workspace once.
 
 ```bash
 # Set the changes
-switch_rwe
+switch_workspace
 ```
 
 ## Upgrading RWEs
