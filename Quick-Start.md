@@ -96,7 +96,7 @@ curl -sL -o ~/Downloads/padogrid_0.9.5.tar.gz \
 https://github.com/padogrid/padogrid/releases/download/padogrid_0.9.5/padogrid_0.9.5.tar.gz
 ```
 
-### Build PadoGrid
+### Optional: Build PadoGrid
 
 Instead of downloading a binary distribution, you can build it yourself as follows.
 
