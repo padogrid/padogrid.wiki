@@ -17,10 +17,10 @@ vi setenv.sh
 
 ```bash
 if [ "$POD" == "" ] || [ "$POD" == "local" ]; then
+   export PADOGRID_HOME="/home/dpark/PadoGrid/products/padogrid_0.9.6"
    export JAVA_HOME="/home/dpark/Padogrid/products/jdk1.8.0_212"
    export GEODE_HOME="/home/dpark/Padogrid/products/apache-geode-1.13.1"
    export PRODUCT_HOME="$GEODE_HOME"
-   export PADOGRID_HOME="/home/dpark/PadoGrid/products/padogrid_0.9.6"
 fi
 ```
 
@@ -55,11 +55,11 @@ vi setenv.sh
 
 ```bash
 if [ "$POD" == "" ] || [ "$POD" == "local" ]; then
+   export PADOGRID_HOME="/home/dpark/Padogrid/products/padogrid_0.9.6"
    export JAVA_HOME="/home/dpark/Padogrid/products/jdk1.8.0_212"
    export HAZELCAST_HOME="/home/dpark/Padogrid/products/hazelcast-enterprise-4.1.2"
    export JET_HOME="/home/dpark/Padogrid/products/hazelcast-jet-enterprise-4.5"
    export PRODUCT_HOME="$HAZELCAST_HOME"
-   export PADOGRID_HOME="/home/dpark/Padogrid/products/padogrid_0.9.6"
 fi
 ```
 
