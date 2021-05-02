@@ -56,9 +56,9 @@ vi setenv.sh
 ```bash
 if [ "$POD" == "" ] || [ "$POD" == "local" ]; then
    export JAVA_HOME="/home/dpark/Padogrid/products/jdk1.8.0_212"
-   export PRODUCT_HOME="/home/dpark/Padogrid/products/hazelcast-enterprise-3.12.6"
-   export HAZELCAST_HOME="$PRODUCT_HOME"
-   export JET_HOME=""
+   export HAZELCAST_HOME="/home/dpark/Padogrid/products/hazelcast-enterprise-4.1.2"
+   export JET_HOME="/home/dpark/Padogrid/products/hazelcast-jet-enterprise-4.5"
+   export PRODUCT_HOME="$HAZELCAST_HOME"
    export PADOGRID_HOME="/home/dpark/Padogrid/products/padogrid_0.9.5"
 fi
 ```
