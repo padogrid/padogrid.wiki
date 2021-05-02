@@ -18,8 +18,8 @@ vi setenv.sh
 ```bash
 if [ "$POD" == "" ] || [ "$POD" == "local" ]; then
    export JAVA_HOME="/home/dpark/Padogrid/products/jdk1.8.0_212"
-   export PRODUCT_HOME="/home/dpark/Padogrid/products/apache-geode-1.12.0"
-   export GEODE_HOME="$PRODUCT_HOME"
+   export GEODE_HOME="/home/dpark/Padogrid/products/apache-geode-1.12.0"
+   export PRODUCT_HOME="$GEODE_HOME"
    export PADOGRID_HOME="/home/dpark/PadoGrid/products/padogrid_0.9.5"
 fi
 ```
