@@ -2,6 +2,8 @@
 
 ---
 
+## Data Grid Products
+
 PadoGrid supports the following data products. To use PadoGrid, at least one of the these products must be installed.
 
 - [Geode 1.x](https://geode.apache.org/releases/)
@@ -14,6 +16,13 @@ PadoGrid supports the following data products. To use PadoGrid, at least one of 
 - [ComputeDB 1.x](https://edelivery.tibco.com/storefront/index.ep)
 - [Oracle Coherence 1.14.x](https://www.oracle.com/middleware/technologies/coherence-downloads.html)
 - [Spark 2.x, 3.x](https://spark.apache.org/downloads.html)
+
+## JDK
+
+- [Oracle Open JDK](https://jdk.java.net/)
+- [Oracle JDK](https://www.oracle.com/java/technologies/javase-downloads.html)
+- [Azul Open JDK](https://www.azul.com/downloads/)
+
 ---
 
 **[◀️ Building PadoGrid](Building-PadoGrid) :link: [PadoGrid Components ▶️](PadoGrid-Components)**
