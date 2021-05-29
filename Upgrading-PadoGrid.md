@@ -1,15 +1,15 @@
-**[◀️ Viewing PadoGrid Summaries](Viewing-PadoGrid-Summaries) :link: [PadoGrid Pods ▶️](Padogrid-Pods)**
+**[◀️ Viewing PadoGrid Summaries](Viewing-PadoGrid-Summaries) :link: [Migrating Workspaces ▶️](Migrating-Workspaces)**
 
 ---
 
-To create a sandbox environment, PadoGrid configures each workspace independently with Java, PadoGrid, and data grid product paths. This allows you to upgrade only select workspaces without disrupting others. This also means you would need to upgrade each workspace individually.
+To create a sandbox environment, PadoGrid configures each workspace independently with Java, PadoGrid, and data grid product paths. This allows you to selectively upgrade workspaces without disrupting others. This also means you would need to upgrade each workspace individually.
 
 ## Upgrading Workspaces
 
-You can upgrade workspaces by changing the product paths in the workspace's `setenv.sh` file. For example, the following shows the installed product paths for a Geode workspace.
+You can upgrade workspaces by changing the product paths in the workspace's `setenv.sh` file. For example, the following sets `GEODE_HOME`.
 
 ```bash
-switch_workspace ws-geode
+switch_workspace myws
 vi setenv.sh
 ```
 
@@ -17,10 +17,9 @@ vi setenv.sh
 
 ```bash
 if [ "$POD" == "" ] || [ "$POD" == "local" ]; then
-   export PADOGRID_HOME="/home/dpark/PadoGrid/products/padogrid_0.9.6"
-   export JAVA_HOME="/home/dpark/Padogrid/products/jdk1.8.0_212"
-   export GEODE_HOME="/home/dpark/Padogrid/products/apache-geode-1.13.1"
-   export PRODUCT_HOME="$GEODE_HOME"
+   export PADOGRID_HOME="/Users/dpark/Padogrid/snapshots/padogrid_0.9.6"
+   export JAVA_HOME="/Library/Java/JavaVirtualMachines/adoptopenjdk-11.jdk/Contents/Home"
+   export GEODE_HOME="/Users/dpark/Padogrid/products/apache-geode-1.13.2"
 fi
 ```
 
@@ -28,11 +27,13 @@ You can also use the `change_version` command to update the Java and PadoGrid ve
 
 ```bash
 # Change Java and PadoGrid paths in the 'myws' workspace
-change_version -java java_home_path -path padogrid_home_path -workspace myworkspace
+change_version -java /Library/Java/JavaVirtualMachines/adoptopenjdk-11.jdk/Contents/Home \
+               -path /Users/dpark/Padogrid/snapshots/padogrid_0.9.6 \
+               -workspace myws
 
 # Change PadoGrid path in all workspaces in the current RWE
 # (Note that the '-all' option also changes RWE's setenv.sh)
-change_version -path padogrid__home_path -all
+change_version -all -path /Users/dpark/Padogrid/snapshots/padogrid_0.9.6
 ```
 
 Upon changing paths, to make the changes to take effect, you need to switch to the workspace once.
@@ -44,7 +45,7 @@ switch_workspace
 
 ## Upgrading RWEs
 
-You can upgrade workspaces by changing the product paths in the RWE's`setenv.sh` file. The product paths set in the RWE's `setenv.sh` file are used as the default paths which may be applied when you create new workspaces. They are similarly configured as in the workspace's `setenv.sh` file. The following shows the default paths set in an example RWE `setenv.sh` file.
+You can upgrade workspaces by changing the product paths in the RWE's`setenv.sh` file. The product paths set in the RWE's `setenv.sh` file are used as the default paths which may be applied when you create new workspaces. They are similarly configured as in the workspace's `setenv.sh` file. The following shows the default paths set in a typical RWE `setenv.sh` file.
 
 ```bash
 switch_rwe myrwe
@@ -55,15 +56,21 @@ vi setenv.sh
 
 ```bash
 if [ "$POD" == "" ] || [ "$POD" == "local" ]; then
-   export PADOGRID_HOME="/home/dpark/Padogrid/products/padogrid_0.9.6"
-   export JAVA_HOME="/home/dpark/Padogrid/products/jdk1.8.0_212"
-   export HAZELCAST_HOME="/home/dpark/Padogrid/products/hazelcast-enterprise-4.1.2"
-   export JET_HOME="/home/dpark/Padogrid/products/hazelcast-jet-enterprise-4.5"
-   export PRODUCT_HOME="$HAZELCAST_HOME"
+   export PADOGRID_HOME="/Users/dpark/Padogrid/snapshots/padogrid_0.9.6"
+   #export PADO_HOME=""
+   export JAVA_HOME="/Library/Java/JavaVirtualMachines/jdk1.8.0_261.jdk/Contents/Home"
+   export COHERENCE_HOME="/Users/dpark/Padogrid/products/Oracle/coherence"
+   export GEMFIRE_HOME="/Users/dpark/Padogrid/products/pivotal-gemfire-9.10.5"
+   export GEODE_HOME="/Users/dpark/Padogrid/products/apache-geode-1.13.1"
+   export HAZELCAST_HOME="/Users/dpark/Padogrid/products/hazelcast-enterprise-4.1.1"
+   export JET_HOME="/Users/dpark/Padogrid/products/hazelcast-jet-enterprise-4.4"
+   export SNAPPYDATA_HOME="/Users/dpark/Padogrid/products/snappydata-1.2.0-bin"
+   export SPARK_HOME="/Users/dpark/Padogrid/products/spark-3.1.1-bin-hadoop3.2"
+   export PRODUCT_HOME="$GEODE_HOME"
 fi
 ```
 
-Note that this example also includes `JET_HOME`. For Hazelcast, you can set both `HAZELCAST_HOME` and `JET_HOME` in this file but only one of them can be set to `PRODUCT_HOME` as the default data grid product path. For other data grid products, only one environment variable is used.
+:exclamation: `PRODUCT_HOME` is interally used by PadoGrid when switching workspaces. It must be set to any of the product paths in the RWE's `setenv.sh` file for handling the initial context switch. The product path set to `PRODUCT_HOME` becomes the default product path for that RWE.
 
 ## Upgrading VM Workspaces
 
@@ -114,4 +121,4 @@ vm_sync
 
 ---
 
-**[◀️ Viewing PadoGrid Summaries](Viewing-PadoGrid-Summaries) :link: [PadoGrid Pods ▶️](Padogrid-Pods)**
+**[◀️ Viewing PadoGrid Summaries](Viewing-PadoGrid-Summaries) :link: [Migrating Workspaces ▶️](Migrating-Workspaces)**

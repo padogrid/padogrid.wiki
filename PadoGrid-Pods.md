@@ -1,4 +1,4 @@
-**[◀️ Upgrading PadoGrid](Upgrading-PadoGrid) :link: [Kubernetes ▶️](Kubernetes)**
+**[◀️ Migrating Workspaces](Migrating-Workspaces) :link: [Kubernetes ▶️](Kubernetes)**
 
 ---
 
@@ -10,4 +10,4 @@ Note that we define the term *PadoGrid pod* as a collection of VMs, whereas Kube
 
 ---
 
-**[◀️ Upgrading PadoGrid](Upgrading-PadoGrid) :link: [Kubernetes ▶️](Kubernetes)**
+**[◀️ Migrating Workspaces](Migrating-Workspaces) :link: [Kubernetes ▶️](Kubernetes)**
