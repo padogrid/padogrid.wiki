@@ -2,11 +2,15 @@
 
 ---
 
-Let's experiment some of the PadoGrid commands in the `myws` workspace we created earlier in our example. Please note that all the commands apply to all the supported data grid products.
+Let's experiment some of the PadoGrid commands in the default `myws` workspace. Keep in mind that PadoGrid unifies all the supported products, i.e., the same commands apply to all the products.
 
 1. Create a new cluster. When you created a workspace, you also created the default cluster such as `mygeode`,  `mygemfire`, `myhz`, `myjet`, `mysnappy`, or `myspark`. Instead of using the default cluster, let's create a new cluster named `finance`.
 
 ```console
+# Create a Hazelcast cluster
+make_cluster -product hazelcast -cluster finance
+
+# Or if you are already in a Hazelcast cluster, then you can also use 'create_cluster'
 create_cluster -cluster finance
 ```
 
@@ -14,7 +18,7 @@ create_cluster -cluster finance
 
 ```console
 WORKSPACE
-   /home/dpark/workspaces/wsl-hazelcast/myws
+   /home/dpark/Padogrid/workspaces/myrwe/myws
 
 -----------------------------------------------------------------------------------
 LICENSE KEY WARNING:
@@ -29,7 +33,7 @@ setting it in '.hazecastenv.sh', applies to all workspaces in that directory.
 The following is the recommended file to place your license key(s). This allows
 all workspaces to inherit the license key(s).
 
-/Users/dpark/workspace/myrwe/.hazelcastenv.sh
+/Users/dpark/Padogrid/workspaces/myrwe/.hazelcastenv.sh
 -----------------------------------------------------------------------------------
 ```
 
@@ -81,11 +85,17 @@ cat etc/hazelcast.xml
 cat etc/hazelcast-jet.xml
 
 # SnappyData/ComputeDB
+cat bin_sh/setenv.sh
 cat etc/gemfire.properties
+
+# Spark
+cat etc/master.properties
+cat etc/worker.properties
 
 # Coherence
 cat etc/cache-config.xml
-cat tangosol-coherence-override.xml
+cat etc/pof-config.xml
+cat etc/tangosol-coherence-override.xml
 ```
 
 8. If you have application jar files that need to be in the cluster (member) class path, then place them in the any of the `plugins` directory. See the [CLASSPATH](CLASSPATH) section for the class path order.

@@ -13,7 +13,7 @@ The `make_cluster` command is for creating heterogenous product clusters. If you
 make_cluster -product geode
 
 # Create a Geode cluster with the name 'mygeode2'.
-make_cluster -product geode -cluter mygeode2
+make_cluster -product geode -cluster mygeode2
 ```
 
 ## create_cluster
