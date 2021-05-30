@@ -2,13 +2,31 @@
 
 ---
 
-Under each workspace, you can create one or more data grid clusters. A cluster is created by running the `create_cluster` command which by default adds two (2) members. You can add more members by using the `add_member` command.
+Under each workspace, you can create one or more data grid clusters. A cluster is created by running the `make_cluster` or `create_cluster` command which by default adds two (2) members. You can add more members by using the `add_member` command.
 
-You can set the default values for cluster and pod using environment variables in a login shell or in `<workspace-dir>/setenv.sh`. If the `-cluster` or `-pod` options are not specified then the PadoGrid commands default to these environment variables.
+## make_cluster
+
+The `make_cluster` command is for creating heterogenous product clusters. If your current cluster runs Hazelcast, for example, then to create a Geode cluster, you must use the `make_cluster -product geode` command. Similary, you can use the `-product` option to create other product clusters. The supported products are `coherence`, `gemfire`, `geode`, `hazelcast`, `jet`, `snappydata`, and `spark`.
+
+```bash
+# Create a Geode cluster with the default name 'mygeode'.
+make_cluster -product geode
+
+# Create a Geode cluster with the name 'mygeode2'.
+make_cluster -product geode -cluter mygeode2
+```
+
+## create_cluster
+
+The `create_cluster` command is for creating clusters specific to the current cluster context. For example, if your current cluster context is Hazelcast, then running `create_cluster` will create another Hazelcast cluster. If you want to create another product cluster, then use the `make_cluster` command instead as described in the previous section. Note that you can also use the `make_cluster` command to create another Hazelcast cluster but the `make_cluster` command does not include the Hazelcast specific options such as `-mc` for specifying the Management Center host. This means `make_cluster` can only create a cluster with default settings for the product specific options that are not included. It is likely that `make_cluster` and `create_cluster` will be merged in a future release to lift this limitation.
+
+## Cluster Environment Variables
+
+Interally, PadoGrid sets the following environment variables when you switch clusters. They determine the current cluster context.
 
 | Environment Variables     | Descriptions             | Default |
 | ------------------------- | ------------------------ | ------- |
-| PRODUCT                   | Product name. Valid values are `geode`, `hazelcast`, `snappydata`, `coherence`, and `spark`. | N/A |
+| PRODUCT                   | Product name. Valid values are `coherence`, `geode`, `gemfire`, `hazelcast`, `jet`, `snappydata`, and `spark`. | N/A |
 | CLUSTER                   | Cluster name. If the `-cluster` is not specified then the PadoGrid commands default to this value. | Geode: `mygeode`, GemFire: `mygemfire`, Hazelcast IMDG: `myhz`, Hazelcast Jet: `myjet`, SnappyData: `mysnappy`, ComputeDB: `mysnappy`, Spark: `myspark` |
 | POD                       | Pod name. If the `-pod` option is not specified then the PadoGrid commands default to this value. | local |
 
@@ -18,12 +36,16 @@ Setting cluster specific environment variables such as `JAVA_OPTS` is done by ad
 
 ```console
 # Add or override cluster specific settings in the following file:
-vi $PADOGRID_WORKSPACE/clusters/$CLUSTER/setenv.sh
+vi $PADOGRID_WORKSPACE/clusters/$CLUSTER/bin_sh/setenv.sh
+
+# Or change directory and edit from there:
+cd_cluster
+vi bin_sh/setenv.sh
 ```
 
 ### SnappyData `setenv.sh`
 
-In addition to `JAVA_OPTS`, for SnappyData clusters, the following environment variables are available for overriding the default bootstrap options or including additional bootstrap options.
+In addition to `JAVA_OPTS`, for SnappyData clusters, the following environment variables are available for overriding the default bootstrap options or including additional bootstrap options. You can set them in the cluster's `setenv.sh` file.
 
 | Variable     | For      | Description                          |
 | ------------ | -------- | ------------------------------------ |
