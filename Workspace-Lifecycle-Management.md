@@ -8,7 +8,7 @@ Working with multiple products in a single host gives you the flexibility and si
 
 The default ports for each product are documented in the following link with `make_cluster -port` examples.
 
-[Default Port Numbers](Default-Port-Numbers.md)
+[Default Port Numbers](Default-Port-Numbers)
 
 ---
 
