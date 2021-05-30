@@ -1,4 +1,4 @@
-**[◀️ Workspace Lifecycle Management](Workspace-Lifecycle-Management) :link: [Creating Workspace and Starting Cluster ▶️](Creating-Workspace-and-Starting-Cluster)
+**[◀️ Workspace Lifecycle Management](Workspace-Lifecycle-Management) :link: [Creating Workspace and Starting Cluster ▶️](Creating-Workspace-and-Starting-Cluster)**
 
 ---
 
@@ -77,5 +77,5 @@ create_rwe -quiet \
 
 ---
 
-**[◀️ Workspace Lifecycle Management](Workspace-Lifecycle-Management) :link: [Creating Workspace and Starting Cluster ▶️](Creating-Workspace-and-Starting-Cluster)
+**[◀️ Workspace Lifecycle Management](Workspace-Lifecycle-Management) :link: [Creating Workspace and Starting Cluster ▶️](Creating-Workspace-and-Starting-Cluster)**
 
