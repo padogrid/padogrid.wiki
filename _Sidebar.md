@@ -12,6 +12,7 @@
 - [Bash Auto-Completion](https://github.com/padogrid/padogrid/wiki/Bash-Auto-Completion)
 - [Viewing PadoGrid Summaries](https://github.com/padogrid/padogrid/wiki/Viewing-PadoGrid-Summaries)
 - [Upgrading PadoGrid](https://github.com/padogrid/padogrid/wiki/Upgrading-PadoGrid)
+- [Migrating Workspaces](https://github.com/padogrid/padogrid/wiki/Migrading-Workspaces)
 - [PadoGrid Pods](https://github.com/padogrid/padogrid/wiki/PadoGrid-Pods)
 - [Kubernetes](https://github.com/padogrid/padogrid/wiki/Kubernetes)
 - [Docker](https://github.com/padogrid/padogrid/wiki/Docker)
@@ -20,6 +21,7 @@
 
 **Operations**
 - [Workspace Lifecycle Management](https://github.com/padogrid/padogrid/wiki/Workspace-Lifecycle-Management)
+- [Creating RWE](https://github.com/padogrid/padogrid/wiki/Creating-RWE)
 - [Creating Workspace and Starting Cluster](https://github.com/padogrid/padogrid/wiki/Creating-Workspace-and-Starting-Cluster)
 - [Managing Workspaces](https://github.com/padogrid/padogrid/wiki/Managing-Workspaces)
 - [Understanding Workspaces](https://github.com/padogrid/padogrid/wiki/Understanding-Workspaces)

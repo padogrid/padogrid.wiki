@@ -1,6 +1,6 @@
 **[◀️ Managing-Workspaces](Managing-Workspaces) :link: [Understanding Clusters ▶️](Understanding-Clusters)**
 
-Once you switched into a workspace, you are able to run all the PadoGrid features completely isolated from other workspaces and PadoGrid versions. All of your work is stored in the workspace directory. You can think of a workspace as a sandbox in which you can safely create clusters, apps, and bundles without affecting other workspaces. Workspaces typically have the following directory structure.
+Once you switched into a workspace, you are able to run all the PadoGrid features completely isolated from other workspaces and product versions. All of your work is stored in the workspace directory. You can think of a workspace as a sandbox in which you can safely create clusters, pods, apps, and bundles without affecting other workspaces. Workspaces typically have the following directory structure.
 
 ```console
 myws
@@ -24,18 +24,19 @@ Every workspace comes with the shell files described below. They contain environ
 
 ### `setenv.sh`
 
-In `setenv.sh`, you can override or introduce new environment variables. This file is imported by all PadoGrid commands allowing you to set or override workspace-wide environment variables. The following environment variables are typically set in this file.
+In the workspace's `setenv.sh` file, you can override the environment variables defined in the RWE's `setenv.sh` file or introduce new environment variables. This file is imported by all PadoGrid commands allowing you to set or override workspace-wide environment variables. The following environment variables are typically set in this file.
 
 | Environment Variables | Descriptions |
 | --------------------- | ------------ |
 | PADOGRID_HOME         | PadoGrid home directory path. This path is automatically set when you create a workspace. You can change this to another PadoGrid installation as needed. |
 | JAVA_HOME             | JDK home directory path. |
-| GEODE_HOME            | Geode/GemFire home directory path. This variable is set if the workspace is created for Geode or GemFire. |
-| HAZELCAST_HOME        | Hazelcast home directory path. This variable is set if the workspace is created for Hazelcast. |
-| JET_HOME              | Jet home directory path. This variable is set if the workspace is created for Jet.|
-| SNAPPYDATA_HOME       | SnappyData/ComputeDB home directory path. This variable is set if the workspace is created for SnappyData or ComputeDB.|
-| COHERENCE_HOME        | Coherence home directory path. This variable is set if the workspace is created for Coherence. |
-| SPARK_HOME            | Spark home directory path. This variable is set if the workspace is created for Spark. |
+| GEMFIRE_HOME          | GemFire home directory path. Overrides the default GemFire path set in RWE `setenv.sh`. |
+| GEODE_HOME            | Geode home directory path. Overrides the default Geode path set in RWE `setenv.sh`. |
+| HAZELCAST_HOME        | Hazelcast home directory path. Overrides the default Hazelcast path set in RWE `setenv.sh`. |
+| JET_HOME              | Jet home directory path. Overrides the default Jet path set in RWE `setenv.sh`. |
+| SNAPPYDATA_HOME       | SnappyData/ComputeDB home directory path. Overrides the default SnappyData path set in RWE `setenv.sh`. |
+| COHERENCE_HOME        | Coherence home directory path. Overrides the default Coherence path set in RWE `setenv.sh`. |
+| SPARK_HOME            | Spark home directory path. Overrides the default Spark path set in RWE `setenv.sh`. |
 | CLUSTER               | The default cluster. If the '-cluster' option is not specified then the default cluster is assumed. |
 | POD                   | The default pod. If the '-pod' option is not specified then the default pod is assumed. | |
 | JAVA_OPTS             | Additional Java options for running cluster members. |
@@ -47,13 +48,14 @@ This file imports `setenv.sh` to set the environment variables and enables bash 
 
 ### `.addonenv.sh`
 
-This hidden file sets the `PADOGRID_WORKSPACE` environment variable to the workspace directory path. This is the single most important environment variable for managing workspaces. You should never modify this file. **Do not modify this file.**
+This hidden file sets the `PADOGRID_WORKSPACE` environment variable to the workspace directory path. This is the single most important environment variable for managing workspaces. **Do not modify this file.**
 
-| Environment Variables     | Descriptions              |
-| ------------------------- | ------------------------- |
-| PADOGRID_WORKSPACE        | Workspace directory path. |
-| CLUSTER_TYPE              | Cluster type is one of `geode`, `gemfire`, `imdg`, `jet`, `snappydata`, `coherence`, and `standalone`. |
-| PRODUCT                   | Product name. i.e., `geode`, `hazelcast`, `snappydata`, `coherence`, or `spark`. |
+| Environment Variables | Default                              | Descriptions              |
+| --------------------- | ------------------------------------ | ------------------------- |
+| PADOGRID_WORKSPACE    | $PADOGRID_WORKSPACES_HOME/workspaces | Workspace directory path. |
+| CLUSTERS_DIR          | $PADOGRID_WORKSPACE/clusters         | Directory in which clusters are created and managed. |
+| PODS_DIR              | $PADOGRID_WORKSPACE/pods             | Directory in which pods are created and managed.     |
+| APPS_DIR              | $PADOGRID_WORKSPACE/apps             | Directory in which apps are created and managed.     |
 
 ---
 
