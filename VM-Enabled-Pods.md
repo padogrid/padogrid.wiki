@@ -95,8 +95,13 @@ show_pod -pod mypod -long
 5. Create and start cluster.
 
 ```bash
+# Create cluster with 'mypod' associated
 create_cluster -cluster mycluster -pod mypod
+
+# Switch to the cluster
 switch_cluster mycluster
+
+# Run the cluster
 start_cluster
 ```
 
@@ -163,7 +168,7 @@ ECDSA host key for pnode.local has changed and you have requested strict checkin
 Host key verification failed.
 ```
 
-**Answer**: This is due to the conflicting public keys in the `~/.ssh/known_hosts` file. Edit this file and remove all occurances of host names (nodes) that match VMs. In our example, the are pnode.local, node-01.local, and node-02.local.
+**Answer**: This is due to the conflicting public keys in the `~/.ssh/known_hosts` file. Edit this file and remove all occurances of host names (nodes) that match VMs. In our example, they are pnode.local, node-01.local, and node-02.local.
 
 ---
 

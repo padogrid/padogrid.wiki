@@ -14,7 +14,7 @@ Each pod is identifiable by a unique name. The local pod type has the `local` po
 
 ## Nodes
 
-A node is essentially a VM that is fully configured to run a data grid member. There are two types of nodes that belong to a pod: *primary node* and *data nodes*. The primary node is typically used to manage data grid clusters and run client applications. The data nodes, on the other hand, run data grid members. The current implementation dedicates one member per data node.
+A node is essentially a fully configured VM for running a data grid member. There are two types of nodes that belong to a pod: *primary node* and *data nodes*. The primary node is typically used to manage data grid clusters and run client applications. The data nodes, on the other hand, run data grid members. The current implementation dedicates one member per data node.
 
 ## Pod Properties
 
@@ -84,7 +84,7 @@ ipconfig
 
 ## Guest OS Software
 
-Pods share the `products` directory. Before you create a pod, you must fist install the OS specific software on your host file system. For example, if your host OS is Mac and the Guest OS is Linux then you would create a directory on your Mac and install all the Linux software in that directory. You would then enter this directory path as the `products` directory path when you execute the `create_pod` command. By default, `create_pod` searches the `products` directory in your workspace. If you want to keep the default directory path then you can create a symbolic link to the Linux installation directory path as shown in the example below.
+Pods share the `products` directory. Before you create a pod, you must first install the OS specific software on your host file system. For example, if your host OS is Mac and the Guest OS is Linux then you would create a directory on your Mac and install all the Linux software in that directory. You would then enter this directory path as the `products` directory path when you execute the `create_pod` command. By default, `create_pod` searches the `products` directory in your workspace. If you want to keep the default directory path then you can create a symbolic link to the Linux installation directory path as shown in the example below.
 
 ### Installed Linux Software Example
 
@@ -116,12 +116,9 @@ lrwxr-xr-x  1 dpark  staff    23 Dec 25 17:02 products -> /Users/dpark/Padogrid/
 
 When you create a pod, the `create_pod` command will prompt for a host private IP address. This address must be a host-only network address. For our example in the previous section, that address would be `192.168.56.1`. Note that you can create multiple host-only networks and configure pods with different networks. Having pods on different networks enables WAN replication tests, for example.
 
+The folllowing example creates pod VMs with Avahi enabled. Avahi provides local network discovery service that resolves hostnames to their IP addresses. Note that Avahi may not work for some Vagrant boxes. See [Tested Vagrant Boxes](Tested-Vagrant-Boxes) section for details. By default, `create_pod` adds the primary node and two (2) data nodes.
+
 ```console
-# Create pod VMs with Avahi enabled. Avahi provides local network discovery
-# service that resolves hostnames to their IP addresses. Note that Avahi
-# may not work for some Vagrant boxes. See 'Tested Vagrant Boxes' section
-# for details. By default, create_pod adds the primary node and two (2)
-# data nodes.
 create_pod -avahi -pod mypod
 ```
 
@@ -239,12 +236,11 @@ We are now ready to build the pod by executing the `build_pod` command, which do
 build_pod -pod mypod
 ```
 
-Upon completion of the `build_pod` command, change directory to the pod directory and login to the primary node using the password as shown below. The `build_pod` command automatically sets up the user `vagrant` with the password `vagrant`.
+Upon completion of the `build_pod` command, change directory to the pod directory and login to the primary node as shown below.
 
 ```console
 cd_pod mypod
 vagrant ssh
-password: vagrant
 ```
 
 Once logged on to the primary node, switch cluster to `finance` and start the cluster.
@@ -414,7 +410,7 @@ stop_pod -pod mypod
 
 ## Rebuilding Pod
 
-If you make any changes to the `etc/pod.properties` file, for example, you increased the node memory size, then you will need to rebuild the pod as follows:
+If you make any changes to the `etc/pod.properties` file, e.g., you increased the node memory size, then you will need to rebuild the pod as follows:
 
 ```console
 # Destroy and rebuild the pod
@@ -423,7 +419,7 @@ vagrant destroy -f && build_pod -pod mypod
 
 ## Removing Pod
 
-You should stop the pod first before removing it. Otherwise, you would need to stop (halt) nodes (VMs) individually using the VirtualBox Manager. You would also want to create a pod backup by running the 'create_bundle' command as shown below.
+You should stop the pod first before removing it. Otherwise, you would need to stop (halt) nodes (VMs) individually using the VirtualBox Manager. Optionally, you might want to create a pod backup by running the `create_bundle` command before removing the pod as shown below. You can reinstall the backup later to reproduce the same pod environment using the `install_bundle` command.
 
 ```console
 # Backup, stop and remove mypod. Note 'remove_pod' removes the
