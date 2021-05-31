@@ -56,7 +56,7 @@ switch_workspace myws2
 switch_workspace myws3
 ```
 
-8. Upon successful tests, remove the existing RWE and the new RWE.
+7. Upon successful tests, remove the existing RWE and the new RWE.
 
 ```bash
 switch_rwe myrwe
@@ -65,7 +65,7 @@ rm -rf myrwe
 rm -rf myrwe-new
 ```
 
-9. Rename the duplicate RWE to the deleted RWE name
+8. Rename the duplicate RWE to the deleted RWE name
 
 ```
 mv myrwe-dupe myrwe
