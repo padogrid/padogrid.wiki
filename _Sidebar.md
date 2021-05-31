@@ -12,7 +12,7 @@
 - [Bash Auto-Completion](https://github.com/padogrid/padogrid/wiki/Bash-Auto-Completion)
 - [Viewing PadoGrid Summaries](https://github.com/padogrid/padogrid/wiki/Viewing-PadoGrid-Summaries)
 - [Upgrading PadoGrid](https://github.com/padogrid/padogrid/wiki/Upgrading-PadoGrid)
-- [Migrating Workspaces](https://github.com/padogrid/padogrid/wiki/Migrading-Workspaces)
+- [Migrating Workspaces](https://github.com/padogrid/padogrid/wiki/Migrating-Workspaces)
 - [PadoGrid Pods](https://github.com/padogrid/padogrid/wiki/PadoGrid-Pods)
 - [Kubernetes](https://github.com/padogrid/padogrid/wiki/Kubernetes)
 - [Docker](https://github.com/padogrid/padogrid/wiki/Docker)
