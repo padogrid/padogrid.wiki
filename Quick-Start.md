@@ -297,7 +297,7 @@ MC_LICENSE_KEY=***
 
 ## Adding or Changing Products
 
-PadoGrid maintains RWE and workspace configuration files in the `setenv.sh` file located in their respective directory. The environement variables you set in the RWE `setenv.sh` file apply to all of its workspaces. In each workspace, you can ovrride any of the environment variables in their `setenv.sh` file.
+PadoGrid maintains RWE and workspace configuration information in the `setenv.sh` file located in their respective directory. The environement variables you set in the RWE `setenv.sh` file apply to all of its workspaces. In each workspace, you can ovrride any of the environment variables in their `setenv.sh` file.
 
 ### RWE `setenv.sh`
 
