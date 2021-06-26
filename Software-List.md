@@ -7,13 +7,16 @@ To run PadoGrid clusters and client apps on your local machine, PadoGrid require
 | Product | For | URL         |
 | ------- | --- | ----------- |
 | Coherence | Coherence clusters | [https://www.oracle.com/middleware/technologies/coherence-downloads.html](https://www.oracle.com/middleware/technologies/coherence-downloads.html) |
-| Grafana | Cluster monitoring| [https://grafana.com/grafana/download](https://grafana.com/grafana/download) |
 | Geode | Geode clusters | [https://geode.apache.org/releases/](https://geode.apache.org/releases/) |
 | GemFire |Pivotal GemFire clusters | [https://network.pivotal.io/products/pivotal-gemfire](https://network.pivotal.io/products/pivotal-gemfire) |
-| Hazelcast | Hazelcast clusters | [https://hazelcast.org/download/](https://hazelcast.org/download/) |
-| Hazelcast Enterprise | Hazelcast Enterprise clusters | [https://hazelcast.com/download/customer/](https://hazelcast.com/download/customer/) |
+| Grafana | Cluster monitoring| [https://grafana.com/grafana/download](https://grafana.com/grafana/download) |
+| Hazelcast | Hazelcast IMDG clusters | [https://hazelcast.org/download/](https://hazelcast.org/download/) |
+| Hazelcast Enterprise | Hazelcast IMDG Enterprise clusters | [https://hazelcast.com/download/customer/](https://hazelcast.com/download/customer/) |
+| Hazelcast Jet | Hazelcast Jet clusters | [ https://github.com/hazelcast/hazelcast-jet/releases]( https://github.com/hazelcast/hazelcast-jet/releases) |
+| Hazelcast Jet Enterprise | Hazelcast Jet Enterprise clusters | [https://hazelcast.com/get-started/download/](https://hazelcast.com/get-started/download/) |
 | JDK | Hazelcast and apps | [https://www.oracle.com/technetwork/java/javase/downloads/index.html](https://www.oracle.com/technetwork/java/javase/downloads/index.html)|
 | JQ | Grafana scripts that require JSON string parsing | [https://stedolan.github.io/jq](https://stedolan.github.io/jq) |
+| Maven 3.x | Apps that require building | [https://maven.apache.org/download.cgi](https://maven.apache.org/download.cgi)
 | Prometheus | Hazelcast JMX metrics streaming to Granfana | [ https://prometheus.io/download]( https://prometheus.io/download) |
 | SnappyData | Tibco SnappyData clusters | [https://github.com/TIBCOSoftware/snappydata/releases](https://github.com/TIBCOSoftware/snappydata/releases) |
 | Spark | Spark clusters | [https://spark.apache.org/downloads.html](https://spark.apache.org/downloads.html) |
