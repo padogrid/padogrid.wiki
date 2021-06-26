@@ -16,8 +16,8 @@ vi setenv.sh
 **Workspace `setenv.sh`:**
 
 ```bash
-if [ "$POD" == "" ] || [ "$POD" == "local" ]; then
-   export PADOGRID_HOME="/Users/dpark/Padogrid/snapshots/padogrid_0.9.6"
+if [ "$IN_POD" != "true" ]; then
+   export PADOGRID_HOME="/Users/dpark/Padogrid/snapshots/padogrid_0.9.7"
    export JAVA_HOME="/Library/Java/JavaVirtualMachines/adoptopenjdk-11.jdk/Contents/Home"
    export GEODE_HOME="/Users/dpark/Padogrid/products/apache-geode-1.13.2"
 fi
@@ -28,12 +28,12 @@ You can also use the `change_version` command to update the Java and PadoGrid ve
 ```bash
 # Change Java and PadoGrid paths in the 'myws' workspace
 change_version -java /Library/Java/JavaVirtualMachines/adoptopenjdk-11.jdk/Contents/Home \
-               -path /Users/dpark/Padogrid/snapshots/padogrid_0.9.6 \
+               -path /Users/dpark/Padogrid/snapshots/padogrid_0.9.7 \
                -workspace myws
 
 # Change PadoGrid path in all workspaces in the current RWE
 # (Note that the '-all' option also changes RWE's setenv.sh)
-change_version -all -path /Users/dpark/Padogrid/snapshots/padogrid_0.9.6
+change_version -all -path /Users/dpark/Padogrid/snapshots/padogrid_0.9.7
 ```
 
 Upon changing paths, to make the changes to take effect, you need to switch to the workspace once.
@@ -55,8 +55,8 @@ vi setenv.sh
 **RWE `setenv.sh`:**
 
 ```bash
-if [ "$POD" == "" ] || [ "$POD" == "local" ]; then
-   export PADOGRID_HOME="/Users/dpark/Padogrid/snapshots/padogrid_0.9.6"
+if [ "$IN_POD" != "true" ]; then
+   export PADOGRID_HOME="/Users/dpark/Padogrid/snapshots/padogrid_0.9.7"
    #export PADO_HOME=""
    export JAVA_HOME="/Library/Java/JavaVirtualMachines/jdk1.8.0_261.jdk/Contents/Home"
    export COHERENCE_HOME="/Users/dpark/Padogrid/products/Oracle/coherence"
@@ -93,7 +93,7 @@ VM_HAZELCAST_HOME="$VM_PRODUCT_HOME"
 # VM Jet home directory path.
 VM_JET_HOME=""
 # VM hosts may have the padogrid home path different from the local path.
-VM_PADOGRID_HOME="/home/dpark/Padogrid/products/padogrid_0.9.6"
+VM_PADOGRID_HOME="/home/dpark/Padogrid/products/padogrid_0.9.7"
 ```
 
 Upon changing VM paths in the `setenv.sh` file, to make the changes in effect, you need to switch to the workspace once and execute the `vm_sync` command.

@@ -6,7 +6,7 @@ If you want to share your workspace configuration with other users then you can 
 
 The [PadoGrid repos](https://github.com/padogrid?tab=repositories) provide bundles with preconfigured apps, clusters, dockers, Kubernetes, and pods that are readily runnable in your PadoGrid workspace environment. You can use the `install_bundle` command to quickly download, install, and run these bundles in a matter of seconds. For example, the following installs the bundle that includes scripts for creating a split-brain environment for testing and troubleshooting Hazelcast clusters.
 
-```console
+```bash
 # List all product bundles
 show_bundle -all
 
@@ -17,27 +17,42 @@ show_bundle -header
 show_bundle -catalog
 
 # View bundle instructions in the browser
-show_bundle bundle-hazelcast-3-app-perf_test_sb-cluster-sb
+show_bundle bundle-hazelcast-4-app-kryo_codegen
 
-# Install bundle
-install_bundle -download bundle-hazelcast-3-app-perf_test_sb-cluster-sb
+# Install bundle in the current workspace
+install_bundle -download bundle-hazelcast-4-app-kryo_codegen
 ```
-The `-workspace` option checks out the bundle repo in the form of a workspace in which you can make changes to your bundle, test and check in. Note that to check in, you would need write permissions to the bundle repo. This option is particularly useful if you are maintaining your own bundles. PadoGrid supports any user's public and private repos. Please see the subsequent sections for details.
 
-```consle
-# Checkout bundle as workspace using the 'default' name, i.e., bundle name, as the workspace name.
-# This creates the new workspace named, 'bundle-hazelcast-3-app-perf_test_sb-cluster-sb', if
-# it does not exist.
-install_bundle -download -workspace default bundle-hazelcast-3-app-perf_test_sb-cluster-sb
+The `-workspace` option installs the bundle in the specified workspace. If the workspace does not exist then it creates a new workspace. If the `-download` option is specified with this option, then it downloads the bundle from the repo and installs it in the specified workspace. If the workspace already exists, then this command aborts with an error message.
 
-# Checkout bundle as workspace using the specified name, i.e., 'mybundle' as the workspace name.
+```bash
+# Install bundle as workspace using the 'default' name, i.e., the bundle name, as the
+# workspace name. This creates the new workspace named, 'bundle-hazelcast-4-app-kryo_codegen'
+# if it does not exist.
+install_bundle -download default install_bundle -download bundle-hazelcast-4-app-kryo_codegen
+
+# Install bundle as workspace using the specified name, i.e., 'mybundle', as the workspace name.
 # This creates a new workspace named, 'mybundle', if it does not exist.
-install_bundle -download -workspace mybundle bundle-hazelcast-3-app-perf_test_sb-cluster-sb
+install_bundle -download mybundle install_bundle -download bundle-hazelcast-4-app-kryo_codegen
 ```
+
+The `-checkout` option checks out the bundle repo in the form of a workspace in which you can make changes to your bundle, test and check in. Note that to check in, you would need write permissions to the bundle repo. This option is particularly useful if you are maintaining your own bundles. PadoGrid supports any user's public and private repos. Please see the subsequent sections for details.
+
+```bash
+# Checkout bundle as workspace using the 'default' name, i.e., the bundle name, as the
+# workspace name. This creates the new workspace named, 'bundle-hazelcast-4-app-kryo_codegen',
+# if it does not exist.
+install_bundle -checkout default install_bundle -download bundle-hazelcast-4-app-kryo_codegen
+
+# Checkout bundle as workspace using the specified name, i.e., 'mybundle', as the workspace name.
+# This creates a new workspace named, 'mybundle', if it does not exist.
+install_bundle -checkout mybundle install_bundle -download bundle-hazelcast-4-app-kryo_codegen
+```
+
 
 Please see the usage by running one of the following:
 
-```console
+```bash
 # Display man page
 man show_bundle
 man install_bundle

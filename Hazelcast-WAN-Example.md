@@ -8,23 +8,23 @@ This article describes a complete set of steps for creating a WAN environment. W
 
 The steps we'll take are typical steps that you would take when preparing PadoGrid for your local environment.
 
-1. [Build and Install `padogrid`](https://github.com/padogrid/padogrid/wiki/Building-padogrid)
-2. [Create Network Adapters](#Create-Network-Adapters)
-3. [Create Pods](#Create-Pods)
-4. [Create Clusters](#Create-Clusters)
-5. [Update Configuration Files](#Update-Configuration-Files)
-6. [Start Clusters](#Start-Clusters)
-7. [Start Management Centers](#Start-Management-Centers)
-8. [Run Apps](#Run-Apps)
+0. [Install Padogrid](Installing-PadoGrid)
+1. [Create Network Adapters](#Create-Network-Adapters)
+2. [Create Pods](#Create-Pods)
+3. [Create Clusters](#Create-Clusters)
+4. [Update Configuration Files](#Update-Configuration-Files)
+5. [Start Clusters](#Start-Clusters)
+6. [Start Management Centers](#Start-Management-Centers)
+7. [Run Apps](#Run-Apps)
 
-## Create Network Adapters
+## 1. Create Network Adapters
 
 Using the VirtualBox Manager, create two (2) host-only network adapters. For our example, let's create two (2) adatpers with the IP addresses `192.168.56.1` and `192.168.57.1`. For instructions, click on your host OS link below.
 
 - [Linux/MacOS](https://github.com/padogrid/padogrid/wiki/Understanding-PadoGrid-Pods#linuxmacos)
 - [Windows](https://github.com/padogrid/padogrid/wiki/Understanding-PadoGrid-Pods#windows)
 
-## Create Pods
+## 2. Create Pods
 
 With the adapters in place, we can now create pods. Let's create two (2) pods named `ny` and `ln` using the host-only adapters created in the previous section. Assign the node names and IP addresses as shown below.
 
@@ -40,6 +40,7 @@ create_pod -pod ny
     Data node memory size (MiB): 2048
                 Data node count: 2
              Products directory: /Users/dpark/Padogrid/workspaces/myrwe/myws/products
+                  Avahi enabled: true
               Vagrant box image: ubuntu/trusty64
 ```
 
@@ -55,10 +56,11 @@ create_pod -pod ln
     Data node memory size (MiB): 2048
                 Data node count: 2
              Products directory: /Users/dpark/Hazelcast/workspaces/myrwe/myws/products
+                  Avahi enabled: true
               Vagrant box image: ubuntu/trusty64
 ```
 
-### Build Pods
+### 2.1. Build Pods
 
 Once the pods are created, your next step is to build them. The build process involves downloading, configuring and running the Vagrant box image. It will take a bit of time to complete. Execute the following to build both pods.
 
@@ -70,7 +72,7 @@ build_pod -pod ny
 build_pod -pod ln
 ```
 
-### Test Networks
+### 2.2. Test Networks
 
 Check the networks by issuing the `ping` command as shown below. Note that all node host names end with the suffix `.local`.
 
@@ -87,7 +89,7 @@ If the ping command fails then follow the instructions in the following link:
 
 [Multicast DNS (mDNS)](https://github.com/padogrid/padogrid/wiki/Understanding-PadoGrid-Pods#multicast-dns-mdns)
 
-## Create Clusters
+## 3. Create Clusters
 
 You could have created clusters before the pods were built. The order of building pods and creating clusters is not important but to create clusters, you must first create the pods.
 
@@ -101,13 +103,13 @@ create_cluster -cluster ny -pod ny
 create_cluster -cluster ln -pod ln
 ```
 
-## Update Configuration Files
+## 4. Update Configuration Files
 
 Let's now configure the `hazelcast.xml` files to include the `perf_test` maps so that we can replicate them over the WAN. 
 
 - `perf_test` performs transaction on `eligibility` and `profile` data and inserts the results in the `summary` map, which we'll replcate over the WAN.
 
-### WAN Publisher - ny
+### 4.1. WAN Publisher - ny
 
 **File:** `$PADOGRID_WORKSPACE/clusters/ny/etc/hazelcast.xml`
 
@@ -136,7 +138,7 @@ Add the following in the above `ny` cluster's configuration file. Note that the 
     </map>
 ```
 
-### WAN Consumer - ln
+### 4.2. WAN Consumer - ln
 
 **File:** `$PADOGRID_WORKSPACE/clusters/ln/etc/hazelcast.xml`
 
@@ -161,7 +163,7 @@ Add the following in the above `ln` cluster's configuration file.
 ```
 
 
-## Start Clusters
+## 5. Start Clusters
 
 Now that the clusters have been configured, you are ready to start the clusters. Login to each pod and start their respective cluster as follows:
 
@@ -193,7 +195,7 @@ start_cluster -cluster ln
 show_log -cluster ln
 ```
 
-## Start Management Centers
+## 6. Start Management Centers
 
 Start the management centers for both `ny` and `ln` clusters. Login to the primary node of each pod and run `start_mc` as shown below. 
 
@@ -223,7 +225,7 @@ password: vagrant
 start_mc -cluster ln
 ```
 
-## Run Apps
+## 7. Run Apps
 
 At last, we are now ready to configure and run the apps and see WAN replication in action. We'll use three (2) apps as follows:
 
@@ -242,7 +244,7 @@ create_app -app destkop
 cd_app desktop; cd bin_sh; ./build_app
 ```
 
-### Configure Apps
+### 7.1. Configure Apps
 
 We need to configure the `perf_test` app to connect to the `ny` cluster. These apps will write to the `ny` cluster which in turn will replicate the transactional data to the `ln` cluster.
 
@@ -260,7 +262,7 @@ In both files listed above, replace the \<network\> tag with the following:
 	</network>
 ```
 
-### perf_test
+### 7.2. perf_test
 
 Run `test_ingestion` to ingest `eligibility` and `profile` data, and `test_tx` to create transaction reports in the `summary` map.
 
@@ -270,7 +272,7 @@ cd_app perf_test; cd bin_sh
 ./test_tx -run
 ```
 
-### Desktop
+### 7.3. Desktop
 
 You can view the data in both clusters using the desktop app. Launch two (2) desktop instances as shown below:
 
@@ -300,7 +302,7 @@ User Name: <your user name>
 Password: <blank>
 ```
 
-### Prometheus/Grafana
+### 7.4. Prometheus/Grafana
 
 We can monitor the cluster activities by running Prometheus and Grafana. Let's run them on the `ny` cluster.
 
@@ -329,7 +331,7 @@ From the host OS, open the web browser and enter the following URL:
 
 [http://ny-pnode.local:3000](http://ny-pnode.local:3000)
 
-### Dashboards
+### 7.5. Dashboards
 
 `hazelcast-addon` includes Grafana dashboards for monitoring CPU and memory usages, GC activities, perf_test cluster operations, and etc. Import the dashboards from the `ny` primary node as shown below.
 
@@ -348,6 +350,10 @@ From your web browser, look for the following folders:
 Each folder contains a set of dashboards.
 
 [Hazelcast Grafana App](Hazelcast-Grafana-App)
+
+8. Teardown
+
+
 
 ---
 

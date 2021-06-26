@@ -16,7 +16,7 @@ install_bundle -download bundle-geode-1.11.0-cluster-app-ln-ny-perf_test_wan.tar
 
 The steps we'll take are typical steps that you would take when preparing PadoGrid for your local environment.
 
-0. [Build and Install `padogrid`](https://github.com/padogrid/padogrid/wiki/Building-padogrid)
+0. [Install `padogrid`](Installing-PadoGrid)
 1. [Create Workspace](#1-Create-Workspace)
 2. [Create Clusters](#2-Create-Clusters)
 3. [Update Configuration Files](#3-Update-Configuration-Files)
@@ -61,7 +61,7 @@ Let's now configure the `cache.xml` files to configure the `summary` region to r
 - `perf_test` performs transactions on `eligibility` and `profile` data and inserts the results in the `summary` map, which we'll replicate over the WAN.
 
 
-### ny
+### 3.1. ny
 
 To enable WAN gateways, we must first assign a unique number defined by the GemFire property, `distributed-system-id` to each cluster. This number must in the the range of 1 to 255, inclusive. The GemFire properties are set in the `etc/gemfire.properties` file.
 
@@ -100,7 +100,7 @@ We also need to configure the WAN gateway. This is done in the `etc/cache.xml` f
 </cache>
 ```
 
-### ln
+### 3.2. ln
 
 As with the `ny` cluster, the `ln` cluster also requires the unique number set to the `distributed-system-id` property.	
 
@@ -185,7 +185,7 @@ We are now ready to generate transactional data into the `summary` region which 
 
 From Pulse, you should now see the `summary` region populated in both clusters. Note that the `eligibility` and `profile` regions are only populated in the `ny` cluster. This is because we have not configured them with the WAN gateway.
 
-## 7. Tear Down
+## 7. Teardown
 
 ```console
 stop_cluster -all -cluster ny

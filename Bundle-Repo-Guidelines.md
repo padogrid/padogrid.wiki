@@ -29,6 +29,7 @@ bundle-geode-1-app-perf_test_wan-cluster-ln-ny
 ├── pom.xml
 ├── README.md
 ├── README_HEADER.md
+├── required_products.txt
 └── target
     ├── archive-tmp
     └── assembly
@@ -129,6 +130,10 @@ The `README.md` file should have the following sections:
 - After the `Use Case` section, add details and instructions.
 
 - The `Tearing Down` section should include commands for shutting down the bundle and releasing system resources. This section should be the last section or thereabout.
+
+### `required_products.txt`
+
+This file must contain a list of required products and their versions following the [Relaxed Conventions](User-Bundle-Repos.md#relaxed-conventions).
 
 ---
 

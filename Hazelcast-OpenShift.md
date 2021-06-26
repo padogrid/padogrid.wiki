@@ -12,8 +12,8 @@ To follow instructions in this article, you must first install `PADOGRID` and cr
 
 ```bash
 mkdir -p ~/padogrid/workspaces/myrwe
-tar -C ~/padogrid/products/ -xzf padogrid_0.9.5-SNAPSHOT
-~/padogrid/products/padogrid_0.9.5-SNAPSHOT/bin_sh/create_workspace -workspace ~/padogrid/workspaces/myrwe/ws-openshift
+tar -C ~/padogrid/products/ -xzf padogrid_0.9.7-SNAPSHOT
+~/padogrid/products/padogrid_0.9.7-SNAPSHOT/bin_sh/create_workspace -workspace ~/padogrid/workspaces/myrwe/ws-openshift
 . ~/padogrid/workspaces/myrwe/ws-openshift/initenv.sh
 ```
 
@@ -150,17 +150,17 @@ Copy the PadoGrid Jar files to the shared storage (copy to `/var/cephfs/plugins/
 **Hazelcast 3.x:**
 
 ```bash
-kubectl cp $PADOGRID_HOME/hazelcast/lib/hazelcast-addon-common-0.9.5-SNAPSHOT.jar cephfs-pod:/var/cephfs/plugins/v1/
-kubectl cp $PADOGRID_HOME/hazelcast/lib/v3/hazelcast-addon-core-3-0.9.5-SNAPSHOT.jar cephfs-pod:/var/cephfs/plugins/v1/
-kubectl cp $PADOGRID_HOME/hazelcast/plugins/v3/hazelcast-addon-core-3-0.9.5-SNAPSHOT-tests.jar cephfs-pod:/var/cephfs/plugins/v1/
+kubectl cp $PADOGRID_HOME/hazelcast/lib/hazelcast-addon-common-0.9.7-SNAPSHOT.jar cephfs-pod:/var/cephfs/plugins/v1/
+kubectl cp $PADOGRID_HOME/hazelcast/lib/v3/hazelcast-addon-core-3-0.9.7-SNAPSHOT.jar cephfs-pod:/var/cephfs/plugins/v1/
+kubectl cp $PADOGRID_HOME/hazelcast/plugins/v3/hazelcast-addon-core-3-0.9.7-SNAPSHOT-tests.jar cephfs-pod:/var/cephfs/plugins/v1/
 ```
 
 **Hazelast 4.x:**
 
 ```bash
-kubectl cp $PADOGRID_HOME/hazelcast/lib/hazelcast-addon-common-0.9.5-SNAPSHOT.jar cephfs-pod:/var/cephfs/plugins/v1/
-kubectl cp $PADOGRID_HOME/hazelcast/lib/v3/hazelcast-addon-core-4-0.9.5-SNAPSHOT.jar cephfs-pod:/var/cephfs/plugins/v1/
-kubectl cp $PADOGRID_HOME/hazelcast/plugins/v3/hazelcast-addon-core-4-0.9.5-SNAPSHOT-tests.jar cephfs-pod:/var/cephfs/plugins/v1/
+kubectl cp $PADOGRID_HOME/hazelcast/lib/hazelcast-addon-common-0.9.7-SNAPSHOT.jar cephfs-pod:/var/cephfs/plugins/v1/
+kubectl cp $PADOGRID_HOME/hazelcast/lib/v3/hazelcast-addon-core-4-0.9.7-SNAPSHOT.jar cephfs-pod:/var/cephfs/plugins/v1/
+kubectl cp $PADOGRID_HOME/hazelcast/plugins/v3/hazelcast-addon-core-4-0.9.7-SNAPSHOT-tests.jar cephfs-pod:/var/cephfs/plugins/v1/
 ```
 
 Now that we have copied jar files to the shared storage, we no longer need the pod. Let's delete the pod.
@@ -391,7 +391,7 @@ kubectl get svc my-service-0 -n default
 
 ```console
 NAME           TYPE           CLUSTER-IP       EXTERNAL-IP                                                              PORT(S)          AGE
-my-service-0   LoadBalancer   172.30.159.249   a454ca87366c143088f53da13eb0f43f-105926602.us-east-2.elb.amazonaws.com   5701:30000/TCP   13m
+my-service-0   LoadBalancer   172.30.159.249   a454ca87366c143088f53da13eb0f43f-10.9.7602.us-east-2.elb.amazonaws.com   5701:30000/TCP   13m
 ```
 
 Configure the `hazelcast-client.xml` file as follows.
@@ -402,7 +402,7 @@ Configure the `hazelcast-client.xml` file as follows.
    <network>
       <smart-routing>false</smart-routing>
       <cluster-members>
-         <address>a454ca87366c143088f53da13eb0f43f-105926602.us-east-2.elb.amazonaws.com:5701</address>
+         <address>a454ca87366c143088f53da13eb0f43f-10.9.7602.us-east-2.elb.amazonaws.com:5701</address>
       </cluster-members>
    </network>
 ```

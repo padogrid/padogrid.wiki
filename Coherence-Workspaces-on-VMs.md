@@ -99,7 +99,7 @@ Enter VM product home path.
 [/home/dpark/Padogrid/products/Oracle/Middleware/Oracle_Home/coherence]:
 /home/dpark/Padogrid/products/coherence
 Enter VM padogrid home path.
-[/home/dpark/Padogrid/products/padogrid_0.9.5]:
+[/home/dpark/Padogrid/products/padogrid_0.9.7]:
 Enter VM workspaces path.
 [/home/dpark/Padogrid/workspaces/myrwe]:
 
@@ -122,7 +122,7 @@ You have entered the following.
                     VM_ENABLED: true
                   VM_JAVA_HOME: /home/dpark/Padogrid/products/jdk1.8.0_212
                VM_PRODUCT_HOME: /home/dpark/Padogrid/products/Oracle/Middleware/Oracle_Home/coherence
-              VM_PADOGRID_HOME: /home/dpark/Padogrid/products/padogrid_0.9.5
+              VM_PADOGRID_HOME: /home/dpark/Padogrid/products/padogrid_0.9.7
    VM_PADOGRID_WORKSPACES_HOME: /home/dpark/Padogrid/workspaces/myrwe
          VM_PADOGRID_WORKSPACE: /home/dpark/Padogrid/workspaces/myrwe/ws-vm
                       VM_HOSTS: hubuntu1,hubuntu2,hubuntu3,hubuntu4
@@ -245,7 +245,7 @@ Environment:
      VM_PRIVATE_KEY_FILE=
             VM_JAVA_HOME=/home/dpark/Padogrid/products/jdk1.8.0_212
        VM_COHERENCE_HOME=/home/dpark/Padogrid/products/coherence
-        VM_PADOGRID_HOME=/home/dpark/Padogrid/products/padogrid_0.9.5
+        VM_PADOGRID_HOME=/home/dpark/Padogrid/products/padogrid_0.9.7
    VM_PADOGRID_WORKSPACE=/home/dpark/Padogrid/workspaces/myrwe/ws-vm
 ------------------------------------------------------------------------------------------
 ------------------------------------------------------------------------------------------
@@ -285,7 +285,7 @@ VM Coherence Path:
       vm_install -product coherence.tar.gz
 ------------------------------------------------------------------------------------------
 ------------------------------------------------------------------------------------------
-/home/dpark/Padogrid/products/padogrid_0.9.5
+/home/dpark/Padogrid/products/padogrid_0.9.7
    padogrid is not installed on the following VMs. It will be automatically installed
    when you execute 'vm_sync'.
        hubuntu1 hubuntu2 hubuntu3 hubuntu4
@@ -353,10 +353,10 @@ vm_sync
 `vm_sync` outputs the following:
 
 ```console
-Deploying padogrid_0.9.5 to hubuntu1...
-Deploying padogrid_0.9.5 to hubuntu2...
-Deploying padogrid_0.9.5 to hubuntu3...
-Deploying padogrid_0.9.5 to hubuntu4...
+Deploying padogrid_0.9.7 to hubuntu1...
+Deploying padogrid_0.9.7 to hubuntu2...
+Deploying padogrid_0.9.7 to hubuntu3...
+Deploying padogrid_0.9.7 to hubuntu4...
 
 Workspace sync: ws-vm
    Synchronizing hubuntu1...

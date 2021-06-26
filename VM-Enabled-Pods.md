@@ -8,7 +8,7 @@ In this section, we show how to create a VM-enabled pod and attach it to a clust
 
 ## Required Software
 
-- PadoGrid 0.9.6-SNAPSHOT+ (03/29/2021)
+- PadoGrid 0.9.7-SNAPSHOT+ (03/29/2021)
 - Vagrant
 - VirtualBox
 - JDK (Linux)
@@ -43,7 +43,7 @@ create_workspace -quiet \
   -vm \
   -vm-java /home/vagrant/products/java-se-8u41-ri \
   -vm-product /home/vagrant/products/apache-geode-1.13.1 \
-  -vm-padogrid /home/vagrant/padogrid_0.9.6-SNAPSHOT \
+  -vm-padogrid /home/vagrant/padogrid_0.9.7-SNAPSHOT \
   -vm-user vagrant
 
 # Switch into 'ws-geode'

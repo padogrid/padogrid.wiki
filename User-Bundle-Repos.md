@@ -36,14 +36,79 @@ show_bundle -all -user user1
 Install a bundle maintained by the GitHub user, `user1`:
 
 ```console
-install_bundle -download -user user1 bundle-hazelcast-3-app-myapp-cluster-mycluster
+install_bundle -download -user user1 bundle-hazelcast-4-app-myapp-cluster-mycluster
 ```
 
 ## Bundle Naming Conventions
 
-To properly add your bundle repos to the bundle catalog service, you must follow the naming conventions shown below.
+To properly add your bundle repos to the bundle catalog service, you must follow the naming conventions described in this section. There are two (2) sets of conventions supported by PadoGrid: *relaxed* and *predated*. Staring PadoGrid 0.9.7, the relaxed conventions are the first choice and strictly enforced. The predated conventions remain fully supported till further notice but it is recommended that all predated bundles should be migrated to the relaxed convetions as soon as possible.
 
-### Repo Name
+### Relaxed Conventions
+
+With the addition of multi-cluster support, starting from PadoGrid 0.9.7, product information must be defined in the file named, `required_products.txt` and is no longer required as part of the bundle name. The bundle name, however, must start with the prefix `bundle-` as described below.
+
+```console
+bundle-<label>
+```
+
+where
+
+- `<label>` is any text that uniquely and meaningfully identifies your bundle.
+
+#### `required_products.txt`
+
+The `required_products.txt` file must list the products required and their versions. If no products are required to run the bundle then this file should be empty and is still required. The file contents must following the following conventions.
+
+```
+# Comments can start with '#".
+<product1>=<version1>,<version2>,...
+<product2>=<version1>,<version2>,...
+...
+```
+
+where
+
+- `<product1>` is one of the following supported products names. All product names must be in lower case.
+
+
+| Product Name         | For                              |
+| -------------------- | -------------------------------- |
+| coherence            | Oracle Coherence                 |
+| gemfire              | VMWare Tanzu GemFire             |
+| geode                | Apache Geode                     |
+| hazelcast            | Hazelcast IMDG OSS or Enterprise |
+| hazelcast-enterprise | Hazelcast IMDG Enterprise        |
+| jet                  | Hazelcast Jet OSS or Enterprise  |
+| jet-enterprise       | Hazelcast Jet Enterprise         |
+| pado                 | Netcrest Pado                    |
+| computedb            | TIBCO ComputeDB                  |
+| snappydata           | TIBCO SnappyData                 |
+| spark                | Apache Spark                     |
+
+- `<version1>` is a list of comma separated versions. A version number must start with the major version number and should include only the version part numbers that are required.
+
+**Examples - `required_products.txt`**
+
+```properties
+# Run on all Hazelcast IMDG OSS or Enterprise 4.x.x
+hazelcast=4
+
+# Run on Hazelcast IMDG Enpterprise 3.x.x and 4.x.x
+hazelcast-enterprise=3,4
+
+# Run on Hazelcast IMDG specific versions
+hazelast=3.12,4.1.1,4.2
+```
+
+If the bundle requires more than one product then list them with versions in separate lines.
+
+### Predated Conventions
+
+The [Relaxed Conventions](#relaxed-conventions) overrides the Predated Conventions. If the `required_products.txt` file described in the previous section is not found, then PadoGrid defaults to the Predated Conventions described in this section.
+
+:exclamation: *The naming conventions described in this section are not enforced but still supported by PadoGrid until further notice.*
+
+#### Repo Name
 
 Each bundle must be in their own repo. The repo name must begin with the prefix **`bundle-`** followed by the product name and a hyphen in all lower case. 
 
@@ -53,7 +118,7 @@ bundle-<product_name>-<version>-<type>-<names>-<type>-<names>...
 
 where
 
-- `<product-name>` must be `gemfire`, `geode`, `hazelcast`, `jet`, `snappydata`, or `computedb`. This is required.
+- `<product-name>` must be `gemfire`, `geode`, `hazelcast`, `jet`, `snappydata`, `computedb`, `coherence`, or `spark`. This is required.
 
 - `<version>` - Product version. It can be a major, minor, full version or combo number. For example, `1`, `1.12`, `1.12.0`, `3n4`, `3.12n4.0`, `3.12n4.0n4.1` etc. Use the letter `n` if the bundle runs on multiple versions. If a major version is used then it is assumed that the bundle runs on all minor versions. Similarly, if a minor version is used then it is assumed that that the bundle runs on all update versions.
 
@@ -61,9 +126,9 @@ where
 
 - `<names>` is a hyphen separated list of the names of the component type included in the bundle. Names should not include hyphens. Use underscore to separate words if lower case is used. Names can be in mixed case.
 
-### Repo Name Examples
+#### Repo Name Examples
 
-#### Example 1
+##### Example 1
 
 ```console
 bundle-geode-1-app-perf_test_wan-cluster-ln-ny
@@ -82,7 +147,7 @@ To install this bundle maintained by the GitHub user, `user1`, you run the follo
 install_bundle -user user1 bundle-geode-1-app-perf_test_wan-cluster-ln-ny
 ```
 
-#### Example 2
+##### Example 2
 
 ```console
 bundle-hazelcast-3-app-pado_dbsched-perf_test_dbsched-cluster-dbsched

@@ -27,7 +27,7 @@ chmod 755 install_padogrid
 ./install_padogrid
 ```
 
-The `install_padogrid` command interactively downloads and installs the products you selected from its menu. If you want to install non-interactively, specify the `quiet` option. This option downloads all the products and hence it may take some time to complete depending on your Internet download speed.
+The `install_padogrid` command interactively downloads and installs the products you selected from its menu. If you want to install non-interactively, specify the `-quiet` option. This option downloads all the products and hence it may take some time to complete depending on your Internet download speed.
 
 ```bash
 ./install_padogrid -quiet
@@ -54,7 +54,7 @@ mkdir -p ~/Padogrid/downloads
 4. Untar the downloaded product distributions. The following example shows a complete list of downlaoded product distributions.
 
 ```
-tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/padogrid_0.9.6.tar.gz
+tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/padogrid_0.9.7.tar.gz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/apache-geode-1.13.2.tgz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hazelcast-4.2.tar.gz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hazelcast-enterprise-4.2.tar.gz
@@ -63,7 +63,7 @@ tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hazelcast-jet-enterprise-4
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hazelcast-management-center-4.2021.04.tar.gz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/pivotal-gemfire-9.10.5.tgz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/snappydata-1.2.0-bin.tar.gz
-tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/spark-3.1.2.tgz
+tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/spark-3.1.2-bin-hadoop3.2.tgz
 unzip -d ~/Padogrid/products/ ~/Padogrid/downloads/fmw_14.1.1.0.0_coherence_quick_Disk1_1of1.zip
 ```
 
@@ -74,12 +74,12 @@ For Coherence, download the Quick Installer and follow the instructions in the f
 5. Run `create_rwe` and follow the instructions.
 
 ```bash
-~/Padogrid/products/padogrid_0.9.6/bin_sh/create_rwe
+~/Padogrid/products/padogrid_0.9.7/bin_sh/create_rwe
 ```
 
 ## Initialize RWE
 
-Once you have successfully installed PadoGrid, make sure to soure in the RWE `initenv.sh` file PadoGrid generated. It initializes your RWE-wide environment variables. You should also include it in `~/.bashrc` or `~/.bash_profile` so that it gets automatically intialized when you login next time.
+Once you have successfully installed PadoGrid, make sure to source in the RWE `initenv.sh` file PadoGrid generated. It initializes your RWE-wide environment variables. You should also include it in `~/.bashrc` or `~/.bash_profile` so that it gets automatically intialized when you login next time.
 
 ```bash
 # Intialize PadoGrid RWE
@@ -107,9 +107,9 @@ By default, the `install_padogrid` installs all the products in your home direct
 │   ├── hazelcast-jet-4.5-slim.tar.gz
 │   ├── hazelcast-jet-enterprise-4.5.tar.gz
 │   ├── hazelcast-management-center-4.2021.04.tar.gz
-│   ├── padogrid_0.9.6.tar.gz
+│   ├── padogrid_0.9.7.tar.gz
 │   ├── snappydata-1.2.0-bin.tar.gz
-│   └── spark-3.1.2.tgz
+│   └── spark-3.1.2-bin-hadoop3.2.tgz
 ├── products
 │   ├── apache-geode-1.13.2
 │   ├── hazelcast-4.2
@@ -117,8 +117,8 @@ By default, the `install_padogrid` installs all the products in your home direct
 │   ├── hazelcast-jet-4.5-slim
 │   ├── hazelcast-jet-enterprise-4.5
 │   ├── hazelcast-management-center-4.2021.04
-│   ├── padogrid_0.9.6
-│   └── spark-3.1.2
+│   ├── padogrid_0.9.7
+│   └── spark-3.1.2-bin-hadoop3.2
 ├── snapshots
 └── workspaces
     └── myrwe
@@ -175,9 +175,9 @@ tree -L 2 ~/Padogrid/
 │   ├── hazelcast-jet-enterprise-4.5
 │   ├── hazelcast-management-center-4.2021.04
 │   ├── Oracle/coherence
-│   ├── padogrid_0.9.6
+│   ├── padogrid_0.9.7
 │   ├── pivotal-gemfire-9.10.6
-│   └── spark-3.1.2
+│   └── spark-3.1.2-bin-hadoop3.2
 ├── snapshots
 └── workspaces
     └── myrwe
@@ -232,14 +232,14 @@ Output:
 |  |     /  _____  \  |  '--'  |  '--'  | |  |__| | |  |\  \----.|  | |  '--'  |
 | _|    /__/     \__\ |_______/ \______/   \______| | _| '._____||__| |_______/
 Copyright 2020 Netcrest Technologies, LLC. All rights reserved.
-v0.9.6
+v0.9.7
 Manual: https://github.com/padogrid/padogrid/wiki
 
 Root Workspaces Environments (RWEs)
 -----------------------------------
 /home/dpark/Padogrid/workspaces
 └── myrwe
-    └── myws [java_1.8.0_265, padogrid_0.9.6]
+    └── myws [java_1.8.0_265, padogrid_0.9.7]
 
 Current Workspace
 -----------------
@@ -308,12 +308,12 @@ cd_rwe
 vi setenv.sh
 ```
 
-The RWE `setenv.sh` has contents similar to the following. You can freely set the paths in this file. Note that `PRODUCT_HOME` shown below is reserved and you must set to one of the product path, which becomes the default product.
+The RWE `setenv.sh` has contents similar to the following. You can freely set the paths in this file. Note that the `IN_POD` and `PRODUCT_HOME` environment variables shown below are reserved. `IN_POD` indicates whether the clusters are running inside or outside of a pod (Vagrant). Hence, the home paths set in the `if` block below are for clusters running outide of pods, i.e., on your host OS. **It is also important to note that the `PRODUCT_HOME` environment variable must set to one of the product home paths, which becomes the default product.**
 
 ```bash
-if [ "$POD" == "" ] || [ "$POD" == "local" ]; then
-   export PADOGRID_HOME="/home/dpark/Padogrid/products/padogrid_0.9.6"
-   #export PADO_HOME=""
+if [ "$IN_POD" != "true" ]; then
+   export PADOGRID_HOME="/home/dpark/Padogrid/products/padogrid_0.9.7"
+   export PADO_HOME=""
    export JAVA_HOME="/etc/alternatives/java_sdk_1.8.0"
    export COHERENCE_HOME=""
    export GEMFIRE_HOME=""
@@ -340,10 +340,10 @@ vi setenv.sh
 The workspace `setenv.sh` file has contents similar to the following. You can freely set the paths in this file. The following example downgrades Hazelcast from 4.2 (see above) to 4.1.2. All others are left unchanged to use the default values set in the RWE `setenv.sh` file.
 
 ```bash
-if [ "$IN_POD" == "" ] || [ "$IN_POD" != "true" ]; then
-  export PADOGRID_HOME="/home/dpark/Padogrid/products/padogrid_0.9.6"
-  #export PADO_HOME=""
-  export JAVA_HOME="/etc/alternatives/java_sdk_1.8.0"
+if [ "$IN_POD" != "true" ]; then
+  #export PADOGRID_HOME=
+  #export PADO_HOME=
+  #export JAVA_HOME=
   export HAZELCAST_HOME="/home/dpark/Padogrid/products/hazelcast-4.1.2"
   export HAZELCAST_MC_HOME="$HAZELCAST_HOME/management-center"
   #export JET_HOME=""
@@ -356,6 +356,56 @@ if [ "$IN_POD" == "" ] || [ "$IN_POD" != "true" ]; then
 fi
 ```
 
+### `update_products` Command
+
+The `update_products` command allows you to change products without manually editing the `setenv.sh` files. This is an interactive command that lists products from which you can select the ones you want to apply to the current RWE, the current workspace, or all the workspaces in the current RWE.
+
+```bash
+update_products
+```
+
+**Example Output:**
+
+```console
+Products Directoy:
+   /Users/dpark/Padogrid/products
+
+The following product versions are found in the products directory.
+The current workspace versions are highlighted.
+
+PadoGrid
+   [0] (none)
+   [1] 0.9.7
+   [2] 0.9.6
+   [3] 0.9.5
+   [4] 0.9.4
+Enter a version to add [0]: 1
+Selected: [1] 0.9.7
+
+Pado
+   [0] (none)
+Enter a version to add [0]:
+Selected: [0] (none)
+
+GemFire
+   [0] (none)
+   [1] 9.10.5
+   [2] 9.10.4
+   [3] 9.10.2
+Enter a version to add [0]: 1
+Selected: [1] 9.10.5
+
+Geode
+   [0] (none)
+   [1] 1.13.2
+   [2] 1.13.1
+   [3] 1.13.0
+   [4] 1.12.0
+Enter a version to add [0]:
+
+...
+```
+
 ## Creating and Starting Clusters
 
 You can create any number of clusters in a workspace using the `make_cluster` command. This section shows how to create and start a cluster for each product. The commands used in this section are listed below.
@@ -363,6 +413,7 @@ You can create any number of clusters in a workspace using the `make_cluster` co
 | Command          | Decription                                              |
 |----------------- | ------------------------------------------------------- |
 | `make_cluster`   | Make new clusters. Use the `-product` option to specify the product name. |
+| `create_cluster` | Create new clusters specific to the current product. Unlike `make_cluster`, this command applies only to the current cluster's product. It does not have the `-product` option but includes product specific options. |
 | `switch_cluster` | Switch into the specified cluster.                      |
 | `start_cluster`  | Start the current (or switched) cluster.                |
 | `show_cluster`   | Show the current cluster status.                        |
