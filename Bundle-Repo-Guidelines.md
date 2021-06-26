@@ -133,7 +133,7 @@ The `README.md` file should have the following sections:
 
 ### `required_products.txt`
 
-This file must contain a list of required products and their versions following the [Relaxed Conventions](User-Bundle-Repos.md#relaxed-conventions).
+This file must contain a list of required products and their versions following the [Relaxed Conventions](User-Bundle-Repos#relaxed-conventions).
 
 ---
 
