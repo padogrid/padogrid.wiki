@@ -4,13 +4,14 @@
 
 ## Prerequisites
 
-Before you install PadoGrid, make sure you have Java and Maven installed.
+The following is a list of software required by PadoGrid.
 
 | Software         | Description |
 | ---------------- | ----------- |
-| [JDK 1.8 - JDK 11](https://www.oracle.com/technetwork/java/javase/downloads/index.html) | JDK version range is defined by each product. All of the products support up to JDK 11 with some products also supporting later versions. |
-| [Maven 3.x+](https://maven.apache.org/download.cgi) | Maven is not required for installing PadoGrid. It is needed only when you are installing bundles or applications that require you to build them. |
-| `curl` | PadoGrid uses the `curl` command for accessing the Internet. If you are running Cygwin, make sure you have `curl` installed. |
+| [JDK 1.8 - JDK 11](https://www.oracle.com/technetwork/java/javase/downloads/index.html) | JDK version range is defined by each product. All the products support up to JDK 11 with some supporting later versions. `JAVA_HOME` must be defined. |
+| [Maven 3.x+](https://maven.apache.org/download.cgi) | Maven is not required until when you are ready to  install bundles or apps. |
+| `curl` | If you are using Cygwin, make sure you have `curl` installed. |
+| `bash` | PadoGrid supports only `bash`. |
 
 ## Install PadoGrid
 
