@@ -21,6 +21,12 @@ show_bundle bundle-hazelcast-4-app-kryo_codegen
 
 # Install bundle in the current workspace
 install_bundle -download bundle-hazelcast-4-app-kryo_codegen
+
+# Install bundle as a workspace
+install_bundle -workspace bundle-hazelcast-4-app-kryo_codegen
+
+# Checkout bundle as a workspace for development
+install_bundle -checkout bundle-hazelcast-4-app-kryo_codegen
 ```
 
 The `-workspace` option installs the bundle in the specified workspace. If the workspace does not exist then it creates a new workspace. If the `-download` option is specified with this option, then it downloads the bundle from the repo and installs it in the specified workspace. If the workspace already exists, then this command aborts with an error message.
@@ -29,24 +35,24 @@ The `-workspace` option installs the bundle in the specified workspace. If the w
 # Install bundle as workspace using the 'default' name, i.e., the bundle name, as the
 # workspace name. This creates the new workspace named, 'bundle-hazelcast-4-app-kryo_codegen'
 # if it does not exist.
-install_bundle -download default install_bundle -download bundle-hazelcast-4-app-kryo_codegen
+install_bundle -download default -download bundle-hazelcast-4-app-kryo_codegen
 
 # Install bundle as workspace using the specified name, i.e., 'mybundle', as the workspace name.
 # This creates a new workspace named, 'mybundle', if it does not exist.
-install_bundle -download mybundle install_bundle -download bundle-hazelcast-4-app-kryo_codegen
+install_bundle -workspace mybundle -download bundle-hazelcast-4-app-kryo_codegen
 ```
 
-The `-checkout` option checks out the bundle repo in the form of a workspace in which you can make changes to your bundle, test and check in. Note that to check in, you would need write permissions to the bundle repo. This option is particularly useful if you are maintaining your own bundles. PadoGrid supports any user's public and private repos. Please see the subsequent sections for details.
+The `-checkout` option checks out the bundle in the specified workspace. Unlike `-workspace`, this option keeps the repo intact so that any changes you make to the bundle can be checked in using the `git` command. Note that to check in, you need write permissions to the bundle repo. This option is particularly useful if you are maintaining your own bundles. PadoGrid supports any user's public and private repos. Please see the subsequent sections for details.
 
 ```bash
 # Checkout bundle as workspace using the 'default' name, i.e., the bundle name, as the
 # workspace name. This creates the new workspace named, 'bundle-hazelcast-4-app-kryo_codegen',
 # if it does not exist.
-install_bundle -checkout default install_bundle -download bundle-hazelcast-4-app-kryo_codegen
+install_bundle -checkout default -download bundle-hazelcast-4-app-kryo_codegen
 
 # Checkout bundle as workspace using the specified name, i.e., 'mybundle', as the workspace name.
 # This creates a new workspace named, 'mybundle', if it does not exist.
-install_bundle -checkout mybundle install_bundle -download bundle-hazelcast-4-app-kryo_codegen
+install_bundle -checkout mybundle -download bundle-hazelcast-4-app-kryo_codegen
 ```
 
 

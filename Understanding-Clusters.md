@@ -2,7 +2,7 @@
 
 ---
 
-Under each workspace, you can create one or more data grid clusters. A cluster is created by running the `make_cluster` or `create_cluster` command which by default adds two (2) members. You can add more members by using the `add_member` command.
+Under each workspace, you can create one or more clusters of your choice of the supported products. A cluster is created by running the `make_cluster` or `create_cluster` command which by default adds two (2) members. You can add more members by using the `add_member` command.
 
 ## make_cluster
 
