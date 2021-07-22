@@ -70,7 +70,7 @@ unzip -d ~/Padogrid/products/ ~/Padogrid/downloads/fmw_14.1.1.0.0_coherence_quic
 
 For Coherence, download the Quick Installer and follow the instructions in the following link.
 
-[Installing Oracle Coherence for Java](https://docs.oracle.com/en/middleware/standalone/coherence/14.1.1.0/install/installing-oracle-coherence-    java.html#GUID-1E5D2FA7-579E-49DB-A23E-E4F63AAE3F46)
+[Installing Oracle Coherence for Java](https://docs.oracle.com/en/middleware/standalone/coherence/14.1.1.0/install/installing-oracle-coherence-java.html#GUID-1E5D2FA7-579E-49DB-A23E-E4F63AAE3F46)
 
 5. Run `create_rwe` and follow the instructions.
 
