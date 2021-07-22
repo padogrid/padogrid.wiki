@@ -309,7 +309,9 @@ cd_rwe
 vi setenv.sh
 ```
 
-The RWE `setenv.sh` has contents similar to the following. You can freely set the paths in this file. Note that the `IN_POD` and `PRODUCT_HOME` environment variables shown below are reserved. `IN_POD` indicates whether the clusters are running inside or outside of a pod (Vagrant). Hence, the home paths set in the `if` block below are for clusters running outide of pods, i.e., on your host OS. **It is also important to note that the `PRODUCT_HOME` environment variable must set to one of the product home paths, which becomes the default product.**
+The RWE `setenv.sh` has contents similar to the following. You can freely set the paths in this file. Note that the `IN_POD` and `PRODUCT_HOME` environment variables shown below are reserved. `IN_POD` indicates whether the clusters are running inside or outside of a pod (Vagrant). Hence, the home paths set in the `if` block below are for clusters running outside of pods, i.e., on your host OS.
+
+:exclamation: *The`PRODUCT_HOME` environment variable must be set to one of the product home paths. It is used internally to identify the default product.*
 
 ```bash
 if [ "$IN_POD" != "true" ]; then
