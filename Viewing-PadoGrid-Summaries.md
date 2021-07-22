@@ -1,4 +1,4 @@
-**[◀️ Bash Auto Completion](Bash-Auto-Completion) :link: [Updating Padogrid ▶️](Updating-Padogrid)**
+**[◀️ Bash Auto Completion](Bash-Auto-Completion) :link: [Updating Products ▶️](Updating-Products)**
 
 ---
 
@@ -91,4 +91,4 @@ clusters
 
 ---
 
-**[◀️ Bash Auto Completion](Bash-Auto-Completion) :link: [Updating Padogrid ▶️](Updating-Padogrid)**
+**[◀️ Bash Auto Completion](Bash-Auto-Completion) :link: [Updating Products ▶️](Updating-Products)**
