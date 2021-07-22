@@ -2,7 +2,7 @@
 
 ---
 
-Let's experiment the group commands. We will create and run a group named `mygroup` comprising two (2) Hazelcast IMDG clusters, one (1) Spark cluster, and one (1) Jet cluster. Make sure that you have installed Hazelcast, Spark and Jet before taking the steps shown below.
+Let's experiment the group commands. We will create and run a group named `mygroup` comprising two (2) Hazelcast IMDG clusters, one (1) Spark cluster, and one (1) Jet cluster. Make sure that you have installed Hazelcast, Spark and Jet before taking the steps shown below. The [Installing Padogrid](Installing-PadoGrid) section provides installation details.
 
 1. Create `mygroup` with two (2) Hazelcast clusters named `myhz0` and `myhz1`
 
@@ -62,7 +62,7 @@ make_cluster -product jet -cluster myjet
 ```bash
 add_cluster -group mygroup -cluster myspark
 
-# Make sure to specify the port number to prevent port conflict between Jet and IMDG
+# Make sure to specify the port number to prevent port conflicts between Jet and IMDG
 add_cluster -group mygroup -cluster myjet -port 6701
 ```
 
@@ -130,14 +130,53 @@ switch_group mygroup
 show_group
 ```
 
-8. Start and show the group. You should see all clusters running.
+8. View the `group.properties` file. Note that the `group.cluster.names` property is now set to the four cluster names.
+
+```
+switch_group
+cat etc/group.properties
+```
+
+Output:
+
+```properties
+#
+# This file contains group specific properties.
+#
+
+# Group name
+group.name=mygroup
+
+# Cluster name prefix
+group.cluster.prefix=myhz
+
+# Comma separated cluster names
+group.cluster.names=myhz0, myhz1, myspark, myjet
+
+# Product
+group.product=hazelcast
+
+# Type (default or pado)
+group.type=default
+
+# First port of the first cluster
+group.firstPort=5701
+```
+
+9. Start and show the group. You should see all clusters running.
 
 ```bash
 start_group
 show_group
 ```
 
-9. Stop or kill the group.
+10. You can also use the `_cluster` commands on individual clusters. For examples, the following displays the `myjet` cluster status.
+
+```bash
+show_cluster -cluster myjet
+```
+
+11. Stop or kill the group.
 
 ```bash
 # Stop
@@ -147,14 +186,14 @@ stop_group
 kill_group
 ```
 
-10. Remove a Hazelcast cluster and check the group. Note that the `remove_cluster` command requires the `-cluster` option.
+12. Remove a Hazelcast cluster and check the group. Note that the `remove_cluster` command requires the `-cluster` option.
 
 ```bash
 remove_cluster -cluster myhz0
 show_group
 ```
 
-11. Remove the entire group. Note that the `remove_group` requires the `-group` option.
+13. Remove the entire group. Note that the `remove_group` requires the `-group` option.
 
 ```bash
 remove_group -group mygroup

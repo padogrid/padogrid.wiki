@@ -12,20 +12,20 @@ Another example of cluster grouping is to manage clusters that may run in multip
 
 ## create_group
 
-The `create_group` command creates a new group of clusters. This command takes the options shown in the table below. If you run it without any options, then it will create a group named `mygroup` with two (2) clusters of the current cluster's product using the default `grid` prefix. The cluster prefix is tagged with a number starting from `0`. Hence, the default group of `mygroup` will be consist of two (2) clusters names, `grid0` and `grid1`. If the group or any of the clusters already exists then the `create_group` command will abort. If the group exists then you can use the `add_cluster` or `remove_cluster` command to add or remove a cluster, respectively.
+The `create_group` command creates a new group of clusters. This command takes the options shown in the table below. If you run it without any options, then it will create a group named `mygroup` with two (2) clusters of the current cluster's product using the default `grid` prefix. The cluster prefix is tagged with a number starting from `0`. Hence, the default group of `mygroup` will be consisted of two (2) clusters named, `grid0` and `grid1`. If the group or any of the clusters already exists then the `create_group` command aborts without taking any actions. If the group already exists then you can use the `add_cluster` or `remove_cluster` command to add or remove existing clusters, respectively.
 
-| Option | Descriptions             | Default |
+| Option                    | Descriptions             | Default |
 | ------------------------- | ------------------------ | ------- |
-| `-product product_name` | Product name | Current cluster's product. |
-| `-group group_name` | Group name | `mygroup` |
-| `-prefix cluster_prefix` | Cluster name prefix | `grid` |
-| `-type default|pado` | Group type. Currently supports only `pado` or `default`. If `pado`, then it creates a Pado cluster provided that Pado has been installed. Otherwise, if `default` or unspecified, then it creates a normal cluster. | `default` |
-| `-count cluster_count` | Cluster count | 2 |
-| `-port first_port_number` | The first cluster's port number. Subquent cluster's port numbers are incremented by 100. | Product default port number. |
+| `-product product_name`   | Product name | Current cluster's product |
+| `-group group_name`       | Group name | `mygroup` |
+| `-prefix cluster_prefix`  | Cluster name prefix | `grid` |
+| `-type default\|pado`     | Group type. Currently supports only `pado` or `default`. If `pado`, then it creates a Pado cluster provided that Pado has been installed. Otherwise, if `default` or unspecified, then it creates a normal cluster. | `default` |
+| `-count cluster_count`    | Cluster count | 2 |
+| `-port first_port_number` | The first cluster's port number. Subquent cluster's port numbers are incremented by 100. | Product default port number |
 
 ## group.properties
 
-The `create_group` command creates the group directory in the `$PADOGRID_WORKSPACES/groups/` directory. It also generates the `etc/group.properties` file that contains the group details. For example, if you created `mygroup`, then the following file is generated.
+The `create_group` command creates the group directory in the `$PADOGRID_WORKSPACES/groups/` directory. It also generates the `etc/group.properties` file that contains the group details. For example, if you created `mygroup`, then the following file is generated with the properties shown in the table.
 
 ```bash
 cat $PADOGRID_WORKSPACES/groups/mygroup/etc/group.properties
@@ -39,7 +39,7 @@ cat $PADOGRID_WORKSPACES/groups/mygroup/etc/group.properties
 | group.product        | Cluster default product. Once the group is created, you can add any product clusters. |
 | group.firstPort      | First cluster port                                           |
 
-You can manually modify the `group.properties` file but it is recommended that whenever possible, you use the following commands to alter the group. These commands will first verify the group state before taking any actions and update the `group.properties` file accordiningly.
+You can manually modify the `group.properties` file but it is recommended that whenever possible, you should use the following commands to alter the group. These commands will first verify the group and its clusters before updating the `group.properties`. 
 
 | Command          | Description                                                  |
 | ---------------- | ------------------------------------------------------------ |
