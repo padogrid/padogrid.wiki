@@ -7,6 +7,7 @@
 - [Supported Data Grid Products and Downloads](https://github.com/padogrid/padogrid/wiki/Supported-Data-Grid-Products-and-Downloads)
 - [PadoGrid Components](https://github.com/padogrid/padogrid/wiki/PadoGrid-Components)
 - [Installing PadoGrid](https://github.com/padogrid/padogrid/wiki/Installing-PadoGrid)
+- [Updating Products](https://github.com/padogrid/padogrid/wiki/Updating-Products)
 - [Root Workspaces Environments (RWEs)](https://github.com/padogrid/padogrid/wiki/Root-Workspaces-Environments-(RWEs))
 - [Initializing PadoGrid](https://github.com/padogrid/padogrid/wiki/Initializing-PadoGrid)
 - [Bash Auto-Completion](https://github.com/padogrid/padogrid/wiki/Bash-Auto-Completion)

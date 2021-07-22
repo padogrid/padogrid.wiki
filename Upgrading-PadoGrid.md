@@ -4,6 +4,8 @@
 
 To create a sandbox environment, PadoGrid configures each workspace independently with Java, PadoGrid, and data grid product paths. This allows you to selectively upgrade workspaces without disrupting others. This also means you would need to upgrade each workspace individually.
 
+:pencil2: *The [Updating Products](Updating-Products) section provides additional details on how to change product versions of local clusters. This section includes details on VM clusters and Java.*
+
 ## Upgrading Workspaces
 
 You can upgrade workspaces by changing the product paths in the workspace's `setenv.sh` file. For example, the following sets `GEODE_HOME`.
