@@ -32,7 +32,7 @@
 - [Running Clusters Independent of PadoGrid](https://github.com/padogrid/padogrid/wiki/Running-Clusters-Independent-of-PadoGrid)
 - [Running Apps](https://github.com/padogrid/padogrid/wiki/Running-Apps)
 - [Understanding Groups](https://github.com/padogrid/padogrid/wiki/Understanding-Groups)
-- [Running-Groups](https://github.com/padogrid/padogrid/wiki/Running-Groups)
+- [Running Groups](https://github.com/padogrid/padogrid/wiki/Running-Groups)
 - [Understanding Bundles](https://github.com/padogrid/padogrid/wiki/Understanding-Bundles)
 - [User Bundle Repos](https://github.com/padogrid/padogrid/wiki/User-Bundle-Repos)
 - [Using Bundle Templates](https://github.com/padogrid/padogrid/wiki/Using-Bundle-Templates)
