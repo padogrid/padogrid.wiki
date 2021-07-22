@@ -1,4 +1,4 @@
-**[◀️  Installing PadoGrid](Installing-PadoGrid) :link: [Root Workspaces Environments (RWEs) ▶️](Root-Workspaces-Environments-(RWEs))**
+**[◀️ Viewing PadoGrid Summaries](Viewing-PadoGrid-Summaries) :link: [Upgrading PadoGrid ▶️](Upgrading-PadoGrid)**
 
 PadoGrid maintains RWE and workspace configuration information in the `setenv.sh` file located in their respective directory. The environement variables you set in the RWE `setenv.sh` file apply to all of its workspaces. In each workspace, you can ovrride any of the environment variables in their `setenv.sh` file.
 
@@ -113,4 +113,4 @@ Enter a version to add [0]:
 ...
 ```
 
-**[◀️  Installing PadoGrid](Installing-PadoGrid) :link: [Root Workspaces Environments (RWEs) ▶️](Root-Workspaces-Environments-(RWEs))**
+**[◀️ Viewing PadoGrid Summaries](Viewing-PadoGrid-Summaries) :link: [Upgrading PadoGrid ▶️](Upgrading-PadoGrid)**

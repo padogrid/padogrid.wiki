@@ -1,4 +1,4 @@
-**[◀️  PadoGrid Components](PadoGrid-Components) :link: [Updating Products ▶️](Updating-Products)**
+**[◀️  PadoGrid Components](PadoGrid-Components) :link: [Root Workspaces Environments (RWEs) ▶️](Root-Workspaces-Environments-(RWEs))**
 
 ---
 
@@ -104,4 +104,4 @@ Follow the steps 4 and 5 described in the [Manual Installation](#2-manual-instal
 
 ---
 
-**[◀️  PadoGrid Components](PadoGrid-Components) :link: [Updating Products ▶️](Updating-Products)**
+**[◀️  PadoGrid Components](PadoGrid-Components) :link: [Root Workspaces Environments (RWEs) ▶️](Root-Workspaces-Environments-(RWEs))**

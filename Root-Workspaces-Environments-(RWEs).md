@@ -1,4 +1,4 @@
-**[◀️ Updating Products](Updating-Products) :link: [Initializing PadoGrid ▶️](Initializing-PadoGrid)**
+**[◀️ Installing Padogrid](Installing-Padogrid) :link: [Initializing PadoGrid ▶️](Initializing-PadoGrid)**
 
 ---
 
@@ -22,4 +22,4 @@ Furthermore, the `switch_rwe` command has been tightly integrated with all the d
 
 ---
 
-**[◀️ Updating Products](Updating-Products) :link: [Initializing PadoGrid ▶️](Initializing-PadoGrid)**
+**[◀️ Installing Padogrid](Installing-Padogrid) :link: [Initializing PadoGrid ▶️](Initializing-PadoGrid)**

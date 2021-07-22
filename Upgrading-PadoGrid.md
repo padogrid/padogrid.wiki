@@ -1,4 +1,4 @@
-**[◀️ Viewing PadoGrid Summaries](Viewing-PadoGrid-Summaries) :link: [Migrating Workspaces ▶️](Migrating-Workspaces)**
+**[◀️ Updating Products](Updating-Products) :link: [Migrating Workspaces ▶️](Migrating-Workspaces)**
 
 ---
 
@@ -123,4 +123,4 @@ vm_sync
 
 ---
 
-**[◀️ Viewing PadoGrid Summaries](Viewing-PadoGrid-Summaries) :link: [Migrating Workspaces ▶️](Migrating-Workspaces)**
+**[◀️ Updating Products](Updating-Products) :link: [Migrating Workspaces ▶️](Migrating-Workspaces)**
