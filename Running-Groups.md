@@ -1,0 +1,165 @@
+**[◀️ Understanding Groups](Understanding-Groups) :link: [Understanding Bundles ▶️](Understanding-Bundles)**
+
+---
+
+Let's experiment the group commands. We will create and run a group named `mygroup` comprising two (2) Hazelcast IMDG clusters, one (1) Spark cluster, and one (1) Jet cluster. Make sure that you have installed Hazelcast, Spark and Jet before taking the steps shown below.
+
+1. Create `mygroup` with two (2) Hazelcast clusters named `myhz0` and `myhz1`
+
+```bash
+create_group -product hazelcast -group mygroup -count 2 -prefix myhz
+```
+
+2. Check the group you created.
+
+```bash
+show_group -group mygroup
+```
+
+Output:
+
+```console
+           GROUP: mygroup
+        Clusters: myhz0, myhz1
+
+        CLUSTER: myhz0
+    CLUSTER_DIR: /Users/dpark/Padogrid/workspaces/rwe-pado/ws-pado/clusters/myhz0
+        PRODUCT: hazelcast
+   CLUSTER_TYPE: imdg
+            POD: local
+       POD_TYPE: local
+Members Running: 0/2
+     MC Running: 0/1
+        Version: 4.1.1
+ Switch Cluster: switch_rwe rwe-pado ws-pado; switch_cluster myhz0
+
+        CLUSTER: myhz1
+    CLUSTER_DIR: /Users/dpark/Padogrid/workspaces/rwe-pado/ws-pado/clusters/myhz1
+        PRODUCT: hazelcast
+   CLUSTER_TYPE: imdg
+            POD: local
+       POD_TYPE: local
+Members Running: 0/2
+     MC Running: 0/1
+        Version: 4.1.1
+ Switch Cluster: switch_rwe rwe-pado ws-pado; switch_cluster myhz1
+```
+
+3. Create a Spark cluster using the default name, `myspark`.
+
+```bash
+make_cluster -product spark -cluster myspark
+```
+
+4. Create a Jet cluster using the default name, `myjet`.
+
+```bash
+make_cluster -product jet -cluster myjet
+```
+
+5. Add the `myspark` and `myjet` clusters to `mygroup`.
+
+```bash
+add_cluster -group mygroup -cluster myspark
+
+# Make sure to specify the port number to prevent port conflict between Jet and IMDG
+add_cluster -group mygroup -cluster myjet -port 6701
+```
+
+6. Check `mygroup` once more. It should now contain four (4) clusters as shown in the ouput below.
+
+```bash
+show_group -group mygroup
+```
+
+Output:
+
+```console
+           GROUP: mygroup
+        Clusters: myhz0, myhz1, myspark, myjet
+
+        CLUSTER: myhz0
+    CLUSTER_DIR: /Users/dpark/Padogrid/workspaces/rwe-pado/ws-pado/clusters/myhz0
+        PRODUCT: hazelcast
+   CLUSTER_TYPE: imdg
+            POD: local
+       POD_TYPE: local
+Members Running: 0/2
+     MC Running: 0/1
+        Version: 4.1.1
+ Switch Cluster: switch_rwe rwe-pado ws-pado; switch_cluster myhz0
+
+        CLUSTER: myhz1
+    CLUSTER_DIR: /Users/dpark/Padogrid/workspaces/rwe-pado/ws-pado/clusters/myhz1
+        PRODUCT: hazelcast
+   CLUSTER_TYPE: imdg
+            POD: local
+       POD_TYPE: local
+Members Running: 0/2
+     MC Running: 0/1
+        Version: 4.1.1
+ Switch Cluster: switch_rwe rwe-pado ws-pado; switch_cluster myhz1
+
+         CLUSTER: myspark
+     CLUSTER_DIR: /Users/dpark/Padogrid/workspaces/rwe-pado/ws-pado/clusters/myspark
+         PRODUCT: spark
+    CLUSTER_TYPE: standalone
+             POD: local
+        POD_TYPE: local
+ Masters Running: 0/1
+ Workers Running: 0/2
+         Version: 3.1.2
+  Switch Cluster: switch_rwe rwe-pado ws-pado; switch_cluster myspark
+
+        CLUSTER: myjet
+    CLUSTER_DIR: /Users/dpark/Padogrid/workspaces/rwe-pado/ws-pado/clusters/myjet
+        PRODUCT: hazelcast
+   CLUSTER_TYPE: jet
+            POD: local
+       POD_TYPE: local
+Members Running: 0/2
+     MC Running: 0/1
+        Version: 4.5
+ Switch Cluster: switch_rwe rwe-pado ws-pado; switch_cluster myjet
+```
+
+7. Switch to `mygroup` and check again. This should give you the same output as the previous step.
+
+```bash
+switch_group mygroup
+show_group
+```
+
+8. Start and show the group. You should see all clusters running.
+
+```bash
+start_group
+show_group
+```
+
+9. Stop or kill the group.
+
+```bash
+# Stop
+stop_group
+
+# Or kill
+kill_group
+```
+
+10. Remove a Hazelcast cluster and check the group. Note that the `remove_cluster` command requires the `-cluster` option.
+
+```bash
+remove_cluster -cluster myhz0
+show_group
+```
+
+11. Remove the entire group. Note that the `remove_group` requires the `-group` option.
+
+```bash
+remove_group -group mygroup
+```
+
+---
+
+**[◀️ Understanding Groups](Understanding-Groups) :link: [Understanding Bundles ▶️](Understanding-Bundles)**

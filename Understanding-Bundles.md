@@ -1,4 +1,4 @@
-**[◀️ Running Apps](Running-Apps) :link: [User Bundle Repos ▶️](User-Bundle-Repos)**
+**[◀️ Running Groups](Running-Groups) :link: [User Bundle Repos ▶️](User-Bundle-Repos)**
 
 ---
 
@@ -72,4 +72,4 @@ install_bundle -?
 
 ---
 
-**[◀️ Running Apps](Running-Apps) :link: [User Bundle Repos ▶️](User-Bundle-Repos)**
+**[◀️ Running Groups](Running-Groups) :link: [User Bundle Repos ▶️](User-Bundle-Repos)**

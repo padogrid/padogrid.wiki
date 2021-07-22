@@ -1,4 +1,4 @@
-**[◀️ Running Clusters Independent of PadoGrid](Running-Clusters-Independent-of-PadoGrid) :link: [Understanding Bundles ▶️](Understanding-Bundles)**
+**[◀️ Running Clusters Independent of PadoGrid](Running-Clusters-Independent-of-PadoGrid) :link: [Understanding Groups ▶️](Understanding-Groups)**
 
 ---
 
@@ -37,4 +37,4 @@ cd ../hazelcast-desktop_0.1.4/bin_sh
 
 ---
 
-**[◀️ Running Clusters Independent of PadoGrid](Running-Clusters-Independent-of-PadoGrid) :link: [Understanding Bundles ▶️](Understanding-Bundles)**
+**[◀️ Running Clusters Independent of PadoGrid](Running-Clusters-Independent-of-PadoGrid) :link: [Understanding Groups ▶️](Understanding-Groups)**
