@@ -2,17 +2,17 @@
 
 ---
 
-Under each workspace, you can create one or more groups of clusters. By grouping clusters, you are creating a workspace environment with a collection of relevant clusters that you can treat like a single body of clusters. This is done by running the `*_group` commands. A group is created by running the `create_group` command which by default adds two (2) clusters, each with two (2) members. You can add more clusters to a group by using the `add_cluster` command, or remove clusters from a group by using the `remove_cluster` command.
+Under each workspace, you can create one or more groups of clusters. By grouping clusters, you are creating a workspace environment with a collection of relevant clusters that you can treat like a single body of clusters. This is done by running the `*_group` commands. A group is created by running the `create_group` command which by default adds two (2) clusters, each with two (2) or more members. You can add more clusters to a group by using the `add_cluster` command, or remove clusters from a group by using the `remove_cluster` command.
 
-Cluster grouping is particularly useful for federating data grids which allows you to scale out beyond a single data grid (cluster) with grid-to-grid (or cluster-to-cluster)  communications enabled. [Pado](https://github.com/netcrest/pado) is such a product that seamlessly ferderates data grids to priovide the concept of **grid of grids** having a single entry point. PadoGrid tightly integrates Pado thereby allowing you to treat multiple clusters like a single grid (or group) and access data in any of the clusters belonging to the group by hierarchical grid paths that follow the Unix file path conventions.
+Cluster grouping is particularly useful for federating data grids to scale out beyond the data size threshold of a single data grid (cluster). [Pado](https://github.com/netcrest/pado) is such a product that is an inherent part of PadoGrid making the concept of **grid of grids** possible. With Pado, PadoGrid treats multiple clusters like a single grid (or group) and allows you to connect to a single entry point to access data in any of the clusters belonging to the group by hierarchical grid paths.
 
-You can also create a group of clusters with heterogenous products that make up your application. For example, your application may require integrating Geode and Spark. By creating a group of Geode and Spark clusters, you can simply run the `start_group` command to launch both clusters.
+You can also create a group of clusters with heterogenous products that make up your application. For example, your application may require to integrate Geode, Spark, and Kafka. By creating a group of Geode, Spark, and Kafaka clusters, you can simply run the `start_group` command to launch all three (3) clusters.
 
-Another example of cluster grouping is to manage clusters that may run in multiple sites (locations) with WAN replication enabled. You can create a group of clusters with each cluster representing a different site.
+Another example of cluster grouping is for managing clusters that may run in multiple sites (locations) with WAN replication enabled. You can create a group of clusters with each cluster representing a different site and use the group commands to manage them.
 
 ## create_group
 
-The `create_group` command creates a new group of clusters. This command takes the options shown in the table below. If you run it without any options, then it will create a group named `mygroup` with two (2) clusters of the current cluster's product using the default `grid` prefix. The cluster prefix is tagged with a number starting from `0`. Hence, the default group of `mygroup` will be consisted of two (2) clusters named, `grid0` and `grid1`. If the group or any of the clusters already exists then the `create_group` command aborts without taking any actions. If the group already exists then you can use the `add_cluster` or `remove_cluster` command to add or remove existing clusters, respectively.
+The `create_group` command creates a new group of clusters. This command takes the options shown in the table below. If you run it without any options, then it will create a group named `mygroup` with two (2) clusters of the current cluster's product using the default `grid` prefix. The cluster prefix is tagged with a number starting from `0`. Hence, the default group of `mygroup` will be consisted of two (2) clusters named, `grid0` and `grid1`. If the group or any of the clusters already exists then the `create_group` command aborts without taking any actions. If the group already exists then you can use the `add_cluster` or `remove_cluster` command to add or remove the existing clusters, respectively.
 
 | Option                    | Descriptions             | Default |
 | ------------------------- | ------------------------ | ------- |
@@ -25,7 +25,7 @@ The `create_group` command creates a new group of clusters. This command takes t
 
 ## group.properties
 
-The `create_group` command creates the group directory in the `$PADOGRID_WORKSPACES/groups/` directory. It also generates the `etc/group.properties` file that contains the group details. For example, if you created `mygroup`, then the following file is generated with the properties shown in the table.
+The `create_group` command creates the group directory in the `$PADOGRID_WORKSPACES/groups/` directory. It also generates the `etc/group.properties` file that contains the group configuration details. For example, if you created `mygroup`, then the following file is generated with the properties shown in the table.
 
 ```bash
 cat $PADOGRID_WORKSPACES/groups/mygroup/etc/group.properties
@@ -54,7 +54,8 @@ The following is a complete list of `_group` commands.
 | -------------- | ------------------------------------------------------------ |
 | `create_group` | Create and group multiple clusters                           |
 | `kill_group`   | Kill the specified group of clusters in the specified workspace |
-| `list_group`   | List all the defined groups in the specified workspac        |
+| `list_group`   | List all the defined groups in the specified workspace       |
+| `pwd_group`    | Display the name of the present (current) working group      |
 | `remove_group` | Remove the specified group of clusters in the specified workspace |
 | `show_group`   | Display the status of the specified group of clusters in the specified workspace |
 | `start_group`  | Start the specified group of clusters in the specified workspace |
