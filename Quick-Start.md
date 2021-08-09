@@ -34,6 +34,12 @@ The `install_padogrid` command interactively downloads and installs the products
 ./install_padogrid -quiet
 ```
 
+You can also install a single product by specifying the `-product` option. For example, the following installs the latest Hazelcast OSS version. Run `install_padogrid -?` to see the usage.
+
+```bash
+./install_padogrid -quiet -product hazelcast-oss
+```
+
 ### Manual Installation
 
 If you are unable to run the `install_padogrid` script perhaps because your target machine is behind a firewall, then follow the steps below.
@@ -52,7 +58,7 @@ mkdir -p ~/Padogrid/downloads
 
 [Supported Data Grid Products and Downloads](Supported-Data-Grid-Products-and-Downloads)
 
-4. Untar the downloaded product distributions. The following example shows a complete list of downlaoded product distributions.
+4. Untar the downloaded product distributions. The following example shows a complete list of downloaded product distributions.
 
 ```
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/padogrid_0.9.7.tar.gz
@@ -65,6 +71,7 @@ tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hazelcast-management-cente
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/pivotal-gemfire-9.10.5.tgz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/snappydata-1.2.0-bin.tar.gz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/spark-3.1.2-bin-hadoop3.2.tgz
+tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hadoop-3.3.1.tar.gz
 unzip -d ~/Padogrid/products/ ~/Padogrid/downloads/fmw_14.1.1.0.0_coherence_quick_Disk1_1of1.zip
 ```
 
@@ -108,6 +115,7 @@ By default, the `install_padogrid` installs all the products in your home direct
 │   ├── hazelcast-jet-4.5-slim.tar.gz
 │   ├── hazelcast-jet-enterprise-4.5.tar.gz
 │   ├── hazelcast-management-center-4.2021.04.tar.gz
+│   ├── hadoop-3.3.1.tar.gz
 │   ├── padogrid_0.9.7.tar.gz
 │   ├── snappydata-1.2.0-bin.tar.gz
 │   └── spark-3.1.2-bin-hadoop3.2.tgz
@@ -118,7 +126,9 @@ By default, the `install_padogrid` installs all the products in your home direct
 │   ├── hazelcast-jet-4.5-slim
 │   ├── hazelcast-jet-enterprise-4.5
 │   ├── hazelcast-management-center-4.2021.04
+│   ├── hadoop-3.3.1
 │   ├── padogrid_0.9.7
+│   ├── snappydata-1.2.0-bin
 │   └── spark-3.1.2-bin-hadoop3.2
 ├── snapshots
 └── workspaces
@@ -327,6 +337,7 @@ if [ "$IN_POD" != "true" ]; then
    export JET_MC_HOME=""
    export SNAPPYDATA_HOME=""
    export SPARK_HOME="/home/dpark/Padogrid/products/spark-3.1.2"
+   export HADOOP_HOME="/home/dpark/Padogrid/products/hadoop-3.3.1"
    export PRODUCT_HOME="$HAZELCAST_HOME"
 fi
 ```
@@ -356,6 +367,7 @@ if [ "$IN_POD" != "true" ]; then
   #export GEODE_HOME=""
   #export SNAPPYDATA_HOME=""
   #export SPARK_HOME=""
+  #export HADOOP_HOME=""
 fi
 ```
 
@@ -420,7 +432,7 @@ You can create any number of clusters in a workspace using the `make_cluster` co
 | `switch_cluster` | Switch into the specified cluster.                      |
 | `start_cluster`  | Start the current (or switched) cluster.                |
 | `show_cluster`   | Show the current cluster status.                        |
-| `show_mc`        | Show the current management center status.              |
+| `show_mc`        | Show the current Hazelcast management center status.    |
 | `stop_cluster`   | Stop the current cluster.                               |
 
 :pencil: *Note that instead of running these commands for the current cluster, you can also use the `-cluster` option to specify the cluster that you want to target.*
@@ -532,6 +544,23 @@ show_cluster -long
 The `show_cluster` command should display the Master Web UI URL as shown below. Enter the URL in the browser to monitor the cluster.
 
 Master Web UI: [http://localhost:8080](http://localhost:8080)
+
+### Hadoop
+
+```bash
+# Create the default 'myhadoop' cluster.
+make_cluster -product hadoop
+# Swtich into the 'myhadoop' cluster 
+switch_cluster myhadoop
+# Start the current (switched) cluster
+start_cluster
+# Show detailed cluster status
+show_cluster -long
+```
+
+The `show_cluster` command should display the NameNode URL as shown below. Enter the URL in the browser to monitor the cluster.
+
+NameNode: [http://localhost:9870](http://localhost:9870)
 
 ### Coherence
 
