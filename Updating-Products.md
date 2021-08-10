@@ -29,6 +29,7 @@ if [ "$IN_POD" != "true" ]; then
    export JET_MC_HOME=""
    export SNAPPYDATA_HOME=""
    export SPARK_HOME="/home/dpark/Padogrid/products/spark-3.1.2"
+   export HADOOP_HOME="/home/dpark/Padogrid/products/hadoop-3.3.1"
    export PRODUCT_HOME="$HAZELCAST_HOME"
 fi
 ```
@@ -58,6 +59,7 @@ if [ "$IN_POD" != "true" ]; then
   #export GEODE_HOME=""
   #export SNAPPYDATA_HOME=""
   #export SPARK_HOME=""
+  #export HADOOP_HOME=""
 fi
 ```
 
@@ -111,6 +113,40 @@ Geode
 Enter a version to add [0]:
 
 ...
+```
+
+You can also change a single product by specifying the `-product` option. For example, the following changes the Hazelcast OSS product version.
+
+```bash
+update_products -product hazelcast-oss
+```
+
+Output:
+
+```console
+Products Directoy:
+   /Users/dpark/Padogrid/products
+
+The following product versions are found in the products directory.
+The current workspace versions are highlighted.
+
+Hazelcast OSS
+   [0] (none)
+   [1] 4.2.1
+   [2] 4.2
+   [3] 4.1.2
+   [4] 4.1
+   [5] 4.0.3
+   [6] 4.0.2
+   [7] 3.8.1
+   [8] 3.8
+Enter a version to add [0]:
+```
+
+Run the following to view the usage.
+
+```bash
+update_products -?
 ```
 
 **[◀️ Viewing PadoGrid Summaries](Viewing-PadoGrid-Summaries) :link: [Upgrading PadoGrid ▶️](Upgrading-PadoGrid)**
