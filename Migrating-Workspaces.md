@@ -8,7 +8,7 @@ If you encounter workspace compatibility issues between PadoGrid releases then f
 
 **Task:** Migrate the existing `myrwe` RWE to a new PadoGrid release.
 
-:exclamation: Before you begin, make sure to stop all of the running processes in the RWE that you will be migrating.
+:exclamation: Before you begin, make sure to stop all of the running processes in the RWE that you will be migrating. This can be achieved by running `stop_rwe` or `kill_rwe`.
 
 1. Install a new release of PadoGrid by running `install_padogrid`
 

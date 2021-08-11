@@ -1,4 +1,4 @@
-**[◀️ Kubernetes](Kubernetes) :link: [Apps▶️](Apps)**
+**[◀️  Kubernetes](Kubernetes) :link: [Apps ▶️](Apps)**
 
 ---
 
@@ -15,4 +15,4 @@ docker-compose up
 - [SnappyData Docker Compose](SnappyData-Docker-Compose)
 ---
 
-**[◀️ Kubernetes](Kubernetes) :link: [Apps▶️](Apps)**
+**[◀️  Kubernetes](Kubernetes) :link: [Apps ▶️](Apps)**

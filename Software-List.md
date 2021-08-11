@@ -1,8 +1,10 @@
-**[◀️ Apps](Apps) :link: [Workspace Lifecycle Management ▶️](Workspace-Lifecycle-Management)**
+**[◀️  Apps](Apps) :link: [Workspace Lifecycle Management ▶️](Workspace-Lifecycle-Management)**
 
 ---
 
-To run PadoGrid clusters and client apps on your local machine, PadoGrid requires only Java and a data grid product. If you want to take advantage of other features natively supported by PadoGrid, you will need to install the additional software products listed below. *Note that in addition to this list, PadoGrid also supports the products included in bundles such as Kafka, databases, BI tools, and etc.*
+To run PadoGrid clusters and client apps on your local machine, PadoGrid requires only Java and a data grid product. If you want to take advantage of other features natively supported by PadoGrid, you will need to install the additional software products listed below. *Note that in addition to this list, PadoGrid also supports the products included in bundles such as databases, Debezium, BI tools, and etc.*
+
+Most of the clustering software listed below are installable using the `install_padogrid` command.
 
 | Product | For | URL         |
 | ------- | --- | ----------- |
@@ -14,6 +16,7 @@ To run PadoGrid clusters and client apps on your local machine, PadoGrid require
 | Hazelcast Enterprise | Hazelcast IMDG Enterprise clusters | [https://hazelcast.com/download/customer/](https://hazelcast.com/download/customer/) |
 | Hazelcast Jet | Hazelcast Jet clusters | [ https://github.com/hazelcast/hazelcast-jet/releases]( https://github.com/hazelcast/hazelcast-jet/releases) |
 | Hazelcast Jet Enterprise | Hazelcast Jet Enterprise clusters | [https://hazelcast.com/get-started/download/](https://hazelcast.com/get-started/download/) |
+| Hadoop | Hadoop clusters | [https://hadoop.apache.org/releases.html](https://hadoop.apache.org/releases.html) |
 | JDK | Hazelcast and apps | [https://www.oracle.com/technetwork/java/javase/downloads/index.html](https://www.oracle.com/technetwork/java/javase/downloads/index.html)|
 | JQ | Grafana scripts that require JSON string parsing | [https://stedolan.github.io/jq](https://stedolan.github.io/jq) |
 | Maven 3.x | Apps that require building | [https://maven.apache.org/download.cgi](https://maven.apache.org/download.cgi)
@@ -26,4 +29,4 @@ To run PadoGrid clusters and client apps on your local machine, PadoGrid require
 
 ---
 
-**[◀️ Apps](Apps) :link: [Workspace Lifecycle Management ▶️](Workspace-Lifecycle-Management)**
+**[◀️  Apps](Apps) :link: [Workspace Lifecycle Management ▶️](Workspace-Lifecycle-Management)**

@@ -68,6 +68,7 @@ if [ "$IN_POD" != "true" ]; then
    export JET_HOME="/Users/dpark/Padogrid/products/hazelcast-jet-enterprise-4.4"
    export SNAPPYDATA_HOME="/Users/dpark/Padogrid/products/snappydata-1.2.0-bin"
    export SPARK_HOME="/Users/dpark/Padogrid/products/spark-3.1.1-bin-hadoop3.2"
+   export HADOOP_HOME="/home/dpark/Padogrid/products/hadoop-3.3.1"
    export PRODUCT_HOME="$GEODE_HOME"
 fi
 ```
