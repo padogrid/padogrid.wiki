@@ -8,124 +8,171 @@ Running multiple clusters on your local machine requires careful selection of un
 
 ### Geode/GemFire
 
-| Property                           | Port  | Default  |
-| ---------------------------------- | ----- | -------- |
-| locator.tcp.startPort              | \***10334** | required |
-| locator.jmx.manager.http.startPort |  \*7070 | enabled  |
-| locator.jmx.manager.startPort      |  9051 | enabled  |
-| tcp.startPort                      | \*40404 | required |
-| http.startPort                     |  7080 | enabled  |
-| debug.startPort                    |  9101 | enabled  |
-| jmx.startPort                      | 12001 | enabled  |
-| prometheus.startPort               |  8091 | enabled  |
-| locator.debug.startPort            |  9201 | disabled |
-| locator.jmx.startPort              | 12101 | disabled |
-| locator.prometheus.startPort       |  8191 | disabled |
+| Property                           | Port        | Factory     | Default  |
+| ---------------------------------- | ----------- | ----------- | -------  |
+| locator.tcp.startPort              | \***10334** | \***10334** | required |
+| locator.jmx.manager.http.startPort |  \*7070     | \*7070      | enabled  |
+| locator.jmx.manager.startPort      |  9051       | N/A         | enabled  |
+| tcp.startPort                      | \*40404     | \*40404     | required |
+| http.startPort                     |  7080       | N/A         | enabled  |
+| debug.startPort                    |  9101       | N/A         | enabled  |
+| jmx.startPort                      | 12001       | N/A         | enabled  |
+| prometheus.startPort               |  8091       | N/A         | enabled  |
+| locator.debug.startPort            |  9201       | N/A         | disabled |
+| locator.jmx.startPort              | 12101       | N/A         | disabled |
+| locator.prometheus.startPort       |  8191       | N/A         | disabled |
 
 \* Factory default port numbers
 
 ## Hazelcast/Jet
 
-| Property                           | Port  | Default  |
-| ---------------------------------- | ----- | -------- |
-| tcp.startPort                      |  \***5701** | required |
-| debug.startPort                    |  9401 | enabled |
-| jmx.startPort                      | 12201 | enabled  |
-| prometheus.startPort               |  8291 | enabled  |
-| mc.http.port                       |  \*8080 | enabled  |
-| mc.jmx.port                        |  9301 | enabled  |
-| mc.jmx.rmi.port                    |  9351 | enabled  |
-| mc.https.port                      |  \*8443 | disabled |
+| Property                           | Port        | Factory    | Default  |
+| ---------------------------------- | ----------- | ---------- | -------- |
+| tcp.startPort                      |  \***5701** | \***5701** | required |
+| debug.startPort                    |  9401       | N/A        | enabled |
+| jmx.startPort                      | 12201       | N/A        | enabled  |
+| prometheus.startPort               |  8291       | N/A        | enabled  |
+| mc.http.port                       |  \*8080     | N/A        | enabled  |
+| mc.jmx.port                        |  9301       | N/A        | enabled  |
+| mc.jmx.rmi.port                    |  9351       | N/A        | enabled  |
+| mc.https.port                      |  \*8443     | N/A        | disabled |
 
 \* Factory default port numbers
 
 ##  SnappyData
 
-| Property                           | Port  | Default  |
-| ---------------------------------- | ----- | -------- |
-| locator.tcp.startPort              | \***10334** | required |
-| spark.ui.port (leader)             |  \*5050 | required | 
-| tcp.startPort (server)             | \*40404 | required | 
-| locator.jmx.manager.http.startPort |  \*7070 | enabled  |
-| locator.jmx.manager.startPort      |  9051 | enabled  |
-| debug.startPort                    |  9101 | enabled  |
-| jmx.startPort                      | 12001 | enabled  |
-| prometheus.startPort               |  8091 | enabled  |
-| locator.prometheus.startPort       |  8191 | disabled |
-| locator.debug.startPort            |  9201 | disabled |
-| locator.jmx.startPort              | 12101 | disabled |
-| leader.debug.startPort             |  9206 | disabled |
-| leader.jmx.startPort               | 12106 | disabled |
-| leader.prometheus.startPort        |  8196 | disabled |
+| Property                           | Port        | Factory     | Default  |
+| ---------------------------------- | ----------- | ----------- | -------- |
+| locator.tcp.startPort              | \***10334** | \***10334** | required |
+| spark.ui.port (leader)             |  \*5050     | \*5050      | required | 
+| tcp.startPort (server)             | \*40404     | \*40404     | required | 
+| locator.jmx.manager.http.startPort |  \*7070     | \*7070      | enabled  |
+| locator.jmx.manager.startPort      |  9051       | N/A         | enabled  |
+| debug.startPort                    |  9101       | N/A         | enabled  |
+| jmx.startPort                      | 12001       | N/A         | enabled  |
+| prometheus.startPort               |  8091       | N/A         | enabled  |
+| locator.prometheus.startPort       |  8191       | N/A         | disabled |
+| locator.debug.startPort            |  9201       | N/A         | disabled |
+| locator.jmx.startPort              | 12101       | N/A         | disabled |
+| leader.debug.startPort             |  9206       | N/A         | disabled |
+| leader.jmx.startPort               | 12106       | N/A         | disabled |
+| leader.prometheus.startPort        |  8196       | N/A         | disabled |
 
 \* Factory default port numbers
 
 ## Coherence
 
-| Property                           | Port  | Default  |
-| ---------------------------------- | ----- | -------- |
-| tcp.startPort                      |  \***9000** | required |
-| debug.startPort                    |  9401 | enabled  |
-| jmx.startPort                      | 12401 | enabled  |
-| prometheus.startPort               |  8391 | enabled  |
+| Property                           | Port        | Factory    | Default  |
+| ---------------------------------- | ----------- | ---------- | -------- |
+| tcp.startPort                      |  \***9000** | \***9000** | required |
+| debug.startPort                    |  9501       | N/A        | enabled  |
+| jmx.startPort                      | 12401       | N/A        | enabled  |
+| prometheus.startPort               |  8391       | N/A        | enabled  |
 
 \* Factory default port numbers
 
 ## Spark
 
-| Property                           | Port  | Default  |
-| ---------------------------------- | ----- | -------- |
-| master.tcp.startPort               |  \***7077** | required |
-| master.webui.startPort             |  \*8080 | required |
-| tcp.startPort                      | 60000 | required |
-| webui.startPort                    |  \*8081 | required |
-| debug.startPort                    |  9101 | enabled  |
-| jmx.startPort                      | 12501 | enabled  |
-| master.debug.startPort             |  9201 | disabled |
-| master.jmx.startPort               | 12601 | disabled |
-| master.prometheus.startPort        |  8191 | disabled |
+| Property                           | Port        | Factory    | Default  |
+| ---------------------------------- | ----------- | ---------- | -------  |
+| master.tcp.startPort               |  \***7077** | \***7077** | required |
+| master.webui.startPort             |  8580       | \*8080     | required |
+| tcp.startPort                      | 60000       | N/A        | required |
+| webui.startPort                    |  8581       | \*8081     | required |
+| debug.startPort                    |  9701       | N/A        | enabled  |
+| jmx.startPort                      | 12501       | N/A        | enabled  |
+| prometheus.startPort               |  8691       | N/A        | disabled |
+| master.debug.startPort             |  9601       | N/A        | disabled |
+| master.jmx.startPort               | 12601       | N/A        | disabled |
+| master.prometheus.startPort        |  8591       | N/A        | disabled |
+
+\* Factory default port numbers
+
+## Kafka
+
+| Property                           | Port        | Factory    | Default  |
+| ---------------------------------- | ----------- | ---------- | -------  |
+| tcp.startPort                      |  \***9092** | \***9092** | required |
+| debug.startPort                    |  9801       | N/A        | enabled  |
+| jmx.startPort                      | 12701       | N/A        | enabled  |
+| prometheus.startPort               |  8791       | N/A        | disabled |
+
+## Hadoop
+
+| Property                           | Port        | Factory    | Default  |
+| ---------------------------------- | ----------- | ---------- | -------  |
+| namenode.tcp.startPort             |  19000      | 19000      | required |
+| namenode.http.startPort            |  \*9870     | \*9870     | required |
+| tcp.startPort                      |  \*9866     | \*9866     | enabled  |
+| http.startPort                     |  \*9864     | \*9864     | required |
+| namenode.debug.startPort           |  9951       | N/A        | enabled  |
+| debug.startPort                    |  9901       | N/A        | enabled  |
+| namenode.jmx.startPort             | 12851       | N/A        | enabled  |
+| jmx.startPort                      | 12801       | N/A        | enabled  |
+| namenode.prometheus.startPort      |  8991       | N/A        | disabled |
+| prometheus.startPort               |  8891       | N/A        | disabled |
 
 \* Factory default port numbers
 
 ## Starting All Products
 
-To start all products in your local environment, you must first change the conflicting port numbers.
+To start all the supported products in your local environment, you must resolved the conflicting port numbers.
 
 The following products do not have port conflicts. They can be run together with the default port numbers.
 
-- Geode/GemFire
-- Hazelcast/Jet
+- Geode or GemFire (but not both)
+- Hazelcast or Jet (but not both)
 - Coherence
+- Spark
+- Kafka
+- Hadoop
 
-SnappyData and Spark port numbers conflict with Geode and Hazelcast.
+The products with conflicting port numbers are listed below. You can create non-conflicting clusters using the `-port` option as shown in the subsquent section.
+
+- SnappyData port numbers conflict with Geode and GemFire.
+- GemFire port numbers conflict with Geode.
+- Jet port numbers conflict with Hazelcast (IMDG).
 
 ### Non-Conflicting Cluster Example
 
-The following example commands create clusters in a workspace with non-conflicting ports. Once created, you can start all of them with the `start_workspace` command.
+The following example creates clusters in the current workspace with non-conflicting ports. Once created, you can start all of them with the `start_workspace` command.
 
 ```bash
-make_cluster -product geode -cluster mygeode
-make_cluster -product hazelcast -cluster myhz
-make_cluster -product coherence -cluster mycoherence
+make_cluster -product geode
+make_cluster -product hazelcast
+make_cluster -product coherence
+make_cluster -product spark
+make_cluster -product kafka
+make_cluster -product hadoop
 
 # To avoid geode/gemfire port conflicts (default: 10334)
-make_cluster -product gemfire -cluster mygemfire -port 10434
+make_cluster -product gemfire -port 10434
 
 # To avoid hazelcast/jet port conflicts (default: 5701)
-make_cluster -product jet -cluster myjet -port 5751
-
-# To avoid hazelcast/spark port conflicts (default: 7077)
-make_cluster -product spark -cluster myspark -port 7977
+make_cluster -product jet -port 5751
 
 # To avoid geode/snappdata port conflicts (default: 10334)
-make_cluster -product snappydata -cluster mysnappy -port 11334
+make_cluster -product snappydata -port 12334
 ```
 
-To start all of the clusters:
+To start all clusters:
 
 ```bash
 start_workspace
 ```
+
+To view status of all clusters:
+
+```bash
+show_clusters -all
+```
+
+To stop all clusters:
+
+```bash
+stop_workspace -all
+```
+
 
 ----
 
