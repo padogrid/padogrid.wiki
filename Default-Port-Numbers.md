@@ -6,6 +6,8 @@ Running multiple clusters on your local machine requires careful selection of un
 
 ## Default Port Numbers
 
+The port numbers shown in this section are configurable in each cluster's `etc/cluster.properties` file.
+
 ### Geode/GemFire
 
 | Property                           | Port        | Factory     | Default  |
@@ -24,7 +26,7 @@ Running multiple clusters on your local machine requires careful selection of un
 
 \* Factory default port numbers
 
-## Hazelcast/Jet
+### Hazelcast/Jet
 
 | Property                           | Port        | Factory    | Default  |
 | ---------------------------------- | ----------- | ---------- | -------- |
@@ -39,7 +41,7 @@ Running multiple clusters on your local machine requires careful selection of un
 
 \* Factory default port numbers
 
-##  SnappyData
+###  SnappyData
 
 | Property                           | Port        | Factory     | Default  |
 | ---------------------------------- | ----------- | ----------- | -------- |
@@ -60,7 +62,7 @@ Running multiple clusters on your local machine requires careful selection of un
 
 \* Factory default port numbers
 
-## Coherence
+### Coherence
 
 | Property                           | Port        | Factory    | Default  |
 | ---------------------------------- | ----------- | ---------- | -------- |
@@ -71,7 +73,7 @@ Running multiple clusters on your local machine requires careful selection of un
 
 \* Factory default port numbers
 
-## Spark
+### Spark
 
 | Property                           | Port        | Factory    | Default  |
 | ---------------------------------- | ----------- | ---------- | -------  |
@@ -88,7 +90,7 @@ Running multiple clusters on your local machine requires careful selection of un
 
 \* Factory default port numbers
 
-## Kafka
+### Kafka
 
 | Property                           | Port        | Factory    | Default  |
 | ---------------------------------- | ----------- | ---------- | -------  |
@@ -97,7 +99,7 @@ Running multiple clusters on your local machine requires careful selection of un
 | jmx.startPort                      | 12701       | N/A        | enabled  |
 | prometheus.startPort               |  8791       | N/A        | disabled |
 
-## Hadoop
+### Hadoop
 
 | Property                           | Port        | Factory    | Default  |
 | ---------------------------------- | ----------- | ---------- | -------  |
