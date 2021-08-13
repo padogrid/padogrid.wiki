@@ -22,27 +22,27 @@ Output:
            GROUP: mygroup
         Clusters: myhz0, myhz1
 
-        CLUSTER: myhz0
-    CLUSTER_DIR: /Users/dpark/Padogrid/workspaces/rwe-pado/ws-pado/clusters/myhz0
-        PRODUCT: hazelcast
-   CLUSTER_TYPE: imdg
-            POD: local
-       POD_TYPE: local
-Members Running: 0/2
-     MC Running: 0/1
-        Version: 4.1.1
- Switch Cluster: switch_rwe rwe-pado ws-pado; switch_cluster myhz0
+         CLUSTER: myhz0
+     CLUSTER_DIR: /Users/dpark/Padogrid/workspaces/rwe-pado/ws-pado/clusters/myhz0
+         PRODUCT: hazelcast
+    CLUSTER_TYPE: imdg
+             POD: local
+        POD_TYPE: local
+ Members Running: 0/2
+      MC Running: 0/1
+         Version: 4.1.1
+  Switch Cluster: switch_rwe rwe-pado ws-pado; switch_cluster myhz0
 
-        CLUSTER: myhz1
-    CLUSTER_DIR: /Users/dpark/Padogrid/workspaces/rwe-pado/ws-pado/clusters/myhz1
-        PRODUCT: hazelcast
-   CLUSTER_TYPE: imdg
-            POD: local
-       POD_TYPE: local
-Members Running: 0/2
-     MC Running: 0/1
-        Version: 4.1.1
- Switch Cluster: switch_rwe rwe-pado ws-pado; switch_cluster myhz1
+         CLUSTER: myhz1
+     CLUSTER_DIR: /Users/dpark/Padogrid/workspaces/rwe-pado/ws-pado/clusters/myhz1
+         PRODUCT: hazelcast
+    CLUSTER_TYPE: imdg
+             POD: local
+        POD_TYPE: local
+ Members Running: 0/2
+      MC Running: 0/1
+         Version: 4.1.1
+  Switch Cluster: switch_rwe rwe-pado ws-pado; switch_cluster myhz1
 ```
 
 3. Create a Spark cluster using the default name, `myspark`.
@@ -78,27 +78,27 @@ Output:
            GROUP: mygroup
         Clusters: myhz0, myhz1, myspark, myjet
 
-        CLUSTER: myhz0
-    CLUSTER_DIR: /Users/dpark/Padogrid/workspaces/rwe-pado/ws-pado/clusters/myhz0
-        PRODUCT: hazelcast
-   CLUSTER_TYPE: imdg
-            POD: local
-       POD_TYPE: local
-Members Running: 0/2
-     MC Running: 0/1
-        Version: 4.1.1
- Switch Cluster: switch_rwe rwe-pado ws-pado; switch_cluster myhz0
+         CLUSTER: myhz0
+     CLUSTER_DIR: /Users/dpark/Padogrid/workspaces/rwe-pado/ws-pado/clusters/myhz0
+         PRODUCT: hazelcast
+    CLUSTER_TYPE: imdg
+             POD: local
+        POD_TYPE: local
+ Members Running: 0/2
+      MC Running: 0/1
+         Version: 4.1.1
+  Switch Cluster: switch_rwe rwe-pado ws-pado; switch_cluster myhz0
 
-        CLUSTER: myhz1
-    CLUSTER_DIR: /Users/dpark/Padogrid/workspaces/rwe-pado/ws-pado/clusters/myhz1
-        PRODUCT: hazelcast
-   CLUSTER_TYPE: imdg
-            POD: local
-       POD_TYPE: local
-Members Running: 0/2
-     MC Running: 0/1
-        Version: 4.1.1
- Switch Cluster: switch_rwe rwe-pado ws-pado; switch_cluster myhz1
+         CLUSTER: myhz1
+     CLUSTER_DIR: /Users/dpark/Padogrid/workspaces/rwe-pado/ws-pado/clusters/myhz1
+         PRODUCT: hazelcast
+    CLUSTER_TYPE: imdg
+             POD: local
+        POD_TYPE: local
+ Members Running: 0/2
+      MC Running: 0/1
+         Version: 4.1.1
+  Switch Cluster: switch_rwe rwe-pado ws-pado; switch_cluster myhz1
 
          CLUSTER: myspark
      CLUSTER_DIR: /Users/dpark/Padogrid/workspaces/rwe-pado/ws-pado/clusters/myspark

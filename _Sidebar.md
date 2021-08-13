@@ -93,6 +93,14 @@
 - [Coherence perf_test App](https://github.com/padogrid/padogrid/wiki/Coherence-perf_test-App)
 - [Coherence Workspaces on VMs](https://github.com/padogrid/padogrid/wiki/Coherence-Workspaces-on-VMs)
 
+**Hadoop**
+
+- [Hadoop CLASSPATH](https://github.com/padogrid/padogrid/wiki/Hadoop-CLASSPATH)
+
+**Kafka**
+
+- [Kafka CLASSPATH](https://github.com/padogrid/padogrid/wiki/Kafka-CLASSPATH)
+
 **Spark**
 
 - [Spark CLASSPATH](https://github.com/padogrid/padogrid/wiki/Spark-CLASSPATH)

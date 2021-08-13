@@ -41,7 +41,7 @@ install_bundle -download -user user1 bundle-hazelcast-4-app-myapp-cluster-myclus
 
 ## Bundle Naming Conventions
 
-To properly add your bundle repos to the bundle catalog service, you must follow the naming conventions described in this section. There are two (2) sets of conventions supported by PadoGrid: *relaxed* and *predated*. Staring PadoGrid 0.9.7, the relaxed conventions are the first choice and strictly enforced. The predated conventions remain fully supported till further notice but it is recommended that all predated bundles should be migrated to the relaxed conventions as soon as possible.
+To properly add your bundle repos to the bundle catalog service, you must follow the naming conventions described in this section. There are two (2) sets of conventions supported by PadoGrid: *relaxed* and *predated*. Staring PadoGrid 0.9.7, the relaxed conventions are the first choice and strictly enforced. The predated conventions remain fully supported till further notice but it is recommended that all predated bundles should be migrated to the relaxed conventions.
 
 ### Relaxed Conventions
 
@@ -53,9 +53,9 @@ bundle-<product_name>-<label>
 
 where
 
-- `<product_name>` must be one of `gemfire`, `geode`, `hazelcast`, `jet`, `snappydata`, `computedb`, `coherence`, or `spark`. This is required.
+- `<product_name>` must be one of  `coherence`, `computedb`, `gemfire`, `geode`, `hadoop`, `hazelcast`, `jet`, `kafka`, `snappydata`, `spark`. This field is required. If the bundle contains more than one (1) product then choose the one that is the primary product. 
 
-- `<label>` is any text that uniquely and meaningfully identifies your bundle.
+- `<label>` is any text that uniquely and meaningfully identifies your bundle. This field can also be used to list the additional products if the bundle has more than one (1) product.
 
 #### `required_products.txt`
 
@@ -76,14 +76,16 @@ where
 | Product Name         | For                              |
 | -------------------- | -------------------------------- |
 | coherence            | Oracle Coherence                 |
+| computedb            | TIBCO ComputeDB                  |
 | gemfire              | VMWare Tanzu GemFire             |
 | geode                | Apache Geode                     |
+| hadoop               | Apache Hadoop                    |
 | hazelcast            | Hazelcast IMDG OSS or Enterprise |
 | hazelcast-enterprise | Hazelcast IMDG Enterprise        |
 | jet                  | Hazelcast Jet OSS or Enterprise  |
 | jet-enterprise       | Hazelcast Jet Enterprise         |
+| kafka                | Apache Kafka                     |
 | pado                 | Netcrest Pado                    |
-| computedb            | TIBCO ComputeDB                  |
 | snappydata           | TIBCO SnappyData                 |
 | spark                | Apache Spark                     |
 
@@ -120,7 +122,7 @@ bundle-<product_name>-<version>-<type>-<names>-<type>-<names>...
 
 where
 
-- `<product_name>` must be one of `gemfire`, `geode`, `hazelcast`, `jet`, `snappydata`, `computedb`, `coherence`, or `spark`. This is required.
+- `<product_name>` must be one of `coherence`, `computedb`, `gemfire`, `geode`, `hazelcast`, `hadoop`, `jet`, `snappydata`, `spark`. This is required.
 
 - `<version>` - Product version. It can be a major, minor, full version or combo number. For example, `1`, `1.12`, `1.12.0`, `3n4`, `3.12n4.0`, `3.12n4.0n4.1` etc. Use the letter `n` if the bundle runs on multiple versions. If a major version is used then it is assumed that the bundle runs on all minor versions. Similarly, if a minor version is used then it is assumed that that the bundle runs on all update versions.
 
@@ -171,3 +173,4 @@ install_bundle -user user1 bundle-hazelcast-3-app-pado_dbsched-perf_test_dbsched
 ---
 
 **[◀️ Understanding Bundles](Understanding-Bundles) :link: [Using Bundle Templates ▶️](Using-Bundle-Templates)**
+

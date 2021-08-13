@@ -57,11 +57,27 @@ In addition to `JAVA_OPTS`, for SnappyData clusters, the following environment v
 
 By default, PadoGrid runs each member using the same default product commands and server classes as shown below.
 
+### Coherence 14.x
+
+```bash
+"$JAVA" -server -showversion $JAVA_OPTS com.tangosol.net.DefaultCacheServer
+```
+
 ### Geode/GemFire
 
 ```
 gfsh start locator $GFSH_OPTS $JAVA_OPTS
 gfsh start server $GFSH_OPTS $JAVA_OPTS --classpath=$CLASSPATH
+```
+
+### Hadoop 2.x, 3.x
+
+```bash
+# namenode
+HADOOP_CONF_DIR=... HDFS_NAMENODE_OPTS=... hdfs --daemon start namenode
+      
+# datanode
+HDFS_DATANODE_OPTS=... hdfs --config $HADOOP_CONF_DIR --daemon start datanode
 ```
 
 ### Hazelcast IMDG 3.x
@@ -88,18 +104,18 @@ gfsh start server $GFSH_OPTS $JAVA_OPTS --classpath=$CLASSPATH
 "$JAVA" -server $JAVA_OPTS com.hazelcast.jet.server.JetMemberStarter
 ```
 
+### Kafka 2.8.0+
+
+```bash
+KAFKA_OPTS=... kafka-server-start.sh -daemon ...
+```
+
 ### SnappyData 1.x
 
 ```bash
 snappy locator start $SNAPPY_OPTS $JAVA_OPTS
 snappy server start $SNAPPY_OPTS $JAVA_OPTS -classpath=$CLASSPATH
 snappy leader start $SNAPPY_OPTS $JAVA_OPTS -classpath=$CLASSPATH
-```
-
-### Coherence 14.x
-
-```bash
-"$JAVA" -server -showversion $JAVA_OPTS com.tangosol.net.DefaultCacheServer
 ```
 
 ### Spark 2.x, 3.x
@@ -110,7 +126,7 @@ SPARK_WORKER_OPTS=... start-daemon.sh start ...
 
 where 
 
-`GFSH_OPTS`, `SNAPPY_OPTS` and `JAVA_OPTS`, and SPARK_WORKER_OPTS are collections of bootstrap options provided in the workspace and cluster `setenv.sh` files. Note that there are additional Spark specific environment variables not shown in the above example.
+`GFSH_OPTS`, `HADOOP_CONF_DIR`, `HDFS_NAMENODE_OPTS`, `HDFS_DATANODE_OPTS`, `JAVA_OPTS`, `KAFKA_OPTS`, `SNAPPY_OPTS` , and `SPARK_WORKER_OPTS` are bootstrap options provided in the workspace and cluster `setenv.sh` files. Note that there are additional  Hadoop, Kafka, and Spark specific environment variables not shown in the above example.
 
 ## Custom Member Startup Classes: `RUN_SCRIPT`
 
@@ -125,7 +141,7 @@ The script can use the above environment variables to start the application as s
 ```bash
 #!/usr/bin/env bash
 
-"$JAVA" -server $JAVA_OPTS com.newco.mycluster.MyServer
+"$JAVA" -server $JAVA_OPTS com.myco.mycluster.MyServer
 ```
 
 You would set the script path in the cluster `setenv.sh` file as follows:

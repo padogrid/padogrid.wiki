@@ -16,6 +16,8 @@ PadoGrid supports the following data products. To use PadoGrid, at least one of 
 - [ComputeDB 1.x](https://edelivery.tibco.com/storefront/index.ep)
 - [Oracle Coherence 1.14.x](https://www.oracle.com/middleware/technologies/coherence-downloads.html)
 - [Spark 2.x, 3.x](https://spark.apache.org/downloads.html)
+- [Hadoop 2.x, 3.x](https://hadoop.apache.org/releases.html)
+- [Kafka 2.8.0+](https://kafka.apache.org/downloads)
 
 ## JDK
 
@@ -26,3 +28,4 @@ PadoGrid supports the following data products. To use PadoGrid, at least one of 
 ---
 
 **[◀️ Building PadoGrid](Building-PadoGrid) :link: [PadoGrid Components ▶️](PadoGrid-Components)**
+
