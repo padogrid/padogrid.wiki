@@ -1,4 +1,4 @@
-**[◀️ VM Enabled Pods](VM-Enabled-Pods) :link: [SnappyData Docker Compose▶️](SnappyData-Docker-Compose)**
+**[◀️  VS Code](VS-Code) :link: [SnappyData Docker Compose ▶️](SnappyData-Docker-Compose)**
 
 ---
 
@@ -47,4 +47,4 @@ MEMBER_OPTS=""
 
 ---
 
-**[◀️ VM Enabled Pods](VM-Enabled-Pods) :link: [SnappyData Docker Compose▶️](SnappyData-Docker-Compose)**
+**[◀️  VS Code](VS-Code) :link: [SnappyData Docker Compose ▶️](SnappyData-Docker-Compose)**

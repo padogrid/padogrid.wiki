@@ -1,4 +1,4 @@
-**[◀️ VM Enabled Pods](VM-Enabled-Pods) :link: [Geode Kubernetes ▶️](Geode-Kubernetes)**
+**[◀️ VS Code](VS-Code) :link: [Geode Kubernetes ▶️](Geode-Kubernetes)**
 
 The Geode/GemFire class path is defined in the following order:
 
@@ -30,4 +30,4 @@ $PADOGRID_HOME/bin_sh/setenv.sh
 
 ---
 
-**[◀️ VM Enabled Pods](VM-Enabled-Pods) :link: [Geode Kubernetes ▶️](Geode-Kubernetes)**
+**[◀️ VS Code](VS-Code) :link: [Geode Kubernetes ▶️](Geode-Kubernetes)**

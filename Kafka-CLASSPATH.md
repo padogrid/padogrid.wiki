@@ -1,4 +1,4 @@
-**[◀️ VM Enabled Pods](VM-Enabled-Pods) :link: [Home ▶️](Home)**
+**[◀️  VS Code](VS-Code) :link: [Home ▶️](Home)**
 
 ---
 
@@ -32,5 +32,4 @@ $PADOGRID_HOME/bin_sh/setenv.sh
 
 ---
 
-**[◀️ VM Enabled Pods](VM-Enabled-Pods) :link: [Home ▶️](Home)**
-
+**[◀️  VS Code](VS-Code) :link: [Home ▶️](Home)**

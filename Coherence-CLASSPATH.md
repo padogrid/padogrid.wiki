@@ -1,4 +1,4 @@
-**[◀️ VM Enabled Pods](VM-Enabled-Pods) :link: [Monitoring Coherence ▶️](Monitoring-Coherence)**
+**[◀️  VS Code](VS-Code) :link: [Monitoring Coherence ▶️](Monitoring-Coherence)**
 
 ---
 
@@ -32,4 +32,4 @@ $PADOGRID_HOME/bin_sh/setenv.sh
 
 ---
 
-**[◀️ VM Enabled Pods](VM-Enabled-Pods) :link: [Monitoring Coherence ▶️](Monitoring-Coherence)**
+**[◀️  VS Code](VS-Code) :link: [Monitoring Coherence ▶️](Monitoring-Coherence)**

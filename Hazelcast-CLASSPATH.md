@@ -1,4 +1,4 @@
-**[◀️ VM Enabled Pods](VM-Enabled-Pods) :link: [Creating Jet Workspace ▶️](Creating-Jet-Workspace)**
+**[◀️  VS Code](VS-Code) :link: [Creating Jet Workspace ▶️](Creating-Jet-Workspace)**
 
 ---
 
@@ -33,4 +33,4 @@ $PADOGRID_HOME/bin_sh/setenv.sh
 
 ---
 
-**[◀️ VM Enabled Pods](VM-Enabled-Pods) :link: [Creating Jet Workspace ▶️](Creating-Jet-Workspace)**
+**[◀️  VS Code](VS-Code) :link: [Creating Jet Workspace ▶️](Creating-Jet-Workspace)**

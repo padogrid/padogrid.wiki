@@ -45,6 +45,12 @@
 - [Tested Vagrant Boxes](https://github.com/padogrid/padogrid/wiki/Tested-Vagrant-Boxes)
 - [VM-Enabled Pods](https://github.com/padogrid/padogrid/wiki/VM-Enabled-Pods)
 
+**Tools**
+
+- [Integrated Tools](https://github.com/padogrid/padogrid/wiki/Integrated-Tools)
+- [JupyterLab](https://github.com/padogrid/padogrid/wiki/JupyterLab)
+- [VS Code](https://github.com/padogrid/padogrid/wiki/VS-Code)
+
 **Geode/GemFire**
 
 - [Geode CLASSPATH](https://github.com/padogrid/padogrid/wiki/Geode-CLASSPATH)
