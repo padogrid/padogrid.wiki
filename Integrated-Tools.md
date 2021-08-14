@@ -1,4 +1,4 @@
-**[◀️  Softare List](Software-List) :link: [JupyterLab ▶️](JupyterLab)**
+**[◀️  VM-Enabled Pods](VM-Enabled-Pods) :link: [JupyterLab ▶️](JupyterLab)**
 
 ---
 
@@ -23,4 +23,4 @@ VS Code is an Eclipse-based IDE for developing applications in many popular lang
 
 ---
 
-**[◀️  Softare List](Software-List) :link: [JupyterLab ▶️](JupyterLab)**
+**[◀️  VM-Enabled Pods](VM-Enabled-Pods) :link: [JupyterLab ▶️](JupyterLab)**
