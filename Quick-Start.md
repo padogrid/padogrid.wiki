@@ -473,14 +473,14 @@ You can create any number of clusters in a workspace using the `make_cluster` co
 
 :pencil: *There is another command named `create_cluster` which also creates clusters. But unlike `make_cluster` with which you can target any products, `create_cluster` works only with the current cluster's product and provides product specifics. As such, the `-product` option is not available for `create_cluster`.*
 
-If you have not installed the the products described in the subequent sections, then run `install_padogrid` or manually install them and include their paths in the RWE `setenv.sh` file or the workspace `setenv.sh` file as desribed in the [Adding or Changing Products](#adding-or-changing-products) section.
+If you have not installed the the products described in the subequent sections, then run `install_padogrid` or manually install them and include their paths in the RWE `setenv.sh` file or the workspace `setenv.sh` file as described in the [Adding or Changing Products](#adding-or-changing-products) section.
 
 ### Geode
 
 ```bash
 # Create the default 'mygeode' cluster.
 make_cluster -product geode
-# Swtich into the 'mygeode' cluster 
+# Switch into the 'mygeode' cluster 
 switch_cluster mygeode
 # Start `mygeode' cluster
 start_cluster
@@ -497,7 +497,7 @@ Pulse URL: [http://localhost:7070/pulse](http://localhost:7070/pulse)
 ```bash
 # Create the default 'mygemfire' cluster.
 make_cluster -product gemfire
-# Swtich into the 'mygemfire' cluster 
+# Switch into the 'mygemfire' cluster 
 switch_cluster mygemfire
 # Start the current (switched) cluster
 start_cluster
@@ -514,7 +514,7 @@ Pulse URL: [http://localhost:7070/pulse](http://localhost:7070/pulse)
 ```bash
 # Create the default 'myhz' cluster.
 make_cluster -product hazelcast
-# Swtich into the 'myhz' cluster 
+# Switch into the 'myhz' cluster 
 switch_cluster myhz
 # Start the current (switched) cluster and management center
 start_cluster -all
@@ -531,7 +531,7 @@ Management Center URL: [http://localhost:8080/hazelcast-mancenter](http://localh
 ```bash
 # Create the default 'myjet' cluster.
 make_cluster -product jet
-# Swtich into the 'myjet' cluster 
+# Switch into the 'myjet' cluster 
 switch_cluster myjet
 # Start the current (switched) cluster and management center
 start_cluster -all
@@ -550,7 +550,7 @@ Management Center URL: [http://localhost:8080](http://localhost:8080)
 ```bash
 # Create the default 'mysnappy' cluster.
 make_cluster -product snappydata
-# Swtich into the 'mysnappy' cluster 
+# Switch into the 'mysnappy' cluster 
 switch_cluster mysnappy
 # Start the current (switched) cluster
 start_cluster
@@ -562,46 +562,12 @@ The `show_cluster` command should display the Dashboard URL as shown below. Ente
 
 Dashboard: [http://localhost:5050/dashboard](http://localhost:5050/dashboard)
 
-### Spark
-
-```bash
-# Create the default 'myspark' cluster.
-make_cluster -product spark
-# Swtich into the 'myspark' cluster 
-switch_cluster myspark
-# Start the current (switched) cluster
-start_cluster
-# Show detailed cluster status
-show_cluster -long
-```
-
-The `show_cluster` command should display the Master Web UI URL as shown below. Enter the URL in the browser to monitor the cluster.
-
-Master Web UI: [http://localhost:8080](http://localhost:8080)
-
-### Hadoop
-
-```bash
-# Create the default 'myhadoop' cluster.
-make_cluster -product hadoop
-# Swtich into the 'myhadoop' cluster 
-switch_cluster myhadoop
-# Start the current (switched) cluster
-start_cluster
-# Show detailed cluster status
-show_cluster -long
-```
-
-The `show_cluster` command should display the NameNode URL as shown below. Enter the URL in the browser to monitor the cluster.
-
-NameNode: [http://localhost:9870](http://localhost:9870)
-
 ### Coherence
 
 ```bash
 # Create the default 'mycoherence' cluster.
 make_cluster -product coherence
-# Swtich into the 'mycoherence' cluster 
+# Switch into the 'mycoherence' cluster 
 switch_cluster mycoherence
 # Start `mycoherence' cluster
 start_cluster
@@ -613,6 +579,54 @@ Coherence does not provide a web console but provides a JVisualVM plug-in for mo
 
 [Monitoring Coherence](Monitoring-Coherence)
 
+### Hadoop
+
+```bash
+# Create the default 'myhadoop' cluster.
+make_cluster -product hadoop
+# Switch into the 'myhadoop' cluster 
+switch_cluster myhadoop
+# Start the current (switched) cluster
+start_cluster
+# Show detailed cluster status
+show_cluster -long
+```
+
+The `show_cluster` command should display the NameNode URL as shown below. Enter the URL in the browser to monitor the cluster.
+
+NameNode: [http://localhost:9870](http://localhost:9870)
+
+### Kafka
+
+```bash
+# Create the default 'mykafka' cluster.
+make_cluster -product kafka
+# Switch into the 'mykafka' cluster 
+switch_cluster mykafka
+# Start the current (switched) cluster
+start_cluster
+# Show detailed cluster status
+show_cluster -long
+```
+
+Kafka does not provide a web console.
+
+### Spark
+
+```bash
+# Create the default 'myspark' cluster.
+make_cluster -product spark
+# Switch into the 'myspark' cluster 
+switch_cluster myspark
+# Start the current (switched) cluster
+start_cluster
+# Show detailed cluster status
+show_cluster -long
+```
+
+The `show_cluster` command should display the Master Web UI URL as shown below. Enter the URL in the browser to monitor the cluster.
+
+Master Web UI: [http://localhost:8080](http://localhost:8080)
 
 ### Teardown
 
