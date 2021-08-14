@@ -4,7 +4,9 @@
 
 VS Code is an Eclipse-based IDE for developing applications in many popular languages such as Java, Python, R, C#, C/C++, Go, Ruby, PHP, etc. PadoGrid automatically integrates workspaces with VS Code, allowing the user to run PadoGrid inside VS Code.
 
-- `open_vscode` - Open the specified workspace in VS Code
+| Command       | Description |
+| ------------- | ----------- |
+| `open_vscode` | Open the specified workspace in VS Code |
 
 ## Installing VS Code
 

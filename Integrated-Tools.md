@@ -10,16 +10,20 @@ To further increase end user productivity, PadoGrid aims to integrate popular to
 
 JupyterLab is a browser-based IDE for running Python and R programs in Jupyter NoteBook. PadoGrid provides the following commands for integrating PadoGrid workspaces with JupyterLab workspaces.
 
-- `start_jupyter` - Start Jupyter Notebook server in the current RWE JupyterLab workspace
-- `open_jupyter` - Open the current RWE JupyterLab workspace
-- `show_jupyter` - Display Jupyter Notebook server status
-- `stop_jupyter` - Stop Jupyter Notebook server
+| Command | Description |
+| ------- | ----------- |
+| `start_jupyter` | Start Jupyter Notebook server in the current RWE JupyterLab workspace |
+| `open_jupyter`  | Open the current RWE JupyterLab workspace |
+| `show_jupyter`  | Display Jupyter Notebook server status |
+| `stop_jupyter`  | Stop Jupyter Notebook server |
 
 ## [Visudal Studio Code (VS Code)](VS-Code)
 
 VS Code is an Eclipse-based IDE for developing applications in many popular languages such as Java, Python, R, C#, C/C++, Go, Ruby, PHP, etc. PadoGrid automatically integrates workspaces with VS Code, allowing the user to run PadoGrid inside VS Code.
 
-- `open_vscode` - Open the specified workspace in VS Code
+| Command       | Description |
+| ------------- | ----------- |
+| `open_vscode` | Open the specified workspace in VS Code |
 
 ---
 

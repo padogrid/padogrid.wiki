@@ -4,10 +4,12 @@
 
 JupyterLab is a browser-based IDE for running Python and R programs in Jupyter NoteBook. PadoGrid provides the following commands for integrating PadoGrid workspaces with JupyterLab workspaces.
 
-- `start_jupyter` - Start Jupyter Notebook server in the current RWE JupyterLab workspace
-- `open_jupyter` - Open the current RWE JupyterLab workspace
-- `show_jupyter` - Display Jupyter Notebook server status
-- `stop_jupyter` - Stop Jupyter Notebook server
+| Command | Description |
+| ------- | ----------- |
+| `start_jupyter` | Start Jupyter Notebook server in the current RWE JupyterLab workspace |
+| `open_jupyter`  | Open the current RWE JupyterLab workspace |
+| `show_jupyter`  | Display Jupyter Notebook server status |
+| `stop_jupyter`  | Stop Jupyter Notebook server |
 
 ## Installing JupyterLab
 
