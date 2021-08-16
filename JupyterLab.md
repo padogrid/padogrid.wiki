@@ -23,7 +23,7 @@ You can verify the installation by running the `jupyter` executable. The PadoGri
 
 ### Running Locally
 
-If you are running PadoGrid locally on your PC, then you can run `open_jupyer` to open JupyterLab in the browser. This command starts the JupyterLab server if it is not running and then launches the browser with the PadoGrid integrated. The screen will look similar to the example shown below. The browser display is divided with the workspace's `README.md` file if exists and three (3) terminals. Each terminal is automatically switched in the current workspace so that you can immediately start using PadoGrid commnands in the workspace context.
+If you are running PadoGrid locally on your PC, then you can run `open_jupyer` to open JupyterLab in the browser. This command starts the JupyterLab server if it is not running and then launches the browser with the PadoGrid integrated. The screen will look similar to the example shown below. The browser display is divided with the workspace's `README.md` file if exists and three (3) terminals.
 
 ```bash
 # Start Jupyter server on the default port 8888 if it's not running and then launch browser
@@ -61,7 +61,14 @@ Example Output:
 ```console
 Notebook server started.
    http://localhost:8888/lab/workspaces/rwe-bundles
+
+The workspace in the Jupyter terminals may be incorrect due to JupyterLab limitations. Switch
+into the current workspace by running the following command in each Jupyter terminal.
+
+   switch_rwe rwe-bundles/bundle-hazelcast-4-k8s-cdc_demo
 ```
+
+:pencil2: The `open_jupyter` command opens each terminal in the current workspace directory but the workspace context is set by the login shell script, i.e., `.bashrc` or `.bash_profile`. You must explicitly run the `switch_rwe` command in each terminal to switch into the current workspace as described in the `open_jupyter` output. You can copy/paste the command output in each Jupyter terminal.
 
 The Jupyter Notebook server URL can be obtained by running `show_jupyter` which displays all running servers with their URL information.
 

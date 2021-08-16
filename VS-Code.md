@@ -39,7 +39,14 @@ open_vscode -workspace myws
 
 # Start VS Code with the specified rwe and workspace
 open_vscode -rwe myrwe -workspace myws
+
+# Initialize VS Code with the specified rwe and workspace without opening it
+open_vscode -init -rwe myrwe -workspace myws
 ```
+
+For a workspace, in addition to the workspace folder, `open_vscode` also adds all of the component folders, i.e., clusters, apps, docker, k8s, and pods.
+
+For an rwe, in addtion to the RWE folder, `open_vscode` also adds all of the workspace folders.
 
 ![PadoGrid in VS Code](images/vscode-workspace.png)
 
