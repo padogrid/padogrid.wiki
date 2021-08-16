@@ -23,7 +23,7 @@ You can verify the installation by running the `jupyter` executable. The PadoGri
 
 ### Running Locally
 
-If you are running PadoGrid locally on your PC, then you can run `open_jupyer` to open JupyterLab in the browser. This command starts the JupyterLab server if it is not running and then launches the browser with the PadoGrid integrated. The screen will look similar to the example shown below. The browser display is divided with the workspace's `README.md` file if exists and three (3) terminals.
+If you are running PadoGrid locally on your PC, then you can run `open_jupyer` to open JupyterLab in the browser. This command starts the JupyterLab server if it is not running and then launches the browser with PadoGrid integrated. The screen will look similar to the example shown below. The browser display is divided with the workspace's `README.md` file if exists and three (3) terminals.
 
 ```bash
 # Start Jupyter server on the default port 8888 if it's not running and then launch browser
