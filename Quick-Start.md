@@ -471,8 +471,6 @@ You can create any number of clusters in a workspace using the `make_cluster` co
 
 :pencil: *Note that instead of running these commands for the current cluster, you can also use the `-cluster` option to specify the cluster that you want to target.*
 
-:pencil: *There is another command named `create_cluster` which also creates clusters. But unlike `make_cluster` with which you can target any products, `create_cluster` works only with the current cluster's product and provides product specifics. As such, the `-product` option is not available for `create_cluster`.*
-
 If you have not installed the the products described in the subequent sections, then run `install_padogrid` or manually install them and include their paths in the RWE `setenv.sh` file or the workspace `setenv.sh` file as described in the [Adding or Changing Products](#adding-or-changing-products) section.
 
 ### Geode
