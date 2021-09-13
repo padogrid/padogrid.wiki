@@ -50,6 +50,29 @@ For an rwe, in addtion to the RWE folder, `open_vscode` also adds all of the wor
 
 ![PadoGrid in VS Code](images/vscode-workspace.png)
 
+## Attaching to PadoGrid K8S Pod
+
+You can attach VS Code to a Kubernetes pod or service and do remote development. Once attached, you can remotely change and debug code in the pod. There are a number of ways to enable remote debugging. For our example, we install the Kubernetes extensions as follows. 
+
+1. From the EXTENSIONS pane, install **Kubernetes** and **Bridge to Kubernetes** extensions.
+2. From the KUBERNETES pane, find the Kubernetes cluster and the namespace that has your PadoGrid pod. Right-click on the namespace and select the *Use Namespace* menu item.
+3. Right-click on **Workloads/Pods/<padogrid-pod>** and select the *Attache Visual Studio Code* menu item.
+4. From the newly launched VS Code, select the EXPLORER pane and click on the *Open Folder* button.
+5. Select the folder, */opt/padogrid/workspaces/myrwe/myws/*.
+
+![PadoGrid Docker in VS Code](images/vscode-workspace-k8s.png)
+
+## Attaching to PadoGrid Docker Container
+
+Docker 
+1. Select the REMOTE EXPLORER pane.
+2. SElect *Containers* from the pulldown in the upper right corner of the REMOTE EXPLORER pane.
+3. Find your PadoGrid container from the CONTAINERS pulldown, i.e., */CONTAINER/Dev Container/<padogrid container>*.
+4. Right-click on your container and select the *Attach to Container* option.
+5. The newly launched VS Code should show your PadoGrid container.
+
+![PadoGrid Docker in VS Code](images/vscode-workspace-docker.png)
+
 ---
 
 **[◀️  JupyterLab](JupyterLab) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH) :link: [Hazelcast CLASSPATH ▶️](Hazelcast-CLASSPATH) :link: [SnappyData CLASSPATH ▶️](SnappyData-CLASSPATH) :link: [Coherence CLASSPATH ▶️](Coherence-CLASSPATH) :link: [Hadoop CLASSPATH ▶️](Hadoop-CLASSPATH) :link: [Kafka CLASSPATH ▶️](Kafka-CLASSPATH) :link: [Spark CLASSPATH ▶️](Spark-CLASSPATH)**
