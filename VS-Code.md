@@ -22,7 +22,7 @@ For macOS, to add the `code` executable to `PATH`, from VS Code, run the "Shell 
 
 ### jq
 
-The `open_vscode` command requires the `jq` executable available from the following link. Please add it in PATH.
+The `open_vscode` command requires the `jq` executable available from the following link. Please add it to PATH.
 
 [Install JQ](https://stedolan.github.io/jq/download/)
 

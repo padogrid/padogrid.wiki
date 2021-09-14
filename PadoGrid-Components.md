@@ -31,11 +31,15 @@ PadoGrid includes the following components:
    2. Grafana
       1. [Geode/GemFire](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/geode/apps/grafana)
       2. [Hazelcast](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/hazelcast/apps/grafana)
-   3. perf_test
+   3. PadoDesktop
+      1. [Gedoe/GemFire](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/geode/apps/padodesktop)
+   4. perf_test
       1. [Geode/GemFire](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/geode/apps/perf_test)
       2. [Hazelcast](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/hazelcast/apps/perf_test)
       3. [Coherence](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/coherence/apps/perf_test)
-   4. [jet_demo](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/hazelcast/apps/jet_demo)
+   5. jet_demo
+      1. [Jet](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/hazelcast/apps/jet_demo)
+
 8. [Bundles](understanding-bundles)
 
 ---
