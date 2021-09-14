@@ -27,12 +27,12 @@ PadoGrid includes the following components:
    3. [SnappyData/ComputeDB](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/snappydata/docker/compose)
 7. Apps
    1. Desktop
-      1. [Hazelcast](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/hazelcast/apps/desktop)
+      1. [Hazelcast/Jet](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/hazelcast/apps/desktop)
    2. Grafana
       1. [Geode/GemFire](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/geode/apps/grafana)
-      2. [Hazelcast](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/hazelcast/apps/grafana)
+      2. [Hazelcast/Jet](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/hazelcast/apps/grafana)
    3. PadoDesktop
-      1. [Gedoe/GemFire](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/geode/apps/padodesktop)
+      1. [Geode/GemFire](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/geode/apps/padodesktop)
    4. perf_test
       1. [Geode/GemFire](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/geode/apps/perf_test)
       2. [Hazelcast](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/hazelcast/apps/perf_test)
