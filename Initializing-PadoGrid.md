@@ -11,7 +11,7 @@ The first RWE you create initializes PadoGrid for all the subsequent RWEs you cr
 -path ~/Padogrid/workspaces -rwe myrwe -cluster mycluster
 ```
 
-2. If you installed Hazelcast Enterprise and/or Jet Enterprise, then enter their license keys in the `~/Padogrid/workspaces/myrwe/.hazelcastenv.sh` file as shown below (Geode and GemFire do not require license keys). You set Hazelcast IMDG/Jet specifics in `.hazelcastenv.sh` and Geode/GemFire specifics in `.geodeenv.sh`.
+2. If you installed Hazelcast Enterprise and/or Jet Enterprise, then enter their license keys in the `~/Padogrid/workspaces/myrwe/.hazelcastenv.sh` file as shown below (Others do not require license keys).
 
 ```console
 vi ~/Padogrid/workspaces/myrwe/.hazelcastenv.sh
@@ -19,7 +19,18 @@ vi ~/Padogrid/workspaces/myrwe/.hazelcastenv.sh
 # Enter license keys
 IMDG_LICENSE_KEY=***
 JET_LICENSE_KEY=***
+MC_LICENSE_KEY=***
 ```
+
+Each product has their own environment file named, `.<product>env.sh`, in the RWE directory. You may enter any product specific initialization routine and variables in these files. The following is a complete of product environment files.
+
+- `.coherenceenv.sh`
+- `.geodeenv.sh` (Geode and GemFire)
+- `.hadoopenv.sh`
+- `.hazelcastenv.sh` (Hazelcast IMDG and Jet)
+- `.kafkaenv.sh`
+- `.snappydataenv.sh` (SnappyData and ComputeDB)
+- `.sparkenv.sh`
 
 3. Source in the generated `initenv.sh` file. `initenv.sh` sets the required environment variables including `PATH`.
 
