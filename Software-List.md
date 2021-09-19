@@ -19,6 +19,7 @@ Most of the clustering software listed below are installable using the `install_
 | Hadoop | Hadoop clusters | [https://hadoop.apache.org/releases.html](https://hadoop.apache.org/releases.html) |
 | JDK | Hazelcast and apps | [https://www.oracle.com/technetwork/java/javase/downloads/index.html](https://www.oracle.com/technetwork/java/javase/downloads/index.html)|
 | JQ | Grafana scripts that require JSON string parsing | [https://stedolan.github.io/jq](https://stedolan.github.io/jq) |
+| Kafka 2.8.0+ | Kafka clusters | [https://kafka.apache.org/downloads](https://kafka.apache.org/downloads) |
 | Maven 3.x | Apps that require building | [https://maven.apache.org/download.cgi](https://maven.apache.org/download.cgi)
 | Prometheus | Hazelcast JMX metrics streaming to Granfana | [ https://prometheus.io/download]( https://prometheus.io/download) |
 | SnappyData | Tibco SnappyData clusters | [https://github.com/TIBCOSoftware/snappydata/releases](https://github.com/TIBCOSoftware/snappydata/releases) |
