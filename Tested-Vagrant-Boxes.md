@@ -125,7 +125,7 @@ create_pod -quiet \
 
 ## VirtualBox Guest Addition
 
-PadoGrid pods mount shared folders and therefore require the VirtualBox Guest Addition plugin installed. If the Vagrant box does not include the Guest Addition plugin then install the **vbguest** plugin as shown below before running the `build_pod` command. This plugin allows PadoGrid to automatically install the Guest Addtion plugin if it is not installed.
+PadoGrid pods mount shared folders and therefore require the VirtualBox Guest Addition plugin installed. If the Vagrant box does not include the Guest Addition plugin then install the **vbguest** plugin as shown below before running the `build_pod` command. This plugin allows PadoGrid to automatically install the Guest Addition plugin if it is not installed.
 
 ```bash
 # Install vbguest plugin
