@@ -73,6 +73,9 @@ install_bundle -checkout mybundle -download bundle-hazelcast-4-app-kryo_codegen
 If your target machine does not have access to the Internet, then you can manually download the zip file from the bundle repo using your browser and install the downloaded file. As described before, if the `-workspace` option is specified, it installs the bundle in the specified workspace.
 
 ```bash
+# Install bundle in the current workspace
+install_bundle ~/Downloads/bundle-hazelcast-4-app-kryo_codegen-master.zip
+
 # Install bundle as workspace using the 'default' name, i.e., the bundle name, as the
 # workspace name. This creates the new workspace named, 'bundle-hazelcast-4-app-kryo_codegen'
 # if it does not exist.
