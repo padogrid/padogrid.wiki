@@ -8,8 +8,8 @@ PadoGrid supports the following data products. To use PadoGrid, at least one of 
 
 - [Geode 1.x](https://geode.apache.org/releases/)
 - [GemFire 9.x](https://network.pivotal.io/products/pivotal-gemfire)
-- [Hazelcast 3.x, 4.x](https://hazelcast.org/download/)
-- [Hazelcast Enterprise 3.x, 4.x](https://hazelcast.com/download/customer/)
+- [Hazelcast 3.x, 4.x, 5.x](https://hazelcast.org/download/)
+- [Hazelcast Enterprise 3.x, 4.x, 5.x](https://hazelcast.com/download/customer/)
 - [Jet 3.x, 4.x](https://hazelcast.org/jet/download/)
 - [Jet Enterprise 3.x, 4.x](https://hazelcast.com/download/customer/)
 - [SnappyData 1.x](https://github.com/SnappyDataInc/snappydata/releases)
