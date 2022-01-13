@@ -59,10 +59,10 @@ where
 
 #### `required_products.txt`
 
-The `required_products.txt` file must list the products required and their versions. If no products are required to run the bundle then this file should be empty. If this file does not exist and the version number is not part of the bundle name, then the `install_bundle` command defaults to `none`, i.e., no products required. The file contents must following the following conventions.
+The `required_products.txt` file must list the products required and their versions. If no products are required to run the bundle then this file should be empty. If this file does not exist and the version number is not part of the bundle name, then the `install_bundle` command defaults to `none`, i.e., no products required. The file contents must follow the conventions shown below.
 
 ```
-# Comments can start with '#".
+# Comments start with '#".
 <product1>=<version1>,<version2>,...
 <product2>=<version1>,<version2>,...
 ...
