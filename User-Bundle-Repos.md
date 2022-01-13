@@ -85,7 +85,7 @@ where
 | jet                  | Hazelcast Jet OSS or Enterprise  |
 | jet-enterprise       | Hazelcast Jet Enterprise         |
 | kafka                | Apache Kafka                     |
-| none                 | No product required              |
+| none                 | Product not required             |
 | pado                 | Netcrest Pado                    |
 | snappydata           | TIBCO SnappyData                 |
 | spark                | Apache Spark                     |
