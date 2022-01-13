@@ -85,6 +85,7 @@ where
 | jet                  | Hazelcast Jet OSS or Enterprise  |
 | jet-enterprise       | Hazelcast Jet Enterprise         |
 | kafka                | Apache Kafka                     |
+| none                 | No product required              |
 | pado                 | Netcrest Pado                    |
 | snappydata           | TIBCO SnappyData                 |
 | spark                | Apache Spark                     |
@@ -102,6 +103,10 @@ hazelcast-enterprise=3,4
 
 # Run on Hazelcast IMDG specific versions
 hazelast=3.12,4.1.1,4.2
+
+# Run without products installed. By convention, set the version number
+# to 1 but it can be any positive number.
+none=1
 ```
 
 If the bundle requires more than one product then list them with versions in separate lines.
@@ -122,7 +127,7 @@ bundle-<product_name>-<version>-<type>-<names>-<type>-<names>...
 
 where
 
-- `<product_name>` must be one of `coherence`, `computedb`, `gemfire`, `geode`, `hazelcast`, `hadoop`, `jet`, `snappydata`, `spark`. This is required.
+- `<product_name>` is required and must be one of `coherence`, `computedb`, `gemfire`, `geode`, `hazelcast`, `hadoop`, `jet`, `kafka`, `none`, `snappydata`, `spark`. `none` is for bundles that do not require a product.
 
 - `<version>` - Product version. It can be a major, minor, full version or combo number. For example, `1`, `1.12`, `1.12.0`, `3n4`, `3.12n4.0`, `3.12n4.0n4.1` etc. Use the letter `n` if the bundle runs on multiple versions. If a major version is used then it is assumed that the bundle runs on all minor versions. Similarly, if a minor version is used then it is assumed that that the bundle runs on all update versions.
 
