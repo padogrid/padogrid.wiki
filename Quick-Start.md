@@ -97,6 +97,20 @@ Once you have successfully installed PadoGrid, make sure to source in the RWE `i
 echo ". ~/Padogrid/workspaces/myrwe/initenv.sh -quiet" >> ~/.bashrc
 ```
 
+## Java
+
+Java is required to run data grids. If Java is not installed then install any Java version supported by the data grid product(s) that you want to run. The `install_padogrid` usage provides the Java download links. **Make sure to install JDK, not JRE.**
+
+```bash
+install_padogrid -?
+```
+
+If Java is installed, you can set `JAVA_HOME` in PadoGrid by running the interactive command, [`update_products`](#update_products-command), as follows.
+
+```bash
+update_products -product java
+```
+
 **This completes PadoGrid installation.**
 
 The subequent sections provide directory structure details and workspace examples.
