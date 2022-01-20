@@ -8,6 +8,17 @@ Running multiple clusters on your local machine requires careful selection of un
 
 The port numbers shown in this section are configurable in each cluster's `etc/cluster.properties` file.
 
+### Coherence
+
+| Property                           | Port        | Factory    | Default  |
+| ---------------------------------- | ----------- | ---------- | -------- |
+| tcp.startPort                      |  \***9000** | \***9000** | required |
+| debug.startPort                    |  9501       | N/A        | enabled  |
+| jmx.startPort                      | 12401       | N/A        | enabled  |
+| prometheus.startPort               |  8391       | N/A        | enabled  |
+
+\* Factory default port numbers
+
 ### Geode/GemFire
 
 | Property                           | Port        | Factory     | Default  |
@@ -26,6 +37,24 @@ The port numbers shown in this section are configurable in each cluster's `etc/c
 
 \* Factory default port numbers
 
+
+### Hadoop
+
+| Property                           | Port        | Factory    | Default  |
+| ---------------------------------- | ----------- | ---------- | -------  |
+| namenode.tcp.startPort             |  19000      | 19000      | required |
+| namenode.http.startPort            |  \*9870     | \*9870     | required |
+| tcp.startPort                      |  \*9866     | \*9866     | enabled  |
+| http.startPort                     |  \*9864     | \*9864     | required |
+| namenode.debug.startPort           |  9951       | N/A        | enabled  |
+| debug.startPort                    |  9901       | N/A        | enabled  |
+| namenode.jmx.startPort             | 12851       | N/A        | enabled  |
+| jmx.startPort                      | 12801       | N/A        | enabled  |
+| namenode.prometheus.startPort      |  8991       | N/A        | disabled |
+| prometheus.startPort               |  8891       | N/A        | disabled |
+
+\* Factory default port numbers
+
 ### Hazelcast/Jet
 
 | Property                           | Port        | Factory    | Default  |
@@ -38,6 +67,18 @@ The port numbers shown in this section are configurable in each cluster's `etc/c
 | mc.jmx.port                        |  9301       | N/A        | enabled  |
 | mc.jmx.rmi.port                    |  9351       | N/A        | enabled  |
 | mc.https.port                      |  \*8443     | N/A        | disabled |
+
+\* Factory default port numbers
+
+
+### Kafka
+
+| Property                           | Port        | Factory    | Default  |
+| ---------------------------------- | ----------- | ---------- | -------  |
+| tcp.startPort                      |  \***9092** | \***9092** | required |
+| debug.startPort                    |  9801       | N/A        | enabled  |
+| jmx.startPort                      | 12701       | N/A        | enabled  |
+| prometheus.startPort               |  8791       | N/A        | disabled |
 
 \* Factory default port numbers
 
@@ -62,17 +103,6 @@ The port numbers shown in this section are configurable in each cluster's `etc/c
 
 \* Factory default port numbers
 
-### Coherence
-
-| Property                           | Port        | Factory    | Default  |
-| ---------------------------------- | ----------- | ---------- | -------- |
-| tcp.startPort                      |  \***9000** | \***9000** | required |
-| debug.startPort                    |  9501       | N/A        | enabled  |
-| jmx.startPort                      | 12401       | N/A        | enabled  |
-| prometheus.startPort               |  8391       | N/A        | enabled  |
-
-\* Factory default port numbers
-
 ### Spark
 
 | Property                           | Port        | Factory    | Default  |
@@ -87,32 +117,6 @@ The port numbers shown in this section are configurable in each cluster's `etc/c
 | master.debug.startPort             |  9601       | N/A        | disabled |
 | master.jmx.startPort               | 12601       | N/A        | disabled |
 | master.prometheus.startPort        |  8591       | N/A        | disabled |
-
-\* Factory default port numbers
-
-### Kafka
-
-| Property                           | Port        | Factory    | Default  |
-| ---------------------------------- | ----------- | ---------- | -------  |
-| tcp.startPort                      |  \***9092** | \***9092** | required |
-| debug.startPort                    |  9801       | N/A        | enabled  |
-| jmx.startPort                      | 12701       | N/A        | enabled  |
-| prometheus.startPort               |  8791       | N/A        | disabled |
-
-### Hadoop
-
-| Property                           | Port        | Factory    | Default  |
-| ---------------------------------- | ----------- | ---------- | -------  |
-| namenode.tcp.startPort             |  19000      | 19000      | required |
-| namenode.http.startPort            |  \*9870     | \*9870     | required |
-| tcp.startPort                      |  \*9866     | \*9866     | enabled  |
-| http.startPort                     |  \*9864     | \*9864     | required |
-| namenode.debug.startPort           |  9951       | N/A        | enabled  |
-| debug.startPort                    |  9901       | N/A        | enabled  |
-| namenode.jmx.startPort             | 12851       | N/A        | enabled  |
-| jmx.startPort                      | 12801       | N/A        | enabled  |
-| namenode.prometheus.startPort      |  8991       | N/A        | disabled |
-| prometheus.startPort               |  8891       | N/A        | disabled |
 
 \* Factory default port numbers
 
@@ -145,8 +149,6 @@ make_cluster -product geode
 make_cluster -product hazelcast
 make_cluster -product hadoop
 make_cluster -product spark
-
-
 
 # To avoid geode/gemfire port conflicts (default: 10334)
 make_cluster -product gemfire -port 10434
