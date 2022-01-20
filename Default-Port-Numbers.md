@@ -122,30 +122,31 @@ To start all the supported products in your local environment, you must resolved
 
 The following products do not have port conflicts. They can be run together with the default port numbers.
 
-- Geode or GemFire (but not both)
-- Hazelcast or Jet (but not both)
 - Coherence
-- Spark
-- Kafka
+- Geode or GemFire (but not both)
 - Hadoop
+- Hazelcast or Jet (but not both)
+- Kafka
+- Spark
 
-The products with conflicting port numbers are listed below. You can create non-conflicting clusters using the `-port` option as shown in the subsquent section.
+The products with conflicting port numbers are listed below. You can create non-conflicting clusters using the `-port` option as shown in the subsequent section.
 
-- SnappyData port numbers conflict with Geode and GemFire.
 - GemFire port numbers conflict with Geode.
 - Jet port numbers conflict with Hazelcast (IMDG).
+- SnappyData port numbers conflict with Geode and GemFire.
 
 ### Non-Conflicting Cluster Example
 
 The following example creates clusters in the current workspace with non-conflicting ports. Once created, you can start all of them with the `start_workspace` command.
 
 ```bash
+make_cluster -product coherence
 make_cluster -product geode
 make_cluster -product hazelcast
-make_cluster -product coherence
-make_cluster -product spark
-make_cluster -product kafka
 make_cluster -product hadoop
+make_cluster -product spark
+
+
 
 # To avoid geode/gemfire port conflicts (default: 10334)
 make_cluster -product gemfire -port 10434
