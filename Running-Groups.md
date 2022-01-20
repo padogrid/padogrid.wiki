@@ -2,7 +2,7 @@
 
 ---
 
-Let's experiment the group commands. We will create and run a group named `mygroup` comprising two (2) Hazelcast IMDG clusters, one (1) Spark cluster, and one (1) Jet cluster. Make sure that you have installed Hazelcast, Spark and Jet before taking the steps shown below. The [Installing Padogrid](Installing-PadoGrid) section provides installation details.
+Let's experiment the group commands. We will create and run a group named `mygroup` comprising two (2) Hazelcast clusters, one (1) Kafka cluster, and one (1) Spark cluster. Make sure that you have installed Hazelcast, Kafka, and Spark before taking the steps shown below. The [Installing Padogrid](Installing-PadoGrid) section provides installation details.
 
 1. Create `mygroup` with two (2) Hazelcast clusters named `myhz0` and `myhz1`
 
@@ -45,17 +45,18 @@ Output:
   Switch Cluster: switch_rwe rwe-pado ws-pado; switch_cluster myhz1
 ```
 
+4. Create a Jet cluster using the default name, `myjet`.
+
+```bash
+make_cluster -product jet -cluster myjet
+```
 3. Create a Spark cluster using the default name, `myspark`.
 
 ```bash
 make_cluster -product spark -cluster myspark
 ```
 
-4. Create a Jet cluster using the default name, `myjet`.
 
-```bash
-make_cluster -product jet -cluster myjet
-```
 
 5. Add the `myspark` and `myjet` clusters to `mygroup`.
 
