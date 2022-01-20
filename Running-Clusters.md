@@ -80,9 +80,15 @@ cat etc/cluster.properties
 cat etc/gemfire.properties
 cat etc/cache.xml
 
+# Hadoop
+ls etc/<cluster>-datanode-*/
+
 # Hazelcast/Jet
 cat etc/hazelcast.xml
 cat etc/hazelcast-jet.xml
+
+# Kafka
+cat etc/server*.properties
 
 # SnappyData/ComputeDB
 cat bin_sh/setenv.sh
