@@ -28,19 +28,17 @@ In the workspace's `setenv.sh` file, you can override the environment variables 
 
 | Environment Variables | Descriptions |
 | --------------------- | ------------ |
-| PADOGRID_HOME         | PadoGrid home directory path. This path is automatically set when you create a workspace. You can change this to another PadoGrid installation as needed. |
-| JAVA_HOME             | JDK home directory path. |
+| COHERENCE_HOME        | Coherence home directory path. Overrides the default Coherence path set in RWE `setenv.sh`. |
+| HADOOP_HOME           | Hadoop home directory path. Overrides the default Hadoop path set in RWE `setenv.sh`. |
 | GEMFIRE_HOME          | GemFire home directory path. Overrides the default GemFire path set in RWE `setenv.sh`. |
 | GEODE_HOME            | Geode home directory path. Overrides the default Geode path set in RWE `setenv.sh`. |
 | HAZELCAST_HOME        | Hazelcast home directory path. Overrides the default Hazelcast path set in RWE `setenv.sh`. |
+| JAVA_HOME             | JDK home directory path. |
 | JET_HOME              | Jet home directory path. Overrides the default Jet path set in RWE `setenv.sh`. |
+| KAFKA_HOME            | Kafka home directory path. Overrides the default Kafka path set in RWE `setenv.sh`. |
+| PADOGRID_HOME         | PadoGrid home directory path. This path is automatically set when you create a workspace. You can change this to another PadoGrid installation as needed. |
 | SNAPPYDATA_HOME       | SnappyData/ComputeDB home directory path. Overrides the default SnappyData path set in RWE `setenv.sh`. |
-| COHERENCE_HOME        | Coherence home directory path. Overrides the default Coherence path set in RWE `setenv.sh`. |
 | SPARK_HOME            | Spark home directory path. Overrides the default Spark path set in RWE `setenv.sh`. |
-| CLUSTER               | The default cluster. If the '-cluster' option is not specified then the default cluster is assumed. |
-| POD                   | The default pod. If the '-pod' option is not specified then the default pod is assumed. | |
-| JAVA_OPTS             | Additional Java options for running cluster members. |
-| CLASSPATH             | Additional class paths for running cluster members. |
 
 ### `initenv.sh`
 
