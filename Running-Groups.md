@@ -177,11 +177,11 @@ show_cluster -cluster mykafka
 11. Stop or kill the group.
 
 ```bash
-# Stop
-stop_group
+# Stop all servers in each cluster
+stop_group -all
 
-# Or kill
-kill_group
+# Or kill all servers in each cluster
+kill_group -all
 ```
 
 12. Remove a Hazelcast cluster and check the group. Note that the `remove_cluster` command requires the `-cluster` option.
