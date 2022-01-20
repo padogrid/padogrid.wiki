@@ -28,7 +28,7 @@ catalog-bundles/
 └── snappydata-catalog.md
 ```
 
-This repo includes scripts that auto-generate the catalog files by scanning the repos maintained by the catalog repo's user account. To generate all catalogs, run `update_all_catalogs`. You can also generate individual product catalog by running `update_catalog`.
+You can folk this repo and use the included scripts to auto-generate the catalog files. To generate all catalogs, run `update_all_catalogs`. You can also generate individual product catalog by running `update_catalog`.
 
 ```bash
 # Generate all catalogs
