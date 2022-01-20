@@ -28,6 +28,16 @@ catalog-bundles/
 └── snappydata-catalog.md
 ```
 
+This repo includes scripts that auto-generate the catalog files by scanning the repos maintained by the catalog repo's user account. To generate all catalogs, run `update_all_catalogs`. You can also generate individual product catalog by running `update_catalog`.
+
+```bash
+# Generate all catalogs
+./update_all_catalogs
+
+# Generate Geode catalog only
+./update_catalog -product geode
+```
+
 If you have properly created the `catalog-bundles` of your own then the following `show_bundle` command will display your Geode catalog in the browser.
 
 ```console
