@@ -4,7 +4,7 @@
 
 Let's experiment some of the cluster specific commands in the default `myws` workspace. Keep in mind that PadoGrid unifies all the supported products, i.e., the same commands apply to all the products.
 
-1. Create a new cluster. When you created a workspace, you also created the default cluster such as `mygeode`,  `mygemfire`, `myhz`, `myjet`, `mysnappy`, or `myspark`. Instead of using the default cluster, let's create a new cluster named `finance`.
+1. Create a new cluster. When you created a workspace, you also created the default cluster such as `mycoherence`, `mygeode`,  `mygemfire`, `myhadoop`, `myhz`, `myjet`, `mykafka`, `mysnappy`, or `myspark`. Instead of using the default cluster, let's create a new cluster named `finance`.
 
 ```console
 # Create a Hazelcast cluster
