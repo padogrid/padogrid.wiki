@@ -8,7 +8,7 @@ In this section, we show how to create a VM-enabled pod and attach it to a clust
 
 ## Required Software
 
-- PadoGrid 0.9.7
+- PadoGrid 0.9.7+
 - Vagrant
 - VirtualBox
 - JDK (Linux)
