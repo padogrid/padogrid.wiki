@@ -45,26 +45,23 @@ Output:
   Switch Cluster: switch_rwe rwe-pado ws-pado; switch_cluster myhz1
 ```
 
-4. Create a Jet cluster using the default name, `myjet`.
+3. Create a Jet cluster using the default name, `myjet`.
 
 ```bash
 make_cluster -product jet -cluster myjet
 ```
-3. Create a Spark cluster using the default name, `myspark`.
+
+4. Create a Spark cluster using the default name, `myspark`.
 
 ```bash
 make_cluster -product spark -cluster myspark
 ```
 
-
-
-5. Add the `myspark` and `myjet` clusters to `mygroup`.
+5. Add the `mykafka` and `myspark` clusters to `mygroup`.
 
 ```bash
+add_cluster -group mygroup -cluster mykafka
 add_cluster -group mygroup -cluster myspark
-
-# Make sure to specify the port number to prevent port conflicts between Jet and IMDG
-add_cluster -group mygroup -cluster myjet -port 6701
 ```
 
 6. Check `mygroup` once more. It should now contain four (4) clusters as shown in the ouput below.
@@ -77,7 +74,7 @@ Output:
 
 ```console
            GROUP: mygroup
-        Clusters: myhz0, myhz1, myspark, myjet
+        Clusters: myhz0, myhz1, mykafka, myspark
 
          CLUSTER: myhz0
      CLUSTER_DIR: /Users/dpark/Padogrid/workspaces/rwe-pado/ws-pado/clusters/myhz0
@@ -101,6 +98,17 @@ Output:
          Version: 4.1.1
   Switch Cluster: switch_rwe rwe-pado ws-pado; switch_cluster myhz1
 
+         CLUSTER: mykafka
+      Cluster ID: DI_VCZZ1RSmXWgF67senwA
+     CLUSTER_DIR: /Users/dpark/Padogrid/workspaces/rwe-pado/ws-pado/clusters/mykafka
+         PRODUCT: kafka
+    CLUSTER_TYPE: kraft
+             POD: local
+        POD_TYPE: local
+ Servers Running: 3/3
+         Version: 3.0.0
+   witch Cluster: switch_rwe rwe-0.9.14-snapshot ws-group; switch_cluster mykafka
+
          CLUSTER: myspark
      CLUSTER_DIR: /Users/dpark/Padogrid/workspaces/rwe-pado/ws-pado/clusters/myspark
          PRODUCT: spark
@@ -111,17 +119,6 @@ Output:
  Workers Running: 0/2
          Version: 3.1.2
   Switch Cluster: switch_rwe rwe-pado ws-pado; switch_cluster myspark
-
-        CLUSTER: myjet
-    CLUSTER_DIR: /Users/dpark/Padogrid/workspaces/rwe-pado/ws-pado/clusters/myjet
-        PRODUCT: hazelcast
-   CLUSTER_TYPE: jet
-            POD: local
-       POD_TYPE: local
-Members Running: 0/2
-     MC Running: 0/1
-        Version: 4.5
- Switch Cluster: switch_rwe rwe-pado ws-pado; switch_cluster myjet
 ```
 
 7. Switch to `mygroup` and check again. This should give you the same output as the previous step.
@@ -152,7 +149,7 @@ group.name=mygroup
 group.cluster.prefix=myhz
 
 # Comma separated cluster names
-group.cluster.names=myhz0, myhz1, myspark, myjet
+group.cluster.names=myhz0, myhz1, mykafka, myspark
 
 # Product
 group.product=hazelcast
@@ -171,10 +168,10 @@ start_group
 show_group
 ```
 
-10. You can also use the `_cluster` commands on individual clusters. For examples, the following displays the `myjet` cluster status.
+10. You can also use the `_cluster` commands on individual clusters. For examples, the following displays the `mykafka` cluster status.
 
 ```bash
-show_cluster -cluster myjet
+show_cluster -cluster mykafka
 ```
 
 11. Stop or kill the group.
