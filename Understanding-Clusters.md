@@ -80,13 +80,19 @@ HADOOP_CONF_DIR=... HDFS_NAMENODE_OPTS=... hdfs --daemon start namenode
 HDFS_DATANODE_OPTS=... hdfs --config $HADOOP_CONF_DIR --daemon start datanode
 ```
 
+### Hazelcast 5.x
+
+```bash
+"$JAVA" -server $JAVA_OPTS com.hazelcast.core.server.HazelcastMemberStarter
+```
+
 ### Hazelcast IMDG 3.x
 
 ```bash
 "$JAVA" -server $JAVA_OPTS com.hazelcast.core.server.StartServer
 ```
 
-### Hazelcast IMDG 4.x/5.x
+### Hazelcast IMDG 4.x
 
 ```bash
 "$JAVA" -server $JAVA_OPTS com.hazelcast.core.server.HazelcastMemberStarter
