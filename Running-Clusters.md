@@ -76,6 +76,12 @@ cat etc/cluster.properties
 7. Similarly, `create_cluster` places the default data grid configuration file in the `etc` directory. You can edit it or replace it with your configuration file.
 
 ```console
+
+# Coherence
+cat etc/cache-config.xml
+cat etc/pof-config.xml
+cat etc/tangosol-coherence-override.xml
+
 # Geode/GemFire
 cat etc/gemfire.properties
 cat etc/cache.xml
@@ -97,11 +103,6 @@ cat etc/gemfire.properties
 # Spark
 cat etc/master.properties
 cat etc/worker.properties
-
-# Coherence
-cat etc/cache-config.xml
-cat etc/pof-config.xml
-cat etc/tangosol-coherence-override.xml
 ```
 
 8. If you have application jar files that need to be in the cluster (member) class path, then place them in the any of the `plugins` directory. See the [CLASSPATH](CLASSPATH) section for the class path order.
