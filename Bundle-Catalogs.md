@@ -4,12 +4,12 @@
 
 The following catalogs provide readily runnable bundles hosted by padogrid. 
 
+- [PadoGrid Combined Catalog](https://github.com/padogrid/catalog-bundles/blob/master/all-catalog.md) - includes all catalogs
 - [Geode/GemFire Bundle Catalog](https://github.com/padogrid/catalog-bundles/blob/master/geode-catalog.md)
 - [Hazelcast IMDG Bundle Catalog](https://github.com/padogrid/catalog-bundles/blob/master/hazelcast-catalog.md)
 - [Hazelcast Jet Bundle Catalog](https://github.com/padogrid/catalog-bundles/blob/master/jet-catalog.md)
 - [SnappyData/ComputeDB Bundle Catalog](https://github.com/padogrid/catalog-bundles/blob/master/snappydata-catalog.md)
 - [Coherence Bundle Catalog](https://github.com/padogrid/catalog-bundles/blob/master/coherence-catalog.md)
-- [PadoGrid Combined Catalog](https://github.com/padogrid/catalog-bundles/blob/master/all-catalog.md)
 
 Each bundle listed in the catalogs is fully tested and includes detailed architecture documents. Bundles range from simple tutorials to fully implemented use cases providing out-of-the-box enterprise solutions to complex fast data and big data problems.
 
