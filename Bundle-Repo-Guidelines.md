@@ -117,9 +117,13 @@ The `README.md` file should have the following sections:
 
 **`[## Use Case]`**
 
+**`[## Build Steps]`** 
+
 **. . .**
 
-**`[## Tearing Down]`**
+**`[## Startup Sequence]`**
+
+**`[## Teardown]`**
 
 - The `Header Descriptions` section contains a short description of the bundle.
 
