@@ -258,7 +258,7 @@ public class KryoSerializer implements StreamSerializer<Object> {
 }
 ```
 
-Once a `KryoSerializer` class is generated, instead of registering each domain class, i.e., `Customer.class`, `Order.class`, `Category.class`, and `Employee.class`, you would simply register the `KryoSerializer` class in the data grid as follows.
+Once the `KryoSerializer` class is generated, instead of registering each domain class, i.e., `Customer.class`, `Order.class`, `Category.class`, and `Employee.class`, you would simply register the `KryoSerializer` class in the data grid as follows.
 
 ### Geode/GemFire `cache.xml`:
 
