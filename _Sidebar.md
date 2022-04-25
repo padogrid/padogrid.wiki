@@ -50,6 +50,7 @@
 - [Integrated Tools](https://github.com/padogrid/padogrid/wiki/Integrated-Tools)
 - [JupyterLab](https://github.com/padogrid/padogrid/wiki/JupyterLab)
 - [VS Code](https://github.com/padogrid/padogrid/wiki/VS-Code)
+- [KryoSerializer Generator](https://github.com/padogrid/padogrid/wiki/KryoSerializer-Generator)
 
 **Geode/GemFire**
 
