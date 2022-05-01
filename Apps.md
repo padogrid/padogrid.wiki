@@ -20,7 +20,10 @@ Desktop Repo: [https://github.com/netcrest/hazelcast-desktop](https://github.com
 
 PadoGrid integrates Pado, PadoWeb and Pado Desktop, which can be installed by executing the `install_padogrid` command. You can use Pado Desktop to monitor and navigate Geode and GemFire clusters federated by Pado. It supports Pado Query Language (PQL), Geode/GemFire OQL, and Lucene Query Language.
 
+- [Pado Desktop](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/geode/apps/padodesktop/README.md)
+
 ![Pado Desktop Screenshot](images/padodesktop.png)
+
 
 ## Grafana
 

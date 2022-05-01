@@ -2,7 +2,7 @@
 
 ---
 
-The Desktop app is an external app that contains the `build_app` installation script for building `hazlecast-desktop` in the `padogrid` environment. 
+The Hazelcast Desktop app is an external app that contains the `build_app` installation script for building `hazlecast-desktop` in the `padogrid` environment. 
 
 ## `hazelcast-desktop` Repo
 
