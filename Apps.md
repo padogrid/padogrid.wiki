@@ -6,6 +6,8 @@ PadoGrid includes support for integrated apps that can readily be run in workspa
 
 ## Desktop
 
+### Hazelcast Desktop
+
 The `hazelcast-desktop` app is an HQL GUI app that is part of the Netcrest Pado distribution. You can view the entire list of Hazelcast maps and their contents by mouse clicks or executing HQL queries. 
 
 - [Hazelcast Desktop](Hazelcast-Desktop-App)
@@ -13,6 +15,12 @@ The `hazelcast-desktop` app is an HQL GUI app that is part of the Netcrest Pado 
 Desktop Repo: [https://github.com/netcrest/hazelcast-desktop](https://github.com/netcrest/hazelcast-desktop)
 
 ![Hazelcast Desktop Screenshot](images/desktop-screenshot.png)
+
+### Pado Desktop
+
+PadoGrid integrates Pado, PadoWeb and Pado Desktop, which can be installed by executing the `install_padogrid` command. You can use Pado Desktop to monitor and navigate Geode and GemFire clusters federated by Pado. It supports Pado Query Language (PQL), Geode/GemFire OQL, and Lucene Query Language.
+
+![Pado Desktop Screenshot](images/padodesktop.png)
 
 ## Grafana
 
