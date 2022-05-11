@@ -6,7 +6,7 @@ If you have private bundle repos then you can access them using your personal ac
 
 ## Personal Access Token
 
-### Generating a personal access Token
+### Generating a personal access token
 
 1. Log into GitHub
 2. Click on yor avatar icon in the upper right corner to display the pulldown menu.
