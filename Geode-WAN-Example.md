@@ -84,16 +84,17 @@ We also need to configure the WAN gateway. This is done in the `etc/cache.xml` f
 ```xml
 <cache ...>
 
-	<!-- Gateway sender -->
-	<gateway-sender id="ny-to-ln" remote-distributed-system-id="2" parallel="true"
-		dispatcher-threads="2" maximum-queue-memory="150" order-policy="partition">
-	</gateway-sender>
-    
+    <!-- Gateway sender -->
+    <gateway-sender id="ny-to-ln" remote-distributed-system-id="2" parallel="true"
+        dispatcher-threads="2" maximum-queue-memory="150" order-policy="partition">
+    </gateway-sender>
+    ...
+    <cache-server port="${geode-addon.server.port}" />
     ...
     
     <region name="summary" refid="PARTITION">
-		<region-attributes gateway-sender-ids="ln-to-ny"></region-attributes>
-	</region>
+        <region-attributes gateway-sender-ids="ln-to-ny"></region-attributes>
+    </region>
     
     ...
     
@@ -128,10 +129,11 @@ We only need to define it as the receiver as shown below. The `start-port` and `
 ```xml
 <cache ...>
 
-	<!-- Gateway receiver -->
-	<gateway-receiver start-port="5010" end-port="5020">
-	</gateway-receiver>
-    
+    <!-- Gateway receiver -->
+    <gateway-receiver start-port="5010" end-port="5020">
+    </gateway-receiver>
+    ...
+    <cache-server port="${geode-addon.server.port}" />
     ...
     
 </cache>
@@ -151,7 +153,7 @@ start_cluster -cluster ln
 The clusters can be monitored in a number of ways, i.e., by Pulse, gfsh, VSD, JMX, Grafana, PadoGrid, etc. Let's use Pulse for our example. You can view the gateway sender activities from Pulse. To get the Pulse URLs for both clusters run the following:
 
 ```console
-show_cluster -long -cluster -ny
+show_cluster -long -cluster ny
 show_cluster -long -cluster ln
 ```
 
