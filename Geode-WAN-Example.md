@@ -112,7 +112,7 @@ vi etc/gemfire.properties
 Set `distributed-system-id` to 2. Unlike `ny`, we don't need to set the `remote-locators` for `ln` since it will not be sending but receiving data only.
 
 ```properties
-# ny ID
+# ln ID
 distributed-system-id=2
 ```
 
