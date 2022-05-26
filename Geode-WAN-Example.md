@@ -130,7 +130,7 @@ We only need to define it as the receiver as shown below. The `start-port` and `
 <cache ...>
 
     <!-- Gateway receiver -->
-    <gateway-receiver start-port="5010" end-port="5020">
+    <gateway-receiver start-port="50510" end-port="50520">
     </gateway-receiver>
     ...
     <cache-server port="${geode-addon.server.port}" />
@@ -202,6 +202,11 @@ Replicating data over the WAN between Geode/GemFire clusters require the followi
 - Members (`cache.xml`): The `gateway-sender` and `gateway-receiver` elements. The `gateway-sender-ids` region attribute for each region.
 
 PadoGrid greatly simplifies the configuration steps and running clusters.
+
+## 9. References
+
+1. Bundle: WAN, *A complete bidirectional WAN example*, [bundle-geode-1-app-perf_test_wan-cluster-ln-ny](https://github.com/padogrid/bundle-geode-1-app-perf_test_wan-cluster-ln-ny)
+
 
 ---
 
