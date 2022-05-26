@@ -205,7 +205,7 @@ PadoGrid greatly simplifies the configuration steps and running clusters.
 
 ## 9. References
 
-1. Bundle: WAN, *A complete bidirectional WAN example*, [bundle-geode-1-app-perf_test_wan-cluster-ln-ny](https://github.com/padogrid/bundle-geode-1-app-perf_test_wan-cluster-ln-ny)
+1. Bundle: WAN, *A complete bidirectional WAN example*, [bundle-geode-1-app-perf_test_wan-cluster-ln-ny](https://github.com/padogrid/bundle-geode-1-app-perf_test_wan-cluster-ln-ny).
 
 
 ---
