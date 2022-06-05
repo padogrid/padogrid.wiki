@@ -13,8 +13,10 @@ PadoGrid also supports PadoLite for enablng Pado in a normal Geode/GemFire clust
 
 ## Creating a Single Pado Cluster
 
+The following command creates a single Pado cluster named `mypado`.
+
 ```bash
-create_cluster -type pado 
+create_cluster -type pado -cluster mypado
 ```
 
 ## Creating a Single PadoLite Cluster
