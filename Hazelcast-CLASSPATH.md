@@ -1,4 +1,4 @@
-**[◀️  VS Code](VS-Code) :link: [Creating Jet Workspace ▶️](Creating-Jet-Workspace)**
+**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [Creating Jet Workspace ▶️](Creating-Jet-Workspace)**
 
 ---
 
@@ -33,4 +33,4 @@ $PADOGRID_HOME/bin_sh/setenv.sh
 
 ---
 
-**[◀️  VS Code](VS-Code) :link: [Creating Jet Workspace ▶️](Creating-Jet-Workspace)**
+**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [Creating Jet Workspace ▶️](Creating-Jet-Workspace)**
