@@ -1,4 +1,4 @@
-# Can I start multiple clusters using a single command?
+## Can I start multiple clusters using a single command?
 
 Yes, there are two (2) ways to start multiple clusters using a single command.
 
