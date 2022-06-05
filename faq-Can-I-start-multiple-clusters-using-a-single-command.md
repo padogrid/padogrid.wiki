@@ -1,10 +1,10 @@
-# Can I start multiple clusters using a single command?
+## Can I start multiple clusters using a single command?
 
 Yes, there are two (2) ways to start multiple clusters using a single command.
 
 1. `start_workspace`
 
-This command start the entire clusters in a workspace. For example, the following starts the workspace names `myworkspace`. If the `quiet` option is not specified then it prompt for your confirmation before starting the clusters in the workspace.
+This command starts the entire clusters in a workspace. For example, the following starts the workspace names `myworkspace`. If the `quiet` option is not specified then it prompt for your confirmation before starting the clusters in the workspace.
 
 ```bash
 start_workspace -cluster myworkspace -quiet
@@ -12,7 +12,7 @@ start_workspace -cluster myworkspace -quiet
 
 2. `start_group`
 
-Instead of running the entire workspace, you can group the clusters and use the `start_group` command to start only the clusters belonging to the specified group. For example, the following command starts the entire clusters belonging to the group named `mygroup`.
+Instead of running the entire clusters in a workspace, you can group the clusters of your choice and use the `start_group` command to start only the clusters belonging to the specified group. For example, the following command starts the entire clusters belonging to the group named `mygroup`.
 
 ```bash
 start_group -group mygroup
