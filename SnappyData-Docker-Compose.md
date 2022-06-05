@@ -1,4 +1,4 @@
-**[◀️ SnappyData CLASSPATH](SnappyData-CLASSPATH) :link: [Home ▶️](Home)**
+**[◀️ SnappyData CLASSPATH](SnappyData-CLASSPATH) :link: [Coherence CLASSPATH ▶️](Coherence-CLASSPATH) :link: [Home ▶️](Home)**
 
 ---
 
@@ -119,4 +119,4 @@ docker container prune
 
 ---
 
-**[◀️ SnappyData CLASSPATH](SnappyData-CLASSPATH) :link: [Home ▶️](Home)**
+**[◀️ SnappyData CLASSPATH](SnappyData-CLASSPATH) :link: [Coherence CLASSPATH ▶️](Coherence-CLASSPATH) :link: [Home ▶️](Home)**
