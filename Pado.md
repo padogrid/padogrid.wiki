@@ -1,32 +1,46 @@
-**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH)**
+**[◀️  Pado CLASSPATH](Pado-CLASSPATH) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH) :link: [Home ▶️](Home)**
 
 ---
 
-Pado is a platform that federates data grids into a single logical data hub. The current implementation is limited to Geode/GemFire. Support for other data grid products may come in the future.
+Pado is a platform that federates data grids into a single logical data hub, providing a single entry point for accessing global data. PadoGrid fully integrates Pado providing the ability to seamlessly run Pado and its applications in PadoGrid workspaces.
 
-Pado has been fully integrated with PadoGrid, allowing Pado and its applications to seamlessly run in PadoGrid environments. You can setup a full blown Pado environment that federates Geode/GemFire clusters along with full support for PQL (Pado Query Language), Lucence, Temporal Data, IBiz, etc. that Pado offers. If you are only interested in Pado applications such as Pado Desktop, then you can also enable Pado Lite in Geode/GemFire. Pado Lite enables normal Geode/GemFire clusters to accept connections from Pado applications and provide full Pado services.
+:pencil2: *Pado currently supports only Geode/GemFire.*
 
-## Creating a single Pado cluster
+
+You can setup a full-blown Pado environment that federates Geode/GemFire clusters with integrated support for PQL (Pado Query Language), Lucence, Temporal Data, `IBiz`, etc.
+
+PadoGrid also supports Pado Lite for enablng Pado in a normal Geode/GemFire cluster to provide Pado services. Pado Lite is ideal for applications that are only interested in Pado applications such as Pado Desktop without introducing the grid federation complexity.
+
+## Creating a Single Pado Cluster
 
 ```bash
 create_cluster -type pado 
 ```
 
-## Creating a single Pado Lite cluster
+## Creating a Single Pado Lite Cluster
+
+The following command creates a single Pado Lite cluster named `mypadolite`.
 
 ```bash
-create_cluster -type pado-lite
+create_cluster -type pado-lite -cluster mypadolite
 ```
 
-## Creating federated Pado clusters
+The created cluster has the same cluster environment as any normal PadoGrid clusters. You follow the same configuration, management, and monitoring steps.
 
-The following creates five (5) Pado clusters in the group named mypado_group and starts the entire group of five (5) clusters.
+## Creating Full-Blown Federated Pado Clusters
+
+The following command creates five (5) Pado clusters with the cluster name prefix, `grid`, in the group named `mypado_group`. Using the specified prefix, it generates grids (clusters) named `grid0`, `grid1`, `grid2`, `grid3`, and `grid4`. By default, `grid0` is the parent grid of the remaining grids.
 
 ```bash
-create_group -group mypado_group -prefix grid -count 5 -type pado
+create_group -group mypado_group -prefix grid -type pado -count 5
+```
+
+The following command starts the entire five (5) grids that belong to `mypado_group`.
+
+```bash
 start_group -group mypado_group
 ```
 
 ---
 
-**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH)**
+**[◀️  Pado CLASSPATH](Pado-CLASSPATH) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH) :link: [Home ▶️](Home)**

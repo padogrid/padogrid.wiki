@@ -11,7 +11,7 @@ $PADOGRID_WORKSPACE/lib/*
 $PADOGRID_HOME/geode/plugins/*
 $PADOGRID_HOME/geode/lib/*
 $PADOGRID_HOME/lib/*
-$GEODE_HOME/lib/*
+$GEODE_HOME/lib/geode-dependencies.jar
 ```
 
 To see member startup details, run the `start_member -simulate` command, which does not run the member but simulates the startup sequence that includes displaying the order of `CLASSPATH`, Java options, and arguments.
