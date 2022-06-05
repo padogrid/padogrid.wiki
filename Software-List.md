@@ -17,7 +17,7 @@ Most of the clustering software listed below are installable using the `install_
 | Hazelcast Jet | Hazelcast Jet clusters | [ https://github.com/hazelcast/hazelcast-jet/releases]( https://github.com/hazelcast/hazelcast-jet/releases) |
 | Hazelcast Jet Enterprise | Hazelcast Jet Enterprise clusters | [https://hazelcast.com/get-started/download/](https://hazelcast.com/get-started/download/) |
 | Hadoop | Hadoop clusters | [https://hadoop.apache.org/releases.html](https://hadoop.apache.org/releases.html) |
-| JDK | Hazelcast and apps | [https://www.oracle.com/technetwork/java/javase/downloads/index.html](https://www.oracle.com/technetwork/java/javase/downloads/index.html)|
+| JDK | Products and apps | [https://www.oracle.com/technetwork/java/javase/downloads/index.html](https://www.oracle.com/technetwork/java/javase/downloads/index.html)|
 | JQ | Grafana scripts that require JSON string parsing | [https://stedolan.github.io/jq](https://stedolan.github.io/jq) |
 | Kafka 2.8.0+ | Kafka clusters | [https://kafka.apache.org/downloads](https://kafka.apache.org/downloads) |
 | Maven 3.x | Apps that require building | [https://maven.apache.org/download.cgi](https://maven.apache.org/download.cgi)
