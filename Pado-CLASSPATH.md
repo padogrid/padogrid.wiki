@@ -1,8 +1,8 @@
 **[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [Pado Overview ▶️](Pado-Overview)**
 
-## Pado/Pado Lite
+## Pado/PadoLite
 
-The Pado/Pado Lite  class path is defined in the following order:
+The Pado/PadoLite  class path is defined in the following order:
 
 ```console
 $CLASSPATH

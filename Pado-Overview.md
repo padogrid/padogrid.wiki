@@ -9,7 +9,7 @@ Pado is a platform that federates data grids into a single logical data hub, pro
 
 You can setup a full-blown Pado environment that federates Geode/GemFire clusters with integrated support for PQL (Pado Query Language), Lucence, Temporal Data, `IBiz`, etc.
 
-PadoGrid also supports Pado Lite for enablng Pado in a normal Geode/GemFire cluster to provide Pado services. Pado Lite is ideal for applications that are only interested in Pado applications such as Pado Desktop without introducing the grid federation complexity.
+PadoGrid also supports PadoLite for enablng Pado in a normal Geode/GemFire cluster to provide Pado services. PadoLite is ideal for applications that are only interested in Pado applications such as Pado Desktop without introducing the grid federation complexity.
 
 ## Creating a Single Pado Cluster
 
@@ -17,9 +17,9 @@ PadoGrid also supports Pado Lite for enablng Pado in a normal Geode/GemFire clus
 create_cluster -type pado 
 ```
 
-## Creating a Single Pado Lite Cluster
+## Creating a Single PadoLite Cluster
 
-The following command creates a single Pado Lite cluster named `mypadolite`.
+The following command creates a single PadoLite cluster named `mypadolite`.
 
 ```bash
 create_cluster -type pado-lite -cluster mypadolite
