@@ -1,4 +1,4 @@
-**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [Kafka CLASSPATH ▶️]](Kafka-CLASSPATH) :link: [Home ▶️](Home)**
+**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [Kafka CLASSPATH ▶️](Kafka-CLASSPATH) :link: [Home ▶️](Home)**
 
 
 ---
@@ -33,4 +33,4 @@ $PADOGRID_HOME/bin_sh/setenv.sh
 
 ---
 
-**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [Kafka CLASSPATH ▶️]](Kafka-CLASSPATH) :link: [Home ▶️](Home)**
+**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [Kafka CLASSPATH ▶️](Kafka-CLASSPATH) :link: [Home ▶️](Home)**
