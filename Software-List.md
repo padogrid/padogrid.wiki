@@ -24,7 +24,7 @@ Most of the clustering software listed below are installable using the `install_
 | Prometheus | Hazelcast JMX metrics streaming to Granfana | [ https://prometheus.io/download]( https://prometheus.io/download) |
 | SnappyData | Tibco SnappyData clusters | [https://github.com/TIBCOSoftware/snappydata/releases](https://github.com/TIBCOSoftware/snappydata/releases) |
 | Spark | Spark clusters | [https://spark.apache.org/downloads.html](https://spark.apache.org/downloads.html) |
-| Tibco ComputeDB | Tibco ComputeDB clusters | [https://www.tibco.com/products/tibco-computedb](https://www.tibco.com/products/tibco-computedb) |
+| TIBCO ComputeDB | TIBCO ComputeDB clusters | [https://www.tibco.com/products/tibco-computedb](https://www.tibco.com/products/tibco-computedb) |
 | Vagrant | Pod creation | [https://www.vagrantup.com/downloads.html](https://www.vagrantup.com/downloads.html) |
 | VirtualBox | VMs | [https://www.virtualbox.org](https://www.virtualbox.org) |
 
