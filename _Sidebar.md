@@ -20,6 +20,8 @@
 - [Apps](https://github.com/padogrid/padogrid/wiki/Apps)
 - [Software List](https://github.com/padogrid/padogrid/wiki/Software-List)
 
+[**FAQ**](https://github.com/padogrid/padogrid/wiki/faq)
+
 **Operations**
 - [Workspace Lifecycle Management](https://github.com/padogrid/padogrid/wiki/Workspace-Lifecycle-Management)
 - [Creating RWE](https://github.com/padogrid/padogrid/wiki/Creating-RWE)
