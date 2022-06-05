@@ -1,4 +1,4 @@
-**[◀️  VS Code](VS-Code) :link: [SnappyData Docker Compose ▶️](SnappyData-Docker-Compose)**
+**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [SnappyData Docker Compose ▶️](SnappyData-Docker-Compose)**
 
 ---
 
@@ -47,4 +47,4 @@ MEMBER_OPTS=""
 
 ---
 
-**[◀️  VS Code](VS-Code) :link: [SnappyData Docker Compose ▶️](SnappyData-Docker-Compose)**
+**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [SnappyData Docker Compose ▶️](SnappyData-Docker-Compose)**

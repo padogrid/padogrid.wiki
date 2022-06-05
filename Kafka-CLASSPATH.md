@@ -1,4 +1,4 @@
-**[◀️  VS Code](VS-Code) :link: [Home ▶️](Home)**
+**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [Home ▶️](Home)**
 
 ---
 
@@ -32,4 +32,4 @@ $PADOGRID_HOME/bin_sh/setenv.sh
 
 ---
 
-**[◀️  VS Code](VS-Code) :link: [Home ▶️](Home)**
+**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [Home ▶️](Home)**

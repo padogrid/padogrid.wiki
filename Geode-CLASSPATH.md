@@ -1,4 +1,4 @@
-**[◀️ VS Code](VS-Code) :link: [Geode Kubernetes ▶️](Geode-Kubernetes)**
+**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [Geode Kubernetes ▶️](Geode-Kubernetes)**
 
 The Geode/GemFire class path is defined in the following order:
 
@@ -30,4 +30,4 @@ $PADOGRID_HOME/bin_sh/setenv.sh
 
 ---
 
-**[◀️ VS Code](VS-Code) :link: [Geode Kubernetes ▶️](Geode-Kubernetes)**
+**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [Geode Kubernetes ▶️](Geode-Kubernetes)**

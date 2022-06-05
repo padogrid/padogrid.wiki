@@ -1,4 +1,4 @@
-**[◀️  VS Code](VS-Code) :link: [Monitoring Coherence ▶️](Monitoring-Coherence)**
+**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [Monitoring Coherence ▶️](Monitoring-Coherence)**
 
 ---
 
@@ -32,4 +32,4 @@ $PADOGRID_HOME/bin_sh/setenv.sh
 
 ---
 
-**[◀️  VS Code](VS-Code) :link: [Monitoring Coherence ▶️](Monitoring-Coherence)**
+**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [Monitoring Coherence ▶️](Monitoring-Coherence)**
