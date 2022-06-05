@@ -12,8 +12,8 @@ Most of the clustering software listed below are installable using the `install_
 | Geode | Geode clusters | [https://geode.apache.org/releases/](https://geode.apache.org/releases/) |
 | GemFire |Pivotal GemFire clusters | [https://network.pivotal.io/products/pivotal-gemfire](https://network.pivotal.io/products/pivotal-gemfire) |
 | Grafana | Cluster monitoring| [https://grafana.com/grafana/download](https://grafana.com/grafana/download) |
-| Hazelcast | Hazelcast IMDG clusters | [https://hazelcast.org/download/](https://hazelcast.org/download/) |
-| Hazelcast Enterprise | Hazelcast IMDG Enterprise clusters | [https://hazelcast.com/download/customer/](https://hazelcast.com/download/customer/) |
+| Hazelcast | Hazelcast Platform/IMDG clusters | [https://hazelcast.org/download/](https://hazelcast.org/download/) |
+| Hazelcast Enterprise | Hazelcast Platform/IMDG Enterprise clusters | [https://hazelcast.com/download/customer/](https://hazelcast.com/download/customer/) |
 | Hazelcast Jet | Hazelcast Jet clusters | [ https://github.com/hazelcast/hazelcast-jet/releases]( https://github.com/hazelcast/hazelcast-jet/releases) |
 | Hazelcast Jet Enterprise | Hazelcast Jet Enterprise clusters | [https://hazelcast.com/get-started/download/](https://hazelcast.com/get-started/download/) |
 | Hadoop | Hadoop clusters | [https://hadoop.apache.org/releases.html](https://hadoop.apache.org/releases.html) |
