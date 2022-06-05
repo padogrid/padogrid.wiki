@@ -8,25 +8,29 @@ Most of the clustering software listed below are installable using the `install_
 
 | Product | For | URL         |
 | ------- | --- | ----------- |
-| Coherence | Coherence clusters | [https://www.oracle.com/middleware/technologies/coherence-downloads.html](https://www.oracle.com/middleware/technologies/coherence-downloads.html) |
-| Geode | Geode clusters | [https://geode.apache.org/releases/](https://geode.apache.org/releases/) |
-| GemFire |Pivotal GemFire clusters | [https://network.pivotal.io/products/pivotal-gemfire](https://network.pivotal.io/products/pivotal-gemfire) |
-| Grafana | Cluster monitoring| [https://grafana.com/grafana/download](https://grafana.com/grafana/download) |
-| Hazelcast | Hazelcast Platform/IMDG clusters | [https://hazelcast.org/download/](https://hazelcast.org/download/) |
-| Hazelcast Enterprise | Hazelcast Platform/IMDG Enterprise clusters | [https://hazelcast.com/download/customer/](https://hazelcast.com/download/customer/) |
-| Hazelcast Jet | Hazelcast Jet clusters | [ https://github.com/hazelcast/hazelcast-jet/releases]( https://github.com/hazelcast/hazelcast-jet/releases) |
-| Hazelcast Jet Enterprise | Hazelcast Jet Enterprise clusters | [https://hazelcast.com/get-started/download/](https://hazelcast.com/get-started/download/) |
-| Hadoop | Hadoop clusters | [https://hadoop.apache.org/releases.html](https://hadoop.apache.org/releases.html) |
-| JDK | Products and apps | [https://www.oracle.com/technetwork/java/javase/downloads/index.html](https://www.oracle.com/technetwork/java/javase/downloads/index.html)|
-| JQ | Grafana scripts that require JSON string parsing | [https://stedolan.github.io/jq](https://stedolan.github.io/jq) |
-| Kafka 2.8.0+ | Kafka clusters | [https://kafka.apache.org/downloads](https://kafka.apache.org/downloads) |
-| Maven 3.x | Apps that require building | [https://maven.apache.org/download.cgi](https://maven.apache.org/download.cgi)
-| Prometheus | Hazelcast JMX metrics streaming to Granfana | [ https://prometheus.io/download]( https://prometheus.io/download) |
-| SnappyData | Tibco SnappyData clusters | [https://github.com/TIBCOSoftware/snappydata/releases](https://github.com/TIBCOSoftware/snappydata/releases) |
-| Spark | Spark clusters | [https://spark.apache.org/downloads.html](https://spark.apache.org/downloads.html) |
-| TIBCO ComputeDB | TIBCO ComputeDB clusters | [https://www.tibco.com/products/tibco-computedb](https://www.tibco.com/products/tibco-computedb) |
-| Vagrant | Pod creation | [https://www.vagrantup.com/downloads.html](https://www.vagrantup.com/downloads.html) |
-| VirtualBox | VMs | [https://www.virtualbox.org](https://www.virtualbox.org) |
+| Coherence | Coherence clusters | https://www.oracle.com/middleware/technologies/coherence-downloads.html |
+| Geode | Geode clusters | https://geode.apache.org/releases/](https://geode.apache.org/releases/ |
+| GemFire |Pivotal GemFire clusters | https://network.pivotal.io/products/pivotal-gemfire |
+| Grafana | Cluster monitoring| https://grafana.com/grafana/download |
+| Hazelcast | Hazelcast Platform/IMDG clusters | https://hazelcast.org/download/ |
+| Hazelcast Desktop | Hazelcast navigation | https://github.com/netcrest/hazelcast-desktop |
+| Hazelcast Enterprise | Hazelcast Platform/IMDG Enterprise clusters | https://hazelcast.com/download/customer/ |
+| Hazelcast Jet | Hazelcast Jet clusters | https://github.com/hazelcast/hazelcast-jet/releases |
+| Hazelcast Jet Enterprise | Hazelcast Jet Enterprise clusters | https://hazelcast.com/get-started/download/ |
+| Hadoop | Hadoop clusters | https://hadoop.apache.org/releases.html |
+| JDK | Products and apps | https://www.oracle.com/technetwork/java/javase/downloads/index.html |
+| JQ | Grafana scripts that require JSON string parsing | https://stedolan.github.io/jq |
+| Kafka 2.8.0+ | Kafka clusters | https://kafka.apache.org/downloads |
+| Maven 3.x | Apps that require building | https://maven.apache.org/download.cgi |
+| Pado2 | Pado clusters | https://github.com/netcrest/pado *This repo is for GemFire 8.x. Pado for Geode 1.x/GemFire 9.x is currently available in the binary form only.* |
+| PadoWeb | Pado REST API | *This is currently available in the binary form only.* |
+| Pado Desktop | Pado and Geode/GemFire navigation | *This is currently available in the binary form only.* |
+| Prometheus | Hazelcast JMX metrics streaming to Granfana | https://prometheus.io/download |
+| SnappyData | Tibco SnappyData clusters | https://github.com/TIBCOSoftware/snappydata/releases |
+| Spark | Spark clusters | https://spark.apache.org/downloads.html |
+| TIBCO ComputeDB | TIBCO ComputeDB clusters | https://www.tibco.com/products/tibco-computedb |
+| Vagrant | Pod creation | https://www.vagrantup.com/downloads.html |
+| VirtualBox | VMs | https://www.virtualbox.org |
 
 ---
 
