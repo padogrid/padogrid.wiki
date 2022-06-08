@@ -6,7 +6,7 @@ This article describes a complete set of steps for creating a local WAN environm
 
 A complementary bundle that has WAN clusters preconfigured and ready to be run is available in the [geode-bundles](https://github.com/padogrid/geode-1-cluster-app-ln-ny-perf_test_wan) repo. If you want to skip this article and just run the bundle, then you can install the bundle from a Geode/GemFire workspace as follows.
 
-```console
+```bash
 # To see instructions
 show_bundle geode-1-cluster-app-ln-ny-perf_test_wan
 
@@ -32,13 +32,13 @@ You can skip this section if you already have a workspace in which you want to w
 
 Let's create a new workspace where we can create and test WAN clusters. Run the `create_workspace` command which will prompt for Java, Geode, workspace name, default cluster, and VM prompts. **Make sure to take the default value of `false` for the `Enable VM?` prompt.** We'll be running clusters locally on your laptop.
 
-```console
+```bash
 create_workspace -name ws-wan
 ```
 
 Make sure to switch workspace into the new workspace you just created.
 
-```console
+```bash
 switch_workspace ws-wan
 ```
 
@@ -46,7 +46,7 @@ switch_workspace ws-wan
 
 Create the `ny` and `ln` clusters with different locator start port numbers as shown below.
 
-```
+```bash
 # Create the ny cluster
 create_cluster -cluster ny -port 10334
 
@@ -65,7 +65,7 @@ Let's now configure the `cache.xml` files to configure the `summary` region to r
 
 To enable WAN gateways, we must first assign a unique number defined by the GemFire property, `distributed-system-id` to each cluster. This number must in the the range of 1 to 255, inclusive. The GemFire properties are set in the `etc/gemfire.properties` file.
 
-```console
+```bash
 switch_cluster ny
 vi etc/gemfire.properties
 ```
@@ -105,7 +105,7 @@ We also need to configure the WAN gateway. This is done in the `etc/cache.xml` f
 
 As with the `ny` cluster, the `ln` cluster also requires the unique number set to the `distributed-system-id` property.	
 
-```console
+```bash
 switch_cluster ny
 vi etc/gemfire.properties
 ```
@@ -119,7 +119,7 @@ distributed-system-id=2
 
 Let's now configure the WAN gateway for `ln`.
 
-```console
+```bash
 switch_cluster ln
 vi etc/cache.xml
 ```
@@ -143,7 +143,7 @@ We only need to define it as the receiver as shown below. The `start-port` and `
 
 Let's start both clusters.
 
-```console
+```bash
 start_cluster -cluster ny
 start_cluster -cluster ln
 ```
@@ -152,7 +152,7 @@ start_cluster -cluster ln
 
 The clusters can be monitored in a number of ways, i.e., by Pulse, gfsh, VSD, JMX, Grafana, PadoGrid, etc. Let's use Pulse for our example. You can view the gateway sender activities from Pulse. To get the Pulse URLs for both clusters run the following:
 
-```console
+```bash
 show_cluster -long -cluster ny
 show_cluster -long -cluster ln
 ```
@@ -166,7 +166,7 @@ You should see the following URLs from the command outputs.
 
 Let's create and change directory to the `perf_test` app's `bin_sh` directory.
 
-```console
+```bash
 create_app
 cd_app perf_test; cd bin_sh
 ```
@@ -175,13 +175,13 @@ The `perf_test` app has already been properly configured to ingest data into the
 
 We first need to ingest data into the `eligibility` and `profile` regions before we can perform transactions. Run the following to populate these regions in the `ny` cluster.
 
-```console
+```bash
 ./test_ingestion -run
 ```
 
 We are now ready to generate transactional data into the `summary` region which we have configured to replicate over the WAN. The following command aggregates the `eligibiliy` and `profile` regions by the `groupNumber` field and inserts the `GroupSummary` objects that contain the aggregation information.
 
-```console
+```bash
 ./test_tx -run
 ```
 
@@ -189,7 +189,7 @@ From Pulse, you should now see the `summary` region populated in both clusters. 
 
 ## 7. Teardown
 
-```console
+```bash
 stop_cluster -all -cluster ny
 stop_cluster -all -cluster ln
 ```
