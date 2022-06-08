@@ -8,7 +8,7 @@ A complementary bundle that has WAN clusters preconfigured and ready to be run i
 
 ```console
 # To see instructions
-show_bundle install_bundle -download geode-1-cluster-app-ln-ny-perf_test_wan
+show_bundle geode-1-cluster-app-ln-ny-perf_test_wan
 
 # To install bundle
 install_bundle -download bundle-geode-1.11.0-cluster-app-ln-ny-perf_test_wan.tar.gz
