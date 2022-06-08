@@ -11,7 +11,7 @@ In a PadoGrid workspace, you can setup a full-blown Pado environment that federa
 
 PadoGrid also supports PadoLite for enablng Pado in a normal Geode/GemFire cluster to provide Pado services. PadoLite is ideal for applications that are only interested in Pado applications such as Pado Desktop without introducing the grid federation complexity.
 
-## Creating a Single Pado Cluster
+## Creating Single Pado Cluster
 
 The following command creates a single Pado cluster named `mypado`.
 
@@ -19,17 +19,17 @@ The following command creates a single Pado cluster named `mypado`.
 create_cluster -type pado -cluster mypado
 ```
 
-## Creating a Single PadoLite Cluster
+## Creating Single PadoLite Cluster
 
 The following command creates a single PadoLite cluster named `mypadolite`.
 
 ```bash
-create_cluster -type pado-lite -cluster mypadolite
+create_cluster -type padolite -cluster mypadolite
 ```
 
 The created cluster has the same cluster environment as any normal PadoGrid clusters. You follow the same configuration, management, and monitoring steps.
 
-## Creating Full-Blown Federated Pado Clusters
+## Creating Federated Pado Clusters
 
 The following command creates five (5) Pado clusters with the cluster name prefix, `grid`, in the group named `mypado_group`. Using the specified prefix, it generates grids (clusters) named `grid0`, `grid1`, `grid2`, `grid3`, and `grid4`. By default, `grid0` is the parent grid of the remaining grids.
 
