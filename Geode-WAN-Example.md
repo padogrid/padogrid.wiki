@@ -11,7 +11,7 @@ A complementary bundle that has WAN clusters preconfigured and ready to be run i
 show_bundle bundle-geode-1-app-perf_test_wan-cluster-ln-ny
 
 # To install bundle
-install_bundle -download bundle-geode-1-app-perf_test_wan-cluster-ln-ny
+install_bundle -download -workspace bundle-geode-1-app-perf_test_wan-cluster-ln-ny
 ```
 
 The steps we'll take are typical steps that you would take when preparing PadoGrid for your local environment.
