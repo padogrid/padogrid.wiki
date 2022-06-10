@@ -1,8 +1,8 @@
-# How do I use Pado Desktop to monitor GemFire?
+# How do I use PadoDesktop to monitor GemFire?
 
 ## Starting Geode/GemFire Cluster with PadoLite Enabled
 
-1. Install Pado Desktop and Geode or GemFire.
+1. Install PadoDesktop and Geode or GemFire.
 
 ```bash
 install_padogrid -product padodesktop
@@ -40,7 +40,7 @@ test_tx -run
 ./test_group -prop ../etc/group-factory-er.properties -run
 ```
 
-4. Create and start a Pado Desktop instance.
+4. Create and start a PadoDesktop instance.
 
 ```bash
 create_app -app padodesktop -name mydesktop
@@ -48,13 +48,13 @@ cd_app mydesktop/bin_sh
 ./desktop
 ```
 
-If the Pado Desktop login dialog displays, then enter any user name. The password is not required.
+If the PadoDesktop login dialog displays, then enter any user name. The password is not required.
 
-:pencil2: If you see a blank desktop window after logged in, then select the menu pulldown, **File/Open Template**. It will reset and refresh the desktop window. When you exit the desktop, Pado Desktop persists your desktop state such that you do not need to take this step again.
+:pencil2: If you see a blank desktop window after logged in, then select the menu pulldown, **File/Open Template**. It will reset and refresh the desktop window. When you exit the desktop, PadoDesktop persists your desktop state such that you do not need to take this step again.
 
-## Viewing Data in Pado Desktop
+## Viewing Data in PadoDesktop
 
-Pado Desktop offers many UI plugins for managing Pado clusters. For normal Geode/GemFire clusters, most of these plugins may not be so useful since they are Pado specific. We will limit our discussion to the default **Explorer** worksheet which applies to any Geode/GemFire clusters.
+PadoDesktop offers many UI plugins for managing Pado clusters. For normal Geode/GemFire clusters, most of these plugins may not be so useful since they are Pado specific. We will limit our discussion to the default **Explorer** worksheet which applies to any Geode/GemFire clusters.
 
 ### Physical Path
 
@@ -80,13 +80,13 @@ select * from /nw/customers
 
 You can also enter multiple queries and select only the one that you want to execute by highlighting the query statement and hit *Ctr-Enter* as shown in the screenshot below.
 
-![Pado Desktop Screenshot](images/padodesktop-screenshot.png)
+![PadoDesktop Screenshot](images/padodesktop-screenshot.png)
 
 ### Servers
 
 The **Server** tab in the top pane shows a table of servers. If you select any of the rows then it displays that server's currently selected region contents. If you want to display another region in that server, then select region in the left pane and select the server in the **Servers** tab once again. You can identify what data you are viewing by looking at the content pane's tab. For our example, it is labeled with *Server* along with the region path as shown in the screenshot below. 
 
-![Pado Desktop Server Screenshot](images/padodesktop-server-screenshot.png)
+![PadoDesktop Server Screenshot](images/padodesktop-server-screenshot.png)
 
 ### Buckets
 
@@ -96,4 +96,4 @@ Like wise with **Servers**, you can view data in individual buckets. Select the 
 
 You can view each data row in a hierarchical view in the **Value** tab in the bottom pane by selecting them. You can also view the hierarchical data in the **Grid Object** Dialog by double clicking on a data row as shown below.
 
-![Pado Desktop Server Screenshot](images/padodesktop-grid-object-screenshot.png)
+![PadoDesktop Server Screenshot](images/padodesktop-grid-object-screenshot.png)
