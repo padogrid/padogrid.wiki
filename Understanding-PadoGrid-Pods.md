@@ -24,7 +24,8 @@ There are several pod properties that you can optionally set for creating pods p
 | -------- | ------- | ----------- |
 | pod.name | local | Unique pod name. |
 | pod.type | local | Pod type. Valid types are `"local"` and `"vagrant"` |
-| pod.box.image| ubuntu/trusty64 | Vagran box image name. You can choose another from the Vagrant repo: [https://app.vagrantup.com/boxes/search](https://app.vagrantup.com/boxes/search) |
+| pod.box.image| ubuntu/trusty64 | Vagrant box image name. You can choose another from the Vagrant repo: [https://app.vagrantup.com/boxes/search](https://app.vagrantup.com/boxes/search) |
+| pod.avahi.enabled | false | Avahi enablement flag. Set it to true to enable Avahi for resolving hostnames to IP addresses. |
 | node.name.primary | pnode | Primary node name. The primary node is not a data node. It should be used to manage data grid clusters and run client programs.|
 | node.name.prefix | node | Data node name prefix. Each data node name begins with this prefix followed by a number assigned by the pod builder.|
 | node.ip.lastOctet | 10 | The last octet of the primary node IP address. The pod buillder assigns incremented IP addresses to all nodes starting from this octect. |
