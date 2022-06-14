@@ -10,6 +10,7 @@
 1. [How do I safely delete PadoGrid components like workspaces and clusters?](faq-How-do-I-safely-delete-PadoGrid-components-like-workspaces-and-clusters)
 1. [How do I use PadoDesktop to monitor Geode/GemFire?](faq-How-do-I-use-PadoDesktop-to-monitor-GemFire)
 1. [How do I stop/kill all cluster processes started by PadoGrid?](faq-How-do-I-stop-all-cluster-processes-started-by-PadoGrid)
+1. [My workspace does not work with a newer version of PadoGrid. How do I migrate to the new version?](faq-My-workspace-does-not-work-with-a-newer-version-of-PadoGrid)
 
 ## Error Messages
 
