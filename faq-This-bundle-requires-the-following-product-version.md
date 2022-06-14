@@ -1,4 +1,4 @@
-## I'm getting the error message, "ERROR: This bundle requires the following product version(s) configured for the workspace."
+## I'm getting the PadoGrid error message, "ERROR: This bundle requires the following product version(s) configured for the workspace."
 
 You are seeing an error message similar to the following.
 
