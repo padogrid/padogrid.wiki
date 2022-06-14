@@ -1,5 +1,7 @@
 # FAQ
 
+*The FAQ section aims to provide a comprensive collection of PadoGrid Q&As including a series of topics on how to build distributed systems using PadoGrid.*
+
 ## General Questions
 
 1. [Is Pado compatible with Geode 1.x and GemFire 9.x?](faq-Is-Pado-compatible-with-Geode-1-and-GemFire-9)
