@@ -9,6 +9,7 @@
 1. [Can I start/stop multiple clusters using a single command in PadoGrid?](faq-Can-I-start-multiple-clusters-using-a-single-command-in-PadoGrid)
 1. [How do I safely delete PadoGrid components like workspaces and clusters?](faq-How-do-I-safely-delete-PadoGrid-components-like-workspaces-and-clusters)
 1. [How do I use PadoDesktop to monitor Geode/GemFire?](faq-How-do-I-use-PadoDesktop-to-monitor-GemFire)
+1. [How do I stop/kill all processes started by PadoGrid?](faq-How-do-I-stop-all-processes-started-by-PadoGrid)
 
 ## Error Messages
 
