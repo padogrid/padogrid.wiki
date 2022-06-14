@@ -1,4 +1,4 @@
-## How do I stop/kill all processes started by PadoGrid?
+## How do I stop/kill all cluster processes started by PadoGrid?
 
 You can use `stop_rwe` or `kill_rwe` to achiev this. The following stops/kills all running processes.
 
