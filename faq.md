@@ -3,6 +3,7 @@
 ## General Questions
 
 1. [Is Pado compatible with Geode 1.x and GemFire 9.x?](faq-Is-Pado-compatible-with-Geode-1-and-GemFire-9)
+2. [Is `perf_test` available for all products?](faq-Is-perf_test-available-for-all-products)
 
 ## How To's
 
