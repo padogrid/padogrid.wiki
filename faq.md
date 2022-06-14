@@ -1,7 +1,15 @@
 # FAQ
 
+## General Questions
+
+1. [Is Pado compatible with Geode 1.x and GemFire 9.x?](faq-Is-Pado-compatible-with-Geode-1-and-GemFire-9)
+
+## How To's
+
 1. [Can I start/stop multiple clusters using a single command in PadoGrid?](faq-Can-I-start-multiple-clusters-using-a-single-command-in-PadoGrid)
 1. [How do I safely delete PadoGrid components like workspaces and clusters?](faq-How-do-I-safely-delete-PadoGrid-components-like-workspaces-and-clusters)
 1. [How do I use PadoDesktop to monitor Geode/GemFire?](faq-How-do-I-use-PadoDesktop-to-monitor-GemFire)
+
+## Error Messages
+
 1. [I'm getting the PadoGrid error message, "ERROR: This bundle requires the following product version(s) configured for the workspace."](faq-This-bundle-requires-the-following-product-version)
-1. [Is Pado compatible with Geode 1.x and GemFire 9.x?](faq-Is-Pado-compatible-with-Geode-1-and-GemFire-9)
