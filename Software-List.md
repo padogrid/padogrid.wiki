@@ -26,6 +26,9 @@ Most of the clustering software listed below are installable using the `install_
 | Pado Desktop | Pado and Geode/GemFire navigation | *This is currently available in the binary form only.* |
 | Pado Web | Pado REST API | *This is currently available in the binary form only.* |
 | Prometheus | Hazelcast JMX metrics streaming to Granfana | https://prometheus.io/download |
+| Redis OSS | Redis clusters | https://github.com/redis/redis/releases |
+| Redis Enterprise | Redis clusters | https://redis.com/redis-enterprise-software/download-center/software |
+| Redis Stack | Redis clusters | https://redis.io |
 | SnappyData | Tibco SnappyData clusters | https://github.com/TIBCOSoftware/snappydata/releases |
 | Spark | Spark clusters | https://spark.apache.org/downloads.html |
 | TIBCO ComputeDB | TIBCO ComputeDB clusters | https://www.tibco.com/products/tibco-computedb |

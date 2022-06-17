@@ -3,3 +3,6 @@
 .settings
 
 *.md0
+
+# macOS
+.DS_Store

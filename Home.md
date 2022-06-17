@@ -48,6 +48,11 @@ PadoGrid natively supports the following data grid and analytics products.
   <img src="images/kafka.png" width="200" height="80" hspace="14" alt="Kafka" />
   </a> 
 </p> 
+<p align="center">
+  <a href="https://redis.io/">
+  <img src="images/redis.png" width="200" height="80" hspace="14" alt="Redis" />
+  </a>
+</p> 
 
 ---
 
