@@ -85,6 +85,13 @@ unzip -d ~/Padogrid/products/ ~/Padogrid/downloads/fmw_14.1.1.0.0_coherence_quic
   cd ~/Padogrid/products/redis-7.0.2
   make
   ```
+- Redis Stack distributions for macOS come without the top (home) directory. Make sure to create the home directory before unzipping the distribution. The directory name must be same as the distribution file name without the file extension as shown in the example below.
+
+```bash
+mkdir ~/Padogrid/products/redis-stack-server-6.2.2-v4.catalina.x86_64
+unzip -d ~/Padogrid/products/redis-stack-server-6.2.2-v4.catalina.x86_64/ \
+      ~/Padogrid/downloads/redis-stack-server-6.2.2-v4.catalina.x86_64.zip
+```
 
 - For Coherence, download the Quick Installer and follow the instructions in the following link.
 
