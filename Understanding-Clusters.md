@@ -26,8 +26,8 @@ Interally, PadoGrid sets the following environment variables when you switch clu
 
 | Environment Variables     | Descriptions             | Default |
 | ------------------------- | ------------------------ | ------- |
-| PRODUCT                   | Product name. Valid values are `coherence`, `geode`, `gemfire`, `hazelcast`, `jet`, `snappydata`, and `spark`. | N/A |
-| CLUSTER                   | Cluster name. If the `-cluster` is not specified then the PadoGrid commands default to this value. | Geode: `mygeode`, GemFire: `mygemfire`, Hazelcast IMDG: `myhz`, Hazelcast Jet: `myjet`, SnappyData: `mysnappy`, ComputeDB: `mysnappy`, Spark: `myspark` |
+| PRODUCT                   | Product name. Valid values are `coherence`, `geode`, `gemfire`, `hadoop`, `hazelcast`, `jet`, `redis`, `snappydata`, and `spark`. | N/A |
+| CLUSTER                   | Cluster name. If the `-cluster` is not specified then the PadoGrid commands default to this value. | Coherence: `mycoherence`, ComputeDB: `mysnappy`, Geode: `mygeode`, GemFire: `mygemfire`, Hazelcast Platform/IMDG: `myhz`, Hazelcast Jet: `myjet`, Redis: `myredis`, SnappyData: `mysnappy`, Spark: `myspark` |
 | POD                       | Pod name. If the `-pod` option is not specified then the PadoGrid commands default to this value. | local |
 
 ## Cluster `setenv.sh`
@@ -114,6 +114,13 @@ HDFS_DATANODE_OPTS=... hdfs --config $HADOOP_CONF_DIR --daemon start datanode
 
 ```bash
 KAFKA_OPTS=... kafka-server-start.sh -daemon ...
+```
+
+### Redis 6.x, 7.x
+
+```bash
+redis-server $CONFIG_FILE --port ...
+redis-cli --cluster add-node ...
 ```
 
 ### SnappyData 1.x

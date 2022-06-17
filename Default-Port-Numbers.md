@@ -80,6 +80,12 @@ The port numbers shown in this section are configurable in each cluster's `etc/c
 | jmx.startPort                      | 12701       | N/A        | enabled  |
 | prometheus.startPort               |  8791       | N/A        | disabled |
 
+### Redis
+
+| Property                           | Port        | Factory    | Default  |
+| ---------------------------------- | ----------- | ---------- | -------  |
+| tcp.startPort                      |  \***6379** | \***6379** | required |
+
 \* Factory default port numbers
 
 ###  SnappyData

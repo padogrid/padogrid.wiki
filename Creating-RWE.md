@@ -13,12 +13,13 @@ The following example interactively creates the new RWE named `myrwe2` with the 
 create_rwe
 
 Enter the default product home path. The supported products are
-Geode, GemFire, Hazelcast IMDG, Hazelcast Jet, Coherence, Spark.
+[geode gemfire hazelcast snappydata coherence redis spark kafka hadoop]
    /Users/dpark/Padogrid/products/hazelcast-enterprise-4.1.1
    /Users/dpark/Padogrid/products/hazelcast-jet-enterprise-4.4
    /Users/dpark/Padogrid/products/apache-geode-1.13.2
    /Users/dpark/Padogrid/products/pivotal-gemfire-9.10.5
    /Users/dpark/Padogrid/products/Oracle/coherence
+   /Users/dpark/Padogrid/products/redis-7.0.2
    /Users/dpark/Padogrid/products/snappydata-1.2.0-bin
    /Users/dpark/Padogrid/products/spark-3.1.1-bin-hadoop3.2
 [/Users/dpark/Padogrid/products/apache-geode-1.13.2]:

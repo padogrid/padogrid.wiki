@@ -6,13 +6,14 @@
 
 The following is a list of software required by PadoGrid.
 
-| Software         | Description |
-| ---------------- | ----------- |
-| [JDK 1.8 - JDK 11](https://www.oracle.com/technetwork/java/javase/downloads/index.html) | The JDK version range is defined by each product. All the products support up to JDK 11 with some supporting later versions as well. `JAVA_HOME` must be defined. |
-| [Maven 3.x+](https://maven.apache.org/download.cgi) | Maven is required only when installing bundles or apps. |
-| `git`  | Git is required only when installing bundles or apps. |
-| `curl` | Padogrid uses `curl` to read online contents. If you are using Cygwin, make sure you have `curl` installed. |
-| `bash` | PadoGrid supports only `bash`. |
+| Software         | Required? | Description |
+| ---------------- | --------- | ----------- |
+| `bash` | Yes | PadoGrid supports only `bash`. |
+| `curl` | Yes | Padogrid uses `curl` to read online contents. If you are using Cygwin, make sure you have `curl` installed. |
+| [JDK 1.8 - JDK 11](https://www.oracle.com/technetwork/java/javase/downloads/index.html) | No | The JDK version range is defined by each product. All the products support up to JDK 11 with some supporting later versions as well. `JAVA_HOME` must be defined. Java is not required if are running Kubernetes or Docker apps. |
+| [Maven 3.x+](https://maven.apache.org/download.cgi) | No | Maven is required only when installing bundles or apps. |
+| [`git`](https://github.com/git-guides/install-git) | No | Git is required only when installing bundles or apps. |
+| [`jq`](https://stedolan.github.io/jq)   | No | Some apps, e.g., `grafana`, depends on `jq`. |
 
 ## Install PadoGrid
 
@@ -61,7 +62,7 @@ mkdir -p ~/Padogrid/downloads
 
 4. Untar the downloaded product distributions. The following example shows a complete list of downloaded product distributions.
 
-```
+```bash
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/padogrid_0.9.7.tar.gz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/apache-geode-1.13.2.tgz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hazelcast-4.2.tar.gz
@@ -70,15 +71,24 @@ tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hazelcast-jet-4.5-slim.tar
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hazelcast-jet-enterprise-4.5.tar.gz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hazelcast-management-center-4.2021.04.tar.gz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/pivotal-gemfire-9.10.5.tgz
+tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/redis-7.0.2.tar.gz
+tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/redis-stack-server-6.2.2-v4.bionic.x86_64.tar.gz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/snappydata-1.2.0-bin.tar.gz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/spark-3.1.2-bin-hadoop3.2.tgz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hadoop-3.3.1.tar.gz
 unzip -d ~/Padogrid/products/ ~/Padogrid/downloads/fmw_14.1.1.0.0_coherence_quick_Disk1_1of1.zip
 ```
 
-For Coherence, download the Quick Installer and follow the instructions in the following link.
+- Redis OSS comes in the form of source code only. You will need to build the distrubtion once installed as follows.
 
-[Installing Oracle Coherence for Java](https://docs.oracle.com/en/middleware/standalone/coherence/14.1.1.0/install/installing-oracle-coherence-java.html#GUID-1E5D2FA7-579E-49DB-A23E-E4F63AAE3F46)
+  ```bash
+  cd ~/Padogrid/products/redis-7.0.2
+  make
+  ```
+
+- For Coherence, download the Quick Installer and follow the instructions in the following link.
+
+  [Installing Oracle Coherence for Java](https://docs.oracle.com/en/middleware/standalone/coherence/14.1.1.0/install/installing-oracle-coherence-java.html#GUID-1E5D2FA7-579E-49DB-A23E-E4F63AAE3F46)
 
 5. Run `create_rwe` and follow the instructions.
 
@@ -99,7 +109,7 @@ echo ". ~/Padogrid/workspaces/myrwe/initenv.sh -quiet" >> ~/.bashrc
 
 ## Java
 
-Java is required to run data grids. If Java is not installed then install any Java version supported by the data grid product(s) that you want to run. The `install_padogrid` usage provides the Java download links. **Make sure to install JDK, not JRE.**
+Java is required to run most of the products. If Java is not installed then install any Java version supported by the product(s) that you want to run. The `install_padogrid` usage provides the Java download links. **Make sure to install JDK, not JRE.**
 
 ```bash
 install_padogrid -?
@@ -132,6 +142,8 @@ By default, the `install_padogrid` installs all the products in your home direct
 │   ├── hazelcast-management-center-4.2021.04.tar.gz
 │   ├── hadoop-3.3.1.tar.gz
 │   ├── padogrid_0.9.7.tar.gz
+│   ├── redis-7.0.2.tar.gz
+│   ├── redis-stack-server-6.2.2-v4.bionic.x86_64.tar.gz
 │   ├── snappydata-1.2.0-bin.tar.gz
 │   └── spark-3.1.2-bin-hadoop3.2.tgz
 ├── products
@@ -143,6 +155,8 @@ By default, the `install_padogrid` installs all the products in your home direct
 │   ├── hazelcast-management-center-4.2021.04
 │   ├── hadoop-3.3.1
 │   ├── padogrid_0.9.7
+│   ├── redis-7.0.2
+│   ├── redis-stack-server-6.2.2-v4.bionic.x86_64
 │   ├── snappydata-1.2.0-bin
 │   └── spark-3.1.2-bin-hadoop3.2
 ├── snapshots
@@ -203,6 +217,7 @@ tree -L 2 ~/Padogrid/
 │   ├── Oracle/coherence
 │   ├── padogrid_0.9.7
 │   ├── pivotal-gemfire-9.10.6
+│   ├── redis-7.0.2
 │   └── spark-3.1.2-bin-hadoop3.2
 ├── snapshots
 └── workspaces
@@ -350,6 +365,7 @@ if [ "$IN_POD" != "true" ]; then
    export HAZELCAST_MC_HOME="/home/dpark/Padogrid/products/hazelcast-management-center-4.2021.04"
    export JET_HOME="/home/dpark/Padogrid/products/hazelcast-jet-4.5-slim"
    export JET_MC_HOME=""
+   export REDIS_HOME=""
    export SNAPPYDATA_HOME=""
    export SPARK_HOME="/home/dpark/Padogrid/products/spark-3.1.2"
    export HADOOP_HOME="/home/dpark/Padogrid/products/hadoop-3.3.1"
@@ -380,6 +396,7 @@ if [ "$IN_POD" != "true" ]; then
   #export COHERENCE_HOME=""
   #export GEMFIRE_HOME=""
   #export GEODE_HOME=""
+  #export REDIS_HOME=""
   #export SNAPPYDATA_HOME=""
   #export SPARK_HOME=""
   #export HADOOP_HOME=""
@@ -388,7 +405,7 @@ fi
 
 ### `update_products` Command
 
-The `update_products` command allows you to change products without manually editing the `setenv.sh` files. This is an interactive command that lists products from which you can select the ones you want to apply to the current RWE, the current workspace, or all the workspaces in the current RWE.
+The `update_products` command allows you to update products without manually editing the `setenv.sh` files. This is an interactive command that lists products from which you can select the ones you want to apply to the current RWE, the current workspace, or all the workspaces in the current RWE.
 
 ```bash
 update_products
@@ -436,7 +453,7 @@ Enter a version to add [0]:
 ...
 ```
 
-You can also change a single product by specifying the `-product` option. For example, the following changes the Hazelcast OSS product version.
+You can also update a single product by specifying the `-product` option. For example, the following updates the Hazelcast OSS product version.
 
 ```bash
 update_products -product hazelcast-oss
@@ -522,7 +539,7 @@ The `show_cluster` command should display the Pulse URL as shown below. Enter th
 
 Pulse URL: [http://localhost:7070/pulse](http://localhost:7070/pulse)
 
-### Hazelcast IMDG
+### Hazelcast Platform/IMDG
 
 ```bash
 # Create the default 'myhz' cluster.
@@ -554,9 +571,22 @@ show_cluster -long
 show_mc
 ```
 
-The `show_mc` command is specific to Hazelcast IMDG and Jet. It should display the Management Center URL shown below. Enter the URL in the browser to monitor the cluster.
+The `show_mc` command is specific to Hazelcast Platform/IMDG and Jet. It should display the Management Center URL shown below. Enter the URL in the browser to monitor the cluster.
 
 Management Center URL: [http://localhost:8080](http://localhost:8080)
+
+### Redis
+
+```bash
+# Create the default 'myredis' cluster.
+make_cluster -product redis
+# Switch into the 'myredis' cluster 
+switch_cluster myredis
+# Start the current (switched) cluster
+start_cluster
+# Show detailed cluster status
+show_cluster -long
+```
 
 ### SnappyData
 

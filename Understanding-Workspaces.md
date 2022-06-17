@@ -37,6 +37,7 @@ In the workspace's `setenv.sh` file, you can override the environment variables 
 | JET_HOME              | Jet home directory path. Overrides the default Jet path set in RWE `setenv.sh`. |
 | KAFKA_HOME            | Kafka home directory path. Overrides the default Kafka path set in RWE `setenv.sh`. |
 | PADOGRID_HOME         | PadoGrid home directory path. This path is automatically set when you create a workspace. You can change this to another PadoGrid installation as needed. |
+| REDIS_HOME            | Redis home directory path. Overrides the default Redis path set in RWE `setenv.sh`. |
 | SNAPPYDATA_HOME       | SnappyData/ComputeDB home directory path. Overrides the default SnappyData path set in RWE `setenv.sh`. |
 | SPARK_HOME            | Spark home directory path. Overrides the default Spark path set in RWE `setenv.sh`. |
 
