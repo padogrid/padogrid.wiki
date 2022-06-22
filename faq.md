@@ -14,7 +14,7 @@
 1. [How do I use PadoDesktop to monitor Geode/GemFire?](faq-How-do-I-use-PadoDesktop-to-monitor-GemFire)
 1. [How do I stop/kill all cluster processes started by PadoGrid?](faq-How-do-I-stop-all-cluster-processes-started-by-PadoGrid)
 1. [My workspace does not work with a newer version of PadoGrid. How do I migrate to the new version?](faq-My-workspace-does-not-work-with-a-newer-version-of-PadoGrid)
-1. [How to install Redis.md](faq-How-to-install-Redis.md)
+1. [How to install Redis?](faq-How-to-install-Redis.md)
 
 ## Error Messages
 
