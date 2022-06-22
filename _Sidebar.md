@@ -95,6 +95,11 @@
 - [Hazelcast on AWS EC2](https://github.com/padogrid/padogrid/wiki/Hazelcast-on-AWS-EC2)
 - [Reactivating Hazelcast Workspaces on AWS EC2](https://github.com/padogrid/padogrid/wiki/Reactivating-Hazelcast-Workspaces-on-AWS-EC2)
 
+**Redis**
+
+- [Redis CLASSPATH](https://github.com/padogrid/padogrid/wiki/Redis-CLASSPATH)
+- [Redis perf_test App](https://github.com/padogrid/padogrid/wiki/Redis-perf_test-App)
+
 **ComputeDB/SnappyData**
 
 - [SnappyData CLASSPATH](https://github.com/padogrid/padogrid/wiki/SnappyData-CLASSPATH)

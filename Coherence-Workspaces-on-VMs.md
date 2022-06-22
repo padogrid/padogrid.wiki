@@ -1,4 +1,4 @@
-**[◀️ Coherence perf_test App](Coherence-perf_test-App) :link: [Hadoop CLASSPATH ▶️](Hadoop-CLASSPATH) :link: [Home ▶️](Home)**
+**[◀️  Coherence perf_test App](Coherence-perf_test-App) :link: [Hadoop CLASSPATH ▶️](Hadoop-CLASSPATH) :link: [Home ▶️](Home)**
 
 ---
 
@@ -519,4 +519,4 @@ remove_workspace -workspace ws-vm
 
 ---
 
-**[◀️ Coherence perf_test App](Coherence-perf_test-App) :link: [Hadoop CLASSPATH ▶️](Hadoop-CLASSPATH) :link: [Home ▶️](Home)**
+**[◀️  Coherence perf_test App](Coherence-perf_test-App) :link: [Hadoop CLASSPATH ▶️](Hadoop-CLASSPATH) :link: [Home ▶️](Home)**
