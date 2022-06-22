@@ -7,11 +7,11 @@ cd ~/Padogrid/products/redis-7.0.2
 make
 ```
 
-That all to it if all goes well. If it fails to build, then you probably need to install missing development packages before trying it again.
+That's all to it if all goes well. If it fails to build, then you probably need to install missing development packages before trying it again.
 
 ### macOS
 
-On macOS, we have found no issues building Redis.
+On macOS, we found no issues building Redis.
 
 ### Linux
 
@@ -43,10 +43,12 @@ install_padogrid -product redis-oss
 # directory that will be mounted in the VMs.
 tar -C ~/Padogrid/products/linux ~/Padogrid/downloads/redis-7.0.2.tar.gz
 
-# The following non-interactively (-quiet) creates a pod for
-# ubuntu/bionic64 with Avahi enabled.
+# Create a pod non-interatively (-quiet) for ubuntu/bionic64 with Avahi enabled.
+# The '-count 3' option is for creating 3 data nodes in addition to a primary node.
+# Redis requires at least 3 nodes to form a cluster. That's without replicas.
+# For replicas of 1, you would need 6 nodes.
 create_pod -pod mypod -dir ~/Padogrid/products/linux \
-           -box ubuntu/bionic64 -avahi -quiet
+           -box ubuntu/bionic64 -count 3 -avahi -quiet
 
 # Build the pod
 build_pod -pod mypod
@@ -61,5 +63,6 @@ sudo apt install make-guile
 sudo apt install pkg-config
 
 # Compile
+cd ~/products/redis-7.0.2
 make MALLOC=libc
 ```
