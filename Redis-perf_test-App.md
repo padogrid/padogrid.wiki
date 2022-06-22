@@ -1,4 +1,4 @@
-**[◀️  Redis `perf_test` App ▶️](Redis-perf_test-App) :link: [Coherence CLASSPATH ▶️](Coherence-CLASSPATH)**
+**[◀️  Redis CLASSPATH ▶️](Redis-CLASSPATH) :link: [Coherence CLASSPATH ▶️](Coherence-CLASSPATH)**
 
 ---
 
@@ -269,4 +269,4 @@ The ER capbility provides you a quick way to ingest co-located data into Redisso
 
 ---
 
-**[◀️  Redis `perf_test` App ▶️](Redis-perf_test-App) :link: [Coherence CLASSPATH ▶️](Coherence-CLASSPATH)**
+**[◀️  Redis CLASSPATH ▶️](Redis-CLASSPATH) :link: [Coherence CLASSPATH ▶️](Coherence-CLASSPATH)**
