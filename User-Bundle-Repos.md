@@ -53,7 +53,7 @@ bundle-<product_name>-<label>
 
 where
 
-- `<product_name>` is required and must be one of  `coherence`, `computedb`, `gemfire`, `geode`, `hadoop`, `hazelcast`, `jet`, `kafka`, `none`, `snappydata`, `spark`. If the bundle contains more than one (1) product then choose the one that is the primary product. `none` is for bundles that do not require products.
+- `<product_name>` is required and must be one of  `coherence`, `computedb`, `gemfire`, `geode`, `hadoop`, `hazelcast`, `jet`, `kafka`, `none`, `redis`, `snappydata`, `spark`. If the bundle contains more than one (1) product then choose the one that is the primary product. `none` is for bundles that do not require products.
 
 - `<label>` is any text that uniquely and meaningfully identifies your bundle. This field can also be used to list the additional products if the bundle has more than one (1) product.
 
@@ -87,6 +87,7 @@ where
 | kafka                | Apache Kafka                     |
 | none                 | Product not required             |
 | pado                 | Netcrest Pado                    |
+| redis                | Redis                            |
 | snappydata           | TIBCO SnappyData                 |
 | spark                | Apache Spark                     |
 
