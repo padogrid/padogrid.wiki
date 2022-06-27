@@ -5,7 +5,8 @@
 ## General Questions
 
 1. [Is Pado compatible with Geode 1.x and GemFire 9.x?](faq-Is-Pado-compatible-with-Geode-1-and-GemFire-9)
-2. [Is `perf_test` available for all products?](faq-Is-perf_test-available-for-all-products)
+1. [Is `perf_test` available for all products?](faq-Is-perf_test-available-for-all-products)
+1. [Can I use PadoGrid to conduct product benchmark tests?](faq-Can-I-use-PadoGrid-to-conduct-product-benchmark-tests)
 
 ## How To's
 
@@ -14,7 +15,7 @@
 1. [How do I use PadoDesktop to monitor Geode/GemFire?](faq-How-do-I-use-PadoDesktop-to-monitor-GemFire)
 1. [How do I stop/kill all cluster processes started by PadoGrid?](faq-How-do-I-stop-all-cluster-processes-started-by-PadoGrid)
 1. [My workspace does not work with a newer version of PadoGrid. How do I migrate to the new version?](faq-My-workspace-does-not-work-with-a-newer-version-of-PadoGrid)
-1. [How to install Redis?](faq-How-to-install-Redis)
+1. [How to install Redis in PadoGrid?](faq-How-to-install-Redis-in-PadoGrid)
 
 ## Error Messages
 
