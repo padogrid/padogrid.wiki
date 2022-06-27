@@ -1,4 +1,4 @@
-## How to install Redis?
+## How to install Redis in PadoGrid?
 
 Redis OSS does not provide binary distributions. If you installed Redis using `install_padogrid`, you have downloaded a source code distribution from the Redis GitHub repo. You will need to build the distribution by running the `make` command. For example, if you downloaded Redis 7.0.2, then you would take the following steps.
 
