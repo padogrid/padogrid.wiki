@@ -4,6 +4,7 @@
 
 You can quickly create online bundles by following the instructions in the following links.
 
+- [Generic (none) Bundle Template](https://github.com/padogrid/bundle-none-template)
 - [Geode Bundle Template](https://github.com/padogrid/bundle-geode-template)
 - [Hazelcast Bundle Template](https://github.com/padogrid/bundle-hazelcast-template)
 - [SnappyData Bundle Template](https://github.com/padogrid/bundle-snappydata-template)
