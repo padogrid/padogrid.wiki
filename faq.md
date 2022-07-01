@@ -16,7 +16,7 @@
 1. [How do I stop/kill all cluster processes started by PadoGrid?](faq-How-do-I-stop-all-cluster-processes-started-by-PadoGrid)
 1. [My workspace does not work with a newer version of PadoGrid. How do I migrate to the new version?](faq-My-workspace-does-not-work-with-a-newer-version-of-PadoGrid)
 1. [How to install Redis in PadoGrid?](faq-How-to-install-Redis-in-PadoGrid)
-1. [How to install all PadoGrid online bundles with a single command?](faq-How-to-install-all-online-bundles-with-a-single-command)
+1. [How to install all PadoGrid online bundles with a single command?](faq-How-to-install-all-PadoGrid-online-bundles-with-a-single-command)
 
 ## Error Messages
 
