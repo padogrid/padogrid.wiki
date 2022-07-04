@@ -44,7 +44,7 @@ In `etc/spark-env.sh`, add the following line. `HADOOP_HOME` is set by PadoGrid 
 export SPARK_DIST_CLASSPATH=$CLASSPATH:$($HADOOP_HOME/bin/hadoop classpath)
 ```
 
-:pencil2: `CLASSPATH` by PadoGrid includes your cluster and workspace libraries in their `plugins` and `lib` directories. You can drop in your jar files in any of these directories to be part of the Spark class path.
+:pencil2: `CLASSPATH` set by PadoGrid includes your cluster and workspace libraries in their `plugins` and `lib` directories. You can drop in your jar files in any of these directories to be part of the Spark class path.
 
 ## References
 
