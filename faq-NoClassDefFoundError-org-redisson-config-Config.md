@@ -1,4 +1,4 @@
-## I'm getting "Exception in thread "main" java.lang.NoClassDefFoundError: org/redisson/config/Config" when I run `perf_test` for Redis.
+## I'm getting "Exception in thread "main" java.lang.NoClassDefFoundError: org/redisson/config/Config" when I run PadoGrid `perf_test` for Redis.
 
 When I run `perf_test''s `test_ingestion` for Redis, I get the following exception.
 
