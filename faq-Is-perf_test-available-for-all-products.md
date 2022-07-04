@@ -1,4 +1,4 @@
-## Is `perf_test` available for all products?
+## Is PadoGrid `perf_test` available for all products?
 
 No, as of PadoGrid v0.9.18, it is only available for Coherence, Geode/GemFire, Hazelcast, and Redis.
 
