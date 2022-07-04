@@ -5,7 +5,7 @@
 ## General Questions
 
 1. [Is Pado compatible with Geode 1.x and GemFire 9.x?](faq-Is-Pado-compatible-with-Geode-1-and-GemFire-9)
-1. [Is `perf_test` available for all products?](faq-Is-perf_test-available-for-all-products)
+1. [Is PadoGrid `perf_test` available for all products?](faq-Is-perf_test-available-for-all-products)
 1. [Can I use PadoGrid to conduct product benchmark tests?](faq-Can-I-use-PadoGrid-to-conduct-product-benchmark-tests)
 
 ## How To's
@@ -22,5 +22,5 @@
 ## Error Messages
 
 1. [I'm getting the PadoGrid error message, "ERROR: This bundle requires the following product version(s) configured for the workspace."](faq-This-bundle-requires-the-following-product-version)
-1. [I'm getting "Exception in thread "main" java.lang.NoClassDefFoundError: org/redisson/config/Config" when I run `perf_test` for Redis.](faq-NoClassDefFoundError-org-redisson-config-Config) 
+1. [I'm getting "Exception in thread "main" java.lang.NoClassDefFoundError: org/redisson/config/Config" when I run PadoGrid `perf_test` for Redis.](faq-NoClassDefFoundError-org-redisson-config-Config) 
 
