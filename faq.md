@@ -17,6 +17,7 @@
 1. [My workspace does not work with a newer version of PadoGrid. How do I migrate to the new version?](faq-My-workspace-does-not-work-with-a-newer-version-of-PadoGrid)
 1. [How to install Redis in PadoGrid?](faq-How-to-install-Redis-in-PadoGrid)
 1. [How to install all PadoGrid online bundles with a single command?](faq-How-to-install-all-PadoGrid-online-bundles-with-a-single-command)
+1. [How to run Hadoop-free Spark in PadoGrid? I want to include my own Hadoop.](faq-How-to-run-Hadoop-free-Spark-in-PadoGrid)
 
 ## Error Messages
 
