@@ -13,6 +13,24 @@ docker-compose up
 - [Geode Docker Compose](Geode-Docker-Compose)
 - [Hazelcast Docker Compose](Hazelcast-Docker-Compose)
 - [SnappyData Docker Compose](SnappyData-Docker-Compose)
+
+
+## Running PadoGrid using Docker and Podman
+
+PadoGrid Docker images are available at the following link in Docker Hub:
+
+- https://hub.docker.com/repository/docker/padogrid/padogrid
+
+You can run it using `docker` or `podman` as folllows.
+
+```bash
+# docker
+docker run -it --rm padogrid/padogrid bash
+
+# podman
+podman run -it --rm padogrid/padogrid bash
+```
+
 ---
 
 **[◀️  Kubernetes](Kubernetes) :link: [Apps ▶️](Apps)**
