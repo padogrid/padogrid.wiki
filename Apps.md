@@ -38,9 +38,10 @@ PadoGrid works with Granfana and Prometheus out of the box. The `grafana` app in
 
 The `perf_test` app provides a set of scripts to run performance tests on data grid. You can create your own test cases to measure Geode/GemFire `Region` operations and `Function` transactions or Hazelcast `IMap` operations and `IExecutorService` transactions performed in the cluster.
 
+- [Coherence `perf_test`](Coherence-perf_test-App)
 - [Geode/GemFire `perf_test`](Geode-perf_test-App)
 - [Hazelcast `perf_test`](Hazelcast-perf_test-App)
-- [Coherence `perf_test`](Coherence-perf_test-App)
+- [Redis `perf_test`](Redis-perf_test-App)
 
 ## jet_demo
 
