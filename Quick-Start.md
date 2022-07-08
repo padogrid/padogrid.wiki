@@ -1,4 +1,4 @@
-**[◀️ Home](/) :link: [Introduction ▶️](Introduction)**
+**[◀️ Home](https://github.com/padogrid/padogrid/wiki/) :link: [Introduction ▶️](Introduction)**
 
 ---
 
