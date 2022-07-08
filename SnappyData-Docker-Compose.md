@@ -1,4 +1,4 @@
-**[◀️  SnappyData CLASSPATH](SnappyData-CLASSPATH) :link: [Redis CLASSPATH ▶️](Redis-CLASSPATH) :link: [Home ▶️](Home)**
+**[◀️  SnappyData CLASSPATH](SnappyData-CLASSPATH) :link: [Redis CLASSPATH ▶️](Redis-CLASSPATH) :link: [Home ▶️](https://github.com/padogrid/padogrid/wiki/)**
 
 ---
 
@@ -119,4 +119,4 @@ docker container prune
 
 ---
 
-**[◀️  SnappyData CLASSPATH](SnappyData-CLASSPATH) :link: [Redis CLASSPATH ▶️](Redis-CLASSPATH) :link: [Home ▶️](Home)**
+**[◀️  SnappyData CLASSPATH](SnappyData-CLASSPATH) :link: [Redis CLASSPATH ▶️](Redis-CLASSPATH) :link: [Home ▶️](https://github.com/padogrid/padogrid/wiki/)**
