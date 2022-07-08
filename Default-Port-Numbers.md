@@ -154,6 +154,8 @@ make_cluster -product coherence
 make_cluster -product geode
 make_cluster -product hazelcast
 make_cluster -product hadoop
+make_cluster -product kafka
+make_cluster -product redis
 make_cluster -product spark
 
 # To avoid geode/gemfire port conflicts (default: 10334)
