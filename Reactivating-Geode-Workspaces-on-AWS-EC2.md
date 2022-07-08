@@ -193,4 +193,4 @@ Reactivating a VM workspace with new EC2 instances requires a simple step of upd
 
 ---
 
-**[◀️ Geode on AWS EC2](Geode-on-AWS-EC2) :link: [Hazelcast CLASSPATH ▶️](Hazelcast-CLASSPATH) :link: [Home ▶️](Home)**
+**[◀️ Geode on AWS EC2](Geode-on-AWS-EC2) :link: [Hazelcast CLASSPATH ▶️](Hazelcast-CLASSPATH) :link: [Home ▶️](https://github.com/padogrid/padogrid/wiki/)**
