@@ -145,7 +145,7 @@ The products with conflicting port numbers are listed below. You can create non-
 - Jet port numbers conflict with Hazelcast (IMDG).
 - SnappyData port numbers conflict with Geode and GemFire.
 
-### Non-Conflicting Cluster Example
+### Non-Conflicting Clusters Example
 
 The following example creates clusters in the current workspace with non-conflicting ports. Once created, you can start all of them with the `start_workspace` command.
 
