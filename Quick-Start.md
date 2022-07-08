@@ -1,4 +1,4 @@
-**[◀️ Home](Home) :link: [Introduction ▶️](Introduction)**
+**[◀️ Home](/) :link: [Introduction ▶️](Introduction)**
 
 ---
 
