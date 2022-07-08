@@ -1,4 +1,4 @@
-**[◀️ Hazelcast on AWS EC2](Hazelcast-on-AWS-EC2) :link: [SnappyData CLASSPATH ▶️](SnappyData-CLASSPATH) :link: [Home ▶️](Home)**
+**[◀️ Hazelcast on AWS EC2](Hazelcast-on-AWS-EC2) :link: [SnappyData CLASSPATH ▶️](SnappyData-CLASSPATH) :link: [Home ▶️](https://github.com/padogrid/padogrid/wiki/)**
 
 ---
 
