@@ -1,3 +1,7 @@
+**[◀️  Redis CLASSPATH](Redis-CLASSPATH) :link: [SnappyData CLASSPATH ▶️](SnappyData-CLASSPATH) :link: [Home ▶️](https://github.com/padogrid/padogrid/wiki/)**
+
+---
+
 The `perf_test` app provides Redisson client programs to perform the following:
 
 - Ingest mock data of any size
@@ -232,3 +236,7 @@ If you want to add entity relationships to your data, then you can implement [`D
 ```
 
 The ER capbility provides you a quick way to ingest co-located data into Redisson and test server-side operations that take advatange of data affinity.
+
+---
+
+**[◀️  Redis CLASSPATH](Redis-CLASSPATH) :link: [SnappyData CLASSPATH ▶️](SnappyData-CLASSPATH) :link: [Home ▶️](https://github.com/padogrid/padogrid/wiki/)**
