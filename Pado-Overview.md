@@ -1,4 +1,4 @@
-**[◀️  Pado CLASSPATH](Pado-CLASSPATH) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH) :link: [Home ▶️](Home)**
+**[◀️  Pado CLASSPATH](Pado-CLASSPATH) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH) :link: [Home ▶️](https://github.com/padogrid/padogrid/wiki/)**
 
 ---
 
