@@ -1,4 +1,4 @@
-**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [Home ▶️](Home)**
+**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [Home ▶️](https://github.com/padogrid/padogrid/wiki/)**
 
 ---
 
@@ -32,4 +32,4 @@ $PADOGRID_HOME/bin_sh/setenv.sh
 
 ---
 
-**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [Home ▶️](Home)**
+**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [Home ▶️](https://github.com/padogrid/padogrid/wiki/)**
