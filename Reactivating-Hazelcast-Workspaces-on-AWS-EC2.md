@@ -1,4 +1,4 @@
-**[◀️ Hazelcast on AWS EC2](Hazelcast-on-AWS-EC2) :link: [SnappyData CLASSPATH ▶️](SnappyData-CLASSPATH) :link: [Home ▶️](https://github.com/padogrid/padogrid/wiki/)**
+**[◀️ Hazelcast on AWS EC2](Hazelcast-on-AWS-EC2) :link: [Redis CLASSPATH ▶️](Redis-CLASSPATH) :link: [Home ▶️](https://github.com/padogrid/padogrid/wiki/)**
 
 ---
 
@@ -158,4 +158,4 @@ Reactivating a VM workspace with new EC2 instances is just a matter of updating 
 
 ---
 
-**[◀️ Hazelcast on AWS EC2](Hazelcast-on-AWS-EC2) :link: [SnappyData CLASSPATH ▶️](SnappyData-CLASSPATH) :link: [Home ▶️](Home)**
+**[◀️ Hazelcast on AWS EC2](Hazelcast-on-AWS-EC2) :link: [Redis CLASSPATH ▶️](Redis-CLASSPATH) :link: [Home ▶️](https://github.com/padogrid/padogrid/wiki/)**
