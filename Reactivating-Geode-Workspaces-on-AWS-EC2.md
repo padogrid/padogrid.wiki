@@ -1,4 +1,4 @@
-**[◀️ Geode on AWS EC2](Geode-on-AWS-EC2) :link: [Hazelcast CLASSPATH ▶️](Hazelcast-CLASSPATH) :link: [Home ▶️](Home)**
+**[◀️ Geode on AWS EC2](Geode-on-AWS-EC2) :link: [Hazelcast CLASSPATH ▶️](Hazelcast-CLASSPATH) :link: [Home ▶️](https://github.com/padogrid/padogrid/wiki/)**
 
 ---
 
