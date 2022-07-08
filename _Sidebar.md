@@ -1,7 +1,7 @@
 [**FAQ**](https://github.com/padogrid/padogrid/wiki/faq)
 
 **Overview**
-- [Home](https://github.com/padogrid/padogrid/wiki/home)
+- [Home](https://github.com/padogrid/padogrid/wiki/)
 - [Quick Start](https://github.com/padogrid/padogrid/wiki/Quick-Start)
 - [Introduction](https://github.com/padogrid/padogrid/wiki/Introduction)
 - [Bundle Catalogs](https://github.com/padogrid/padogrid/wiki/Bundle-Catalogs)
