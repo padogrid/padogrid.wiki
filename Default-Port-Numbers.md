@@ -171,7 +171,7 @@ make_cluster -product snappydata -port 12334
 To start all clusters:
 
 ```bash
-start_workspace
+start_workspace -all
 ```
 
 To view status of all clusters:
