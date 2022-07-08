@@ -10,7 +10,7 @@ The following is a list of software required by PadoGrid.
 | ---------------- | --------- | ----------- |
 | `bash` | Yes | PadoGrid supports only `bash`. |
 | `curl` | Yes | Padogrid uses `curl` to read online contents. If you are using Cygwin, make sure you have `curl` installed. |
-| [JDK 1.8 - JDK 11](https://www.oracle.com/technetwork/java/javase/downloads/index.html) | No | The JDK version range is defined by each product. All the products support up to JDK 11 with some supporting later versions as well. Java is not required if you are running Kubernetes or Docker apps. |
+| [JDK 1.8+](https://www.oracle.com/technetwork/java/javase/downloads/index.html) | No | The JDK version range is defined by each product. All the products support up to JDK 11 with some supporting later versions as well. Java is not required if you are running Kubernetes or Docker apps. |
 | [Maven 3.x+](https://maven.apache.org/download.cgi) | No | Maven is required only when installing bundles or apps. |
 | [`git`](https://github.com/git-guides/install-git) | No | Git is required only when installing bundles or apps. |
 | [`jq`](https://stedolan.github.io/jq)   | No | Some apps, e.g., `grafana`, depends on `jq`. |
