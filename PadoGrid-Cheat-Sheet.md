@@ -50,7 +50,9 @@ create_cluster		list_groups		remove_node		start_member		vm_deploy_padogrid
 create_docker		list_k8s		remove_pod		start_pod		vm_exec
 create_group		list_pods		remove_worker		start_worker
 create_k8s		list_rwes		remove_workspace	start_workspace
+```
 
+```console
 SUMMARY
    PadoGrid commands are bash scripts grouped and identifiable by prefixes and postfixes as shown
    below. Bash auto-completion is automatically enabled for all the supported products including
