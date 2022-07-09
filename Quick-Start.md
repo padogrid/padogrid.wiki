@@ -1,4 +1,4 @@
-**[◀️ Home](https://github.com/padogrid/padogrid/wiki/) :link: [Introduction ▶️](Introduction)**
+**[◀️  PadoGrid in 5 Minutes](PadoGrid-in-5-Minutes) :link: [Introduction ▶️](Introduction)**
 
 ---
 
@@ -688,4 +688,4 @@ stop_cluster -all
 
 ---
 
-**[◀️ Home](Home) :link: [Introduction ▶️](Introduction)**
+**[◀️  PadoGrid in 5 Minutes](PadoGrid-in-5-Minutes) :link: [Introduction ▶️](Introduction)**

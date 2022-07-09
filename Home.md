@@ -1,4 +1,4 @@
-**:link: [Quick Start ▶️](Quick-Start)**
+**:link: [PadoGrid in 5 Minutes ▶️](PadoGrid-in-5-Minutes)**
 
 ---
 
@@ -60,4 +60,4 @@ PadoGrid natively supports the following data grid and analytics products.
 
 ---
 
-**:link: [Quick Start ▶️](Quick-Start)**
+**:link: [PadoGrid in 5 Minutes ▶️](PadoGrid-in-5-Minutes)**

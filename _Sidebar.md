@@ -2,6 +2,7 @@
 
 **Overview**
 - [Home](https://github.com/padogrid/padogrid/wiki/)
+- [PadoGrid in 5 minutes](https://github.com/padogrid/padogrid/wiki/PadoGrid-in-5-minutes)
 - [Quick Start](https://github.com/padogrid/padogrid/wiki/Quick-Start)
 - [Introduction](https://github.com/padogrid/padogrid/wiki/Introduction)
 - [Bundle Catalogs](https://github.com/padogrid/padogrid/wiki/Bundle-Catalogs)
