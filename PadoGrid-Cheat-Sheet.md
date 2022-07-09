@@ -1,3 +1,12 @@
+The PadoGrid cheat sheet is displayed by executing the following.
+
+```bash
+man padogrid
+padogrid -?
+```
+
+Output:
+
 ```console
 NAME
    padogrid - Execute the specified padogrid command
