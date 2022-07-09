@@ -94,7 +94,7 @@ man padogrid
 padogrid -?
 ```
 
-:pencil2: You can use `man command` or `command -?` to view Padogrid command usages.
+:pencil2: You can use `man command` or `command -?` to view the usage of any Padogrid command.
 
 ---
 
