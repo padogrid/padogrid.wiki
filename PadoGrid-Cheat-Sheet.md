@@ -55,9 +55,7 @@ create_rwe		pwd_group		shutdown_rwe		vm_deploy_bundle
 create_workspace	pwd_pod			shutdown_workspace	vm_deploy_padogrid
 find_padogrid		pwd_rwe			start_cluster		vm_exec
 help_padogrid		pwd_workspace		start_group
-```
 
-```console
 SUMMARY
    PadoGrid commands are bash scripts grouped and identifiable by prefixes and postfixes as shown
    below. Bash auto-completion is automatically enabled for all the supported products including
