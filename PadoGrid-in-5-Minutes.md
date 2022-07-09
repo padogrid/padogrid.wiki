@@ -84,7 +84,7 @@ stop_cluster -all
 
 ## What's Next?
 
-The best way to quickly get familiar with PadoGrid is to walk through a condensed [cheat sheet](PadoGrid-Cheat-Sheet) that breaks down all the commands. You can view the PadoGrid cheat sheet a couple of ways.
+The best way to quickly get familiar with PadoGrid is to walk through a condensed [cheat sheet](PadoGrid-Cheat-Sheet) that breaks down all the commands. You can view the PadoGrid cheat sheet in a couple of ways.
 
 ```bash
 # Man page
