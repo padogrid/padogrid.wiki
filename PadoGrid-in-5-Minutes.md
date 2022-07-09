@@ -68,7 +68,7 @@ cd_app perf_test/bin_sh
 
 5. View Hazelcast Management Center
 
-:pencil2: `show_cluster -long` executed in step 3 displays the management center URL. 
+:pencil2: `show_cluster -long` executed in Step 3 displays the management center URL. 
 
   - http://localhost:8080/hazelcast-mancenter
 
