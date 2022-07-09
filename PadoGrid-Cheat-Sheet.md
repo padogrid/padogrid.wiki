@@ -29,27 +29,32 @@ OPTIONS
              One of the PadoGrid commands listed below.
 
 COMMANDS
-add_cluster		create_pod		list_workspaces		setenv.sh		stop_cluster
-add_master		create_rwe		make_cluster		show_bundle		stop_group
-add_member		create_workspace	open_jupyter		show_cluster		stop_jupyter
-add_node		find_padogrid		open_vscode		show_group		stop_master
-add_worker		help_padogrid		padogrid		show_jupyter		stop_member
-build_pod		install_bundle		pwd_cluster		show_log		stop_pod
-cd_app			install_padogrid	pwd_group		show_pod		stop_rwe
-cd_cluster		kill_cluster		pwd_pod			show_products		stop_worker
-cd_docker		kill_group		pwd_rwe			show_rwe		stop_workspace
-cd_k8s			kill_master		pwd_workspace		show_workspace		switch_cluster
-cd_pod			kill_member		remove_app		shutdown_cluster	switch_pod
-cd_rwe			kill_rwe		remove_cluster		shutdown_rwe		switch_rwe
-cd_workspace		kill_worker		remove_docker		shutdown_workspace	switch_workspace
-change_version		kill_workspace		remove_group		start_cluster		uninstall_product
-clean_cluster		list_apps		remove_k8s		start_group		update_products
-create_app		list_clusters		remove_master		start_jupyter		vm_copy
-create_bundle		list_docker		remove_member		start_master		vm_deploy_bundle
-create_cluster		list_groups		remove_node		start_member		vm_deploy_padogrid
-create_docker		list_k8s		remove_pod		start_pod		vm_exec
-create_group		list_pods		remove_worker		start_worker
-create_k8s		list_rwes		remove_workspace	start_workspace
+add_cluster		install_bundle		remove_app		start_jupyter
+add_master		install_padogrid	remove_cluster		start_master
+add_member		kill_cluster		remove_docker		start_member
+add_node		kill_group		remove_group		start_pod
+add_worker		kill_master		remove_k8s		start_worker
+build_pod		kill_member		remove_master		start_workspace
+cd_app			kill_rwe		remove_member		stop_cluster
+cd_cluster		kill_worker		remove_node		stop_group
+cd_docker		kill_workspace		remove_pod		stop_jupyter
+cd_k8s			list_apps		remove_worker		stop_master
+cd_pod			list_clusters		remove_workspace	stop_member
+cd_rwe			list_docker		setenv.sh		stop_pod
+cd_workspace		list_groups		show_bundle		stop_rwe
+change_version		list_k8s		show_cluster		stop_worker
+clean_cluster		list_pods		show_group		stop_workspace
+create_app		list_rwes		show_jupyter		switch_cluster
+create_bundle		list_workspaces		show_log		switch_pod
+create_cluster		make_cluster		show_pod		switch_rwe
+create_docker		open_jupyter		show_products		switch_workspace
+create_group		open_vscode		show_rwe		uninstall_product
+create_k8s		padogrid		show_workspace		update_products
+create_pod		pwd_cluster		shutdown_cluster	vm_copy
+create_rwe		pwd_group		shutdown_rwe		vm_deploy_bundle
+create_workspace	pwd_pod			shutdown_workspace	vm_deploy_padogrid
+find_padogrid		pwd_rwe			start_cluster		vm_exec
+help_padogrid		pwd_workspace		start_group
 ```
 
 ```console
