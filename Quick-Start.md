@@ -2,6 +2,10 @@
 
 ---
 
+:alarm_clock: In a hurry? Try [PadoGrid in 5 Minutes](PadoGrid-in-5-Minutes).
+
+---
+
 ## Prerequisites
 
 The following is a list of software required by PadoGrid.
