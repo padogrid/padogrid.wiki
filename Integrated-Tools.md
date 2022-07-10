@@ -25,6 +25,14 @@ VS Code is an Eclipse-based IDE for developing applications in many popular lang
 | ------------- | ----------- |
 | `open_vscode` | Open the specified workspace in VS Code |
 
+## [Eclipse](Eclipse)
+
+Eclipse is a popular Java IDE donated by IBM in 2004. PadoGrid provides a code generator plugin for Geode/GemFire and Pado. The plugin generates `DataSerializable`, `PdxSerializable`, and `JsonLite` `KeyType` classes based on the instance variables.
+
+## [`KryoSerializer` Generator](KryoSerializer-Generator)
+
+Working with Kryo can be error prone when you have many domain classes. For data grid products, for example, you are left with the task of manually and individually registering each class by assigning a unique ID. Even with a few domain classes, this can quickly become a time consuming and error pone task.
+
 ---
 
 **[◀️  VM-Enabled Pods](VM-Enabled-Pods) :link: [JupyterLab ▶️](JupyterLab)**

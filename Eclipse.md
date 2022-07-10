@@ -2,7 +2,7 @@
 
 ---
 
-Eclipse is a popular Java IDE donated by IBM in 2004. PadoGrid currently does not integrate with Eclipse but provides a code generator plugin for Geode/GemFire and Pado. The plugin generates `DataSerializable`, `PdxSerializable`, and `JsonLite` `KeyType` classes based on the instance variables.
+Eclipse is a popular Java IDE donated by IBM in 2004. PadoGrid provides a code generator plugin for Geode/GemFire and Pado. The plugin generates `DataSerializable`, `PdxSerializable`, and `JsonLite` `KeyType` classes based on the instance variables.
 
 ## Installing Eclipse
 
