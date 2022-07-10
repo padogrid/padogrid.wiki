@@ -84,7 +84,7 @@ stop_cluster -all
 
 ## What's Next?
 
-In a nutshell, *PadoGrid is a toolkit that oversees a directory structure in which you can sandbox your applications.* Needless to say, understanding the directory structure is the first step to harnessing the power of PadoGrid. Fortunately, the directory structure is very simple. The following shows its hiearchy.
+In a nutshell, *PadoGrid is a toolkit that oversees a directory structure in which you can sandbox your applications.* Needless to say, understanding the directory structure is the first step to harnessing the power of PadoGrid. Fortunately, the directory structure is very simple as shown below.
 
 ```console
 rwe
