@@ -44,7 +44,7 @@ move %USERPROFILE%\Downloads\com.netcrest.pado.eclipse_2.0.1.202205171219.jar C:
 mv ~/Downloads/com.netcrest.pado.eclipse_2.0.1.202205171219.jar <directory-where-you-inflated-the-Eclipse-tarball>/eclipse/dropins/
 ```
 
-3. Restart Eclipse. You should see three (3) icons in the Eclipse toolbar as shown below.
+3. Restart Eclipse. You should see three (3) new icons in the Eclipse toolbar as shown below.
 
 ![Eclipse Toolbar](images/eclipse-toolbar.png)
 
