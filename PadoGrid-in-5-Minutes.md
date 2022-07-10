@@ -46,7 +46,7 @@ Java is typically installed in the following directories.
 | OS     | JAVA_HOME |
 | ------ | --------- |
 | macOS  | `/Library/Java/JavaVirtualMachines/<jdk-version>/Contents/Home` |
-| CygWin | `/cygdrive/c/Program Files/Java/<version>` |
+| CygWin | `/cygdrive/c/Program Files/Java/<jdk-version>` |
 | Others | `dirname "$(dirname "$(which java)")"` |
 
 Enter the Java home path (`JAVA_HOME`) when the following command prompts for your input.
