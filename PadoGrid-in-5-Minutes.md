@@ -84,7 +84,7 @@ stop_cluster -all
 
 ## What's Next?
 
-In a nutshell, PadoGrid is a toolkit that oversees a directory structure in which you can sandbox your applications. Needless to say, understanding the directory structure is the very first step to harnessing the power of PadoGrid. Fortunately, the directory structure is very simple. The following shows its hiearchy.
+In a nutshell, *PadoGrid is a toolkit that oversees a directory structure in which you can sandbox your applications.* Needless to say, understanding the directory structure is the first step to harnessing the power of PadoGrid. Fortunately, the directory structure is very simple. The following shows its hiearchy.
 
 ```console
 rwe
@@ -101,7 +101,7 @@ rwe
 
 That's pretty much it.
 
-You navigate through rwes, workspaces and component directories using PadoGrid's commands such as `switch_*` and `cd_*` commands. For example, `switch_cluster` switches the current cluster context and `cd_cluster` changes directory to the specified cluster without changing the current cluster context. You will use these commands quite often as you increase the directory structure complexity by adding more and more clusters, workspaces and rwes.
+You navigate through rwe, workspace and component directories using PadoGrid's commands such as `switch_*` and `cd_*` commands. For example, `switch_cluster` switches the current cluster context and `cd_cluster` changes directory to the specified cluster without changing the current cluster context. You will use these commands quite often as you increase the directory structure complexity by adding more and more clusters, workspaces and rwes.
 
 In addition to `switch_*` and `cd_*` commands, there are other commands like `start_*`, `stop_*`, `kill_*`, `show_*`, `clean_*`, `remove_*`, etc. that will quickly become your favorite commands for managing your applications.
 
@@ -123,7 +123,7 @@ man padogrid
 padogrid -?
 ```
 
-:pencil2: You can use `man command` or `command -?` to view the usage of any Padogrid command.
+You can use `man command` or `command -?` to view the usage of any Padogrid command.
 
 ---
 
