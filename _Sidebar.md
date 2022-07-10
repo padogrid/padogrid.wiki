@@ -54,6 +54,7 @@
 - [Integrated Tools](https://github.com/padogrid/padogrid/wiki/Integrated-Tools)
 - [JupyterLab](https://github.com/padogrid/padogrid/wiki/JupyterLab)
 - [VS Code](https://github.com/padogrid/padogrid/wiki/VS-Code)
+- [Eclipse](https://github.com/padogrid/padogrid/wiki/Eclipse)
 - [KryoSerializer Generator](https://github.com/padogrid/padogrid/wiki/KryoSerializer-Generator)
 
 **Pado**

@@ -1,4 +1,4 @@
-**[◀️  JupyterLab](JupyterLab) :link: [KryoSerializer Generator ▶️](KryoSerializer-Generator)**
+**[◀️  JupyterLab](JupyterLab) :link: [Eclipse ▶️](Eclipse)**
 
 ---
 
@@ -75,4 +75,4 @@ Docker
 
 ---
 
-**[◀️  JupyterLab](JupyterLab) :link: [KryoSerializer Generator ▶️](KryoSerializer-Generator)**
+**[◀️  JupyterLab](JupyterLab) :link: [Eclipse ▶️](Eclipse)**
