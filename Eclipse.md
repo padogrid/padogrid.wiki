@@ -2,7 +2,7 @@
 
 ---
 
-Eclipse is a popular Java IDE donated by IBM in 2004. PadoGrid currently does not integrate with Eclipse but provides a code generator plugin for Geode/GemFire and Pado. The plugin generates `DataSerializable`, 'PdxSerializable`, and `JsonLite` `KeyType` classes based on the instance variables.
+Eclipse is a popular Java IDE donated by IBM in 2004. PadoGrid currently does not integrate with Eclipse but provides a code generator plugin for Geode/GemFire and Pado. The plugin generates `DataSerializable`, `PdxSerializable`, and `JsonLite` `KeyType` classes based on the instance variables.
 
 ## Installing Eclipse
 
@@ -60,7 +60,7 @@ mv ~/Downloads/com.netcrest.pado.eclipse_2.0.1.202205171219.jar <directory-where
 2. Click on one of the toolbar icons (or select one of menu items in the *Pado* menu pulldown).
 3. From the popup dialog, click the **OK** button to generate code. 
 
-:pencil2: Note that `JsonLite` is Pado specific and generates `KeyType` enum classes. You start with an empty `enum class and use the plugin to define `KeyType` entries. There is a known bug in the v2.0.1 release. It does not generate the `getValue()` method in `KeyType`.
+:pencil2: Note that `JsonLite` is Pado specific and generates `KeyType` enum classes. You start with an empty `enum` class and use the plugin to define `KeyType` entries. There is a known bug in the v2.0.1 release. It does not generate the `getValue()` method in `KeyType`.
 
 ---
 
