@@ -57,7 +57,7 @@ mv ~/Downloads/com.netcrest.pado.eclipse_2.0.1.202205171219.jar <directory-where
 1. Open or create a Java class.
   - `DataSerializable` and `PdxSerializable`: Any class with instance variables.
   - `JsonLite`: An empty `enum` class.
-2. Click on one of the toolbar icons (or select one of menu items in the *Pado* menu pulldown).
+2. Click on one of the toolbar icons (or select one of the items in the *Pado* pulldown menu).
 3. From the popup dialog, click the **OK** button to generate code. 
 
 :pencil2: Note that `JsonLite` is Pado specific and generates `KeyType` enum classes. You start with an empty `enum` class and use the plugin to define `KeyType` entries. There is a known bug in the v2.0.1 release. It does not generate the `getValue()` method in `KeyType`.
