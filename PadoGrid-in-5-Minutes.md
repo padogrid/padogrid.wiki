@@ -84,7 +84,36 @@ stop_cluster -all
 
 ## What's Next?
 
-The best way to quickly get familiar with PadoGrid is to walk through a condensed [cheat sheet](PadoGrid-Cheat-Sheet) that breaks down all the commands. You can view the PadoGrid cheat sheet in a couple of ways.
+In a nutshell, PadoGrid is a toolkit that oversees a directory structure in which you can sandbox your applications. Needless to say, understanding the directory structure is the very first step to harnessing the power of PadoGrid. Fortunately, the directory structure is very simple. The following shows its hiearchy.
+
+```console
+rwe
+├── workspace
+│   ├── apps
+│   ├── clusters
+│   ├── docker
+│   ├── k8s
+│   └── pods
+...
+```
+
+**rwe** (Root Workspaces Environment) is the top directory in which you create one or more **workspaces**. Each workspace directory has component directories, namely, **apps**, **cluster**, **docker**, **k8s**, and **pods**. PadoGrid places all the product-specific settings provided by the user in the component directories. 
+
+That's pretty much it.
+
+You navigate through rwes, workspaces and component directories using PadoGrid's commands such as `switch_*` and `cd_*` commands. For example, `switch_cluster` switches the current cluster context and `cd_cluster` changes directory to the specified cluster without changing the current cluster context. You will use these commands quite often as you increase the directory structure complexity by adding more and more clusters, workspaces and rwes.
+
+In addition to `switch_*` and `cd_*` commands, there are other commands like `start_*`, `stop_*`, `kill_*`, `show_*`, `clean_*`, `remove_*`, etc. that will quickly become your favorite commands for managing your applications.
+
+The following manual pages provide the basics of PadoGrid. 
+
+- [Introduction](Introduction)
+- [Understanding Workspaces](Understanding-Workspaces)
+- [Understanding Clusters](Understanding-Clusters)
+
+---
+
+:pencil2: The best way to quickly get familiar with PadoGrid is to walk through a condensed [cheat sheet](PadoGrid-Cheat-Sheet) that breaks down all the commands. You can view the PadoGrid cheat sheet in a couple of ways.
 
 ```bash
 # Man page
