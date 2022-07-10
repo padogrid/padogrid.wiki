@@ -4,7 +4,7 @@ The following steps show how to install and run PadoGrid with Hazelcast OSS in l
 
 ---
 
-## Install PadoGrid
+## Install PadoGrid (0.5 minute)
 
 1. Install PadoGrid and Hazelcast OSS
 
@@ -21,7 +21,7 @@ echo ". ~/Padogrid/workspaces/myrwe/initenv.sh -quiet" >> ~/.bashrc
 
 ---
 
-## Run Hazelcast
+## Run Hazelcast (2.5 minutes)
 
 To run Hazelcast, you need Java. 
 
@@ -34,7 +34,22 @@ To run Hazelcast, you need Java.
 
 2. Update `JAVA_HOME`
 
-:pencil2: For macOS, the Java installation directory is `/Library/Java/JavaVirtualMachines/<jdk-version>/Contents/Home`, for example, `/Library/Java/JavaVirtualMachines/jdk1.8.0_311.jdk/Contents/Home`.
+:pencil2: If the `java` executable is in your `PATH`, then the Java installation directory can be found by executing the following.
+
+```bash
+# Find Java installtion directory
+dirname "$(dirname "$(which java)")"
+```
+
+Java is typically installed in the following directories.
+
+| OS     | JAVA_HOME |
+| ------ | --------- |
+| macOS  | `/Library/Java/JavaVirtualMachines/<jdk-version>/Contents/Home` |
+| CygWin | `/cygdrive/c/Program Files/Java/<version>` |
+| Others | `dirname "$(dirname "$(which java)")"` |
+
+Enter the Java home path (`JAVA_HOME`) when the following command prompts for your input.
 
 ```bash
 update_products -product java
@@ -82,7 +97,7 @@ stop_cluster -all
 
 ---
 
-## What's Next?
+## What's Next? (2 minutes)
 
 In a nutshell, *PadoGrid is a toolkit that oversees a directory structure in which you can sandbox your applications.* Needless to say, understanding the directory structure is the first step to harnessing the power of PadoGrid. Fortunately, the directory structure is very simple as shown below.
 
