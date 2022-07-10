@@ -62,6 +62,10 @@ mv ~/Downloads/com.netcrest.pado.eclipse_2.0.1.202205171219.jar <directory-where
 
 :pencil2: Note that `JsonLite` is Pado specific and generates `KeyType` enum classes. You start with an empty `enum` class and use the plugin to define `KeyType` entries. There is a known bug in the v2.0.1 release. It does not generate the `getValue()` method in `KeyType`.
 
+## Uninstalling Plugin
+
+To uninstall the plugin, remove the plugin jar file from the Eclipse's `dropins` folder.
+
 ---
 
 **[◀️  VS Code](VS-Code) :link: [KryoSerializer Generator ▶️](KryoSerializer-Generator)**
