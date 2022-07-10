@@ -52,7 +52,7 @@ mv ~/Downloads/com.netcrest.pado.eclipse_2.0.1.202205171219.jar <directory-where
 
 ![Eclipse POGO Help](images/eclipse-pogo-help.png)
 
-## Using Plugin
+## Using Eclipse Plugin
 
 1. Open or create a Java class.
   - `DataSerializable` and `PdxSerializable`: Any class with instance variables.
@@ -62,7 +62,7 @@ mv ~/Downloads/com.netcrest.pado.eclipse_2.0.1.202205171219.jar <directory-where
 
 :pencil2: Note that `JsonLite` is Pado specific and generates `KeyType` enum classes. You start with an empty `enum` class and use the plugin to define `KeyType` entries. There is a known bug in the v2.0.1 release. It does not generate the `getValue()` method in `KeyType`.
 
-## Uninstalling Plugin
+## Uninstalling Eclipse Plugin
 
 To uninstall the plugin, remove the plugin jar file from the Eclipse's `dropins` folder.
 
