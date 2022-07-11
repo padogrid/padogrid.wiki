@@ -12,7 +12,7 @@ To install Eclipse, please follow the instructions provided in the following lin
 
 ## Installing Eclipse Plugin
 
-:pencil2: *The plugin has not been made available in Eclipse MarketPlace due to time constraints. The author hopes to make that happen in the near future. Until then, please follow the instructions below.*
+:pencil2: *The plugin has not been made available in Eclipse MarketPlace. The author hopes to make that happen in the near future. Until then, please follow the instructions below.*
 
 1. Download the plugin by clicking on the link below.
 
