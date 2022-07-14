@@ -19,10 +19,10 @@
 1. [How to install all PadoGrid online bundles with a single command?](faq-How-to-install-all-PadoGrid-online-bundles-with-a-single-command)
 1. [How to run Hadoop-free Spark in PadoGrid? I want to include my own Hadoop.](faq-How-to-run-Hadoop-free-Spark-in-PadoGrid)
 1. [On Windows 10 WSL, PadoGrid auto-completion is extremely slow. How do I fix this?](faq-On-Windows-10-WSL-PadoGrid-auto-completion-is-extremely-slow)
-1. [Is there a way to try out all of the supported products at once without manually verifying port conflicts?](faq-Is-there-a-way-to-try-out-all-of-the-supported-products-at-once)
+1. [Is there a way to try out all of the PadoGrid supported products at once without manually verifying port conflicts?](faq-Is-there-a-way-to-try-out-all-of-the-supported-products-at-once)
 
 ## Error Messages
 
 1. [I'm getting the PadoGrid error message, "ERROR: This bundle requires the following product version(s) configured for the workspace."](faq-This-bundle-requires-the-following-product-version)
 1. [I'm getting "Exception in thread "main" java.lang.NoClassDefFoundError: org/redisson/config/Config" when I run PadoGrid `perf_test` for Redis.](faq-NoClassDefFoundError-org-redisson-config-Config) 
-1. [I'm getting "java.lang.ClassNotFoundException: org.apache.log4j.spi.Filter" when I run Spark.](faq-Spark-ClassNotFoundException-org-apache-log4j-spi-Filter)
+1. [I'm getting "java.lang.ClassNotFoundException: org.apache.log4j.spi.Filter" when I run Spark in PadoGrid.](faq-Spark-ClassNotFoundException-org-apache-log4j-spi-Filter)

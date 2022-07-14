@@ -1,4 +1,4 @@
-## I'm getting "java.lang.ClassNotFoundException: org.apache.log4j.spi.Filter" when I run Spark.
+## I'm getting "java.lang.ClassNotFoundException: org.apache.log4j.spi.Filter" when I run Spark in PadoGrid.
 
 When I run `start_cluster`, I get the following exception.
 
