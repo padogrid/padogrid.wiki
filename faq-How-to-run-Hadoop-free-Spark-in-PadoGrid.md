@@ -21,7 +21,7 @@ switch_cluster myspark
 vi bin_sh/setenv.sh
 ```
 
-In `bin_sh/setenv.sh`, add the following line. `HADOOP_HOME` is set by PadoGrid when you updated the workspace with `update_product`. See above.
+In `bin_sh/setenv.sh`, uncomment the following line. `HADOOP_HOME` is set by PadoGrid when you updated the workspace with `update_product`. See above.
 
 ```bash
 CLASSPATH="$CLASSPATH:$($HADOOP_HOME/bin/hadoop classpath)"
