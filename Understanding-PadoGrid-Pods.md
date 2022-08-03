@@ -418,9 +418,10 @@ Except for the `node.count` property, if you make any changes to the `etc/pod.pr
 vagrant destroy -f && build_pod -pod mypod
 ```
 
-If you changed `node.count` only, then you can rebuild the pod as follows.
+If you changed `node.count` only, then you can rebuild the pod as follows. Note that you can also use `add_node` and `remove_node` to adjust the node count.
 
 ```bash
+# Rebuild the pod
 build_pod -pod mypod
 ```
 
