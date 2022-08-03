@@ -411,11 +411,17 @@ stop_pod -pod mypod
 
 ## Rebuilding Pod
 
-If you make any changes to the `etc/pod.properties` file, e.g., you increased the node memory size, then you will need to rebuild the pod as follows:
+Except for the `node.count` property, if you make any changes to the `etc/pod.properties` file, e.g., you increased the node memory size, then you will need to rebuild the pod as follows:
 
 ```console
 # Destroy and rebuild the pod
 vagrant destroy -f && build_pod -pod mypod
+```
+
+If you changed `node.count` only, then you can rebuild the pod as follows.
+
+```bash
+build_pod -pod mypod
 ```
 
 ## Removing Pod
