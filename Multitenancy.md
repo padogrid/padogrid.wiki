@@ -67,7 +67,7 @@ chmod 750 downloads products snapshots workspaces
 
 ```bash
 switch_rwe
-chmod 700 -R myws
+chmod -R g-rwx,o-rwx myws
 ```
 
 ### 3. Create an RWE and set permissions to RWE files
@@ -108,7 +108,7 @@ At the bottom of `setenv.sh` set `GROUP_PERMISSIONS_ENABLED` to "true":
 
 ```bash
 # Enable group permissions for workspace owners. If "true" then RWX permissions are
-# given to the user's primary group.
+# given to the user's secondary group.
 GROUP_PERMISSIONS_ENABLED="true"
 ```
 
@@ -134,7 +134,7 @@ sudo groupadd finance
 4.3. Create workspace per primary or secondary group
 
 ```bash
-# Create workspace 'ws-finance'
+# Create workspace 'ws-finance'.
 create_workspace -name ws-finance -quiet
 sudo chgrp -R finance ws-finance
 sudo chmod 770 ws-finance
@@ -152,15 +152,27 @@ To grant access to a workspace, users must be added in the group that owns the w
 su padogrid
 ```
 
-5.2. Add user to group
+5.2 Create user
 
 ```bash
-# Add 'mike' in the primary group 'finance' and the secondary group 'padogrid'
+# Create the primary group to which the users will belong to
+sudo groupadd staff
+
+# Add user 'mike' to the primary group
+sudo useradd -m -g staff -s /bin/bash mike; \
+```
+
+5.3. Add user to group
+
+```bash
+# Add 'mike' in the secondary groups 'finance' and 'padogrid'.
+# Always assign a secondary group to a workspace. Otherwise, you will
+# not be able to revoke workspace privileges from users.
 sudo useradd -m -g finance -s /bin/bash mike
 sudo usermod -G padogrid mike
 ```
 
-5.3. Update `.bashrc` of the user. This needs to be done as root.
+5.4. Update `.bashrc` of the user. This needs to be done as root.
 
 ```bash
 # Login as root
@@ -177,7 +189,7 @@ Each user would take the following steps to access their workspace.
 
 1. Login to the OS
 2. Switch to the workspace
-3. Start using the workspace. The workspace is completely isolated. The user can only view the owned workspaces and cannot browse other workspaces. This applies to all RWEs. 
+3. Start using the workspace. The workspace is completely isolated. The user can only view the workspaces owend by the groups he/she belongs to and cannot browse other workspaces. This applies to all RWEs. 
 
 Example:
 
@@ -202,7 +214,7 @@ show_workspace
 
 ## Branching Out Workspaces
 
-A workspace can be branched out to a separate mount point by simply dedicating a mount point to the workspace or creating a symbolic link to a mount point path. Similaryl, the entire RWE can also be branched out to a separate mount point. By having a workspace on a separate mount point, it limits the use of the host OS's resources.
+A workspace can be branched out to a separate mount point by simply dedicating a mount point to the workspace or creating a symbolic link to a mount point path. Similarly, the entire RWE can also be branched out to a separate mount point. By having a workspace on a separate mount point, it limits the use of the host OS resources.
 
 ## Adding Nodes to Workspaces
 
@@ -220,22 +232,27 @@ If Kubernetes is preferred then the workspace owner creates the `k8s` components
 
 ## Creating Multiple Accounts - Example
 
-The following example shows how to create multiple user accounts, groups, and workspaces. It 1) adds the users, `mike`, `mary`, `matt`, `mia`, and `max` in the group `finance`, 2) creates the `ws-finance` workspace, and 3) updates each user's `.bashrc` file with a PadoGrid initialization command.
+The following example shows how to create multiple user accounts, groups, and workspaces. It 1) adds the users, `mike`, `mary`, `matt`, `mia`, and `max` in the secondary group `finance`, 2) creates the `ws-finance` workspace, and 3) updates each user's `.bashrc` file with a PadoGrid initialization command.
 
 ```bash
 # Login as padogrid
 su padogrid
 
-# Create user/group
+# Create primary group to which the users will belong to
+PRIMARY_GROUP="staff"
+sudo groupadd $PRIMARY_GROUP
+
+# Create user/secondary group. Users must belong to a secondary group.
 PADOGRID_USERS="mike mary matt mia max"
 GROUP="finance"
 sudo groupadd $GROUP
 for USER in $PADOGRID_USERS; do \
-   sudo useradd -m -g $GROUP -s /bin/bash $USER; \
-   sudo usermod -G padogrid $USER; \
+   sudo useradd -m -g $PRIMARY_GROUP -s /bin/bash $USER; \
+   sudo usermod -aG $GROUP,padogrid $USER; \
 done
 
-# Create workspace
+# Create workspace. Always assign a secondary group to a workspace. Otherwise, you
+# will not be able to revoke workspace privileges from users.
 WORKSPACE=ws-$GROUP
 create_workspace -name $WORKSPACE -quiet
 sudo chgrp -R $GROUP $WORKSPACE
@@ -276,6 +293,39 @@ switch_rwe $RWE
 GROUP="finance"
 WORKSPACE=ws-$GROUP
 sudo rm -rf $WORKSPACE
+```
+
+## Granting Workspace Privileges
+
+Granting workspace privileges for a user is analogous to ddding the user to the workspace group.
+
+```bash
+# Add the user 'mitch' to the 'finance' group
+sudo  usermod -aG mitch finance
+```
+
+### Revoking Workspace Privileges
+
+Revoking workspace previleges from a user is analogous to removing the user from the workspace group.
+
+```bash
+# Remove the user 'mitch' from the 'finance' group
+sudo gpasswd -d mitch finance
+```
+
+To revoke privileges to all workspaces, remove the user from the `padogrid` group.
+
+```bash
+# Remove the user 'mitch' from the 'padogrid' group
+sudo gpasswd -d mitch padogrid
+```
+
+## Removing User Account
+
+Removing a user account is analogous to removing the user from the OS.
+
+```bash
+sudo userdel -f -r mitch
 ```
 
 ---
