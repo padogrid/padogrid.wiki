@@ -304,7 +304,7 @@ Granting workspace privileges for a user is analogous to ddding the user to the 
 sudo  usermod -aG mitch finance
 ```
 
-### Revoking Workspace Privileges
+## Revoking Workspace Privileges
 
 Revoking workspace previleges from a user is analogous to removing the user from the workspace group.
 
