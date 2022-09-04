@@ -159,7 +159,7 @@ su padogrid
 sudo groupadd staff
 
 # Add user 'mike' to the primary group
-sudo useradd -m -g staff -s /bin/bash mike; \
+sudo useradd -m -g staff -s /bin/bash mike
 ```
 
 5.3. Add user to group
@@ -168,8 +168,7 @@ sudo useradd -m -g staff -s /bin/bash mike; \
 # Add 'mike' in the secondary groups 'finance' and 'padogrid'.
 # Always assign a secondary group to a workspace. Otherwise, you will
 # not be able to revoke workspace privileges from users.
-sudo useradd -m -g finance -s /bin/bash mike
-sudo usermod -G padogrid mike
+sudo usermod -aG finance,padogrid mike
 ```
 
 5.4. Update `.bashrc` of the user. This needs to be done as root.
@@ -183,16 +182,39 @@ echo ". /opt/padogrid/workspaces/rwe-test/initenv.sh -quiet" >> /home/mike/.bash
 
 ---
 
-## Granting Workspace Privileges
+## User Administration
+
+### Adding Group
+
+Adding a new group is analogous to adding a group in the OS.
+
+```bash
+# Add 'staff' group. Used as the primary group in examples
+sudo groupadd finance
+
+# Add 'finance' group. Used as a secondary group in examples.
+sudo groupadd finance
+```
+
+### Adding User Account
+
+Adding a new user account is analogous to adding a user in the OS.
+
+```bash
+# Add the user 'mitch' to the primary group 'staff'
+sudo useradd -m -g staff -s /bin/bash mitch
+```
+
+### Granting Workspace Privileges
 
 Granting workspace privileges for a user is analogous to ddding a user to the workspace group.
 
 ```bash
-# Add the user 'mitch' to the 'finance' group
-sudo  usermod -aG mitch finance
+# Add the user 'mitch' to the 'finance' and 'padogrid' groups
+sudo usermod -aG finance,padogrid mitch
 ```
 
-## Revoking Workspace Privileges
+### Revoking Workspace Privileges
 
 Revoking workspace previleges from a user is analogous to removing a user from the workspace group.
 
@@ -208,12 +230,143 @@ To revoke privileges to all workspaces, remove the user from the `padogrid` grou
 sudo gpasswd -d mitch padogrid
 ```
 
-## Removing User Account
+### Removing User Account
 
 Removing a user account is analogous to removing a user from the OS.
 
 ```bash
 sudo userdel -f -r mitch
+```
+
+## Workspace Administration
+
+All PadoGrid administrative operations must be conducted by the `padogrid` user.
+
+### Creating RWE
+
+```bash
+create_rwe -rwe rwe-test -quiet
+switch_rwe rwe-test
+# Set permissions for the RWE directory itself
+chmod 750 .
+# Set permissions for env files
+chmod 640 .addonenv.sh .*env.sh initenv.sh setenv.sh
+```
+
+Enable group permissions in RWE's `setenv.sh`
+
+```bash
+vi setenv.sh
+```
+
+At the bottom of `setenv.sh` set `GROUP_PERMISSIONS_ENABLED` to "true":
+
+```bash
+# Enable group permissions for workspace owners. If "true" then RWX permissions are
+# given to the user's secondary group.
+GROUP_PERMISSIONS_ENABLED="true"
+```
+
+### Creating Workspace
+
+```bash
+# Create workspace 'ws-finance'.
+create_workspace -name ws-finance -quiet
+sudo chgrp -R finance ws-finance
+sudo chmod 770 ws-finance
+```
+
+### Renaming Workspace
+
+```bash
+switch_rwe
+mv ws-finance ws-finance2
+```
+
+### Removing Workspace
+
+```bash
+# Backup and remove workspace
+remove_workspace -workspace ws-finance
+
+# Remove without backup
+cd_rwe
+rm -rf ws-finance
+```
+
+### Renaming RWE
+
+```bash
+switch_rwe rwe-test
+cd ..
+mv rwe-test rwe-test2
+```
+
+### Removing RWE
+
+```bash
+# Remove without backup
+cd_rwe rwe-test
+cd ..
+rm -rf rwe-test
+```
+
+## Product Administration
+
+### Installing Product
+
+If you have access to the Internet then run `install_padogrid`; otherwise, download each product and inflate them in the `/opt/padogrid/products` directory. See [Installing PadoGrid](Installing-PadoGrid) for instructions.
+
+```bash
+install_padogrid
+```
+
+### Updating Product
+
+```bash
+update_product
+```
+
+### Removing Product
+
+Product removals may disrupt workspaces. Before you remove products, notify all users and provide enough time for them to migrate to new product releases. Once the products are removed, the workspaces that depend on the removed products will be no longer operational.
+
+First, install a new release and update RWE (and workspaces). The following example upgrades `hazelcast-5.1.1` to `hazelcast-5.1.3`.
+
+```bash
+install_padogrid -product hazelcast-oss
+update_product -product hazelcast-oss
+```
+
+The `update_product` interactively guides you to update RWE and/or workspaces. Since you are removing the product, update RWE and all workspaces with the new release.
+
+```console
+...
+Hazelcast OSS
+   [0] (none)
+   [1] 5.1.3
+   [2] 5.1.1
+Enter a version to add [0]: 1
+Selected: [1] 5.1.3
+
+Apply selected version(s) to RWE?
+Enter 'r' for RWE, 'n' for no RWE, 'q' to quit this command: r
+
+Apply selected version(s) to the current workspace or all workspaces?
+Enter 'w' for current workspace, 'a' for all workspaces,
+      'n' for no workspaces,     'q' to quit this command: a
+...
+Enter 'c' to continue, 'r' to re-enter, 'q' to quit: c
+```
+
+If you have more than one RWEs, then run `update_product` on each RWE.
+
+You are now ready to remove the product. All products are installed in the `/opt/padogrid/products` directory. Find the ones you want to remove from that directory and remove them by running `rm`.
+
+```bash
+# Remove hazelcast-5.1.1
+cd ~/products
+rm -rf hazelcast-5.1.1
 ```
 
 ---
