@@ -14,7 +14,7 @@ We define the term *workspace owner* as one or more users that have full permiss
 - A support team owns several workspaces for testing new releases, reproducing problems, capturing timelines of events, archiving system images, and etc.
 - A production team owns several workspaces, each dedicated for a datacenter.
 
-## Mutli-Tenant Workspace Setup Sequence
+## Multi-Tenant Workspace Setup Sequence
 
 ### 1. Create system user account: `padogrid` 
 
