@@ -183,6 +183,41 @@ echo ". /opt/padogrid/workspaces/rwe-test/initenv.sh -quiet" >> /home/mike/.bash
 
 ---
 
+## Granting Workspace Privileges
+
+Granting workspace privileges for a user is analogous to ddding a user to the workspace group.
+
+```bash
+# Add the user 'mitch' to the 'finance' group
+sudo  usermod -aG mitch finance
+```
+
+## Revoking Workspace Privileges
+
+Revoking workspace previleges from a user is analogous to removing a user from the workspace group.
+
+```bash
+# Remove the user 'mitch' from the 'finance' group
+sudo gpasswd -d mitch finance
+```
+
+To revoke privileges to all workspaces, remove the user from the `padogrid` group.
+
+```bash
+# Remove the user 'mitch' from the 'padogrid' group
+sudo gpasswd -d mitch padogrid
+```
+
+## Removing User Account
+
+Removing a user account is analogous to removing a user from the OS.
+
+```bash
+sudo userdel -f -r mitch
+```
+
+---
+
 ## User Perspective
 
 Each user would take the following steps to access their workspace.
@@ -293,39 +328,6 @@ switch_rwe $RWE
 GROUP="finance"
 WORKSPACE=ws-$GROUP
 sudo rm -rf $WORKSPACE
-```
-
-## Granting Workspace Privileges
-
-Granting workspace privileges for a user is analogous to ddding the user to the workspace group.
-
-```bash
-# Add the user 'mitch' to the 'finance' group
-sudo  usermod -aG mitch finance
-```
-
-## Revoking Workspace Privileges
-
-Revoking workspace previleges from a user is analogous to removing the user from the workspace group.
-
-```bash
-# Remove the user 'mitch' from the 'finance' group
-sudo gpasswd -d mitch finance
-```
-
-To revoke privileges to all workspaces, remove the user from the `padogrid` group.
-
-```bash
-# Remove the user 'mitch' from the 'padogrid' group
-sudo gpasswd -d mitch padogrid
-```
-
-## Removing User Account
-
-Removing a user account is analogous to removing the user from the OS.
-
-```bash
-sudo userdel -f -r mitch
 ```
 
 ---
