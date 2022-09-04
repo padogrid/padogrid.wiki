@@ -1,4 +1,4 @@
-**[◀️  VM-Enabled Pods](VM-Enabled-Pods) :link: [JupyterLab ▶️](JupyterLab)**
+**[◀️  Multitenancy](Multitenancy) :link: [JupyterLab ▶️](JupyterLab)**
 
 ---
 
@@ -35,4 +35,4 @@ Working with Kryo can be error prone when you have many domain classes. For data
 
 ---
 
-**[◀️  VM-Enabled Pods](VM-Enabled-Pods) :link: [JupyterLab ▶️](JupyterLab)**
+**[◀️  Multitenancy](Multitenancy) :link: [JupyterLab ▶️](JupyterLab)**

@@ -1,0 +1,283 @@
+**[◀️ VM-Enabled Pods](VM-Enabled-Pods) :link: [Integrated Tools ▶️](Integrated-Tools)**
+
+---
+
+**Since Padogrid v0.9.20**
+
+PadoGrid by design includes support for multi-tenant distributed workspaces, allowing a user or a group of users to own a workspace or a sandbox environment that is completely isolated from other workspaces.
+
+We define the term *workspace owner* as one or more users that have full permissions (RWX) to a given workspace. Each workspace is independently managed and distributed by the workspace owner. This capability allows each workspace to branch out on their own to allocate system resources based on their needs. Some multi-tenant workspace examples are listed below.
+
+- A developer owns a workspace that requires only local resources such as a small Hazelcast cluster with masked data ingested.
+- A data scientist owns a workspace that spans several nodes with data analytics tools such as GemFire, Spark, and JupyterLab.
+- An application team owns a workspace that spans several nodes integrating many endpoints such as data sources, middleware, application server, load-balancer, and microservices.
+- A support team owns several workspaces for testing new releases, reproducing problems, capturing timelines of events, archiving system images, and etc.
+- A production team owns several workspaces, each dedicated for a datacenter.
+
+## Mutli-Tenant Workspace Setup Sequence
+
+### 1. Create system user account: `padogrid` 
+
+Managing multi-tenant workspaces is made simple by having the `padogrid` system account that has access to all RWEs and workspaces. The `padogrid` account serves as an administrator for creating and removing workspaces, adding and removing users and user groups, allocating workspace resources, etc. The following example shows how to create the `padogrid` account. Note that the home directory of `padogrid` should be `/opt/padogrid` to be consistent with PadoGrid Docker containers.
+
+```bash
+# Create a system account for user 'padogrid'. Set home directory to /opt/padogrid
+sudo useradd -m -r -U -s /bin/bash -d /opt/padogrid padogrid
+sudo passwd padogrid
+
+# Add padogrid the sudo group
+sudo usermod -aG sudo padogrid
+```
+
+### 2. Login as `padogrid` and install PadoGrid
+
+2.1. Install PadoGrid in **`/opt/padogrid`**, not `/opt/padogrid/Padogrid`
+
+```bash
+su padogrid
+cd
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/padogrid/padogrid/develop/padogrid-deployment/src/main/resources/common/bin_sh/install_padogrid)"
+```
+
+Inputs:
+
+:exclamation: Enter **`/opt/padogrid`** at the prompt.
+
+```console
+Enter the PadoGrid environment base directory path. All of the products will be installed in this directory.  [/opt/padogrid/Padogrid]:
+/opt/padogrid
+...
+```
+
+2.2. Update `.bashrc` (assuming you have created the default `myrwe` RWE from the previous step)
+
+```bash
+echo ". /opt/padogrid/workspaces/myrwe/initenv.sh -quiet" >> /opt/padogrid/.bashrc
+. /opt/padogrid/workspaces/myrwe/initenv.sh -quiet
+```
+
+2.3. Set permissions for PadoGrid base directories. The following security restrictions disallow PadoGrid users from downloading and installing products in the `/opt/padogrid` directory.
+
+```bash
+cd
+chmod 750 downloads products snapshots workspaces
+```
+
+2.4. Set permissions for the default workspace, `myws` to block all other users. This workspace should be used as a `padogrid` user's private workspace. You can rename it to a more suitable name as needed.
+
+```bash
+switch_rwe
+chmod 700 -R myws
+```
+
+### 3. Create an RWE and set permissions to RWE files
+
+:exclamation: **You must follow the steps shown in the example below for creating all new RWEs.**
+
+3.1. Login as `padogrid`
+
+```bash
+su padogrid
+cd
+```
+
+3.2. Create an RWE in which workspaces to be created
+
+```bash
+create_rwe -rwe rwe-test
+```
+
+3.3. Set file permissions for RWE files. Users are not allowed to modify these files.
+
+```bash
+# Switch to the newly created RWE
+switch_rwe rwe-test
+# Set permissions for the RWE directory itself
+chmod 750 .
+# Set permissions for env files
+chmod 640 .addonenv.sh .*env.sh initenv.sh setenv.sh
+```
+
+3.4. Enable group permissions in RWE's `setenv.sh`
+
+```bash
+vi setenv.sh
+```
+
+At the bottom of `setenv.sh` set `GROUP_PERMISSIONS_ENABLED` to "true":
+
+```bash
+# Enable group permissions for workspace owners. If "true" then RWX permissions are
+# given to the user's primary group.
+GROUP_PERMISSIONS_ENABLED="true"
+```
+
+### 4. Add workspaces
+
+With the security restrictions established for `rwe-test` in the previous section, PadoGrid effectively isolates each workspace from others by group. To access a workspace, a user must now belong to the group that owns the workspace.
+
+:exclamation: **You must follow the steps shown in the example below for creating all new workspaces.**
+
+4.1. Login as `padogrid`
+
+```bash
+su padogrid
+```
+
+4.2. Create group
+
+```bash
+# Add 'finance' group
+sudo groupadd finance
+```
+
+4.3. Create workspace per primary or secondary group
+
+```bash
+# Create workspace 'ws-finance'
+create_workspace -name ws-finance -quiet
+sudo chgrp -R finance ws-finance
+sudo chmod 770 ws-finance
+```
+
+### 5. Add users to group
+
+To grant access to a workspace, users must be added in the group that owns the workspace.
+
+:exclamation: **You must follow the steps shown in the example below for adding users to a group.**
+
+5.1. Login as `padogrid`
+
+```bash
+su padogrid
+```
+
+5.2. Add user to group
+
+```bash
+# Add 'mike' in the primary group 'finance' and the secondary group 'padogrid'
+sudo useradd -m -g finance -s /bin/bash mike
+sudo usermod -G padogrid mike
+```
+
+5.3. Update `.bashrc` of the user. This needs to be done as root.
+
+```bash
+# Login as root
+su -
+
+echo ". /opt/padogrid/workspaces/rwe-test/initenv.sh -quiet" >> /home/mike/.bashrc
+```
+
+---
+
+## User Perspective
+
+Each user would take the following steps to access their workspace.
+
+1. Login to the OS
+2. Switch to the workspace
+3. Start using the workspace. The workspace is completely isolated. The user can only view the owned workspaces and cannot browse other workspaces. This applies to all RWEs. 
+
+Example:
+
+```bash
+# Login
+ssh mike@padogrid-node
+
+# Display all RWEs and workspaces owne by 'mike'
+padogrid
+
+# Display all workspaces in the current RWE owned by 'mike'
+show_rwe
+
+# Switch to the 'ws-fiance' workspaced in the current RWE owned by 'mike'
+switch_workspace ws-finance
+
+# Display current workspace (ws-finance) contents
+show_workspace
+```
+
+---
+
+## Branching Out Workspaces
+
+A workspace can be branched out to a separate mount point by simply dedicating a mount point to the workspace or creating a symbolic link to a mount point path. Similaryl, the entire RWE can also be branched out to a separate mount point. By having a workspace on a separate mount point, it limits the use of the host OS's resources.
+
+## Adding Nodes to Workspaces
+
+Each workspace is independently configured such that you can assign any number of nodes. The workspace owner can enable VMs in the workspace by simply listing the VM addresses in the configuration file. These VMs could be AWS EC2 VMs or on-prem VMs, for example.
+
+## Working with Docker Containers
+
+Docker containers can be launched on the host OS or remote machines using the `create_docker` and `install_bundle` commands. 
+
+## Working with Kubernetes
+
+If Kubernetes is preferred then the workspace owner creates the `k8s` components using the `create_k8s` and `install_bundle` commands.
+
+----
+
+## Creating Multiple Accounts - Example
+
+The following example shows how to create multiple user accounts, groups, and workspaces. It 1) adds the users, `mike`, `mary`, `matt`, `mia`, and `max` in the group `finance`, 2) creates the `ws-finance` workspace, and 3) updates each user's `.bashrc` file with a PadoGrid initialization command.
+
+```bash
+# Login as padogrid
+su padogrid
+
+# Create user/group
+PADOGRID_USERS="mike mary matt mia max"
+GROUP="finance"
+sudo groupadd $GROUP
+for USER in $PADOGRID_USERS; do \
+   sudo useradd -m -g $GROUP -s /bin/bash $USER; \
+   sudo usermod -G padogrid $USER; \
+done
+
+# Create workspace
+WORKSPACE=ws-$GROUP
+create_workspace -name $WORKSPACE -quiet
+sudo chgrp -R $GROUP $WORKSPACE
+sudo chmod 770 $WORKSPACE
+sudo setfacl -L -R -d -m u::rwX -m g::rwx -m o::000 $WORKSPACE
+
+# Login as root
+su -
+
+# Append PadoGrid initialization command in each user's .bashrc
+RWE="rwe-test"
+PADOGRID_USERS="mike mary matt mia max"
+for USER in $PADOGRID_USERS; do \
+   echo ". /opt/padogrid/workspaces/$RWE/initenv.sh -quiet" >> /home/$USER/.bashrc; \
+done
+exit
+```
+
+## Removing Multiple Accounts - Example
+
+We can remove all the accounts and the workspace we created in the previous example as follows.
+
+```bash
+# Login as padogrid
+su padogrid
+
+# Remove user/group
+PADOGRID_USERS="mike mary matt mia max"
+GROUP="finance"
+for USER in $PADOGRID_USERS; do \
+   sudo userdel -f -r $USER; \
+done
+sudo groupdel $GROUP
+
+# Remove workspace
+RWE="rwe-test"
+switch_rwe $RWE
+GROUP="finance"
+WORKSPACE=ws-$GROUP
+sudo rm -rf $WORKSPACE
+```
+
+---
+
+**[◀️ VM-Enabled Pods](VM-Enabled-Pods) :link: [Integrated Tools ▶️](Integrated-Tools)**

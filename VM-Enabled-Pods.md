@@ -1,4 +1,4 @@
-**[◀️ Tested Vagrant Boxes](Tested-Vagrant-Boxes) :link: [Integrated Tools ▶️](Integrated-Tools)**
+**[◀️ Tested Vagrant Boxes](Tested-Vagrant-Boxes) :link: [Multitenancy ▶️](Multitenancy)**
 
 ---
 
@@ -172,4 +172,4 @@ Host key verification failed.
 
 ---
 
-**[◀️ Tested Vagrant Boxes](Tested-Vagrant-Boxes) :link: [Integrated Tools ▶️](Integrated-Tools)**
+**[◀️ Tested Vagrant Boxes](Tested-Vagrant-Boxes) :link: [Multitenancy ▶️](Multitenancy)**
