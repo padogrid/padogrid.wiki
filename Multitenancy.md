@@ -238,6 +238,27 @@ Removing a user account is analogous to removing a user from the OS.
 sudo userdel -f -r mitch
 ```
 
+### Displaying Groups
+
+```bash
+# Display all defined groups
+groups
+```
+
+### Displaying User Groups
+
+```bash
+# Display all groups that 'mitch' belongs to
+groups mitch
+```
+
+## Displaying Primary Group
+
+```bash
+# Display the primary group that 'mitch' belongs to
+getent group mitch
+```
+
 ## Workspace Administration
 
 All PadoGrid administrative operations must be conducted by the `padogrid` user.
@@ -379,6 +400,8 @@ Each user would take the following steps to access their workspace.
 2. Switch to the workspace
 3. Start using the workspace. The workspace is completely isolated. The user can only view the workspaces owend by the groups he/she belongs to and cannot browse other workspaces. This applies to all RWEs. 
 
+:pencil2: The '/opt/padogrid/downloads' and '/opt/padogrid/products' directories are accessible by all users. The `padogrid` administrator can make product distributions and artifacts available in `/opt/padogrid/downloads` and install any products in `/opt/padogrid/products`.
+
 Example:
 
 ```bash
@@ -397,6 +420,10 @@ switch_workspace ws-finance
 # Display current workspace (ws-finance) contents
 show_workspace
 ```
+
+Normally, workspaces run in a controlled environment accessible by only a select group of system administrators. Each administrator must strictly comply with the security governance estalished by the company across all the workspaces they are responsible for.
+
+In an uncontrolled environment, the same security governance applies but the users are allowed to manage their own workspaces. This means workspaces would compete for system resources. To prevent this, each workspace should be installed on dedicated machines. This can be achieved by creating a VM-enabled workspace and auto-login users to one of the VMs. VMs can be any remote machines such as AWS EC2.
 
 ---
 
