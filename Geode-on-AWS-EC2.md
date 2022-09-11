@@ -356,7 +356,7 @@ If you terminate the EC2 instances without removing the workspace, then your wor
 
 [Reactivating Workspaces on AWS EC2](Reactivating-Workspaces-on-AWS-EC2.md)
 
-## Tear Down
+## Teardown
 
 1. Stop the cluster
 
