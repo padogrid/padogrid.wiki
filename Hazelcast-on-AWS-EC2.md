@@ -264,12 +264,12 @@ The encrypted keys are then placed in the configuration file along with the Encr
 
 ## Hazelcast License Keys
 
-For our example, we have installed Hazelcast Enterprise which requires a license key. The license keys are normally placed in the RWE `.hazelcastenv.sh` file (`$PADOGRID_WORKSPACES_HOME/.hazelcastenv.sh`), which is synchronized when you execute the `vm_sync` command (see next section). If you need to use license keys other than the ones set in the `.hazelcastenv.sh` file then you can set them in the workspace's `setenv.sh` file, which overrides the environment variables set in the `.hazelcastenv.sh` file.
+For our example, we have installed Hazelcast Enterprise which requires a license key. The license keys are normally placed in the RWE `.hazelcastenv.sh` file (`$PADOGRID_WORKSPACES_HOME/.hazelcastenv.sh`), which is synchronized when you execute the `vm_sync` command (see next section). If you need to use license keys other than the ones set in the `.hazelcastenv.sh` file then you can set them in the clusters's `setenv.sh` file, which overrides the environment variables set in the `.hazelcastenv.sh` file.
 
 ```bash
 # Change directory to the current workspace, 'ws-aws-hazelcast', i.e., $PADOGRID_WORKSPACE
-cd_workspace
-vi setenv.sh
+cd_cluster
+vi bin_sh/setenv.sh
 ```
 
 Add the license keys in `setenv.sh` to override `.hazelcastenv.sh` (Do this only if you need to override the license keys set in `.hazelcastenv.sh`):

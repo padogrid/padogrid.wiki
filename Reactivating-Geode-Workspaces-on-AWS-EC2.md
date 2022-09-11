@@ -16,7 +16,7 @@ A few days later, you return to your work and are in need of reinstating the sam
 
 VM workspace activation steps involve updating two (2) workspace and cluster configuration files with the public IP addresses of new EC2 instances.
 
-- Workspace: `setenv.sh`
+- Workspace: `vmenv.sh`
 - Cluster: `cluster.properties`
 
 Let's walk through the workspace reactivation steps using the same example workspace described in the following article:
@@ -38,13 +38,13 @@ First, launch the desired number of EC2 instances from the EC2 Dashboard. For ou
 | member4    | 3.17.142.94   | us-east-2b        |
 
 
-### 2. Update Workspace `setenv.sh`
+### 2. Update Workspace `vmenv.sh`
 
-Gather the public IP addresses of the EC2 instances and list them in the workspace `setenv.sh` file.
+Gather the public IP addresses of the EC2 instances and list them in the workspace `vmenv.sh` file.
 
 ```console
 switch_workspace ws-aws-gemfire
-vi setenv.sh
+vi vmenv.sh
 ```
 
 Set the `VM_HOSTS` property with the public IP addresses and make sure `VM_USER` is set to the correct user name.
