@@ -2,7 +2,7 @@
 
 ---
 
-**Since Padogrid v0.9.20**
+*Since Padogrid v0.9.20*
 
 PadoGrid by design includes support for multi-tenant distributed workspaces, allowing a user or a group of users to own a workspace or a sandbox environment that is completely isolated from other workspaces.
 
