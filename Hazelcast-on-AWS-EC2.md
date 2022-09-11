@@ -104,7 +104,7 @@ switch_cluster myhz
 vi etc/cluster.properties
 ```
 
-Change the heap and host properties in that file as follows:
+Change the heap and host properties in that file as shown below. You may not able to run Hazelcast with the max heap size greater than 512 MB on `t2.micro` EC2 instances. You can create a swapspace to overcome this limitation, however. Please see the next section for instructions on creating a swap space.
 
 ```bash
 # Lower the heap size from 1g to 512m
@@ -159,6 +159,21 @@ Hazelcast provides an EC2 discovery service which discovers EC2 instances along 
     <partition-group enabled="true" group-type="ZONE_AWARE"></partition-group>
     ...
 </hazelcast>
+```
+
+## Swap Space
+
+The `t2.micro` EC2 instances do not include swap spaces. The following example shows how to add a 1-GB swap space to enable virtual memory on all VMs. This allows you increase the max heap size.
+
+```bash
+# Create swap space of 1 GB. To change the swap space size, change the count.
+# For example, to increase to 2 GB, set count=16 (128 MB * 16).
+vm_exec "sudo dd if=/dev/zero of=/swapfile bs=128M count=8 && \
+sudo dd if=/dev/zero of=/swapfile bs=128M count=8 && \
+sudo chmod 600 /swapfile && \
+sudo mkswap /swapfile && \
+sudo swapon /swapfile && \
+sudo swapon -s"
 ```
 
 ## Optional: EncryptionReplacer
