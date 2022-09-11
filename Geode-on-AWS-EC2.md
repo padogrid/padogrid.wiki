@@ -2,7 +2,9 @@
 
 ---
 
-**Since Padogrid v0.9.20**
+*Since Padogrid v0.9.20*
+
+---
 
 # Geode/GemFire on AWS EC2 Instances
 
