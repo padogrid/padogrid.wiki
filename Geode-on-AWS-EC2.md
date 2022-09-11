@@ -268,17 +268,17 @@ cd bin_sh
 
 ### Including Additional EC2 Instances
 
-You can include additional EC2 instances to the workspace by entering the new instance IP addresses in the workspace `setenv.sh` file. Let's launch a new EC2 instance for running client apps. We ran the `perf_test` app locally from your laptop in the previous section. We'll use this new EC2 instance to run the same app from the new EC2 instance. For our example, the new EC2 instance has the following IP address.
+You can include additional EC2 instances to the workspace by entering the new instance IP addresses in the workspace `vmenv.sh` file. Let's launch a new EC2 instance for running client apps. We ran the `perf_test` app locally from your laptop in the previous section. We'll use this new EC2 instance to run the same app from the new EC2 instance. For our example, the new EC2 instance has the following IP address.
 
 | Name       | IP Address     | 
 | ---------- | -------------- |
 | client     | 18.219.75.145  |
 
-Let's add the IP address to the workspace `setenv.sh` file.
+Let's add the IP address to the workspace `vmenv.sh` file.
 
 ```console
 cd_workspace
-vi setenv.sh
+vi vmenv.sh
 ```
 
 Append the new IP address to the VM_HOSTS environment variable as follows:
@@ -287,7 +287,7 @@ Append the new IP address to the VM_HOSTS environment variable as follows:
 VM_HOSTS="3.135.221.186,18.191.168.36,3.135.186.150,3.135.232.83,18.218.40.90,18.217.250.90,18.219.75.145"
 ```
 
-After saving the `setenv.sh` file, run `vm_sync` to synchronize the VMs so that the new instance will have PadoGrid installed.
+After saving the `vmenv.sh` file, run `vm_sync` to synchronize the VMs so that the new instance will have PadoGrid installed.
 
 ```console
 vm_sync
