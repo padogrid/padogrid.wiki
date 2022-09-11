@@ -524,7 +524,7 @@ cd bin_sh
 
 If you terminate the EC2 instances without removing the workspace, then your workspace will be preserved in your local machine. This means you can later reactivate the workspace by simply launching new EC2 instances and configuring the workspace with the new public IP addresses. The following link provides step-by-step instructions describing how to reactivate VM workspaces.
 
-[Reactivating Hazelcast Workspaces on AWS EC2](Reactivating-Hazelcast-Workspaces-on-AWS-EC2.md)
+[Reactivating Hazelcast Workspaces on AWS EC2](Reactivating-Hazelcast-Workspaces-on-AWS-EC2)
 
 ## Teardown
 
