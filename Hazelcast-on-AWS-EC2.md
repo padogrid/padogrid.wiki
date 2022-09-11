@@ -176,6 +176,22 @@ sudo swapon /swapfile && \
 sudo swapon -s"
 ```
 
+You can start the swap file at boot time by editing the `/etc/fstab` file. You can skip this step if you won't be rebooting the VMs.
+
+```bash
+# ssh into VM
+ssh -i mykey.pem ec2-user@18.219.75.145
+sudo vi /etc/fstab
+```
+
+Add the following new line at the end of the file, save the file, and then exit:
+
+```bash
+/swapfile swap swap defaults 0 0
+```
+
+You must carry out the above steps for each VM.
+
 ## Optional: EncryptionReplacer
 
 Hazelcast EncryptionReplacer allows you to replace encrypted variables. We can use it to optionally encrypt the AWS access and secret keys. For our example, let's supply a password file and use its content as a part of the encryption password. The `my-password.txt` file used in the following example can contain any text that you want to make a part of the encryption password. You can find further details from the [Hazelcast manual](https://docs.hazelcast.org/docs/latest/manual/html-single/).

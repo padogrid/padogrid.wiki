@@ -135,6 +135,22 @@ sudo swapon /swapfile && \
 sudo swapon -s"
 ```
 
+You can start the swap file at boot time by editing the `/etc/fstab` file. You can skip this step if you won't be rebooting the VMs.
+
+```bash
+# ssh into VM
+ssh -i mykey.pem ec2-user@18.219.75.145
+sudo vi /etc/fstab
+```
+
+Add the following new line at the end of the file, save the file, and then exit:
+
+```bash
+/swapfile swap swap defaults 0 0
+```
+
+You must carry out the above steps for each VM.
+
 ## Sync VMs
 
 Run `vm_sync` to synchronize the workspace.
