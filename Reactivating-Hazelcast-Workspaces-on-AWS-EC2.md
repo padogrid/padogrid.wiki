@@ -96,33 +96,9 @@ Workspace sync: ws-aws-hazelcast
    Synchronizing 18.218.42.247...
    Synchronizing 18.222.225.117...
    Synchronizing 18.188.216.237...
-------------------------------------------------------------------------------------------
-WARNING:
-/home/ec2-user/Hazelcast/jdk1.8.0_271
-   JDK not installed on the following VMs. The workspace will not be operational
-   until you install JDK on these VMs.
-       3.18.113.154 3.21.44.203 18.218.42.247 18.222.225.117 18.188.216.237
 
-VM Java Home Path:
-      /home/ec2-user/Hazelcast/jdk1.8.0_271
-
-To install Java on the above VMs, download the correct version of JDK and execute 'vm_install'.       
-Example:
-   vm_install -java jdk1.8.0_271.tar.gz
-------------------------------------------------------------------------------------------
-------------------------------------------------------------------------------------------
-WARNING:
-   Hazelcast is not installed on the following VMs. The workspace will not be operational
-   until you install Hazelcast on these VMs.
-       3.18.113.154 3.21.44.203 18.218.42.247 18.222.225.117 18.188.216.237
-
-VM Hazelcast Path:
-    /home/dpark/Work/linux/hazelcast-enterprise-4.1.1
-
-To install Hazelcast on the above VMs, download the correct version of Hazelcast and execute 'vm_install'.
-Example:
-   vm_install -hazelcast hazelcast-enterprise-4.1.1.tar.gz
-------------------------------------------------------------------------------------------
+Updating remote (VM) '.bashrc' if needed...
+...
 Workspace sync complete.
 ```
 
@@ -131,8 +107,9 @@ Workspace sync complete.
 `vm_sync` will display warning messages similar to the output shown above since the new EC2 instances do not have the required software installed. Download the required software and install them by running the `vm_install` command as shown below.
 
 ```console
-vm_install -java ~/Downloads/jdk-8u271-linux-x64.tar.gz \
-           -product ~/Downloads/hazelcast-enterprise-4.1.1.tar.gz
+vm_install -product ~/Downloads/jdk-8u333-linux-x64.tar.gz
+vm_install -product ~/Downloads/hazelcast-enterprise-5.1.3.tar.gz
+vm_install -product ~/Downloads/hazelcast-management-center-5.1.4.tar.gz
 ```
 
 ### 6. Start Cluster

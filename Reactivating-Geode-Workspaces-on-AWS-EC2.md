@@ -76,6 +76,7 @@ vm.user=ec2-user
 vm.3.15.231.153.hostnameForClients=3.15.231.153
 vm.3.15.231.153.redundancyZone=us-east-2a
 vm.3.136.19.139.hostnameForClients=3.136.19.139
+
 vm.3.136.19.139.redundancyZone=us-east-2a
 vm.3.137.41.211.hostnameForClients=3.137.41.211
 vm.3.137.41.211.redundancyZone=us-east-2a
@@ -84,6 +85,7 @@ vm.3.137.41.211.redundancyZone=us-east-2a
 vm.3.16.188.49.hostnameForClients=3.16.188.49
 vm.3.16.188.49.redundancyZone=us-east-2b
 vm.18.225.36.155.hostnameForClients=18.225.36.155
+
 vm.18.225.36.155.redundancyZone=us-east-2b
 vm.3.17.142.94.hostnameForClients=3.17.142.94
 vm.3.17.142.94.redundancyZone=us-east-2b
@@ -118,29 +120,9 @@ Workspace sync: ws-aws-gemfire
    Synchronizing 3.16.188.49...
    Synchronizing 18.225.36.155...
    Synchronizing 3.17.142.94...
-------------------------------------------------------------------------------------------
-WARNING:
-/home/ec2-user/Geode/jdk1.8.0_212
-   JDK not installed on the following VMs. The workspace will not be operational
-   until you install JDK on these VMs.
-       3.15.231.153 3.136.19.139 3.137.41.211 3.16.188.49 18.225.36.155 3.17.142.94
-VM Java Home Path:
-      /home/ec2-user/Geode/jdk1.8.0_212
-To install Java on the above VMs, download the correct version of JDK and execute 'vm_install'.
-Example:
-   vm_install -java jdk1.8.0_212.tar.gz
-------------------------------------------------------------------------------------------
-------------------------------------------------------------------------------------------
-WARNING:
-   Geode is not installed on the following VMs. The workspace will not be operational
-   until you install Geode on these VMs.
-       3.15.231.153 3.136.19.139 3.137.41.211 3.16.188.49 18.225.36.155 3.17.142.94
-VM Geode Path:
-    /home/ec2-user/Geode/pivotal-gemfire-9.10.0
-To install Geode on the above VMs, download the correct version of JDK and execute 'vm_install'.
-Example:
-   vm_install -geode pivotal-gemfire-9.10.0.tar.gz
-------------------------------------------------------------------------------------------
+
+Updating remote (VM) '.bashrc' if needed...
+...
 Workspace sync complete.
 ```
 
@@ -149,8 +131,8 @@ Workspace sync complete.
 `vm_sync` will display warning messages similar to the output shown above since the new EC2 instances do not have the required software installed. Download the required software and install them by running the `vm_install` command as shown below.
 
 ```console
- vm_install -java ~/Downloads/jdk-8u212-linux-x64.tar.gz \
-            -geode ~/Downloads/pivotal-gemfire-9.10.0.tgz
+vm_install -product ~/Downloads/jdk-8u333-linux-x64.tar.gz
+vm_isntall -product ~/Downloads/vmware-gemfire-9.15.1.tgz
 ```
 
 ### 6. Start Cluster
