@@ -252,7 +252,7 @@ groups
 groups mitch
 ```
 
-## Displaying Primary Group
+### Displaying Primary Group
 
 ```bash
 # Display the primary group that 'mitch' belongs to
