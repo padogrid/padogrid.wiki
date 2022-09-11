@@ -87,11 +87,11 @@ The following table shows the breakdown of the options used in the example.
 
 The following table shows rest of the options not included in the example. These options take default values if not specified.
 
-| Option         | Default Value                                             | Description                           |
-|--------------- | --------------------------------------------------------- | ------------------------------------- |
-| -cluster       | myhz                                                      | Cluster name                          |
-| -vm-padogrid   | Local PadoGrid installation is auto-deployed by `vm_sync` | PADOGRID_HOME, EC2 instances          |
-| -vm-java       | Must be installed separately using `vm_install`           | JAVA_HOME, EC2 instances              |
+| Option         | Default Value         | Description                              |
+|--------------- | --------------------- | ---------------------------------------- |
+| -cluster       | myhz                  | Cluster name                             |
+| -vm-padogrid   | ~/Padogrid            | PadoGrid base directory on EC2 instances |
+| -vm-java       | JDK installation path | JAVA_HOME on EC2 instances. Use `vm_install` to install JDK. |
 
 ## Configure Cluster
 
