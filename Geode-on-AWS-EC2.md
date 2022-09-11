@@ -2,6 +2,8 @@
 
 ---
 
+**Since Padogrid v0.9.20**
+
 # Geode/GemFire on AWS EC2 Instances
 
 This article provides step-by-step instructions for creating and running a VM workspace on AWS EC2 instances.
@@ -27,50 +29,50 @@ To create a workspace, run `create_workspace`, which by default runs in the inte
 create_workspace -quiet \
 -name ws-aws-gemfire \
 -cluster mygemfire \
--java /home/dpark/Work/linux/jdk1.8.0_212 \
--product /home/dpark/Work/linux/pivotal-gemfire-9.10.0 \
+-java /Library/Java/JavaVirtualMachines/jdk1.8.0_333.jdk/Contents/Home \
+-product /Users/dpark/Padogrid/products/vmware-gemfire-9.15.1 \
 -vm 3.135.221.186,18.191.168.36,3.135.186.150,3.135.232.83,18.218.40.90,18.217.250.90 \
--vm-java /home/ec2-user/Geode/jdk1.8.0_212 \
--vm-product /home/ec2-user/Geode/pivotal-gemfire-9.10.0 \
--vm-padogrid /home/ec2-user/Geode/padogrid_0.9.7 \
--vm-workspaces /home/ec2-user/Geode/workspaces \
 -vm-user ec2-user \
--vm-key /home/dpark/Work/aws/dpark.pem
+-vm-key mykey.pem
 ```
 
 The above creates the workspace named `ws-aws-gemfire` and places all the installations in the `/home/ec2-user/Geode` directory. When you are done with installation later, each EC2 instance will have the following folder contents:
 
 ```console
-/home/ec2-user/Geode
-├── pivotal-gemfire-9.10.0
-├── padogrid_0.9.7
-├── jdk1.8.0_212
+/home/ec2-user/Padogrid
+├── downloads
+│   ├── jdk-8u333-linux-x64.tar.gz
+│   └── vmware-gemfire-9.15.1.tgz
+├── products
+│   ├── padogrid_0.9.20
+│   ├── jdk1.8.0_333
+│   └── vmware-gemfire-9.15
 └── workspaces
-    ├── initenv.sh
-    ├── setenv.sh
     └── ws-aws-gemfire
         └── clusters
             └── mygemfire
 ```
 
-The non-vm options, `-java` and `-product` must be set to Java and Geode home paths in your local file system.
+The non-vm options, `-java` and `-product` must be set to Java and GemFire home paths in your local file system.
 
-The following table shows the breakdown of the options.
+The following table shows the breakdown of the options used in the example.
 
-| Option         | Value                                                    | Description                     |
-|--------------- | -------------------------------------------------------- | ------------------------------- |
-| -name          | ws-aws-gemfire                                           | Workspace name                  |
-| -cluster       | mygeode                                                  | Cluster name                    |
-| -java          | /home/dpark/Work/linux/jdk1.8.0_212                      | JAVA_HOME, local file system    |
-| -product       | /home/dpark/Work/linux/pivotal-gemfire-9.10.0            | GEODE_HOME, local file system   |
-| -vm            | 3.135.221.186,18.191.168.36,3.135.186.150,3.135.232.83, 18.218.40.90,18.217.250.90 | EC2 instance public IP addresses. Must be separated by comma with no spaces |
-| -vm-java       | /home/ec2-user/Geode/jdk1.8.0_212                        | JAVA_HOME, EC2 instances        |
-| -vm-product    | /home/ec2-user/Geode/pivotal-gemfire-9.10.0              | GEODE_HOME, EC2 instances       |
-| -vm-padogrid   | /home/ec2-user/Geode/padogrid_0.9.7             | PADOGRID_HOME, EC2 instances |
-| -vm-workspaces | /home/ecs2-user/Geode/workspaces                         | PADOGRID_WORKSPACES_HOME, EC2 instances |
-| -vm-user       | ec2-user                                                 | User name, EC2 instances        |
-| -vm-key        | /home/dpark/Work/aws/dpark.pem                           | Private key file, local file system |
+| Option         | Value                                                            | Description                     |
+|--------------- | ---------------------------------------------------------------- | ------------------------------- |
+| -name          | ws-aws-gemfire                                                   | Workspace name                  |
+| -java          | /Library/Java/JavaVirtualMachines/jdk1.8.0_333.jdk/Contents/Home | JAVA_HOME, local file system    |
+| -product       | /Users/dpark/Padogrid/products/vmware-gemfire-9.15               | GEMFIRE_HOME, local file system |
+| -vm            | 3.18.113.154,3.21.44.203,18.218.42.247, 18.222.225.117,18.188.216.237 | EC2 instance public IP addresses. Must be separated by comma with no spaces. |
+| -vm-user       | ec2-user                                                         | User name, EC2 instances        |
+| -vm-key        | mykey.pem                                                        | Private key file, local file system |
 
+The following table shows rest of the options not included in the example. These options take default values if not specified.
+
+| Option         | Default Value                                             | Description                           |
+|--------------- | --------------------------------------------------------- | ------------------------------------- |
+| -cluster       | myhz                                                      | Cluster name                          |
+| -vm-padogrid   | Local PadoGrid installation is auto-deployed by `vm_sync` | PADOGRID_HOME, EC2 instances          |
+| -vm-java       | Must be installed separately using `vm_install`           | JAVA_HOME, EC2 instances              |
 
 ## Configure Cluster
 
@@ -110,6 +112,7 @@ Lastly, set the redundancy zone for each of the VM. We can use any name as long 
 vm.3.135.221.186.redundancyZone=us-east-2a
 vm.18.191.168.36.redundancyZone=us-east-2a
 vm.3.135.186.150.redundancyZone=us-east-2a
+
 vm.3.135.232.83.redundancyZone=us-east-2b
 vm.18.218.40.90.redundancyZone=us-east-2b
 vm.18.217.250.90.redundancyZone=us-east-2b
@@ -128,12 +131,12 @@ vm_sync
 The above command reports the following:
 
 ```console
-Deploying padogrid_0.9.7 to 3.135.221.186...
-Deploying padogrid_0.9.7 to 18.191.168.36...
-Deploying padogrid_0.9.7 to 3.135.186.150...
-Deploying padogrid_0.9.7 to 3.135.232.83...
-Deploying padogrid_0.9.7 to 18.218.40.90...
-Deploying padogrid_0.9.7 to 18.217.250.90...
+Deploying padogrid_0.9.20 to 3.135.221.186...
+Deploying padogrid_0.9.20 to 18.191.168.36...
+Deploying padogrid_0.9.20 to 3.135.186.150...
+Deploying padogrid_0.9.20 to 3.135.232.83...
+Deploying padogrid_0.9.20 to 18.218.40.90...
+Deploying padogrid_0.9.20 to 18.217.250.90...
 
 Workspace sync: ws-aws-gemfire
    Synchronizing 3.135.221.186...
@@ -142,38 +145,19 @@ Workspace sync: ws-aws-gemfire
    Synchronizing 3.135.232.83...
    Synchronizing 18.218.40.90...
    Synchronizing 18.217.250.90...
-------------------------------------------------------------------------------------------
-WARNING:
-/home/ec2-user/Geode/jdk1.8.0_212
-   JDK not installed on the following VMs. The workspace will not be operational
-   until you install JDK on these VMs.
-       3.135.221.186 18.191.168.36 3.135.186.150 3.135.232.83 18.218.40.90 18.217.250.90
-VM Java Home Path:
-      /home/ec2-user/Geode/jdk1.8.0_212
-To install Java on the above VMs, download the correct version of JDK and execute 'vm_install'.
-Example:
-   vm_install -java jdk1.8.0_212.tar.gz
-------------------------------------------------------------------------------------------
-------------------------------------------------------------------------------------------
-WARNING:
-   Geode is not installed on the following VMs. The workspace will not be operational
-   until you install Geode on these VMs.
-       3.135.221.186 18.191.168.36 3.135.186.150 3.135.232.83 18.218.40.90 18.217.250.90
-VM Geode Path:
-    /home/ec2-user/Geode/pivotal-gemfire-9.10.0
-To install Geode on the above VMs, download the correct version of JDK and execute 'vm_install'.
-Example:
-   vm_install -product pivotal-gemfire-9.10.0.tar.gz
-------------------------------------------------------------------------------------------
+
+Updating remote (VM) '.bashrc' if needed...
+...
+Workspace sync complete.
 ```
 
 ## Install Software
 
-`vm_sync` will display warning messages similar to the output shown above since the new EC2 instances do not have the required software installed. Download the required software and install them by running the `vm_install` command as shown below.
+`vm_sync` will display warning messages indicating the new EC2 instances do not have the required software installed. Download the required software and install them by running the `vm_install` command as shown in the following example.
 
 ```console
-vm_install -java ~/Downloads/jdk-8u212-linux-x64.tar.gz \
-           -product ~/Downloads/pivotal-gemfire-9.10.0.tgz
+vm_install -product ~/Downloads/jdk-8u333-linux-x64.tar.gz
+vm_isntall -product ~/Downloads/vmware-gemfire-9.15.1.tgz
 ```
 
 ## Start Cluster
@@ -289,37 +273,17 @@ Workspace sync: ws-aws-gemfire
    Synchronizing 18.218.40.90...
    Synchronizing 18.217.250.90...
    Synchronizing 18.219.75.145...
-------------------------------------------------------------------------------------------
-WARNING:
-/home/ec2-user/Geode/jdk1.8.0_212
-   JDK not installed on the following VMs. The workspace will not be operational
-   until you install JDK on these VMs.
-       18.219.75.145
-VM Java Home Path:
-      /home/ec2-user/Geode/jdk1.8.0_212
-To install Java on the above VMs, download the correct version of JDK and execute 'vm_install'.
-Example:
-   vm_install -java jdk1.8.0_212.tar.gz
-------------------------------------------------------------------------------------------
-------------------------------------------------------------------------------------------
-WARNING:
-   Geode is not installed on the following VMs. The workspace will not be operational
-   until you install Geode on these VMs.
-       18.219.75.145
-VM Geode Path:
-    /home/ec2-user/Geode/pivotal-gemfire-9.10.0
-To install Geode on the above VMs, download the correct version of JDK and execute 'vm_install'.
-Example:
-   vm_install -product pivotal-gemfire-9.10.0.tar.gz
-------------------------------------------------------------------------------------------
+...
+Updating remote (VM) '.bashrc' if needed...
+...
 Workspace sync complete.
 ```
 
 Let's install Java and GemFire as before.
 
 ```console
- vm_install -java ~/Downloads/jdk-8u212-linux-x64.tar.gz \
-            -product ~/Downloads/pivotal-gemfire-9.10.0.tgz
+vm_install -product ~/Downloads/jdk-8u333-linux-x64.tar.gz
+vm_isntall -product ~/Downloads/vmware-gemfire-9.15.1.tgz
 ```
 
 ### Running Apps from EC2 Instances
@@ -329,18 +293,11 @@ In the previous section, we added a new EC2 instance for running client apps.
 Login to the client instance.
 
 ```console
-# First change directory to the workspace where the key file (dpark.pem) is located.
+# First change directory to the workspace where the key file (mykey.pem) is located.
 cd_workspace
 
 # ssh into the client VM
-ssh -i dpark.pem ec2-user@18.219.75.145
-```
-
-We need to initialize PadoGrid before we can run apps. Let's do this in `.bashrc` so that it is done automatically when we login next time.
-
-```console
-echo ". /home/ec2-user/Geode/workspaces/initenv.sh -quiet" >> ~/.bashrc
-. ~/.bashrc
+ssh -i mykey.pem ec2-user@18.219.75.145
 ```
 
 When we ran `vm_sync` earlier, it also deployed the `perf_test` app to all the VMs. We can simply change directory to `perf_test` and run `test_ingestion` as before.

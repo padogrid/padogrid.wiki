@@ -2,6 +2,8 @@
 
 ---
 
+**Since Padogrid v0.9.20**
+
 # Hazelcast/Jet on AWS EC2 Instances
 
 This article provides step-by-step instructions for creating and running a `hazelcast-addon` workspace on AWS EC2 instances.
@@ -24,7 +26,7 @@ We also created the key-value tag of `hzaddon` and `aws-cluster` which we will u
 
 For our example, the security group for the EC2 instances should have the following rules defined for both inbound and outbound traffics.
 
-| Type             | Protocol | Port Range | Source           | Description  |
+| Type           | Protocol | Port Range | Source           | Description  |
 | -------------- | -------- | ---------- | ---------------- | ------------ |
 | HTTP           | TCP      | 80         | Custom 0.0.0.0/0 | HTTP required by AWS discovery service |
 | HTTP           | TCP      | 80         | Custom ::/0      | HTTP required by AWS discovery service |
@@ -44,27 +46,26 @@ To create a workspace, run `create_workspace`, which by default runs in the inte
 create_workspace -quiet \
 -name ws-aws-hazelcast \
 -cluster myhz \
--java /Library/Java/JavaVirtualMachines/jdk1.8.0_261.jdk/Contents/Home \
--product /Users/dpark/Padogrid/products/hazelcast-enterprise-4.1.1 \
+-java /Library/Java/JavaVirtualMachines/jdk1.8.0_333.jdk/Contents/Home \
+-product /Users/dpark/Padogrid/products/hazelcast-enterprise-5.1.3-slim \
 -vm 3.19.14.241,3.135.241.115,52.14.100.181,3.135.226.150,18.216.40.10 \
--vm-java /home/ec2-user/Hazelcast/jdk1.8.0_271 \
--vm-product /home/ec2-user/Hazelcast/hazelcast-enterprise-4.1.1 \
--vm-padogrid /home/ec2-user/Hazelcast/padogrid_0.9.4-SNAPSHOT \
--vm-workspaces /home/ec2-user/Hazelcast/workspaces \
 -vm-user ec2-user \
--vm-key /Users/dpark/Work/aws/dpark.pem
+-vm-key mykey.pem
 ```
 
-The above creates the workspace named `ws-aws-hazelcast` and places all the installations in the `/home/ec2-user/Hazelcast` directory. When you are done with installation later, each EC2 instance will have the following folder contents:
+The above creates the workspace named `ws-aws-hazelcast` and places all the installations in the `/home/ec2-user/Padogrid` directory. When you are done with installation later, each EC2 instance will have the following folder contents:
 
 ```console
-/home/ec2-user/Hazelcast
-├── hazelcast-enterprise-4.1.1
-├── hazelcast-addon_0.9.4-SNAPSHOT
-├── jdk1.8.0_271
+/home/ec2-user/Padogrid
+├── downloads
+│   ├── hazelcast-enterprise-5.1.3-slim.tar.gz
+│   └── jdk-8u333-linux-x64.tar.gz
+├── products
+│   ├── hazelcast-enterprise-5.1.3-slim
+│   ├── hazelcast-management-center-5.1.4
+│   ├── jdk1.8.0_333
+│   └── padogrid_0.9.20
 └── workspaces
-    ├── initenv.sh
-    ├── setenv.sh
     └── ws-aws-hazelcast
         └── clusters
             └── myhz
@@ -72,22 +73,24 @@ The above creates the workspace named `ws-aws-hazelcast` and places all the inst
 
 The non-vm options, `-java` and `-product` must be set to Java and Hazelcast home paths in your local file system.
 
-The following table shows the breakdown of the options.
+The following table shows the breakdown of the options used in the example.
 
-| Option         | Value                                                   | Description                     |
-|--------------- | ------------------------------------------------------- | ------------------------------- |
-| -name          | ws-aws-hazelcast                                        | Workspace name                  |
-| -cluster       | myhz                                                    | Cluster name                    |
-| -java          | /Library/Java/JavaVirtualMachines/jdk1.8.0_261.jdk/Contents/Home | JAVA_HOME, local file system |
-| -product       | /Users/dpark/Padogrid/products/hazelcast-enterprise-4.1.1 | HAZELCAST_HOME, local file system   |
+| Option         | Value                                                            | Description                     |
+|--------------- | ---------------------------------------------------------------- | ------------------------------- |
+| -name          | ws-aws-hazelcast                                                 | Workspace name                  |
+| -java          | /Library/Java/JavaVirtualMachines/jdk1.8.0_333.jdk/Contents/Home | JAVA_HOME, local file system |
+| -product       | /Users/dpark/Padogrid/products/hazelcast-enterprise-5.1.3-slim   | HAZELCAST_HOME, local file system   |
 | -vm            | 3.18.113.154,3.21.44.203,18.218.42.247, 18.222.225.117,18.188.216.237 | EC2 instance public IP addresses. Must be separated by comma with no spaces |
-| -vm-java       | /home/ec2-user/Hazelcast/jdk1.8.0_271                   | JAVA_HOME, EC2 instances        |
-| -vm-product    | /home/ec2-user/Hazelcast/hazelcast-enterprise-4.1.1     | HAZELCAST_HOME, EC2 instances   |
-| -vm-padogrid   | /home/ec2-user/Hazelcast/padogrid_0.9.4-SNAPSHOT        | PADOGRID_HOME, EC2 instances    |
-| -vm-workspaces | /home/ecs2-user/Hazelcast/workspaces                    | PADOGRID_WORKSPACES_HOME, EC2 instances |
-| -vm-user       | ec2-user                                                | User name, EC2 instances        |
-| -vm-key        | /Users/dpark/Work/aws/dpark.pem                         | Private key file, local file system |
+| -vm-user       | ec2-user                                                         | User name, EC2 instances        |
+| -vm-key        | mykey.pem                                                        | Private key file, local file system |
 
+The following table shows rest of the options not included in the example. These options take default values if not specified.
+
+| Option         | Default Value                                             | Description                           |
+|--------------- | --------------------------------------------------------- | ------------------------------------- |
+| -cluster       | myhz                                                      | Cluster name                          |
+| -vm-padogrid   | Local PadoGrid installation is auto-deployed by `vm_sync` | PADOGRID_HOME, EC2 instances          |
+| -vm-java       | Must be installed separately using `vm_install`           | JAVA_HOME, EC2 instances              |
 
 ## Configure Cluster
 
@@ -164,7 +167,7 @@ Hazelcast EncryptionReplacer allows you to replace encrypted variables. We can u
 
 ```bash
 # Encrypt "your-access-key"
-java -cp hazelcast-enterprise-all-4.1.1.jar \
+java -cp hazelcast-enterprise-5.1.3.jar \
 -DpasswordFile=my-password.txt \
 -DpasswordUserProperties=false \
 com.hazelcast.config.replacer.EncryptionReplacer "your-access-key"
@@ -178,7 +181,7 @@ $ENC{mHxl92a2Bwo=:531:QFfLsv3cLkytFssIlyTD8w==}
 
 ```bash
 # Encrypt "your-secret-key"
-java -cp hazelcast-enterprise-all-4.1.1.jar \
+java -cp hazelcast-enterprise-5.1.3.jar \
 -DpasswordFile=my-password.txt \
 -DpasswordUserProperties=false \
 com.hazelcast.config.replacer.EncryptionReplacer "your-secret-key"
@@ -258,11 +261,11 @@ vm_sync
 The above command reports the following:
 
 ```console
-Deploying padogrid_0.9.4-SNAPSHOT to 3.19.14.241...
-Deploying padogrid_0.9.4-SNAPSHOT to 3.135.241.115...
-Deploying padogrid_0.9.4-SNAPSHOT to 52.14.100.181...
-Deploying padogrid_0.9.4-SNAPSHOT to 3.135.226.150...
-Deploying padogrid_0.9.4-SNAPSHOT to 18.216.40.10...
+Deploying padogrid_0.9.20 to 3.19.14.241...
+Deploying padogrid_0.9.20 to 3.135.241.115...
+Deploying padogrid_0.9.20 to 52.14.100.181...
+Deploying padogrid_0.9.20 to 3.135.226.150...
+Deploying padogrid_0.9.20 to 18.216.40.10...
 
 Workspace sync: ws-aws-hazelcast
    Synchronizing 3.19.14.241...
@@ -270,43 +273,20 @@ Workspace sync: ws-aws-hazelcast
    Synchronizing 52.14.100.181...
    Synchronizing 3.135.226.150...
    Synchronizing 18.216.40.10...
-------------------------------------------------------------------------------------------
-WARNING:
-/home/ec2-user/Hazelcast/jdk1.8.0_271
-   JDK not installed on the following VMs. The workspace will not be operational
-   until you install JDK on these VMs.
-       3.19.14.241 3.135.241.115 52.14.100.181 3.135.226.150 18.216.40.10
 
-VM Java Home Path:
-      /home/ec2-user/Hazelcast/jdk1.8.0_271
-
-To install Java on the above VMs, download the correct version of JDK and execute 'vm_install'.
-Example:
-   vm_install -java jdk1.8.0_271.tar.gz
-------------------------------------------------------------------------------------------
-------------------------------------------------------------------------------------------
-WARNING:
-   Hazelcast is not installed on the following VMs. The workspace will not be operational
-   until you install Hazelcast on these VMs.
-       3.19.14.241 3.135.241.115 52.14.100.181 3.135.226.150 18.216.40.10
-
-VM Hazelcast Path:
-    /home/ec2-user/Hazelcast/hazelcast-enterprise-4.1.1
-
-To install Hazelcast on the above VMs, download the correct version of Hazelcast and execute 'vm_install'.
-Example:
-   vm_install -product hazelcast-enterprise-4.1.1.tar.gz
-------------------------------------------------------------------------------------------
+Updating remote (VM) '.bashrc' if needed...
+...
 Workspace sync complete.
 ```
 
 ## Install Software
 
-`vm_sync` will display warning messages similar to the output shown above since the new EC2 instances do not have the required software installed. Download the required software and install them by running the `vm_install` command as shown in the following example.
+`vm_sync` will display warning messages indicating the new EC2 instances do not have the required software installed. Download the required software and install them by running the `vm_install` command as shown in the following example.
 
 ```bash
-vm_install -java ~/Downloads/jdk-8u271-linux-x64.tar.gz \
-           -product ~/Downloads/hazelcast-enterprise-4.1.1.tar.gz
+vm_install -product ~/Downloads/jdk-8u333-linux-x64.tar.gz
+vm_install -product ~/Downloads/hazelcast-enterprise-5.1.3.tar.gz
+vm_install -product ~/Downloads/hazelcast-management-center-5.1.4.tar.gz
 ```
 
 ## Start Cluster
@@ -357,13 +337,13 @@ show_mc
  
  ```console
  ----------------------------------------------------------------
-        WORKSPACE: /home/ec2-user/Hazelcast/workspaces/ws-aws-hazelcast
-             Name: myhz-mc-8080
-            STATE: Running
-              PID: 4777
-          Cluster: myhz
-       Deployment: VM
-              URL: http://3.19.14.241:8080/hazelcast-mancenter
+    CLUSTER: myhz
+CLUSTER_DIR: /home/ec2-user/Padogrid/workspaces/rwe-hazelcast/ws-aws-hazelcast/clusters/myhz
+       Name: myhz-mc-8080
+      STATE: Down
+        PID: N/A
+ Deployment: VM
+        URL: http://3.19.14.241:8080/hazelcast-mancenter
 ----------------------------------------------------------------
 ```
 
@@ -438,10 +418,10 @@ After saving the `setenv.sh` file, run `vm_sync` to synchronize the VMs so that 
 vm_sync
 ```
 
-The `vm_sync` command output should be similar to what we have seen before.
+The `vm_sync` command output should be similar to what we have seen before but this time it deploys PadoGrid only to the new VM.
 
 ```console
-Deploying hazelcast-addon_0.9.4-SNAPSHOT to 3.18.102.53...
+Deploying padogrid-0.9.20 to 3.18.102.53...
 
 Workspace sync: ws-aws-hazelcast
    Synchronizing 3.19.14.241...
@@ -450,41 +430,17 @@ Workspace sync: ws-aws-hazelcast
    Synchronizing 3.135.226.150...
    Synchronizing 18.216.40.10...
    Synchronizing 3.18.102.53...
-------------------------------------------------------------------------------------------
-WARNING:
-/home/ec2-user/Hazelcast/jdk1.8.0_271
-   JDK not installed on the following VMs. The workspace will not be operational
-   until you install JDK on these VMs.
-       3.18.102.53
-
-VM Java Home Path:
-      /home/ec2-user/Hazelcast/jdk1.8.0_271
-
-To install Java on the above VMs, download the correct version of JDK and execute 'vm_install'.
-Example:
-   vm_install -java jdk1.8.0_271.tar.gz
-------------------------------------------------------------------------------------------
-------------------------------------------------------------------------------------------
-WARNING:
-   Hazelcast is not installed on the following VMs. The workspace will not be operational
-   until you install Hazelcast on these VMs.
-       3.18.102.53
-
-VM Hazelcast Path:
-    /home/ec2-user/Hazelcast/hazelcast-enterprise-4.1.1
-
-To install Hazelcast on the above VMs, download the correct version of Hazelcast and execute 'vm_install'.
-Example:
-   vm_install -product hazelcast-enterprise-4.1.1.tar.gz
-------------------------------------------------------------------------------------------
+...
+Updating remote (VM) '.bashrc' if needed...
+...
 Workspace sync complete.
 ```
 
-Let's install Java and Hazelcast as before.
+Let's install Java and Hazelcast as before. We can skip deploying the management center to the new VM since we won't be running it on the new VM.
 
 ```bash
-vm_install -java ~/Downloads/jdk-8u271-linux-x64.tar.gz \
-           -product ~/Downloads/hazelcast-enterprise-4.1.1.tar.gz
+vm_install -product ~/Downloads/jdk-8u333-linux-x64.tar.gz
+vm_install -product ~/Downloads/hazelcast-enterprise-5.1.3.tar.gz
 ```
 
 ### Running Apps from EC2 Instances
@@ -492,18 +448,11 @@ vm_install -java ~/Downloads/jdk-8u271-linux-x64.tar.gz \
 Let's login to the new EC2 instance and run the `perf_test` app from there.
 
 ```bash
-# First change directory to the workspace where the key file (dpark.pem) is located.
+# First change directory to the workspace where the key file (mykey.pem) is located.
 cd_workspace
 
 # ssh into the client VM
-ssh -i dpark.pem ec2-user@3.18.102.53
-```
-
-We need to initialize PadoGrid before we can run apps. Let's do this in `.bashrc` so that it is done automatically when we login next time.
-
-```bash
-echo ". /home/ec2-user/Hazelcast/workspaces/initenv.sh -quiet" >> ~/.bashrc
-. ~/.bashrc
+ssh -i mykey.pem ec2-user@3.18.102.53
 ```
 
 When we ran `vm_sync` earlier, it also deployed the `perf_test` app to all the VMs. Note that we set the `<use-public-ip>` element was set to `true`. If you have the security group set differently than our example, you may need to change this value to `false` so that the app uses the internal IP instead. 
@@ -540,7 +489,7 @@ cd bin_sh
 
 ## Preserving Workspace
 
-If you terminate the EC2 instances without removing the workspace, then your workspace will be preserved on your local machine. This means you can later reactivate the workspace by simply launching new EC2 instances and configuring the workspace with the new public IP addresses. The following link provides step-by-step instructions describing how to reactivate VM workspaces.
+If you terminate the EC2 instances without removing the workspace, then your workspace will be preserved in your local machine. This means you can later reactivate the workspace by simply launching new EC2 instances and configuring the workspace with the new public IP addresses. The following link provides step-by-step instructions describing how to reactivate VM workspaces.
 
 [Reactivating Hazelcast Workspaces on AWS EC2](Reactivating-Hazelcast-Workspaces-on-AWS-EC2.md)
 
