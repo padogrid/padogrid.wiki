@@ -30,7 +30,6 @@ To create a workspace, run `create_workspace`, which by default runs in the inte
 ```console
 create_workspace -quiet \
 -name ws-aws-gemfire \
--cluster mygemfire \
 -java /Library/Java/JavaVirtualMachines/jdk1.8.0_333.jdk/Contents/Home \
 -product /Users/dpark/Padogrid/products/vmware-gemfire-9.15.1 \
 -vm 3.135.221.186,18.191.168.36,3.135.186.150,3.135.232.83,18.218.40.90,18.217.250.90 \
@@ -72,7 +71,7 @@ The following table shows rest of the options not included in the example. These
 
 | Option         | Default Value                                             | Description                           |
 |--------------- | --------------------------------------------------------- | ------------------------------------- |
-| -cluster       | myhz                                                      | Cluster name                          |
+| -cluster       | mygemfire                                                 | Cluster name                          |
 | -vm-padogrid   | Local PadoGrid installation is auto-deployed by `vm_sync` | PADOGRID_HOME, EC2 instances          |
 | -vm-java       | Must be installed separately using `vm_install`           | JAVA_HOME, EC2 instances              |
 
