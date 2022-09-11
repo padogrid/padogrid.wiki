@@ -2,7 +2,9 @@
 
 ---
 
-**Since Padogrid v0.9.20**
+*Since Padogrid v0.9.20*
+
+---
 
 # Hazelcast/Jet on AWS EC2 Instances
 
