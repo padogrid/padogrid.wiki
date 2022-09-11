@@ -47,7 +47,6 @@ To create a workspace, run `create_workspace`, which by default runs in the inte
 ```bash
 create_workspace -quiet \
 -name ws-aws-hazelcast \
--cluster myhz \
 -java /Library/Java/JavaVirtualMachines/jdk1.8.0_333.jdk/Contents/Home \
 -product /Users/dpark/Padogrid/products/hazelcast-enterprise-5.1.3-slim \
 -vm 3.19.14.241,3.135.241.115,52.14.100.181,3.135.226.150,18.216.40.10 \
