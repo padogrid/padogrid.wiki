@@ -454,6 +454,7 @@ vm_sync
 The `vm_sync` command output should be similar to what we have seen before but this time it deploys PadoGrid only to the new VM.
 
 ```console
+Scanning VMs... Please wait.
 Deploying padogrid-0.9.20 to 3.18.102.53...
 
 Workspace sync: ws-aws-hazelcast
