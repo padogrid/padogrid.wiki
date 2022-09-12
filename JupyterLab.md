@@ -105,6 +105,88 @@ Example Output:
 Jupyter notebook server stopped: [8888]
 ```
 
+## Installing and Running JupyterLab on AWS EC2
+
+You can install JupyterLab on any of PadoGrid installed EC2 instances and remotely manage PadoGrid using your browser. Once you have created a VM workspace with AWS EC2 instances as described in [Geode on AWS EC2](Geode-on-AWS-EC2) and [Hazelcast on AWS EC2](Hazelcast-on-AWS-EC2), follow the instructions below to install and run JupyterLab.
+
+```bash
+# ssh into one of the EC2 instances
+cd_workspace
+ssh -i mykey.pem ec2-user@3.19.14.241
+```
+
+From the EC2 instance install JupyterLab:
+
+```bash
+# Amazon Linux, Red Hat
+sudo yum install python3-pip
+
+# Amazon Linux, Red Hat
+sudo apt install python3-pip
+
+pip3 install jupyterlab
+```
+
+Create a self-signed certificate to be used for SSL.
+
+```bash
+switch_workspace myworkspace
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout .mycert.pem -out .mycert.pem
+chmod 400 .mycert.pem
+```
+
+Encrypt password that you will be using in the browser to login to JupyterLab.
+
+```bash
+ipython
+
+from IPython.lib import passwd
+passwd()
+
+quit()
+```
+
+Output:
+
+```console
+Python 3.9.7 (default, Sep 16 2021, 08:50:36)
+Type 'copyright', 'credits' or 'license' for more information
+IPython 7.29.0 -- An enhanced Interactive Python. Type '?' for help.
+
+In [1]: from IPython.lib import passwd
+
+In [2]: passwd()
+Enter password:
+Verify password:
+Out[2]: 'sha1:75f4df39063f:a7f26527cfb94b5fafba0e11d380b065ea5791b6'
+
+In [3]: quit()
+```
+
+Generate and update a Jupyter server config file. Use the encrypted password for `c.ServerApp.password` as shown below.
+
+```bash
+jupyter server --generate-config
+
+cat <<EOF
+c = get_config()
+c.ServerApp.certfile = u'/home/ubuntu/certs/mycert.pem'
+c.ServerApp.ip = '*'
+c.ServerApp.password = u'sha1:75f4df39063f:a7f26527cfb94b5fafba0e11d380b065ea5791b6'
+c.ServerApp.port = 8888
+EOF >> ~/.jupyter_server_config.py
+```
+
+Start JupyterLab
+
+```bash
+start_jupyter
+```
+
+Use the public IP address of the EC2 instance to login from your browser. For our example, the public IP address is the IP address we used to ssh into the EC2 instance, i.e., `3.19.14.241`.
+
+https://3.19.14.241:8888/
+
 ---
 
 **[◀️  Integrated Tools](Integrated-Tools) :link: [VS Code ▶️](VS-Code)**
