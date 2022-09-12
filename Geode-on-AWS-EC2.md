@@ -163,6 +163,7 @@ vm_sync
 The above command reports the following:
 
 ```console
+Scanning VMs... Please wait.
 Deploying padogrid_0.9.20 to 3.135.221.186...
 Deploying padogrid_0.9.20 to 18.191.168.36...
 Deploying padogrid_0.9.20 to 3.135.186.150...
@@ -295,6 +296,7 @@ vm_sync
 The `vm_sync` command output should be similar to what we have seen before.
 
 ```console
+Scanning VMs... Please wait.
 Deploying padogrid_0.9.7 to 18.219.75.145...
 
 Workspace sync: ws-aws-gemfire
