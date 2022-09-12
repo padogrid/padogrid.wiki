@@ -474,7 +474,7 @@ Let's install Java and Hazelcast as before. We can skip deploying the management
 
 ```bash
 vm_install -product ~/Downloads/jdk-8u333-linux-x64.tar.gz
-vm_install -product ~/Downloads/hazelcast-enterprise-5.1.3.tar.gz
+vm_install -product ~/Downloads/hazelcast-enterprise-5.1.3-slim.tar.gz
 ```
 
 ### Running Apps from EC2 Instances
