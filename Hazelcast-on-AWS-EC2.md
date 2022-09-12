@@ -318,7 +318,7 @@ Workspace sync complete.
 
 ```bash
 vm_install -product ~/Downloads/jdk-8u333-linux-x64.tar.gz
-vm_install -product ~/Downloads/hazelcast-enterprise-5.1.3.tar.gz
+vm_install -product ~/Downloads/hazelcast-enterprise-5.1.3-slim.tar.gz
 vm_install -product ~/Downloads/hazelcast-management-center-5.1.4.tar.gz
 ```
 
@@ -368,8 +368,8 @@ show_mc
 
  For our example, it displays the following:
  
- ```console
- ----------------------------------------------------------------
+```console
+----------------------------------------------------------------
     CLUSTER: myhz
 CLUSTER_DIR: /home/ec2-user/Padogrid/workspaces/rwe-hazelcast/ws-aws-hazelcast/clusters/myhz
        Name: myhz-mc-8080
