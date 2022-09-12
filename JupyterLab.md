@@ -168,13 +168,13 @@ Generate and update a Jupyter server config file. Use the encrypted password for
 ```bash
 jupyter server --generate-config
 
-cat <<EOF
+cat <<EOF >>  ~/.jupyter/jupyter_server_config.py
 c = get_config()
-c.ServerApp.certfile = u'/home/ubuntu/certs/mycert.pem'
+c.ServerApp.certfile = u'/home/ec2-user/Padogrid/workspaces/rwe-hazelcast/ws-aws-hazelcast/.mycert.pem'
 c.ServerApp.ip = '*'
 c.ServerApp.password = u'sha1:75f4df39063f:a7f26527cfb94b5fafba0e11d380b065ea5791b6'
 c.ServerApp.port = 8888
-EOF >> ~/.jupyter/jupyter_server_config.py
+EOF
 ```
 
 Start JupyterLab
