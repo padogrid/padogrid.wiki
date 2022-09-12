@@ -174,7 +174,7 @@ c.ServerApp.certfile = u'/home/ubuntu/certs/mycert.pem'
 c.ServerApp.ip = '*'
 c.ServerApp.password = u'sha1:75f4df39063f:a7f26527cfb94b5fafba0e11d380b065ea5791b6'
 c.ServerApp.port = 8888
-EOF >> ~/.jupyter_server_config.py
+EOF >> ~/.jupyter/jupyter_server_config.py
 ```
 
 Start JupyterLab
