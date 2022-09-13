@@ -6,7 +6,7 @@ Yes, there are two (2) ways to start/stop multiple clusters using a single comma
 
 1. `start_workspace`
 
-  This command starts the entire clusters in a workspace. For example, the following starts the workspace names `myworkspace`. If the `quiet` option is not specified then it prompt for your confirmation before starting the clusters in the workspace.
+  This command starts the entire clusters in a workspace. For example, the following starts the workspace names `myworkspace`. If the `-quiet` option is not specified then it prompts for your confirmation before starting the clusters in the workspace.
 
   ```bash
   start_workspace -cluster myworkspace -quiet
