@@ -5,15 +5,19 @@
 PadoGrid includes the following components:
 
 1. Addon Library
-   1. [Geode/GemFire](https://github.com/padogrid/padogrid/tree/develop/geode-addon-core/)
-   2. [Hazelcast/Jet](https://github.com/padogrid/padogrid/tree/develop/hazelcast-addon-core-4/)
-   3. [SnappyData/ComputeDB](https://github.com/padogrid/padogrid/tree/develop/snappydata-addon-core/)
-   4. [Coherence](https://github.com/padogrid/padogrid/tree/develop/coherence-addon-core/)
+   1. [SnappyData/ComputeDB](https://github.com/padogrid/padogrid/tree/develop/snappydata-addon-core/)
+   2. [Geode/GemFire](https://github.com/padogrid/padogrid/tree/develop/geode-addon-core/)
+   3. [Hazelcast/Jet](https://github.com/padogrid/padogrid/tree/develop/hazelcast-addon-core-5/)
+   4. [Redisson](https://github.com/padogrid/padogrid/tree/develop/redisson-addon-core)4. [Coherence](https://github.com/padogrid/padogrid/tree/develop/coherence-addon-core/)
 2. Cluster Lifecycle Management Scripts
-   1. [Geode/GemFire](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/geode/bin_sh)
-   2. [Hazelcast/Jet](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/hazelcast/bin_sh)
-   3. [SnappyData/ComputeDB](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/snappydata/bin_sh)
-   4. [Coherence](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/coherence/bin_sh)
+   1. [Coherence](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/coherence/bin_sh)
+   2. [Geode/GemFire](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/geode/bin_sh)
+   3. [Hadoop](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/hadoop/bin_sh)
+   4. [Hazelcast/Jet](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/hazelcast/bin_sh)
+   5. [Kafka](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/kafka/bin_sh)
+   6. [Redis](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/redis/bin_sh)
+   7. [SnappyData/ComputeDB](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/snappydata/bin_sh)
+   8. [Spark](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/spark/bin_sh)   
 3. [PadoGrid Pods](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/pods)
 4. [VMs (AWS, Azure, GCP, etc)](https://github.com/padogrid/padogrid/blob/develop/doc/geode/VMs.md)
    1. [Workspaces on AWS EC2 Instances](https://github.com/padogrid/padogrid/blob/develop/doc/geode/Workspaces-on-AWS-EC2-Instances.md)
