@@ -20,6 +20,7 @@
 1. [How to run Hadoop-free Spark in PadoGrid? I want to include my own Hadoop.](faq-How-to-run-Hadoop-free-Spark-in-PadoGrid)
 1. [On Windows 10 WSL, PadoGrid auto-completion is extremely slow. How do I fix this?](faq-On-Windows-10-WSL-PadoGrid-auto-completion-is-extremely-slow)
 1. [Is there a way to try out all of the PadoGrid supported products at once without manually verifying port conflicts?](faq-Is-there-a-way-to-try-out-all-of-the-supported-products-at-once)
+1. [How do I setup multi-tenant PadoGrid workspaces?](faq-How-do-I-setup-multi-tenant-PadoGrid-workspaces)
 
 ## Error Messages
 
