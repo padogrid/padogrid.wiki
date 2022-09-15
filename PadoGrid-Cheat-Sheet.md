@@ -38,32 +38,28 @@ OPTIONS
              One of the PadoGrid commands listed below.
 
 COMMANDS
-add_cluster		install_bundle		remove_app		start_jupyter
-add_master		install_padogrid	remove_cluster		start_master
-add_member		kill_cluster		remove_docker		start_member
-add_node		kill_group		remove_group		start_pod
-add_worker		kill_master		remove_k8s		start_worker
-build_pod		kill_member		remove_master		start_workspace
-cd_app			kill_rwe		remove_member		stop_cluster
-cd_cluster		kill_worker		remove_node		stop_group
-cd_docker		kill_workspace		remove_pod		stop_jupyter
-cd_k8s			list_apps		remove_worker		stop_master
-cd_pod			list_clusters		remove_workspace	stop_member
-cd_rwe			list_docker		setenv.sh		stop_pod
-cd_workspace		list_groups		show_bundle		stop_rwe
-change_version		list_k8s		show_cluster		stop_worker
-clean_cluster		list_pods		show_group		stop_workspace
-create_app		list_rwes		show_jupyter		switch_cluster
-create_bundle		list_workspaces		show_log		switch_pod
-create_cluster		make_cluster		show_pod		switch_rwe
-create_docker		open_jupyter		show_products		switch_workspace
-create_group		open_vscode		show_rwe		uninstall_product
-create_k8s		padogrid		show_workspace		update_products
-create_pod		pwd_cluster		shutdown_cluster	vm_copy
-create_rwe		pwd_group		shutdown_rwe		vm_deploy_bundle
-create_workspace	pwd_pod			shutdown_workspace	vm_deploy_padogrid
-find_padogrid		pwd_rwe			start_cluster		vm_exec
-help_padogrid		pwd_workspace		start_group
+add_cluster		create_workspace	pado			show_log		stop_padoweb
+add_locator		find_padogrid		padogrid		show_padoweb		stop_pod
+add_member		help_padogrid		pwd_cluster		show_pod		stop_rwe
+add_node		install_bundle		pwd_group		show_products		stop_workspace
+build_pod		install_padogrid	pwd_pod			show_rwe		switch_cluster
+cd_app			kill_cluster		pwd_rwe			show_workspace		switch_pod
+cd_cluster		kill_group		pwd_workspace		shutdown_cluster	switch_rwe
+cd_docker		kill_locator		remove_app		shutdown_rwe		switch_workspace
+cd_k8s			kill_member		remove_cluster		shutdown_workspace	tools
+cd_pod			kill_rwe		remove_docker		start_cluster		uninstall_product
+cd_rwe			kill_workspace		remove_group		start_group		update_products
+cd_workspace		list_apps		remove_k8s		start_jupyter		vm_copy
+change_version		list_clusters		remove_locator		start_locator		vm_deploy_bundle
+clean_cluster		list_docker		remove_member		start_member		vm_deploy_padogrid
+create_app		list_groups		remove_node		start_padoweb		vm_download
+create_bundle		list_k8s		remove_pod		start_pod		vm_exec
+create_cluster		list_pods		remove_workspace	start_workspace		vm_install
+create_docker		list_rwes		setenv.sh		stop_cluster		vm_sync
+create_group		list_workspaces		show_bundle		stop_group		vm_test
+create_k8s		make_cluster		show_cluster		stop_jupyter
+create_pod		open_jupyter		show_group		stop_locator
+create_rwe		open_vscode		show_jupyter		stop_member
 
 SUMMARY
    PadoGrid commands are bash scripts grouped and identifiable by prefixes and postfixes as shown
@@ -199,7 +195,7 @@ SUMMARY
       vm_deploy_padogrid         Deploy the padogrid distribution to VMs
       vm_download                Download all the log and statistics files from the VMs to the local file system
       vm_exec                    Execute the specified command in the specified VMs except this VM
-      vm_install                 Install Geode/GemFire and/or Java remotely on the workspace VMs
+      vm_install                 Install the specified product on the remote VMs
       vm_sync                    Synchronize the rmote VMs with the local workspace
       vm_test                    Test the VM workspace configurations
 
@@ -228,6 +224,26 @@ SUMMARY
       t_generate_avro_schemas    Generate AVRO schema files
       t_generate_kryo_serializer Generate KryoSerializer
       t_generate_wrappers        Generate classes that extend the classes found in the specified package
+      t_revoke_all_missing_disk_stores
+                                 Iteratively revoke all missing data stores
+      t_show_all_suspect_node_pairs
+                                 Find the specified suspect node from all log files
+      t_show_all_unexpectedly_left_members
+                                 Display unexpectedly left members in chronological order
+      t_show_all_unexpectedly_shutdown_removal
+                                 Find the members that unexpectedly shutdown for removal from the cluster
+      t_show_cluster_views       Display cluster views in chronological order
+      t_show_member_join_requests
+                                 Display member join requests received by the locators in chronological order
+      t_show_membership_service_failure
+                                 Display membership service failure and restarted messages from locators
+      t_show_missing_disk_stores Display missing disk stores
+      t_show_offline_members     Display offline regions per member
+      t_show_quorum_check        Display quorum check status if any
+      t_show_recovery_steps      Display recovery steps for the specfied type
+      t_show_stuck_threads       Find stuck threads
+      t_show_suspect_node_pair   Find the specified suspect node pair from the log files
+      t_show_type                Determine the network partition type
 
    TOOLS (Hazelcast)
       t_generate_avro_schemas    Generate AVRO schema files
