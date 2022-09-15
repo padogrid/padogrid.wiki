@@ -99,7 +99,7 @@ stop_cluster -all
 
 ## What's Next? (2 minutes)
 
-In a nutshell, *PadoGrid is a toolkit that oversees a directory structure in which you can sandbox your applications.* Needless to say, understanding the directory structure is the first step to harnessing the power of PadoGrid. Fortunately, the directory structure is very simple as shown below.
+In a nutshell, *PadoGrid is a toolkit that oversees a directory structure in which you can sandbox your applications.* Therefore, understanding the directory structure is the first step to harnessing the power of PadoGrid. The directory structure is very simple. Every workspace has the same hierarchy pattern as shown below.
 
 ```console
 rwe
@@ -114,7 +114,7 @@ rwe
 
 **rwe** (Root Workspaces Environment) is the top directory in which you create one or more **workspaces**. Each workspace directory has component directories, namely, **apps**, **cluster**, **docker**, **k8s**, and **pods**. PadoGrid places all the product-specific settings provided by the user in the component directories. 
 
-That's pretty much it.
+That's pretty much it!
 
 You navigate through rwe, workspace and component directories using PadoGrid's commands such as `switch_*` and `cd_*` commands. For example, `switch_cluster` switches the current cluster context and `cd_cluster` changes directory to the specified cluster without changing the current cluster context. You will use these commands quite often as you increase the directory structure complexity by adding more and more clusters, workspaces and rwes.
 
