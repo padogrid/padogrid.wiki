@@ -38,28 +38,33 @@ OPTIONS
              One of the PadoGrid commands listed below.
 
 COMMANDS
-add_cluster		create_workspace	pado			show_log		stop_padoweb
-add_locator		find_padogrid		padogrid		show_padoweb		stop_pod
-add_member		help_padogrid		pwd_cluster		show_pod		stop_rwe
-add_node		install_bundle		pwd_group		show_products		stop_workspace
-build_pod		install_padogrid	pwd_pod			show_rwe		switch_cluster
-cd_app			kill_cluster		pwd_rwe			show_workspace		switch_pod
-cd_cluster		kill_group		pwd_workspace		shutdown_cluster	switch_rwe
-cd_docker		kill_locator		remove_app		shutdown_rwe		switch_workspace
-cd_k8s			kill_member		remove_cluster		shutdown_workspace	tools
-cd_pod			kill_rwe		remove_docker		start_cluster		uninstall_product
-cd_rwe			kill_workspace		remove_group		start_group		update_products
-cd_workspace		list_apps		remove_k8s		start_jupyter		vm_copy
-change_version		list_clusters		remove_locator		start_locator		vm_deploy_bundle
-clean_cluster		list_docker		remove_member		start_member		vm_deploy_padogrid
-create_app		list_groups		remove_node		start_padoweb		vm_download
-create_bundle		list_k8s		remove_pod		start_pod		vm_exec
-create_cluster		list_pods		remove_workspace	start_workspace		vm_install
-create_docker		list_rwes		setenv.sh		stop_cluster		vm_sync
-create_group		list_workspaces		show_bundle		stop_group		vm_test
-create_k8s		make_cluster		show_cluster		stop_jupyter
-create_pod		open_jupyter		show_group		stop_locator
-create_rwe		open_vscode		show_jupyter		stop_member
+add_cluster		kill_cluster		remove_group		start_pod
+add_locator		kill_group		remove_k8s		start_workspace
+add_member		kill_locator		remove_locator		stop_cluster
+add_node		kill_member		remove_member		stop_group
+build_pod		kill_rwe		remove_node		stop_jupyter
+cd_app			kill_workspace		remove_pod		stop_locator
+cd_cluster		list_apps		remove_workspace	stop_member
+cd_docker		list_clusters		setenv.sh		stop_padoweb
+cd_k8s			list_docker		show_bundle		stop_pod
+cd_pod			list_groups		show_cluster		stop_rwe
+cd_rwe			list_k8s		show_group		stop_workspace
+cd_workspace		list_pods		show_jupyter		switch_cluster
+change_version		list_rwes		show_log		switch_pod
+clean_cluster		list_workspaces		show_padoweb		switch_rwe
+create_app		make_cluster		show_pod		switch_workspace
+create_bundle		open_jupyter		show_products		tools
+create_cluster		open_vscode		show_rwe		uninstall_product
+create_docker		pado			show_workspace		update_products
+create_group		padogrid		shutdown_cluster	vm_copy
+create_k8s		pwd_cluster		shutdown_rwe		vm_deploy_bundle
+create_pod		pwd_group		shutdown_workspace	vm_deploy_padogrid
+create_rwe		pwd_pod			start_cluster		vm_download
+create_workspace	pwd_rwe			start_group		vm_exec
+find_padogrid		pwd_workspace		start_jupyter		vm_install
+help_padogrid		remove_app		start_locator		vm_sync
+install_bundle		remove_cluster		start_member		vm_test
+install_padogrid	remove_docker		start_padoweb
 
 SUMMARY
    PadoGrid commands are bash scripts grouped and identifiable by prefixes and postfixes as shown
