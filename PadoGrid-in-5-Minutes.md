@@ -9,7 +9,7 @@ The following steps show how to install and run PadoGrid with Hazelcast OSS in l
 1. Install PadoGrid and Hazelcast OSS
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/padogrid/padogrid/develop/padogrid-deployment/src/main/resources/common/bin_sh/install_padogrid | /bin/bash -s -- -quiet -product hazelcast-oss
+curl -fsSL https://raw.githubusercontent.com/padogrid/padogrid/develop/padogrid-deployment/src/main/resources/common/bin_sh/install_padogrid | /bin/bash -s -- -no-stty -quiet -product hazelcast-oss
 ```
 
 2. Initialize PadoGrid
