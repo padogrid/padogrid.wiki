@@ -24,13 +24,13 @@
 
 ## Error Messages
 
-1. [I'm getting the PadoGrid error message, "ERROR: This bundle requires the following product version(s) configured for the workspace."](faq-This-bundle-requires-the-following-product-version)
-1. [I'm getting "Exception in thread "main" java.lang.NoClassDefFoundError: org/redisson/config/Config" when I run PadoGrid `perf_test` for Redis.](faq-NoClassDefFoundError-org-redisson-config-Config) 
-1. [I'm getting "java.lang.ClassNotFoundException: org.apache.log4j.spi.Filter" when I run Spark in PadoGrid.](faq-Spark-ClassNotFoundException-org-apache-log4j-spi-Filter)
-1. [When I start a PadoGrid Vagrant VM based cluster, I get "WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!".](faq-WARNING-REMOTE-HOST-IDENTIFICATION-HAS-CHANGED)
-1. [When I install a PadoGrid bundle, I get "ERROR: This bundle requires the following product version(s) configured for the workspace."](faq-ERROR-This-bundle-requires-the-following-product-versions-configured-for-the-workspace)
-1. [When I run a cluster installed from a PadoGrid bundle, I get an exception "Exception in thread "main" java.lang.IncompatibleClassChangeError: Implementing class"](faq-bundle-java-lang-IncompatibleClassChangeError)
+1. [I'm getting the PadoGrid error message, **"ERROR: This bundle requires the following product version(s) configured for the workspace."**](faq-This-bundle-requires-the-following-product-version)
+1. [I'm getting **"Exception in thread "main" java.lang.NoClassDefFoundError: org/redisson/config/Config"** when I run PadoGrid `perf_test` for Redis.](faq-NoClassDefFoundError-org-redisson-config-Config) 
+1. [I'm getting **"java.lang.ClassNotFoundException: org.apache.log4j.spi.Filter"** when I run Spark in PadoGrid.](faq-Spark-ClassNotFoundException-org-apache-log4j-spi-Filter)
+1. [When I start a PadoGrid Vagrant VM based cluster, I get **"WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!"**.](faq-WARNING-REMOTE-HOST-IDENTIFICATION-HAS-CHANGED)
+1. [When I install a PadoGrid bundle, I get **"ERROR: This bundle requires the following product version(s) configured for the workspace."**](faq-ERROR-This-bundle-requires-the-following-product-versions-configured-for-the-workspace)
+1. [When I run a cluster installed from a PadoGrid bundle, I get an exception, **"Exception in thread "main" java.lang.IncompatibleClassChangeError: Implementing class"**.](faq-bundle-java-lang-IncompatibleClassChangeError)
 
 ## Linux
 
-1. [On Linux, how do I fix "java.lang.OutOfMemoryError : unable to create new native Thread"?](faq-On-Linux-how-do-I-fix-java.lang.OutOfMemoryError-unable-to-create-new-native-Thread)
+1. [On Linux, how do I fix **"java.lang.OutOfMemoryError : unable to create new native Thread"**?](faq-On-Linux-how-do-I-fix-java.lang.OutOfMemoryError-unable-to-create-new-native-Thread)
