@@ -5,22 +5,22 @@
 ## General Questions
 
 1. [Is Pado compatible with Geode 1.x and GemFire 9.x?](faq-Is-Pado-compatible-with-Geode-1-and-GemFire-9)
-1. [Is PadoGrid `perf_test` available for all products?](faq-Is-PadoGrid-perf_test-available-for-all-products)
-1. [Can I use PadoGrid to conduct product benchmark tests?](faq-Can-I-use-PadoGrid-to-conduct-product-benchmark-tests)
+1. [Is PadoGrid **`perf_test`** available for all products?](faq-Is-PadoGrid-perf_test-available-for-all-products)
+1. [Can I use PadoGrid to conduct product **benchmark tests**?](faq-Can-I-use-PadoGrid-to-conduct-product-benchmark-tests)
 
 ## How To's
 
-1. [Can I start/stop multiple clusters using a single command in PadoGrid?](faq-Can-I-start-multiple-clusters-using-a-single-command-in-PadoGrid)
-1. [How do I safely delete PadoGrid components like workspaces and clusters?](faq-How-do-I-safely-delete-PadoGrid-components-like-workspaces-and-clusters)
-1. [How do I use PadoDesktop to monitor Geode/GemFire?](faq-How-do-I-use-PadoDesktop-to-monitor-GemFire)
-1. [How do I stop/kill all cluster processes started by PadoGrid?](faq-How-do-I-stop-all-cluster-processes-started-by-PadoGrid)
-1. [My workspace does not work with a newer version of PadoGrid. How do I migrate to the new version?](faq-My-workspace-does-not-work-with-a-newer-version-of-PadoGrid)
-1. [How to install Redis in PadoGrid?](faq-How-to-install-Redis-in-PadoGrid)
+1. [Can I start/stop **multiple clusters** using a single command in PadoGrid?](faq-Can-I-start-multiple-clusters-using-a-single-command-in-PadoGrid)
+1. [How do I safely **delete PadoGrid components** like workspaces and clusters?](faq-How-do-I-safely-delete-PadoGrid-components-like-workspaces-and-clusters)
+1. [How do I use **PadoDesktop** to monitor Geode/GemFire?](faq-How-do-I-use-PadoDesktop-to-monitor-GemFire)
+1. [How do I **stop/kill all cluster processes** started by PadoGrid?](faq-How-do-I-stop-all-cluster-processes-started-by-PadoGrid)
+1. [My workspace does not work with a newer version of PadoGrid. How do I **migrate to the new version**?](faq-My-workspace-does-not-work-with-a-newer-version-of-PadoGrid)
+1. [How to **install Redis** in PadoGrid?](faq-How-to-install-Redis-in-PadoGrid)
 1. [How to install all PadoGrid online bundles with a single command?](faq-How-to-install-all-PadoGrid-online-bundles-with-a-single-command)
-1. [How to run Hadoop-free Spark in PadoGrid? I want to include my own Hadoop.](faq-How-to-run-Hadoop-free-Spark-in-PadoGrid)
-1. [On Windows 10 WSL, PadoGrid auto-completion is extremely slow. How do I fix this?](faq-On-Windows-10-WSL-PadoGrid-auto-completion-is-extremely-slow)
+1. [How to run **Hadoop-free Spark** in PadoGrid? I want to include my own Hadoop.](faq-How-to-run-Hadoop-free-Spark-in-PadoGrid)
+1. [On Windows 10 WSL, **PadoGrid auto-completion** is extremely slow. How do I fix this?](faq-On-Windows-10-WSL-PadoGrid-auto-completion-is-extremely-slow)
 1. [Is there a way to try out all of the PadoGrid supported products at once without manually verifying port conflicts?](faq-Is-there-a-way-to-try-out-all-of-the-supported-products-at-once)
-1. [How do I setup multi-tenant PadoGrid workspaces?](faq-How-do-I-setup-multi-tenant-PadoGrid-workspaces)
+1. [How do I setup **multi-tenant** PadoGrid workspaces?](faq-How-do-I-setup-multi-tenant-PadoGrid-workspaces)
 
 ## Error Messages
 
