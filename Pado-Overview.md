@@ -34,7 +34,7 @@ update_product -product padoweb
 install_padogrid -product padodestop
 update_product -product padodesktop
 
-# Pado plugin for Eclipse. 'update_product' does not support 'paodelipse'. Must be installed separately.
+# Pado plugin for Eclipse. 'update_product' does not support 'paodeclipse'. Must be installed separately.
 install_padogrid -product padoeclipse
 ```
 
