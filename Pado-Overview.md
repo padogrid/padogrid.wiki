@@ -4,12 +4,41 @@
 
 Pado is a platform that federates data grids into a single logical data hub, providing a single entry point for accessing global data. PadoGrid fully integrates Pado providing the ability to seamlessly run Pado and its applications in PadoGrid workspaces.
 
+The Pado versions distributed by PadoGrid is also known as **Pado2** to differentiate from the [original Pado](https://github.com/netcrest/pado). *Pado2 has been ported to Geode 1.x and GemFire 9.x.*
+
 :pencil2: *Pado currently supports only Geode/GemFire.*
 
 
 In a PadoGrid workspace, you can setup a full-blown Pado environment that federates Geode/GemFire clusters with integrated support for PQL (Pado Query Language), Lucence, Temporal Data, `IBiz`, etc.
 
 PadoGrid also supports PadoLite for enablng Pado in a normal Geode/GemFire cluster to provide Pado services. PadoLite is ideal for applications that are only interested in Pado applications such as Pado Desktop without introducing the grid federation complexity.
+
+## Installing Pado
+
+To install Pado, follow the usual product installation steps: run `install_padogrid` followed by `update_product` as shown below.
+
+```bash
+# Pado (aka Pado2)
+install_padogrid -product pado
+update_product -product pado
+```
+
+Similary, you can install Pado-Web, PadoDesktop, PadoEclipse as follows.
+
+```bash
+# PadoWeb
+install_padogrid -product padoweb
+update_product -product padoweb
+
+# PadoDesktop
+install_padogrid -product padodestop
+update_product -product padodesktop
+
+# Pado plugin for Eclipse. 'update_product' does not support 'paodelipse'. Must be installed separately.
+install_padogrid -product padoeclipse
+```
+
+To install PadoEclipse, pleasee see the [Eclipse](Eclipse) section.
 
 ## Creating Single Pado Cluster
 
