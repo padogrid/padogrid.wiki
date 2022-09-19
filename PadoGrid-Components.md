@@ -8,7 +8,8 @@ PadoGrid includes the following components:
    1. [SnappyData/ComputeDB](https://github.com/padogrid/padogrid/tree/develop/snappydata-addon-core/)
    2. [Geode/GemFire](https://github.com/padogrid/padogrid/tree/develop/geode-addon-core/)
    3. [Hazelcast/Jet](https://github.com/padogrid/padogrid/tree/develop/hazelcast-addon-core-5/)
-   4. [Redisson](https://github.com/padogrid/padogrid/tree/develop/redisson-addon-core)4. [Coherence](https://github.com/padogrid/padogrid/tree/develop/coherence-addon-core/)
+   4. [Redisson](https://github.com/padogrid/padogrid/tree/develop/redisson-addon-core)
+   5. [Coherence](https://github.com/padogrid/padogrid/tree/develop/coherence-addon-core/)
 2. Cluster Lifecycle Management Scripts
    1. [Coherence](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/coherence/bin_sh)
    2. [Geode/GemFire](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/geode/bin_sh)
