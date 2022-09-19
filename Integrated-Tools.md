@@ -1,4 +1,4 @@
-**[◀️  Multitenancy](Multitenancy) :link: [JupyterLab ▶️](JupyterLab)**
+**[◀️  PadoGrid Configuration Files](PadoGrid-Configuration-Files) :link: [JupyterLab ▶️](JupyterLab)**
 
 ---
 
@@ -35,4 +35,4 @@ Working with Kryo can be error prone when you have many domain classes. For data
 
 ---
 
-**[◀️  Multitenancy](Multitenancy) :link: [JupyterLab ▶️](JupyterLab)**
+**[◀️  PadoGrid Configuration Files](PadoGrid-Configuration-Files) :link: [JupyterLab ▶️](JupyterLab)**
