@@ -8,6 +8,8 @@ You can install PadoGrid in three (3) different ways. Auto installation is recom
 2. Manual Installation
 3. Build Installation
 
+:pencil2: *If you are installing PadoGrid to host multi-tenants, then please follow the instructions provided in the [Multitenancy](Multitenancy) section.*
+
 ## 1. Auto Installation: `install_padogrid`
 
 You can automatically install a PadoGrid release along with data grid products by running the `install_padogrid` script. This script is included in PadoGrid distributions starting version 0.9.7 so that you can automatically upgrade releases. If you have installed a prior version of PadoGrid or you are installing PadoGrid for the first time, then you can download and run [`install_padogrid`](https://raw.githubusercontent.com/padogrid/padogrid/develop/padogrid-deployment/src/main/resources/common/bin_sh/install_padogrid). The following example uses the `curl` command to download the `install_padogrid` script.
@@ -32,8 +34,6 @@ The `install_padogrid` command interactively downloads and installs the products
 If you are unable to run the `install_padogrid` script perhaps because your target machine is behind a firewall, then follow the steps below.
 
 1. Create a directory where you will be creating the PadoGrid environment. For our example, we will use the default PadoGrid directory, `~/Padogrid`.
-
-:pencil2: If you are installing PadoGrid to host multi-tenants, then please follow the instructions provided in the [Multitenancy](Multitenancy) section. For multitenancy, the recommended default PadoGrid directory is `/opt/padogrid`.
 
 ```bash
 mkdir -p ~/Padogrid/downloads
