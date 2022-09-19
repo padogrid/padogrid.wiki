@@ -67,8 +67,6 @@ fi
 
 The `update_products` command allows you to change products without manually editing the `setenv.sh` files. This is an interactive command that lists products from which you can select the ones you want to apply to the current RWE, the current workspace, or all the workspaces in the current RWE.
 
-:pencil2: *The `install_padogrid` and `update_products` commands exclude Java, which must be installed separately. To upgrade Java, you can use the [`change_version`](Upgrading-Padogrid) command instead.*
-
 ```bash
 update_products
 ```

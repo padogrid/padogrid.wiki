@@ -8,7 +8,7 @@ To create a sandbox environment, PadoGrid configures each workspace independentl
 
 ## Upgrading Workspaces
 
-You can upgrade workspaces by changing the product paths in the workspace's `setenv.sh` file. For example, the following sets `GEODE_HOME`.
+You can upgrade workspaces by changing the product paths in the workspace's `setenv.sh` file. For example, the following sets `HAZELCAST_HOME`.
 
 ```bash
 switch_workspace myws
@@ -19,23 +19,17 @@ vi setenv.sh
 
 ```bash
 if [ "$IN_POD" != "true" ]; then
-   export PADOGRID_HOME="/Users/dpark/Padogrid/snapshots/padogrid_0.9.7"
-   export JAVA_HOME="/Library/Java/JavaVirtualMachines/adoptopenjdk-11.jdk/Contents/Home"
-   export GEODE_HOME="/Users/dpark/Padogrid/products/apache-geode-1.13.2"
+   export PADOGRID_HOME="/Users/dpark/Padogrid/products/padogrid_0.9.21"
+   export JAVA_HOME="/Library/Java/JavaVirtualMachines/jdk1.8.0_311.jdk/Contents/Home"
+   export HAZELCAST_HOME="/Users/dpark/Padogrid/products/hazelcast-enterprise-5.1.3-slim"
 fi
 ```
 
-You can also use the `change_version` command to update the Java and PadoGrid versions as shown in the following examples.
+You can also use the `update_products` command to interactively update the Java and PadoGrid versions as follows.
 
 ```bash
-# Change Java and PadoGrid paths in the 'myws' workspace
-change_version -java /Library/Java/JavaVirtualMachines/adoptopenjdk-11.jdk/Contents/Home \
-               -path /Users/dpark/Padogrid/snapshots/padogrid_0.9.7 \
-               -workspace myws
-
-# Change PadoGrid path in all workspaces in the current RWE
-# (Note that the '-all' option also changes RWE's setenv.sh)
-change_version -all -path /Users/dpark/Padogrid/snapshots/padogrid_0.9.7
+update_products -product java
+update_products -product padogrid
 ```
 
 Upon changing paths, to make the changes to take effect, you need to switch to the workspace once.
@@ -58,18 +52,21 @@ vi setenv.sh
 
 ```bash
 if [ "$IN_POD" != "true" ]; then
-   export PADOGRID_HOME="/Users/dpark/Padogrid/snapshots/padogrid_0.9.7"
-   #export PADO_HOME=""
-   export JAVA_HOME="/Library/Java/JavaVirtualMachines/jdk1.8.0_261.jdk/Contents/Home"
+   export JAVA_HOME="/Library/Java/JavaVirtualMachines/jdk1.8.0_311.jdk/Contents/Home"
+   export PADOGRID_HOME="/Users/dpark/Padogrid/products/padogrid_0.9.21"
+   export PADO_HOME="/Users/dpark/Padogrid/products/pado_0.6.1"
+   export GEMFIRE_HOME="/Users/dpark/Padogrid/products/pivotal-gemfire-9.10.15"
+   export GEODE_HOME="/Users/dpark/Padogrid/products/apache-geode-1.14.4"
+   export HAZELCAST_HOME="/Users/dpark/Padogrid/products/hazelcast-enterprise-5.1.3-slim"
+   export HAZELCAST_MC_HOME="/Users/dpark/Padogrid/products/hazelcast-management-center-5.1.3"
+   export JET_HOME="/Users/dpark/Padogrid/products/hazelcast-jet-4.5.3-slim"
+   export JET_MC_HOME="/Users/dpark/Padogrid/products/hazelcast-management-center-4.2021.12-1"
    export COHERENCE_HOME="/Users/dpark/Padogrid/products/Oracle/coherence"
-   export GEMFIRE_HOME="/Users/dpark/Padogrid/products/pivotal-gemfire-9.10.5"
-   export GEODE_HOME="/Users/dpark/Padogrid/products/apache-geode-1.13.1"
-   export HAZELCAST_HOME="/Users/dpark/Padogrid/products/hazelcast-enterprise-4.1.1"
-   export JET_HOME="/Users/dpark/Padogrid/products/hazelcast-jet-enterprise-4.4"
-   export SNAPPYDATA_HOME="/Users/dpark/Padogrid/products/snappydata-1.2.0-bin"
-   export SPARK_HOME="/Users/dpark/Padogrid/products/spark-3.1.1-bin-hadoop3.2"
-   export HADOOP_HOME="/home/dpark/Padogrid/products/hadoop-3.3.1"
-   export PRODUCT_HOME="$GEODE_HOME"
+   export SNAPPYDATA_HOME="/Users/dpark/Padogrid/products/snappydata-1.3.1-bin"
+   export HADOOP_HOME="/Users/dpark/Padogrid/products/hadoop-3.3.2"
+   export KAFKA_HOME="/Users/dpark/Padogrid/products/kafka_2.13-2.8.0"
+   export SPARK_HOME="/Users/dpark/Padogrid/products/spark-3.2.1-bin-without-hadoop"
+   export PRODUCT_HOME="$HAZELCAST_HOME"
 fi
 ```
 
@@ -77,29 +74,45 @@ fi
 
 ## Upgrading VM Workspaces
 
-Upgrading VM workspaces is similar to upgrading local workspaces. For example, the following shows a Hazelcast VM product paths in the workspace's `setenv.sh` file.
+Upgrading VM workspaces is similar to upgrading local workspaces. For example, the following shows a Hazelcast VM product paths in the workspace's `vmenv.sh` file as shown in the example below. Note that prior to PadoGrid v0.9.20, the VM settings were stored in the workspace's `setenv.sh` file.
 
 ```bash
 switch_workspace ws-hazelcast
-vi setenv.sh
+vi vmenv.sh
 ```
 
-**Workspace setenv.sh:**
+**Workspace vmenv.sh:**
 
 ```bash
+#
+# Remote VM environment variables
+#
+# Set true to enable remote commands, false to disable remote commands.
+VM_ENABLED="true"
+# Enter a comma-separated VM host names with NO spaces. If VM_ENABLED is true then
+# VM_HOSTS must be set, otherwise, VM_HOSTS and other VM_ variables are ignored.
+VM_HOSTS="54.145.29.66,18.208.249.128,54.146.236.231,54.174.135.25,54.205.54.241"
+# VM user name.
+VM_USER="ec2-user"
+# VM private key file path. If not set, then it defaults to the first .pem file
+# found in the workspace directory.
+VM_PRIVATE_KEY_FILE="$PADOGRID_WORKSPACE/.mykey.pem"
+
+# VM hosts may have installation paths dfferent from the local paths.
+
+# VM PadoGrid base path.
+VM_PADOGRID_ENV_BASE_PATH="/home/ec2-user/Padogrid"
 # VM JDK home directory path.
-VM_JAVA_HOME="/home/dpark/Padogrid/products/jdk1.8.0_212"
-# VM product home directory path.
-VM_PRODUCT_HOME="/home/dpark/Padogrid/products/hazelcast-enterprise-4.1.2"
-# VM Hazelcast home directory path.
-VM_HAZELCAST_HOME="$VM_PRODUCT_HOME"
-# VM Jet home directory path.
-VM_JET_HOME=""
-# VM hosts may have the padogrid home path different from the local path.
-VM_PADOGRID_HOME="/home/dpark/Padogrid/products/padogrid_0.9.7"
+VM_JAVA_HOME="/home/ec2-user/Padogrid/products/jdk1.8.0_333"
+# VM PadoGrid home path.
+VM_PADOGRID_HOME="$VM_PADOGRID_ENV_BASE_PATH/products/padogrid_0.9.20-SNAPSHOT"
+# VM RWE path.
+VM_PADOGRID_WORKSPACES_HOME="$VM_PADOGRID_ENV_BASE_PATH/workspaces/rwe-hazelcast"
+# VM Workspace path.
+VM_PADOGRID_WORKSPACE="$VM_PADOGRID_WORKSPACES_HOME/ws-aws-hazelcast"
 ```
 
-Upon changing VM paths in the `setenv.sh` file, to make the changes in effect, you need to switch to the workspace once and execute the `vm_sync` command.
+Upon changing VM paths in the `vmenv.sh` file, to make the changes in effect, you need to switch to the workspace once and execute the `vm_sync` command.
 
 ❗ `vm_sync`automatically converts the local VM settings to the remote VM settings. Do not execute `vm_copy` to copy the workspace's `setenv.sh` file to the VMs.
 
