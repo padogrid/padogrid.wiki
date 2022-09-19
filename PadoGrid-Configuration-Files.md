@@ -96,4 +96,4 @@ The PadoGrid components are dynamically created as you execute PadoGrid commands
 ```
 ---
 
-**[◀️  Software List](Software-List) :link: [Workspace-Lifecycle-Management ▶️](Workspace-Lifecycle-Management)**
+**[◀️ Multitenancy](Multitenancy) :link: [Integrated Tools ▶️](Integrated-Tools)**
