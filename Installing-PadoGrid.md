@@ -33,6 +33,8 @@ If you are unable to run the `install_padogrid` script perhaps because your targ
 
 1. Create a directory where you will be creating the PadoGrid environment. For our example, we will use the default PadoGrid directory, `~/Padogrid`.
 
+:pencil2: If you are installing PadoGrid to host multi-tenants, then please follow the instructions provided in the [Multitenancy](Multitenancy) section. For multitenancy, the recommended default PadoGrid directory is `/opt/padogrid`.
+
 ```bash
 mkdir -p ~/Padogrid/downloads
 ```
