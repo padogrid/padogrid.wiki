@@ -5,7 +5,16 @@
 As you get familiar with PadoGrid, you will create more and more additional RWEs and workspaces. You can easily navigate through your accumulated environments with the `padogrid` and `show_*` commands.
 
 ```console
-padogrid show_rwe  show_workspace show_bundle  show_cluster  show_log  show_mc  show_pod  
+show_bundle
+show_cluster
+show_group
+show_jupyter
+show_log
+show_mc
+show_pod
+show_products
+show_rwe
+show_workspace
 ```
 
 ## Viewing RWEs
