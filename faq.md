@@ -21,6 +21,7 @@
 1. [On Windows 10 WSL, **PadoGrid auto-completion** is extremely slow. How do I fix this?](faq-On-Windows-10-WSL-PadoGrid-auto-completion-is-extremely-slow)
 1. [Is there a way to try out all of the PadoGrid supported products at once without manually verifying port conflicts?](faq-Is-there-a-way-to-try-out-all-of-the-supported-products-at-once)
 1. [How do I setup **multi-tenant** PadoGrid workspaces?](faq-How-do-I-setup-multi-tenant-PadoGrid-workspaces)
+1. [In my environment, PadoGrid bash auto-completion prepends `\` to envirnment variables. How do I fix this?](faq-PadoGrid-bash-auto-completion-prepends-backslash-to-envirnment-variables)
 
 ## Error Messages
 
