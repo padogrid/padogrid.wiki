@@ -22,9 +22,9 @@ Most of the clustering software listed below are installable using the `install_
 | JQ | Grafana scripts that require JSON string parsing | https://stedolan.github.io/jq |
 | Kafka 2.8.0+ | Kafka clusters | https://kafka.apache.org/downloads |
 | Maven 3.x | Apps that require building | https://maven.apache.org/download.cgi |
-| Pado2 | Pado clusters | https://github.com/netcrest/pado *This repo is for GemFire 8.x. Pado for Geode 1.x/GemFire 9.x is currently available in the binary form only.* |
-| Pado Desktop | Pado and Geode/GemFire navigation | *This is currently available in the binary form only.* |
-| Pado Web | Pado REST API | *This is currently available in the binary form only.* |
+| Pado2 | Pado clusters | https://github.com/netcrest/pado *This repo is for GemFire 8.x only. Pado for Geode 1.x/GemFire 9.x (aka Pado2) is currently available in binary forms only and can be installed by running `install_padogrid`.* |
+| Pado Desktop | Pado and Geode/GemFire navigation | *This is currently available in binary forms only and must be installed by running `install_padogrid`.* |
+| Pado Web | Pado REST API | *This is currently available in binary forms only and must be installed by running `install_padogrid`.* |
 | Prometheus | Hazelcast JMX metrics streaming to Granfana | https://prometheus.io/download |
 | Redis OSS | Redis clusters | https://github.com/redis/redis/releases |
 | Redis Enterprise | Redis clusters | https://redis.com/redis-enterprise-software/download-center/software |
