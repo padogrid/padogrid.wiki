@@ -180,7 +180,10 @@ EOF
 Start JupyterLab
 
 ```bash
-start_jupyter
+# The '-import' option is introduced in PadoGrid v0.9.21 to import workspace
+# templates. If this option is not specified then the initial web page defaults
+# to a blank page.
+start_jupyter -import
 ```
 
 Use the public IP address of the EC2 instance to login from your browser. For our example, the public IP address is the IP address we used to ssh into the EC2 instance, i.e., `3.19.14.241`.
