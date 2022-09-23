@@ -114,6 +114,12 @@ At the bottom of `setenv.sh` set `GROUP_PERMISSIONS_ENABLED` to "true":
 GROUP_PERMISSIONS_ENABLED="true"
 ```
 
+Finally, set permissions for the default workspace.
+
+```bash
+chmod 770 myws
+```
+
 ### 4. Add workspaces
 
 With the security restrictions established for `rwe-test` in the previous section, PadoGrid effectively isolates each workspace from others by group. To access a workspace, a user must now belong to the group that owns the workspace.
