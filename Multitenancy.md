@@ -23,8 +23,8 @@ We define the term *workspace owner* as one or more users that have full permiss
 Managing multi-tenant workspaces is made simple by having the `padogrid` system account that has access to all RWEs and workspaces. The `padogrid` account serves as an administrator for creating and removing workspaces, adding and removing users and user groups, allocating workspace resources, etc. The following example shows how to create the `padogrid` account. Note that the home directory of `padogrid` should be `/opt/padogrid` to be consistent with PadoGrid Docker containers.
 
 ```bash
-# Create a system account for user 'padogrid'. Set home directory to /opt/padogrid
-sudo useradd -m -r -U -s /bin/bash -d /opt/padogrid padogrid
+# Create a system account for user 'padogrid'. Set home directory to /home/padogrid
+sudo useradd -m -r -U -s /bin/bash -d /home/padogrid padogrid
 sudo passwd padogrid
 
 # Add padogrid the sudo group
@@ -33,11 +33,19 @@ sudo usermod -aG sudo padogrid
 
 ### 2. Login as `padogrid` and install PadoGrid
 
-2.1. Install PadoGrid in **`/opt/padogrid`**, not `/opt/padogrid/Padogrid`
+2.1. Create `/opt/padogrid` directory where PadoGrid will be installed
 
 ```bash
 su padogrid
-cd
+sudo mkdir /opt/padogrid
+sudo chown padogrid /opt/padogrid
+sudo chgrp padogrid /opt/padogrid
+chmod 750 /opt/padogrid
+```
+
+2.1. Install PadoGrid in **`/opt/padogrid`**, not `/home/padogrid/Padogrid`
+
+```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/padogrid/padogrid/develop/padogrid-deployment/src/main/resources/common/bin_sh/install_padogrid)"
 ```
 
@@ -54,14 +62,14 @@ Enter the PadoGrid environment base directory path. All of the products will be 
 2.2. Update `.bashrc` (assuming you have created the default `myrwe` RWE from the previous step)
 
 ```bash
-echo ". /opt/padogrid/workspaces/myrwe/initenv.sh -quiet" >> /opt/padogrid/.bashrc
+echo ". /opt/padogrid/workspaces/myrwe/initenv.sh -quiet" >> /home/padogrid/.bashrc
 . /opt/padogrid/workspaces/myrwe/initenv.sh -quiet
 ```
 
 2.3. Set permissions for PadoGrid base directories. The following security restrictions disallow PadoGrid users from downloading and installing products in the `/opt/padogrid` directory.
 
 ```bash
-cd
+cd /opt/padogrid
 chmod 750 downloads products snapshots workspaces
 ```
 
@@ -69,7 +77,12 @@ chmod 750 downloads products snapshots workspaces
 
 ```bash
 switch_rwe
-chmod -R g-rwx,o-rwx myws
+# Set permissions for the RWE directory itself
+chmod 750 .
+# Set permissions for env files
+chmod 640 .*env.sh* *env.sh*
+# Set permissions for the default workspace
+chmod 700 myws
 ```
 
 ### 3. Create an RWE and set permissions to RWE files
@@ -80,7 +93,7 @@ chmod -R g-rwx,o-rwx myws
 
 ```bash
 su padogrid
-cd
+cd /opt/padogrid
 ```
 
 3.2. Create an RWE in which workspaces to be created
@@ -97,9 +110,9 @@ switch_rwe rwe-test
 # Set permissions for the RWE directory itself
 chmod 750 .
 # Set permissions for env files
-chmod 640 .addonenv.sh .*env.sh initenv.sh setenv.sh
+chmod 640 .*env.sh* *env.sh*
 # Set permissions for the default workspace
-chmod 770 myws
+chmod 700 myws
 ```
 
 3.4. Enable group permissions in RWE's `setenv.sh`
@@ -140,6 +153,7 @@ sudo groupadd finance
 ```bash
 # Create workspace 'ws-finance'.
 create_workspace -name ws-finance -quiet
+cd_rwe
 sudo chgrp -R finance ws-finance
 sudo chmod 770 ws-finance
 ```
@@ -175,7 +189,7 @@ sudo useradd -m -g staff -s /bin/bash mike
 sudo usermod -aG finance,padogrid mike
 ```
 
-5.4. Update `.bashrc` of the user. This needs to be done as root.
+5.4. Update `.bashrc` of the user. This needs to be done as `root`.
 
 ```bash
 # Login as root
@@ -194,7 +208,7 @@ Adding a new group is analogous to adding a group in the OS.
 
 ```bash
 # Add 'staff' group. Used as the primary group in examples
-sudo groupadd finance
+sudo groupadd staff
 
 # Add 'finance' group. Used as a secondary group in examples.
 sudo groupadd finance
@@ -254,13 +268,14 @@ groups
 ```bash
 # Display all groups that 'mitch' belongs to
 groups mitch
+id mitch
 ```
 
 ### Displaying Primary Group
 
 ```bash
 # Display the primary group that 'mitch' belongs to
-getent group mitch
+id -gn mitch
 ```
 
 ## Workspace Administration
@@ -276,6 +291,8 @@ switch_rwe rwe-test
 chmod 750 .
 # Set permissions for env files
 chmod 640 .addonenv.sh .*env.sh initenv.sh setenv.sh
+# Set permissions for the default workspace
+chmod -R g-rwx,o-rwx myws
 ```
 
 Enable group permissions in RWE's `setenv.sh`
@@ -298,7 +315,16 @@ GROUP_PERMISSIONS_ENABLED="true"
 # Create workspace 'ws-finance'.
 create_workspace -name ws-finance -quiet
 sudo chgrp -R finance ws-finance
-sudo chmod 770 ws-finance
+cd_rwe
+chmod 770 ws-finance
+```
+
+### Installing Bundle as Workspace
+
+```bash
+install_bundle -download -workspace bundle-hazelcast-4n5-cluster-session
+sudo chgrp -R finance bundle-hazelcast-4n5-cluster-session
+chmod 770 bundle-hazelcast-4n5-cluster-session
 ```
 
 ### Renaming Workspace
@@ -475,7 +501,7 @@ done
 WORKSPACE=ws-$GROUP
 create_workspace -name $WORKSPACE -quiet
 sudo chgrp -R $GROUP $WORKSPACE
-sudo chmod 770 $WORKSPACE
+chmod 770 $WORKSPACE
 sudo setfacl -L -R -d -m u::rwX -m g::rwx -m o::000 $WORKSPACE
 
 # Login as root
