@@ -98,6 +98,8 @@ switch_rwe rwe-test
 chmod 750 .
 # Set permissions for env files
 chmod 640 .addonenv.sh .*env.sh initenv.sh setenv.sh
+# Set permissions for the default workspace
+chmod 770 myws
 ```
 
 3.4. Enable group permissions in RWE's `setenv.sh`
@@ -112,12 +114,6 @@ At the bottom of `setenv.sh` set `GROUP_PERMISSIONS_ENABLED` to "true":
 # Enable group permissions for workspace owners. If "true" then RWX permissions are
 # given to the user's secondary group.
 GROUP_PERMISSIONS_ENABLED="true"
-```
-
-Finally, set permissions for the default workspace.
-
-```bash
-chmod 770 myws
 ```
 
 ### 4. Add workspaces
