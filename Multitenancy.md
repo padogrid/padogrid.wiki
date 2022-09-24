@@ -81,8 +81,9 @@ switch_rwe
 chmod 750 .
 # Set permissions for env files
 chmod 640 .*env.sh* *env.sh*
-# Set permissions for the default workspace
-chmod 700 myws
+# Set permissions for the default workspace. Allow only owner 'padogrid'.
+chmod -R u=rwX,g-rwx,o-rwx,u+s myws
+setfacl -L -R -d -m u::rwX -m g::000 -m o::000 myws
 ```
 
 ### 3. Create an RWE and set permissions to RWE files
@@ -111,8 +112,9 @@ switch_rwe rwe-test
 chmod 750 .
 # Set permissions for env files
 chmod 640 .*env.sh* *env.sh*
-# Set permissions for the default workspace
-chmod 700 myws
+# Set permissions for the default workspace. Allow only owner 'padogrid'.
+chmod -R u=rwX,g-rwx,o-rwx,u+s myws
+setfacl -L -R -d -m u::rwX -m g::000 -m o::000 myws
 ```
 
 3.4. Enable group permissions in RWE's `setenv.sh`
@@ -155,7 +157,8 @@ sudo groupadd finance
 create_workspace -name ws-finance -quiet
 cd_rwe
 sudo chgrp -R finance ws-finance
-sudo chmod 770 ws-finance
+chmod -R u=rwX,g=rwX,o-rwx,ug+s ws-finance
+setfacl -L -R -d -m u::rwX -m g::rwX -m o::000 ws-finance
 ```
 
 ### 5. Add users to group
@@ -219,8 +222,8 @@ sudo groupadd finance
 Adding a new user account is analogous to adding a user in the OS.
 
 ```bash
-# Add the user 'mitch' to the primary group 'staff'
-sudo useradd -m -g staff -s /bin/bash mitch
+# Add the user 'mitch' to the primary group 'finance'
+sudo useradd -m -g finance -s /bin/bash mitch
 ```
 
 ### Granting Workspace Privileges
@@ -291,8 +294,9 @@ switch_rwe rwe-test
 chmod 750 .
 # Set permissions for env files
 chmod 640 .addonenv.sh .*env.sh initenv.sh setenv.sh
-# Set permissions for the default workspace
-chmod -R g-rwx,o-rwx myws
+# Set permissions for the default workspace. Allow only owner 'padogrid'.
+chmod -R u=rwX,g-rwx,o-rwx,u+s myws
+setfacl -L -R -d -m u::rwX -m g::000 -m o::000 myws
 ```
 
 Enable group permissions in RWE's `setenv.sh`
@@ -316,15 +320,27 @@ GROUP_PERMISSIONS_ENABLED="true"
 create_workspace -name ws-finance -quiet
 sudo chgrp -R finance ws-finance
 cd_rwe
-chmod 770 ws-finance
+# Set permissions for the workspace. Allow only owner and group.
+chmod -R u=rwX,g=rwX,o-rwx,ug+s ws-finance
+setfacl -L -R -d -m u::rwX -m g::rwX -m o::000 ws-fiance
 ```
 
 ### Installing Bundle as Workspace
 
 ```bash
 install_bundle -download -workspace bundle-hazelcast-4n5-cluster-session
+cd_rwe
 sudo chgrp -R finance bundle-hazelcast-4n5-cluster-session
-chmod 770 bundle-hazelcast-4n5-cluster-session
+# Set permissions for the workspace. Allow only owner and group.
+chmod -R u=rwX,g=rwX,o-rwx,ug+s bundle-hazelcast-4n5-cluster-session
+setfacl -L -R -d -m u::rwX -m g::rwX -m o::000 bundle-hazelcast-4n5-cluster-session
+```
+
+### Viewing Workspace ACL Persmissions
+
+```bash
+cd_rwe
+getfacl -R ws-finance
 ```
 
 ### Renaming Workspace
@@ -444,7 +460,7 @@ padogrid
 # Display all workspaces in the current RWE owned by 'mike'
 show_rwe
 
-# Switch to the 'ws-fiance' workspaced in the current RWE owned by 'mike'
+# Switch to the 'ws-fiance' workspace in the current RWE owned by 'mike'
 switch_workspace ws-finance
 
 # Display current workspace (ws-finance) contents
@@ -501,8 +517,9 @@ done
 WORKSPACE=ws-$GROUP
 create_workspace -name $WORKSPACE -quiet
 sudo chgrp -R $GROUP $WORKSPACE
-chmod 770 $WORKSPACE
-sudo setfacl -L -R -d -m u::rwX -m g::rwx -m o::000 $WORKSPACE
+# Set permissions for the workspace. Allow only owner and group.
+chmod -R u=rwX,g=rwX,o-rwx,ug+s $WORKSPACE
+setfacl -L -R -d -m u::rwX -m g::rwX -m o::000 $WORKSPACE
 
 # Login as root
 su -
