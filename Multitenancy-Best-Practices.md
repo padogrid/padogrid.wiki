@@ -2,7 +2,7 @@
 
 ---
 
-Managing multi-tenant workspaces requires strict compliancy to well-defined guidelines. This section provides best practices that you can apply in creating guidelines that may apply to your company.
+Managing multi-tenant workspaces requires strict compliance with well-defined guidelines. This section provides best practices that you can apply in creating guidelines that may apply to your company.
 
 1. **Create workspace sandboxes.** When you create a new workspace, remember that your primary task is to create a sandbox that completely isolates the new workspace from other workspaces. This means user permissions must be carefully set at the owner and group levels such that only the users belonging to the group may have access to the workspace. Follow the instructions provided in the [Multitenancy](Multitenancy) section.
 
