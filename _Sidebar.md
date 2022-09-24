@@ -49,6 +49,7 @@
 - [Tested Vagrant Boxes](https://github.com/padogrid/padogrid/wiki/Tested-Vagrant-Boxes)
 - [VM-Enabled Pods](https://github.com/padogrid/padogrid/wiki/VM-Enabled-Pods)
 - [Multitenancy](https://github.com/padogrid/padogrid/wiki/Multitenancy)
+- [Multitenancy Best Practices](https://github.com/padogrid/padogrid/wiki/Multitenancy-Best-Practices)
 - [PadoGrid Configuration Files](https://github.com/padogrid/padogrid/wiki/PadoGrid-Configuration-Files)
 
 **Tools**

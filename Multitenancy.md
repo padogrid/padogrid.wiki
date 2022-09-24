@@ -1,4 +1,4 @@
-**[◀️ VM-Enabled Pods](VM-Enabled-Pods) :link: [PadoGrid-Configuration-Files ▶️](PadoGrid-Configuration-Files)**
+**[◀️ VM-Enabled Pods](VM-Enabled-Pods) :link: [Multitenancy Best Practices ▶️](Multitenancy-Best-Practices)**
 
 ---
 
@@ -559,4 +559,4 @@ sudo rm -rf $WORKSPACE
 
 ---
 
-**[◀️ VM-Enabled Pods](VM-Enabled-Pods) :link: [PadoGrid-Configuration-Files ▶️](PadoGrid-Configuration-Files)**
+**[◀️ VM-Enabled Pods](VM-Enabled-Pods) :link: [Multitenancy Best Practices ▶️](Multitenancy-Best-Practices)**

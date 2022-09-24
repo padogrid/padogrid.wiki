@@ -1,4 +1,4 @@
-**[◀️ Multitenancy](Multitenancy) :link: [Integrated Tools ▶️](Integrated-Tools)**
+**[◀️ Multitenancy Best Practices](Multitenancy-Best-Practices) :link: [Integrated Tools ▶️](Integrated-Tools)**
 
 ---
 
@@ -96,4 +96,4 @@ The PadoGrid components are dynamically created as you execute PadoGrid commands
 ```
 ---
 
-**[◀️ Multitenancy](Multitenancy) :link: [Integrated Tools ▶️](Integrated-Tools)**
+**[◀️ Multitenancy Best Practices](Multitenancy-Best-Practices) :link: [Integrated Tools ▶️](Integrated-Tools)**
