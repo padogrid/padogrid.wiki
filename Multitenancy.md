@@ -149,6 +149,12 @@ su padogrid
 ```bash
 # Add 'finance' group
 sudo groupadd finance
+
+# Optionally, add 'padogrid' to the seconary group so that it has access to that
+# group's workspaces. Note that you must re-login for this to take effect.
+# (Without this, commands such as 'show_rwe' may report incurate workspace information
+# if padogrid does not have read permissions to certain artifacts.)
+sudo usermod -aG finance padogrid
 ```
 
 4.3. Create workspace per primary or secondary group
@@ -216,6 +222,12 @@ sudo groupadd staff
 
 # Add 'finance' group. Used as a secondary group in examples.
 sudo groupadd finance
+
+# Optionally, add 'padogrid' to the seconary group so that it has access to that 
+# group's workspaces. Note that you must re-login for this to take effect.
+# (Without this, commands such as 'show_rwe' may report incurate workspace information
+# if padogrid does not have read permissions to certain artifacts.)
+sudo usermod -aG finance padogrid
 ```
 
 ### Adding User Account
@@ -521,6 +533,12 @@ for USER in $PADOGRID_USERS; do \
    sudo useradd -m -g $PRIMARY_GROUP -s /bin/bash $USER; \
    sudo usermod -aG $GROUP,padogrid $USER; \
 done
+
+# Optionally, add 'padogrid' to the seconary group so that it has access to that
+# group's workspaces. Note that you must re-login for this to take effect.
+# (Without this, commands such as 'show_rwe' may report incurate workspace information
+# if padogrid does not have read permissions to certain artifacts.)
+sudo usermod -aG $GROUP padogrid
 
 # Create workspace. Always assign a secondary group to a workspace. Otherwise, you
 # will not be able to revoke workspace privileges from users.
