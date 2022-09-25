@@ -70,7 +70,8 @@ echo ". /opt/padogrid/workspaces/myrwe/initenv.sh -quiet" >> /home/padogrid/.bas
 
 ```bash
 cd /opt/padogrid
-chmod 750 downloads products snapshots workspaces
+# Allow only rX for groups
+chmod -R u=rwX,g=rX,o-rwx,ug+s downloads products snapshots workspaces
 ```
 
 2.4. Set permissions for the default workspace, `myws` to block all other users. This workspace should be used as a `padogrid` user's private workspace. You can rename it to a more suitable name as needed.
