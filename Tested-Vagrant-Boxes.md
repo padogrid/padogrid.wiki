@@ -14,6 +14,7 @@ The following boxes have successfully been tested with Avahi disabled.
 | -------------------- | ---------- | ------ | -------------------------------------------- |
 | ubuntu/trusty64      | 14.04 LTS  | 428 MB | Official Ubuntu Server Trusty Tahr build     |
 | ubuntu/bionic64      | 18.04 LTS  | 323 MB | Official Ubuntu Bionic Beaver build          |
+| ubuntu/focal64       | 20.04 LTS  | 576 MB | Official Ubuntu Focal Fossa build            |
 | hashicorp/bionic64   | 18.04 LTS  | 494 MB | A standard Ubuntu 64-bit box                 |
 | ARTACK/debian-jessie | 8.11.1     | 692 MB | A generic Debeian Jessie image 64-bit        | 
 | generic/centos8      | 8.3        | 975 MB | A generic CentOS image                       |
@@ -26,6 +27,7 @@ The following boxes have successfully been tested with Avahi enabled.
 | -------------------- | ---------- | ------ | -------------------------------------------- |
 | ubuntu/trusty64      | 14.04 LTS  | 428 MB | Official Ubuntu Server Trusty Tahr build     |
 | ubuntu/bionic64      | 18.04 LTS  | 323 MB | Official Ubuntu Bionic Beaver build          |
+| ubuntu/focal64       | 20.04 LTS  | 576 MB | Official Ubuntu Focal Fossa build            |
 | hashicorp/bionic64   | 18.04 LTS  | 494 MB | A standard Ubuntu 64-bit box                 |
 | ARTACK/debian-jessie | 8.11.1     | 692 MB | A generic Debeian Jessie image 64-bit        | 
 
