@@ -241,6 +241,12 @@ start_jupyter -import -ip 192.168.56.10
 
 URL: http://pnode.local:8888/lab/workspaces/rwe-bundles
 
+7. In the browser, if PadoGrid commands do not work, then you may need to execute `ssh localhost` in order intialize PadoGrid.
+
+```bash
+ssh localhost
+```
+
 ---
 
 **[◀️  Integrated Tools](Integrated-Tools) :link: [VS Code ▶️](VS-Code)**
