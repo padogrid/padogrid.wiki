@@ -13,9 +13,17 @@ JupyterLab is a browser-based IDE for running Python and R programs in Jupyter N
 
 ## Installing JupyterLab
 
-To install JupyterLab, please follow the instructions provided in the following link.
+- To install JupyterLab on your local machine, please follow the instructions provided in the following link.
 
-[Install JupyterLab](https://jupyter.org/install.html)
+  [Install JupyterLab](https://jupyter.org/install.html)
+
+- To install JupyterLab on AWS EC2, please follow the instructions provided in the following link.
+
+  [Installing and Running JupyterLab on AWS EC2](#installing-and-running-jupyterlab-on-aws-ec2)
+
+- To install JupyterLab on AWS EC2, please follow the instructions provided in the following link.
+
+  [Installing JupyterLab on Vagrant Pod (VM)](#installing-and-running-jupyterlab-on-aws-ec2)
 
 You can verify the installation by running the `jupyter` executable. The PadoGrid Jupyter commands will fail if the `jupyter` executable is not found.
 
@@ -190,7 +198,7 @@ Use the public IP address of the EC2 instance to login from your browser. For ou
 
 https://3.19.14.241:8888/
 
-## Installing JupyterLab on Vagrant VM
+## Installing JupyterLab on Vagrant Pod (VM)
 
 1. Create a pod with enough memory for the primary node. This example allocates 4 GiB on the `ubuntu/focal64` Vagrant box, which has the latest Python3 version installed.
 
@@ -241,9 +249,10 @@ start_jupyter -import -ip 192.168.56.10
 
 URL: http://pnode.local:8888/lab/workspaces/rwe-bundles
 
-7. In the browser, if PadoGrid commands do not work, then you may need to execute `ssh localhost` in order intialize PadoGrid.
+7. In the browser, if PadoGrid commands do not work, then you may need to execute `ssh localhost` in order to intialize PadoGrid.
 
 ```bash
+# To initialize PadoGrid
 ssh localhost
 ```
 
