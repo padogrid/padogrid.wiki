@@ -234,7 +234,7 @@ start_jupyter -import
 
 6. Enter the URL in the browser
 
-URL: http://pnode-local:8888/lab/workspaces/rwe-bundles
+URL: http://pnode.local:8888/lab/workspaces/rwe-bundles
 
 ---
 
