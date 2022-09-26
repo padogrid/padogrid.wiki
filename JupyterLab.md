@@ -233,7 +233,7 @@ export PATH="/home/vagrant/.local/bin:$PATH"
 
 # Start JupyterLab.
 # Specify '-import' and the pnode.local IP address to import the PadoGrid workspace datashboard.
-# Your IP address might be different than this example.
+# Your IP address might be different than this example. Hit the tab key to see IP addresses.
 start_jupyter -import -ip 192.168.56.10
 ```
 
