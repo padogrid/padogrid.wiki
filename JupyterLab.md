@@ -190,6 +190,49 @@ Use the public IP address of the EC2 instance to login from your browser. For ou
 
 https://3.19.14.241:8888/
 
+## Installing JupyterLab on Vagrant VM
+
+1. Create a pod with enough memory for the primary node. This example allocates 4 GiB on the `ubuntu/focal64` Vagrant box, which has the latest Python3 version installed.
+
+```bash
+create_pod -quiet -box ubuntu/focal64 -avahi -pod mypod -pm 4096 -dir /Users/dpark/Padogrid/products/linux
+```
+
+2. Install Linux products such as Java, GemFire, Hazelcast, Redis, etc. in `/Users/dpark/Padogrid/products`. You can download and untar them in that directory.
+
+3. Build pod
+
+```bash
+switch_pod mypod
+build_pod
+```
+
+4. Install `pip`
+
+```bash
+sudo apt install python3-pip
+```
+
+5. Install JupyterLab
+
+:pencil2: JupyterLab requires `jinja2>=3.0.3`. 
+
+```bash
+pip install jinja2==3.1.2
+pip install jupyterlab
+```
+
+6. Start JupyterLab
+
+```bash
+# Specify '-import' to import the PadoGrid workspace datashboard
+start_jupyter -import
+```
+
+7. Enter the URL in the browser
+
+URL: http://pnode-local:8888/lab/workspaces/rwe-bundles
+
 ---
 
 **[◀️  Integrated Tools](Integrated-Tools) :link: [VS Code ▶️](VS-Code)**
