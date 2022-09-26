@@ -200,44 +200,39 @@ create_pod -quiet -box ubuntu/focal64 -avahi -pod mypod -pm 4096 -dir /Users/dpa
 
 2. Install Linux products such as Java, GemFire, Hazelcast, Redis, etc. in `/Users/dpark/Padogrid/products`. You can download and untar them in that directory.
 
-3. Build pod
+3. Build pod 
 
 ```bash
 switch_pod mypod
 build_pod
 ```
 
-4. Install `pip`
-
-`ssh` into `pnode.local`.
+4. `ssh` into `pnode.local`
 
 ```bash
 ssh vagrant@pnode.local
 ```
 
-From `pnode.local`, install `pip`.
+5. From `pnode.local`, install `pip`, install and start JupyterLab
 
 ```bash
+# Install pip
 sudo apt install python3-pip
-```
 
-5. Install JupyterLab
-
-:pencil2: JupyterLab requires `jinja2>=3.0.3`. 
-
-```bash
+# Install JupyterLab which requires jinja2>=3.0.3
 pip install jinja2==3.1.2
 pip install jupyterlab
-```
 
-6. Start JupyterLab
+# Add `/home/vagrant/.local/bin` to `PATH`
+echo "export PATH=\"/home/vagrant/.local/bin:\$PATH\"" >> ~/.bashrc
+export PATH="/home/vagrant/.local/bin:$PATH"
 
-```bash
+# Start JupyterLab
 # Specify '-import' to import the PadoGrid workspace datashboard
 start_jupyter -import
 ```
 
-7. Enter the URL in the browser
+6. Enter the URL in the browser
 
 URL: http://pnode-local:8888/lab/workspaces/rwe-bundles
 
