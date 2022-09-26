@@ -219,6 +219,10 @@ ssh vagrant@pnode.local
 # Install pip
 sudo apt install python3-pip
 
+# Install net-tools to view IP addresses
+# (start_jupyter uses ifconfig to gather IP addresses for command auto-complete)
+sudo apt install net-tools
+
 # Install JupyterLab which requires jinja2>=3.0.3
 pip install jinja2==3.1.2
 pip install jupyterlab
@@ -227,9 +231,10 @@ pip install jupyterlab
 echo "export PATH=\"/home/vagrant/.local/bin:\$PATH\"" >> ~/.bashrc
 export PATH="/home/vagrant/.local/bin:$PATH"
 
-# Start JupyterLab
-# Specify '-import' to import the PadoGrid workspace datashboard
-start_jupyter -import
+# Start JupyterLab.
+# Specify '-import' and the pnode.local IP address to import the PadoGrid workspace datashboard.
+# Your IP address might be different than this example.
+start_jupyter -import -ip 192.168.56.10
 ```
 
 6. Enter the URL in the browser
