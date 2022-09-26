@@ -209,6 +209,14 @@ build_pod
 
 4. Install `pip`
 
+`ssh` into `pnode.local`.
+
+```bash
+ssh vagrant@pnode.local
+```
+
+From `pnode.local`, install `pip`.
+
 ```bash
 sudo apt install python3-pip
 ```
