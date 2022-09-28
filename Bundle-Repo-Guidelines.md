@@ -96,6 +96,7 @@ drwxr-xr-x PADOGRID\dpark/0     0 2020-03-31 15:45 clusters/ny/etc/
   - `apps`
   - `clusters`
   - `docker`
+  - `groups`
   - `k8s`
   - `pods`
 
