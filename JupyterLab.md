@@ -139,7 +139,7 @@ Create a self-signed certificate to be used for SSL.
 
 ```bash
 switch_workspace myworkspace
-openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout .mycert.pem -out .mycert.pem
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout .mykey.key -out .mycert.pem
 chmod 400 .mycert.pem
 ```
 
@@ -179,6 +179,7 @@ jupyter server --generate-config
 cat <<EOF >>  ~/.jupyter/jupyter_server_config.py
 c = get_config()
 c.ServerApp.certfile = u'/home/ec2-user/Padogrid/workspaces/rwe-hazelcast/ws-aws-hazelcast/.mycert.pem'
+c.ServerApp.keyfile = u'/home/ec2-user/Padogrid/workspaces/rwe-hazelcast/ws-aws-hazelcast/.mykey.key'
 c.ServerApp.ip = '*'
 c.ServerApp.password = u'sha1:75f4df39063f:a7f26527cfb94b5fafba0e11d380b065ea5791b6'
 c.ServerApp.port = 8888
@@ -254,7 +255,7 @@ openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout .mykey.key -out .myc
 jupyter server password
 ```
 
-The encrypted password is placed in the `~/.jupyter/jupyter_notebook_config.json` file.
+The encrypted password is placed in the `~/.jupyter/jupyter_server_config.json` file.
 
 8. Generate and edit Jupyter server configuration file
 
@@ -266,7 +267,7 @@ jupyter server --generate-config
 vi ~/.jupyter/jupyter_server_config.py
 ```
 
-Enter the following in the Jupyter server configuration file. The certificate and key files are generated from Step 6 and located in the workspace directory. The password is in the `~/.jupyter/jupyter_notebook_config.json` file.
+Enter the following in the Jupyter server configuration file. The certificate and key files are generated from Step 6 and located in the workspace directory. The password is in the `~/.jupyter/jupyter_server_config.json` file.
 
 ```python
 # The certificate and key files are generated from Step 6 and located in the workspace directory
@@ -274,7 +275,7 @@ c.ServerApp.certfile = u'/home/vagrant/rwe-bundles/bundle-geode-1-app-perf_test_
 c.ServerApp.keyfile = u'/home/vagrant/rwe-bundles/bundle-geode-1-app-perf_test_sb-cluster-sb/.mykey.key'
 # Set ip to '*' to bind on all interfaces (ips) for the public server
 c.ServerApp.ip = '*'
-# The password is in the `~/.jupyter/jupyter_notebook_config.json` file
+# The password is in the '~/.jupyter/jupyter_server_config.json' file
 c.ServerApp.password = u'argon2:$argon2id$v=19$m=10240,t=10,p=8$ID3N5a0WB73Pa0JluYUX3Q$IS0zxSGOZNxzQKjEScfjqx7ZVaMpWUQudcQuvzTzwl8'
 c.ServerApp.open_browser = False
 # Server port set by 'start_jupyter -port 8888'
