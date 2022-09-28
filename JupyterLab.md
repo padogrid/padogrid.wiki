@@ -238,18 +238,62 @@ pip install jupyterlab
 # Add `/home/vagrant/.local/bin` to `PATH`
 echo "export PATH=\"/home/vagrant/.local/bin:\$PATH\"" >> ~/.bashrc
 export PATH="/home/vagrant/.local/bin:$PATH"
-
-# Start JupyterLab.
-# Specify '-import' and the pnode.local IP address to import the PadoGrid workspace datashboard.
-# Your IP address might be different than this example. Hit the tab key to see IP addresses.
-start_jupyter -import -ip 192.168.56.10
 ```
 
-6. Enter the URL in the browser
+6. Generate self-signed certificate
 
-URL: http://pnode.local:8888/lab/workspaces/rwe-bundles
+```bash
+# Generate a self-signed certificate in the workspace directory
+switch_workspace
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout .mykey.key -out .mycert.pem
+```
 
-7. In the browser, if PadoGrid commands do not work, then you may need to execute `ssh localhost` in order to intialize PadoGrid.
+7. Create encrypted Jupyter server password
+
+```bash
+jupyter server password
+```
+
+The encrypted password is placed in the `~/.jupyter/jupyter_notebook_config.json` file.
+
+8. Generate and edit Jupyter server configuration file
+
+```bash
+# Generate Jupyter server configuration file
+jupyter server --generate-config
+
+# Edit the generated configuration file
+vi ~/.jupyter/jupyter_server_config.py
+```
+
+Enter the following in the Jupyter server configuration file. The certificate and key files are generated from Step 6 and located in the workspace directory. The password is in the `~/.jupyter/jupyter_notebook_config.json` file.
+
+```python
+# The certificate and key files are generated from Step 6 and located in the workspace directory
+c.ServerApp.certfile = u'/home/vagrant/rwe-bundles/bundle-geode-1-app-perf_test_sb-cluster-sb/.mycert.pem'
+c.ServerApp.keyfile = u'/home/vagrant/rwe-bundles/bundle-geode-1-app-perf_test_sb-cluster-sb/.mykey.key'
+# Set ip to '*' to bind on all interfaces (ips) for the public server
+c.ServerApp.ip = '*'
+# The password is in the `~/.jupyter/jupyter_notebook_config.json` file
+c.ServerApp.password = u'argon2:$argon2id$v=19$m=10240,t=10,p=8$ID3N5a0WB73Pa0JluYUX3Q$IS0zxSGOZNxzQKjEScfjqx7ZVaMpWUQudcQuvzTzwl8'
+c.ServerApp.open_browser = False
+# Server port set by 'start_jupyter -port 8888'
+c.ServerApp.port = 8888
+```
+
+9. Start JupyterLab
+
+```bash
+# Specify '-import' and the pnode.local IP address to import the PadoGrid workspace dashboard.
+# Your IP address might be different than this example. Hit the tab key to see IP addresses.
+start_jupyter -import -ip 192.168.56.10 -port 8888
+```
+
+10. Enter the URL in the browser
+
+URL: https://pnode.local:8888/lab/workspaces/rwe-bundles
+
+11. In the browser, if PadoGrid commands do not work, then you may need to execute `ssh localhost` in order to intialize PadoGrid.
 
 ```bash
 # To initialize PadoGrid
