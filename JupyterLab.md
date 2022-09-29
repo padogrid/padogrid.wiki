@@ -301,6 +301,28 @@ URL: https://pnode.local:8888/lab/workspaces/rwe-bundles
 ssh localhost
 ```
 
+## SSH Tunneling
+
+If you want to access JupyterLab from the Internet, then first setup port-forwarding in your router to your local machine [1] and then setup SSH tunneling on your local machine. The following example enables SSH tunneling to forward any address (0.0.0.0) on your machine to forward port 8888 traffic to a remote machine (192.168.56.101:8888) via SSH connection (user@192.168.56.101).
+
+```bash
+ssh -f -N -L 0.0.0.0:8888:192.168.56.101:8888 user@192.168.56.101
+```
+
+You can find your public IP address from by executing the following (or enter "what is my ip" in your browser):
+
+```bash
+dig +short myip.opendns.com @resolver1.opendns.com
+```
+
+Using the public IP address, you can now access JupyterLab as shown in the example below.
+
+URL: https://xxx.xxx.xxx.xxx:8888/lab/workspaces/rwe-bundles
+
+## References
+
+1. *How do I add a custom port forwarding service on my NETGEAR router?*, https://kb.netgear.com/24290/How-do-I-add-a-custom-port-forwarding-service-on-my-NETGEAR-router
+
 ---
 
 **[◀️  Integrated Tools](Integrated-Tools) :link: [VS Code ▶️](VS-Code)**
