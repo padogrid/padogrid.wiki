@@ -7,6 +7,7 @@ You can quickly create online bundles by following the instructions in the follo
 - [Generic (none) Bundle Template](https://github.com/padogrid/bundle-none-template)
 - [Geode Bundle Template](https://github.com/padogrid/bundle-geode-template)
 - [Hazelcast Bundle Template](https://github.com/padogrid/bundle-hazelcast-template)
+- [Kafka Bundle Template](https://github.com/padogrid/bundle-kafka-template)
 - [SnappyData Bundle Template](https://github.com/padogrid/bundle-snappydata-template)
 - [Coherence Bundle Template](https://github.com/padogrid/bundle-coherence-template)
 
