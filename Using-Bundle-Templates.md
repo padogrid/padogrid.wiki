@@ -10,7 +10,7 @@ You can quickly create online bundles by following the instructions in the follo
 - [SnappyData Bundle Template](https://github.com/padogrid/bundle-snappydata-template)
 - [Coherence Bundle Template](https://github.com/padogrid/bundle-coherence-template)
 
-These templates allow you to create bundle repos equipped with all the required files. Once a repo is created, using one of the templates, you can check out your bundle repo using the `install_bundle -download -workspace <workspace-name>` command as shown below.
+These templates allow you to create bundle repos equipped with all the required files. Once a repo is created using one of the templates, you can check out your bundle repo using the `install_bundle -download -workspace <workspace-name>` command as shown below.
 
 ```bash
 install_bundle -checkout <workspace-name> <bundle-repo-name>
