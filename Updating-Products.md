@@ -29,6 +29,7 @@ if [ "$IN_POD" != "true" ]; then
    export JET_MC_HOME=""
    export SNAPPYDATA_HOME=""
    export SPARK_HOME="/home/dpark/Padogrid/products/spark-3.1.2"
+   export KAFKA_HOME="/Users/dpark/Padogrid/products/confluent-7.2.2"
    export HADOOP_HOME="/home/dpark/Padogrid/products/hadoop-3.3.1"
    export PRODUCT_HOME="$HAZELCAST_HOME"
 fi
@@ -59,6 +60,7 @@ if [ "$IN_POD" != "true" ]; then
   #export GEODE_HOME=""
   #export SNAPPYDATA_HOME=""
   #export SPARK_HOME=""
+  #export KAFKA_HOME=""
   #export HADOOP_HOME=""
 fi
 ```
