@@ -20,6 +20,7 @@ PadoGrid supports the following data products. To use PadoGrid, at least one of 
 - [Spark 2.x, 3.x](https://spark.apache.org/downloads.html)
 - [Hadoop 2.x, 3.x](https://hadoop.apache.org/releases.html)
 - [Kafka 2.8.0+](https://kafka.apache.org/downloads)
+- [Confluent Platform 7.0.0+](https://packages.confluent.io/archive/)
 
 ## JDK
 
@@ -27,6 +28,7 @@ PadoGrid supports the following data products. To use PadoGrid, at least one of 
 - [Oracle Reference JDK](https://jdk.java.net/)
 - [Azul OpenJDK](https://www.azul.com/downloads/)
 - [Adoptium OpenJDK](https://adoptium.net/)
+- [Amozon Corretto OpenJDK](https://aws.amazon.com/corretto)
 
 ---
 
