@@ -71,9 +71,10 @@ echo ". /opt/padogrid/workspaces/myrwe/initenv.sh -quiet" >> /home/padogrid/.bas
 ```bash
 cd /opt/padogrid
 # Allow only rX for groups
-chmod -R u=rwX,g=rX,o-rwx,ug+s downloads products snapshots workspaces
+chmod -R u=rwX,g=rX,o-rwx downloads products snapshots workspaces
 # Set permissions for the default RWE, `myrwe` to block all other users.
-chmod -R u=rwX,g-rwx,o-rwx,u+s myrwe
+cd workspaces
+chmod -R u=rwX,g-rwx,o-rwx myrwe
 setfacl -L -R -d -m u::rwX -m g::000 -m o::000 myrwe
 ```
 
@@ -106,7 +107,7 @@ chmod 750 .
 # Set permissions for env files
 chmod 640 .*env.sh* *env.sh*
 # Set permissions for the default workspace. Allow only owner 'padogrid'.
-chmod -R u=rwX,g-rwx,o-rwx,u+s myws
+chmod -R u=rwX,g-rwx,o-rwx myws
 setfacl -L -R -d -m u::rwX -m g::000 -m o::000 myws
 ```
 
@@ -302,7 +303,7 @@ chmod 750 .
 # Set permissions for env files
 chmod 640 .addonenv.sh .*env.sh initenv.sh setenv.sh
 # Set permissions for the default workspace. Allow only owner 'padogrid'.
-chmod -R u=rwX,g-rwx,o-rwx,u+s myws
+chmod -R u=rwX,g-rwx,o-rwx myws
 setfacl -L -R -d -m u::rwX -m g::000 -m o::000 myws
 ```
 
