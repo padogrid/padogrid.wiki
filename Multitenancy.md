@@ -289,6 +289,20 @@ id mitch
 id -gn mitch
 ```
 
+### Displaying Users in Group
+
+```bash
+# Display all users belonging to the 'finance' group
+getent group finance
+```
+
+### Displaying All Groups
+
+```bash
+# Display all groups
+getent group
+```
+
 ## Workspace Administration
 
 All PadoGrid administrative operations must be conducted by the `padogrid` user.
@@ -330,7 +344,7 @@ sudo chgrp -R finance ws-finance
 cd_rwe
 # Set permissions for the workspace. Allow only owner and group.
 chmod -R u=rwX,g=rwX,o-rwx,ug+s ws-finance
-setfacl -L -R -d -m u::rwX -m g::rwX -m o::000 ws-fiance
+setfacl -L -R -d -m u::rwX -m g::rwX -m o::000 ws-finance
 ```
 
 ### Installing Bundle as Workspace
