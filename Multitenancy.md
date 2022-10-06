@@ -20,7 +20,7 @@ We define the term *workspace owner* as one or more users that have full permiss
 
 ### 1. Create system user account: `padogrid` 
 
-Managing multi-tenant workspaces is made simple by having the `padogrid` system account that has access to all RWEs and workspaces. The `padogrid` account serves as an administrator for creating and removing workspaces, adding and removing users and user groups, allocating workspace resources, etc. The following example shows how to create the `padogrid` account. Note that the home directory of `padogrid` should be `/opt/padogrid` to be consistent with PadoGrid Docker containers.
+Managing multi-tenant workspaces is made simple by having the `padogrid` system account that has access to all RWEs and workspaces. The `padogrid` account serves as an administrator for creating and removing workspaces, adding and removing users and user groups, allocating workspace resources, etc. The following example shows how to create the `padogrid` account.
 
 ```bash
 # Create a system account for user 'padogrid'. Set home directory to /home/padogrid
@@ -33,7 +33,7 @@ sudo usermod -aG sudo padogrid
 
 ### 2. Login as `padogrid` and install PadoGrid
 
-2.1. Create `/opt/padogrid` directory where PadoGrid will be installed
+2.1. Create `/opt/padogrid` directory where PadoGrid will be installed (Note that the PadoGrid installation directory of should be `/opt/padogrid` to be consistent with PadoGrid Docker containers.)
 
 ```bash
 su padogrid
