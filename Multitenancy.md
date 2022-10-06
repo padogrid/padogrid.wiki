@@ -72,20 +72,12 @@ echo ". /opt/padogrid/workspaces/myrwe/initenv.sh -quiet" >> /home/padogrid/.bas
 cd /opt/padogrid
 # Allow only rX for groups
 chmod -R u=rwX,g=rX,o-rwx,ug+s downloads products snapshots workspaces
+# Set permissions for the default RWE, `myrwe` to block all other users.
+chmod -R u=rwX,g-rwx,o-rwx,u+s myrwe
+setfacl -L -R -d -m u::rwX -m g::000 -m o::000 myrwe
 ```
 
-2.4. Set permissions for the default workspace, `myws` to block all other users. This workspace should be used as a `padogrid` user's private workspace. You can rename it to a more suitable name as needed.
-
-```bash
-switch_rwe
-# Set permissions for the RWE directory itself
-chmod 750 .
-# Set permissions for env files
-chmod 640 .*env.sh* *env.sh*
-# Set permissions for the default workspace. Allow only owner 'padogrid'.
-chmod -R u=rwX,g-rwx,o-rwx,u+s myws
-setfacl -L -R -d -m u::rwX -m g::000 -m o::000 myws
-```
+:pencil2: The default RWE, `myrwe`, should be used as a private RWE for `padogrid`. If you choose to make `myrwe` available to users, then set file permissions as described in Step 3.3.
 
 ### 3. Create an RWE and set permissions to RWE files
 
@@ -117,6 +109,8 @@ chmod 640 .*env.sh* *env.sh*
 chmod -R u=rwX,g-rwx,o-rwx,u+s myws
 setfacl -L -R -d -m u::rwX -m g::000 -m o::000 myws
 ```
+
+:pencil2: We set permissions for the default workspace, `myws` to block all other users so that it can be used as a private workspace for the `padogrid` user. You can rename it to a more suitable name as needed.
 
 3.4. Enable group permissions in RWE's `setenv.sh`
 
