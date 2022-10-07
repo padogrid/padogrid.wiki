@@ -225,6 +225,18 @@ sudo groupadd finance
 sudo usermod -aG finance padogrid
 ```
 
+### Removing Group
+
+Removing a group is analogous to deleting a group in the OS.
+
+```bash
+sudo groupdel finance
+```
+
+:pencil2: Note that if there are existing RWEs and workspaces that belong to the removing group, then they will be assigned to a new numerical group ID.
+
+:pencil2: For this command to take effect, the users belonged to the removed group must re-login.
+
 ### Adding User Account
 
 Adding a new user account is analogous to adding a user in the OS.
@@ -346,6 +358,15 @@ At the bottom of `setenv.sh` set `GROUP_PERMISSIONS_ENABLED` to "true":
 # Enable group permissions for workspace owners. If "true" then RWX permissions are
 # given to the user's secondary group.
 GROUP_PERMISSIONS_ENABLED="true"
+```
+
+To dedicate the entire RWE to a group, change group ownership and set permissions. The following example changes the RWE group ownership to `testers` and sets permissions for creating workspaces in the RWE.
+
+```bash
+switch_rwe rwe-test
+sudo chgrp testers .
+# Set permissions for the group to allow creating workspaces in the RWE.
+chmod 770 .
 ```
 
 ### Creating Workspace
