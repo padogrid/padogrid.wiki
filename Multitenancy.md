@@ -234,6 +234,19 @@ Adding a new user account is analogous to adding a user in the OS.
 sudo useradd -m -g finance -s /bin/bash mitch
 ```
 
+### Initializing User Account
+
+Each user account must be initialized with a default RWE. This is done in the user's `.bashrc` file as follows.
+
+```bash
+# Login as root
+su -
+
+# Append 'rwe-finance' as the default RWE for the user 'mitch' in .bashrc'
+echo ". /opt/padogrid/workspaces/rwe-finance/initenv.sh -quiet" >> /home/mitch/.bashrc
+exit
+```
+
 ### Granting Workspace Privileges
 
 Granting workspace privileges for a user is analogous to ddding a user to the workspace group.
@@ -340,22 +353,26 @@ GROUP_PERMISSIONS_ENABLED="true"
 ```bash
 # Create workspace 'ws-finance'.
 create_workspace -name ws-finance -quiet
-cd_rwe
-sudo chgrp -R finance ws-finance
+
+# Change directory to 'ws-finance' and apply user and group permissions
+cd_workspace ws-finance
+sudo chgrp -R finance .
 # Set permissions for the workspace. Allow only owner and group.
-chmod -R u=rwX,g=rwX,o-rwx,ug+s ws-finance
-setfacl -L -R -d -m u::rwX -m g::rwX -m o::000 ws-finance
+chmod -R u=rwX,g=rwX,o-rwx,ug+s .
+setfacl -L -R -d -m u::rwX -m g::rwX -m o::000 .
 ```
 
 ### Installing Bundle as Workspace
 
 ```bash
 install_bundle -download -workspace bundle-hazelcast-4n5-cluster-session
-cd_rwe
-sudo chgrp -R finance bundle-hazelcast-4n5-cluster-session
+
+# Change directory to 'bundle-hazelcast-4n5-cluster-session' and apply user and group permissions
+cd_workspace bundle-hazelcast-4n5-cluster-session
+sudo chgrp -R finance .
 # Set permissions for the workspace. Allow only owner and group.
-chmod -R u=rwX,g=rwX,o-rwx,ug+s bundle-hazelcast-4n5-cluster-session
-setfacl -L -R -d -m u::rwX -m g::rwX -m o::000 bundle-hazelcast-4n5-cluster-session
+chmod -R u=rwX,g=rwX,o-rwx,ug+s .
+setfacl -L -R -d -m u::rwX -m g::rwX -m o::000 .
 ```
 
 ### Viewing Workspace ACL Persmissions
