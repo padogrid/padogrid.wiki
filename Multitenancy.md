@@ -340,8 +340,8 @@ GROUP_PERMISSIONS_ENABLED="true"
 ```bash
 # Create workspace 'ws-finance'.
 create_workspace -name ws-finance -quiet
-sudo chgrp -R finance ws-finance
 cd_rwe
+sudo chgrp -R finance ws-finance
 # Set permissions for the workspace. Allow only owner and group.
 chmod -R u=rwX,g=rwX,o-rwx,ug+s ws-finance
 setfacl -L -R -d -m u::rwX -m g::rwX -m o::000 ws-finance
