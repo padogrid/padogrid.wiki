@@ -16,6 +16,26 @@ We define the term *workspace owner* as one or more users that have full permiss
 - A support team owns several workspaces for testing new releases, reproducing problems, capturing timelines of events, archiving system images, and etc.
 - A production team owns several workspaces, each dedicated for a datacenter.
 
+## Workspace Ownership Possibilities
+
+- A user owns a workspace. The user is sandboxed in the workspace.
+- A group of users owns a workspace. All the users in the group are sandboxed in the workspace.
+- A user owns one or more RWEs. The user is sandboxed in the RWE. The user can create and remove workspaces in the RWE.
+- A group owns one or more RWEs. All the users belonging to the group are sandboxed in the RWE. The users can create and remove workspaces in the RWE.
+- A user owns one or more workspaces in one or more RWEs.
+- A group owns one or more workspaces in one or more RWEs.
+
+## Workspace Visibility Possibilities
+
+- An RWE visible to all users.
+- An RWE visible to only select users.
+- An RWE visible to only a single user.
+- An RWE visible to only a single group.
+- A workspace visible to all users.
+- A workspace visible to only select users.
+- A workspace visible to only a single user.
+- A workspace visible to only a single group.
+
 ## Multi-Tenant Workspace Setup Sequence
 
 ### 1. Create system user account: `padogrid` 
