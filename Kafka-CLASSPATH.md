@@ -16,7 +16,7 @@ $PADOGRID_HOME/lib/*
 $KAKFA_HOME/libs/*
 ```
 
-The Confluent class paht is defined in the following order:
+The Confluent class path is defined in the following order:
 
 ```console
 $CLASSPATH
