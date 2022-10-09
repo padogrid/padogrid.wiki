@@ -13,7 +13,21 @@ $PADOGRID_WORKSPACE/lib/*
 $PADOGRID_HOME/kafka/plugins/*
 $PADOGRID_HOME/kafka/lib/*
 $PADOGRID_HOME/lib/*
-$SPARK_HOME/lib/*
+$KAKFA_HOME/libs/*
+```
+
+The Confluent class paht is defined in the following order:
+
+```console
+$CLASSPATH
+$PADOGRID_WORKSPACE/clusters/<cluster>/plugins/*
+$PADOGRID_WORKSPACE/clusters/<cluster>/lib/*
+$PADOGRID_WORKSPACE/plugins/*
+$PADOGRID_WORKSPACE/lib/*
+$PADOGRID_HOME/kafka/plugins/*
+$PADOGRID_HOME/kafka/lib/*
+$PADOGRID_HOME/lib/*
+$CONFLUENT_HOME/share/java/kafka/*
 ```
 
 To see data node startup details, run the `start_member -simulate` command, which does not run the worker but simulates the startup sequence that includes displaying the order of `CLASSPATH`, Java options, and arguments.
