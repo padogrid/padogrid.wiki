@@ -19,6 +19,18 @@ The port numbers shown in this section are configurable in each cluster's `etc/c
 
 \* Factory default port numbers
 
+### Confluent
+
+| Property                           | Port        | Factory    | Default  |
+| ---------------------------------- | ----------- | ---------- | -------  |
+| tcp.startPort                      |  \***9092** | \***9092** | required |
+| debug.startPort                    |  9801       | N/A        | enabled  |
+| jmx.startPort                      | 12701       | N/A        | enabled  |
+| prometheus.startPort               |  8791       | N/A        | enabled  |
+| http.startPort                     |  8090       | N/A        | enabled  |
+
+\* Factory default port numbers
+
 ### Geode/GemFire
 
 | Property                           | Port        | Factory     | Default  |
@@ -36,7 +48,6 @@ The port numbers shown in this section are configurable in each cluster's `etc/c
 | locator.prometheus.startPort       |  8191       | N/A         | disabled |
 
 \* Factory default port numbers
-
 
 ### Hadoop
 
@@ -70,7 +81,6 @@ The port numbers shown in this section are configurable in each cluster's `etc/c
 
 \* Factory default port numbers
 
-
 ### Kafka
 
 | Property                           | Port        | Factory    | Default  |
@@ -78,7 +88,7 @@ The port numbers shown in this section are configurable in each cluster's `etc/c
 | tcp.startPort                      |  \***9092** | \***9092** | required |
 | debug.startPort                    |  9801       | N/A        | enabled  |
 | jmx.startPort                      | 12701       | N/A        | enabled  |
-| prometheus.startPort               |  8791       | N/A        | disabled |
+| prometheus.startPort               |  8791       | N/A        | enabled  |
 
 ### Redis
 
@@ -136,7 +146,7 @@ The following products do not have port conflicts. They can be run together with
 - Geode or GemFire (but not both)
 - Hadoop
 - Hazelcast or Jet (but not both)
-- Kafka
+- Kafka/Confluent
 - Spark
 
 The products with conflicting port numbers are listed below. You can create non-conflicting clusters using the `-port` option as shown in the subsequent section.
@@ -185,7 +195,6 @@ To stop all clusters:
 ```bash
 stop_workspace -all
 ```
-
 
 ----
 
