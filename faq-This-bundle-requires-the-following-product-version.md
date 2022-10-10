@@ -28,7 +28,7 @@ ERROR: This bundle requires the following product version(s) configured for the 
   update_products -product hazelcast
   ```
 
-- If you see this error message despite you have updated the product version, then you do not have a cluster created with that product version in the current workspace. You can run the `make_cluster -product <product_name>` command to create a temporary cluster. Once a cluster is created, switch to that cluster by runngin `switch_cluster <cluster_name>` to set the cluster context.
+- If you see this error message despite you have updated the product version, then you do not have a cluster created with that product version in the current workspace. You can run the `make_cluster -product <product_name>` command to create a temporary cluster. Once a cluster is created, switch to that cluster by running `switch_cluster <cluster_name>` to set the cluster context.
 
   Example:
 
