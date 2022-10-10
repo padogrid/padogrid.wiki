@@ -122,7 +122,7 @@
 
 - [Hadoop CLASSPATH](https://github.com/padogrid/padogrid/wiki/Hadoop-CLASSPATH)
 
-**Kafka**
+**Kafka/Confluent**
 
 - [Kafka CLASSPATH](https://github.com/padogrid/padogrid/wiki/Kafka-CLASSPATH)
 
