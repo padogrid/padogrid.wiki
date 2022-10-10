@@ -31,11 +31,8 @@ install_bundle -checkout bundle-hazelcast-4-app-kryo_codegen
 # Install a downloaded zip file in the current workspace.
 install_bundle ~/Downloads/bundle-hazelcast-4-app-kryo_codegen-master.zip
 
-# Install a downloaded zip file in the current workspace.
-install_bundle ~/Downloads/bundle-hazelcast-4-app-kryo_codegen-master.zip
-
 # Install a downloaded zip file as a workspace.
-install_bundle ~/Downloads/bundle-hazelcast-4-app-kryo_codegen-master.zip
+install_bundle -workspace ~/Downloads/bundle-hazelcast-4-app-kryo_codegen-master.zip
 ```
 
 ## Workspace
