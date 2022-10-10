@@ -9,6 +9,7 @@ Most of the clustering software listed below are installable using the `install_
 | Product | For | URL         |
 | ------- | --- | ----------- |
 | Coherence | Coherence clusters | https://www.oracle.com/middleware/technologies/coherence-downloads.html |
+| Confluent 7.0.0+ | Confluent clusters | https://www.confluent.io/ |
 | Geode | Geode clusters | https://geode.apache.org/releases/](https://geode.apache.org/releases/ |
 | GemFire |Pivotal GemFire clusters | https://network.pivotal.io/products/pivotal-gemfire |
 | Grafana | Cluster monitoring| https://grafana.com/grafana/download |
