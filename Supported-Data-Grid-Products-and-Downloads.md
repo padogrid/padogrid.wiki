@@ -28,7 +28,7 @@ PadoGrid supports the following data products. To use PadoGrid, at least one of 
 - [Oracle Reference JDK](https://jdk.java.net/)
 - [Azul OpenJDK](https://www.azul.com/downloads/)
 - [Adoptium OpenJDK](https://adoptium.net/)
-- [Amozon Corretto OpenJDK](https://aws.amazon.com/corretto)
+- [Amazon Corretto OpenJDK](https://aws.amazon.com/corretto)
 
 ---
 
