@@ -42,9 +42,7 @@ all workspaces to inherit the license key(s).
 2. By default, the `create_cluster` command adds two (2) members. If you want a member to the cluster then execute the `add_member` command. Let's add three (3) more members.
 
 ```console
-add_member -cluster finance
-add_member -cluster finance
-add_member -cluster finance
+add_member -cluster finance -count 3
 ```
 
 3. The above command adds three (3) additional members making the cluster size of five (5) members. The `show_cluster` command will display each member's status.
