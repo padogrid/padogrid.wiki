@@ -116,6 +116,12 @@ HDFS_DATANODE_OPTS=... hdfs --config $HADOOP_CONF_DIR --daemon start datanode
 KAFKA_OPTS=... kafka-server-start.sh -daemon ...
 ```
 
+### Confluent 7.0.0+
+
+```bash
+KAFKA_OPTS=... kafka-server-start -daemon ...
+```
+
 ### Redis 6.x, 7.x
 
 ```bash
