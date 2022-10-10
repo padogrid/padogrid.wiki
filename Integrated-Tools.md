@@ -2,7 +2,7 @@
 
 ---
 
-One of the main golas of the PadoGrid project is to provide a data grid environment that can easily be setup by end users such as data scientists, deveopers and testers. To achieve this goal, PadoGrid introduces the concept of distributed workspaces for sandboxing enviroments in which each user can readily install and run online bundles that capture and implement specific use cases. The bundles free up the end users from taking on the complex product integration tasks and allow more time to focus on applications.
+One of the main goals of the PadoGrid project is to provide a data grid environment that can easily be setup by end users such as data scientists, deveopers and testers. To achieve this goal, PadoGrid introduces the concept of distributed workspaces for sandboxing enviroments in which each user can readily install and run online bundles that capture and implement specific use cases. The bundles free up the end users from taking on the complex product integration tasks and allow more time to focus on applications.
 
 To further increase end user productivity, PadoGrid aims to integrate popular tools with workspaces. PadoGrid currently supports the following tools.
 
