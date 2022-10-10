@@ -31,6 +31,7 @@ To run Hazelcast, you need Java.
   - [Oracle Reference JDK](https://jdk.java.net/)
   - [Azule OpenJDK](https://www.azul.com/downloads/)
   - [Adoptium OpenJDK](https://adoptium.net/)
+  - [Amazon Corretto OpenJDK](https://aws.amazon.com/corretto)
 
 2. Update `JAVA_HOME`
 
