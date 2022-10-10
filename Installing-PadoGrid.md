@@ -23,7 +23,7 @@ chmod 755 install_padogrid
 ./install_padogrid
 ```
 
-The `install_padogrid` command interactively downloads and installs the products you selected from its menu. If you want to install non-interactively, specify the `quiet` option. This option downloads all the products and hence it may take some time to complete depending on your Internet download speed.
+The `install_padogrid` command interactively downloads and installs the products you selected from its menu. If you want to install non-interactively, specify the `-quiet` option. This option downloads all the products and hence it may take some time to complete depending on your Internet download speed.
 
 ```bash
 ./install_padogrid -quiet
