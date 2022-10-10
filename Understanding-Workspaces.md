@@ -29,6 +29,7 @@ In the workspace's `setenv.sh` file, you can override the environment variables 
 | Environment Variables | Descriptions |
 | --------------------- | ------------ |
 | COHERENCE_HOME        | Coherence home directory path. Overrides the default Coherence path set in RWE `setenv.sh`. |
+| CONFLUENT_HOME        | Confluent home directory path. Overrides the default Confluent path set in RWE `setenv.sh`. |
 | HADOOP_HOME           | Hadoop home directory path. Overrides the default Hadoop path set in RWE `setenv.sh`. |
 | GEMFIRE_HOME          | GemFire home directory path. Overrides the default GemFire path set in RWE `setenv.sh`. |
 | GEODE_HOME            | Geode home directory path. Overrides the default Geode path set in RWE `setenv.sh`. |
