@@ -27,7 +27,7 @@ VS Code is an Eclipse-based IDE for developing applications in many popular lang
 
 ## [Eclipse](Eclipse)
 
-Eclipse is a popular Java IDE donated by IBM in 2004. PadoGrid provides a code generator plugin for Geode/GemFire and Pado. The plugin generates `DataSerializable`, `PdxSerializable`, and `JsonLite` `KeyType` classes based on the instance variables.
+Eclipse is a popular open source Java IDE donated by IBM in 2004. PadoGrid provides a code generator plugin for Geode/GemFire and Pado. The plugin generates `DataSerializable`, `PdxSerializable`, and `JsonLite` `KeyType` classes based on the instance variables.
 
 ## [`KryoSerializer` Generator](KryoSerializer-Generator)
 
