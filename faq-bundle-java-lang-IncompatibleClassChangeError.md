@@ -39,7 +39,7 @@ Exception in thread "main" java.lang.IncompatibleClassChangeError: Implementing 
         at org.apache.geode.distributed.ServerLauncher.createCache(ServerLauncher.java:892)
 ```
 
-This occurs when you have built the bundle more than once using different product versions. The exception shown above, for example, is caused by different versions of Geode was used to build the bundle. You can fix this problem by cleaning up the `lib` and `plugins` dirctories of both the workspace and cluster as shown below.
+This occurs when you have built the bundle more than once using different product versions. The exception shown above, for example, is caused by different versions of Geode used to build the bundle. You can fix this problem by cleaning up the `lib` and `plugins` dirctories of both the workspace and cluster as shown below.
 
 ```bash
 cd_workspace
