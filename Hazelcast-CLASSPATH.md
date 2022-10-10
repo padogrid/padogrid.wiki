@@ -13,8 +13,8 @@ $PADOGRID_WORKSPACE/lib/*
 $PADOGRID_HOME/hazelcast/plugins/v?/*
 $PADOGRID_HOME/hazelcast/lib/v?/*
 $PADOGRID_HOME/lib/*
-$HAZELCAST_HOME/lib/hazelcast-enterprise-all-<version>.jar
-$HAZELCAST_HOME/user-lib/*
+$HAZELCAST_HOME/lib/*
+$HAZELCAST_HOME/bin/user-lib/*
 ```
 
 To see member startup details, run the `start_member -simulate` command, which does not run the member but simulates the startup sequence that includes displaying the order of `CLASSPATH`, Java options, and arguments.
