@@ -31,7 +31,7 @@ Eclipse is a popular open source Java IDE donated by IBM in 2004. PadoGrid provi
 
 ## [`KryoSerializer` Generator](KryoSerializer-Generator)
 
-Working with Kryo can be error prone when you have many domain classes. For data grid products, for example, you are left with the task of manually and individually registering each class by assigning a unique ID. Even with a few domain classes, this can quickly become a time consuming and error pone task.
+Working with Kryo can be error prone when you have many domain classes. For data grid products, for example, you are left with the task of manually and individually registering each class by assigning a unique ID. Even with a few domain classes, this can quickly become a time consuming and error-prone task.
 
 ---
 
