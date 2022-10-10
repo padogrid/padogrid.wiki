@@ -14,7 +14,12 @@ $PADOGRID_WORKSPACE/lib/*
 $PADOGRID_HOME/hadoop/plugins/*
 $PADOGRID_HOME/hadoop/lib/*
 $PADOGRID_HOME/lib/*
-$SPARK_HOME/lib/*
+$HADOOP_HOME/lib/native/*
+$HADOOP_HOME/share/hadoop/common/*
+$HADOOP_HOME/share/hadoop/common/lib/*
+$HADOOP_HOME/share/hadoop/mapreduce/*
+$HADOOP_HOME/share/hadoop/client/*
+$HADOOP_HOME/share/hadoop/tools/lib/*
 ```
 
 To see data node startup details, run the `start_datanode -simulate` command, which does not run the worker but simulates the startup sequence that includes displaying the order of `CLASSPATH`, Java options, and arguments.
