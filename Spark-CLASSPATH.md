@@ -13,7 +13,7 @@ $PADOGRID_WORKSPACE/lib/*
 $PADOGRID_HOME/spark/plugins/*
 $PADOGRID_HOME/spark/lib/*
 $PADOGRID_HOME/lib/*
-$SPARK_HOME/lib/*
+$SPARK_HOME/jars/*
 ```
 
 To see worker startup details, run the `start_worker -simulate` command, which does not run the worker but simulates the startup sequence that includes displaying the order of `CLASSPATH`, Java options, and arguments.
