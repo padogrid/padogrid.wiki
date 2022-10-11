@@ -23,7 +23,7 @@ show_bundle -catalog -all
 show_bundle bundle-hazelcast-4n5-app-kryo_codegen
 ```
 
-You can use the `install_bundle` command to quickly download, install, and run the online bundles in a matter of seconds. For example, the following installs a bundle that includes source code and scripts for auto-generating Avro and `KryoSerializer` classes.
+You can use the `install_bundle` command to quickly download, install, and run the online bundles in a matter of seconds. For example, any of the following examples installs a bundle that includes source code and scripts for auto-generating Avro and `KryoSerializer` classes.
 
 ```bash
 # Install bundle in the current workspace
