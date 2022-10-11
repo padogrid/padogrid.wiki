@@ -58,7 +58,7 @@ The `-checkout` option checks out the bundle in the specified workspace. Unlike 
 # Checkout bundle as workspace using the 'default' name, i.e., the bundle name, as the
 # workspace name. This creates the new workspace named, 'bundle-hazelcast-4n5-app-kryo_codegen',
 # if it does not exist.
-install_bundle -checkout default -download bundle-hazelcast-4-app-kryo_codegen
+install_bundle -checkout default -download bundle-hazelcast-4n5-app-kryo_codegen
 
 # Checkout bundle as workspace using the specified name, i.e., 'mybundle', as the workspace name.
 # This creates a new workspace named, 'mybundle', if it does not exist.
