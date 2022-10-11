@@ -17,22 +17,22 @@ show_bundle -header
 show_bundle -catalog
 
 # View bundle instructions in the browser
-show_bundle bundle-hazelcast-4-app-kryo_codegen
+show_bundle bundle-hazelcast-4n5-app-kryo_codegen
 
 # Install bundle in the current workspace
-install_bundle -download bundle-hazelcast-4-app-kryo_codegen
+install_bundle -download bundle-hazelcast-4n5-app-kryo_codegen
 
 # Install bundle as a workspace
-install_bundle -workspace bundle-hazelcast-4-app-kryo_codegen
+install_bundle -workspace bundle-hazelcast-4n5-app-kryo_codegen
 
 # Checkout bundle as a workspace for development
-install_bundle -checkout bundle-hazelcast-4-app-kryo_codegen
+install_bundle -checkout bundle-hazelcast-4n5-app-kryo_codegen
 
 # Install a downloaded zip file in the current workspace.
-install_bundle ~/Downloads/bundle-hazelcast-4-app-kryo_codegen-master.zip
+install_bundle ~/Downloads/bundle-hazelcast-4n5-app-kryo_codegen-master.zip
 
 # Install a downloaded zip file as a workspace.
-install_bundle -workspace ~/Downloads/bundle-hazelcast-4-app-kryo_codegen-master.zip
+install_bundle -workspace ~/Downloads/bundle-hazelcast-4n5-app-kryo_codegen-master.zip
 ```
 
 ## Workspace
@@ -41,13 +41,13 @@ The `-workspace` option installs the bundle in the specified workspace. If the w
 
 ```bash
 # Install bundle as workspace using the 'default' name, i.e., the bundle name, as the
-# workspace name. This creates the new workspace named, 'bundle-hazelcast-4-app-kryo_codegen'
+# workspace name. This creates the new workspace named, 'bundle-hazelcast-4n5-app-kryo_codegen'
 # if it does not exist.
-install_bundle -workspace default -download bundle-hazelcast-4-app-kryo_codegen
+install_bundle -workspace default -download bundle-hazelcast-4n5-app-kryo_codegen
 
 # Install bundle as workspace using the specified name, i.e., 'mybundle', as the workspace name.
 # This creates a new workspace named, 'mybundle', if it does not exist.
-install_bundle -workspace mybundle -download bundle-hazelcast-4-app-kryo_codegen
+install_bundle -workspace mybundle -download bundle-hazelcast-4n5-app-kryo_codegen
 ```
 
 ## Checkout
@@ -56,13 +56,13 @@ The `-checkout` option checks out the bundle in the specified workspace. Unlike 
 
 ```bash
 # Checkout bundle as workspace using the 'default' name, i.e., the bundle name, as the
-# workspace name. This creates the new workspace named, 'bundle-hazelcast-4-app-kryo_codegen',
+# workspace name. This creates the new workspace named, 'bundle-hazelcast-4n5-app-kryo_codegen',
 # if it does not exist.
 install_bundle -checkout default -download bundle-hazelcast-4-app-kryo_codegen
 
 # Checkout bundle as workspace using the specified name, i.e., 'mybundle', as the workspace name.
 # This creates a new workspace named, 'mybundle', if it does not exist.
-install_bundle -checkout mybundle -download bundle-hazelcast-4-app-kryo_codegen
+install_bundle -checkout mybundle -download bundle-hazelcast-4n5-app-kryo_codegen
 ```
 
 ## Repo Zip File
@@ -71,16 +71,16 @@ If your target machine does not have access to the Internet, then you can manual
 
 ```bash
 # Install bundle in the current workspace
-install_bundle ~/Downloads/bundle-hazelcast-4-app-kryo_codegen-master.zip
+install_bundle ~/Downloads/bundle-hazelcast-4n5-app-kryo_codegen-master.zip
 
 # Install bundle as workspace using the 'default' name, i.e., the bundle name, as the
-# workspace name. This creates the new workspace named, 'bundle-hazelcast-4-app-kryo_codegen'
+# workspace name. This creates the new workspace named, 'bundle-hazelcast-4n5-app-kryo_codegen'
 # if it does not exist.
-install_bundle -workspace default ~/Downloads/bundle-hazelcast-4-app-kryo_codegen-master.zip
+install_bundle -workspace default ~/Downloads/bundle-hazelcast-4n5-app-kryo_codegen-master.zip
 
 # Install bundle as workspace using the specified name, i.e., 'mybundle', as the workspace name.
 # This creates a new workspace named, 'mybundle', if it does not exist.
-install_bundle -workspace mybundle ~/Downloads/bundle-hazelcast-4-app-kryo_codegen-master.zip
+install_bundle -workspace mybundle ~/Downloads/bundle-hazelcast-4n5-app-kryo_codegen-master.zip
 ```
 
 Please see the usage by running one of the following:
