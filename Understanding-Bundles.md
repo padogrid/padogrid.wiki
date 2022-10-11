@@ -4,7 +4,7 @@
 
 If you want to share your workspace configuration with other users then you can create a bundle that includes the required artifacts using the `create_bundle` command. The created bundle can then be installed by other users by executing the `install_bundle` command. A bundle is essentially an archive file (tarball) that preserves all the required artifacts for reinstating the exact workspace environment that you captured at the time of bundle creation. You can think of it as a workspace snapshot. 
 
-The [PadoGrid repos](https://github.com/padogrid?tab=repositories) provide bundles with preconfigured apps, clusters, dockers, Kubernetes, and pods that are readily runnable in your PadoGrid workspace environment. All bundle repo names begin with `bundle-`. They are also [cataloged](https://github.com/padogrid/catalog-bundles/blob/master/all-catalog.md) for your convenience and viewable by running `show_bundle -catalog -all`. You can use the `install_bundle` command to quickly download, install, and run these bundles in a matter of seconds. For example, the following installs a bundle that includes source code and scripts for auto-generating Avro and `KryoSerializer` classes.
+The [PadoGrid repos](https://github.com/padogrid?tab=repositories) provide bundles with preconfigured apps, clusters, dockers, Kubernetes, and pods that are readily runnable in your PadoGrid workspace environment. All bundle repo names begin with `bundle-`. They are also [cataloged](https://github.com/padogrid/catalog-bundles/blob/master/all-catalog.md) for your convenience and viewable by running `show_bundle -catalog -all`.
 
 ```bash
 # List all product bundles
@@ -21,7 +21,11 @@ show_bundle -catalog -all
 
 # View bundle instructions in the browser
 show_bundle bundle-hazelcast-4n5-app-kryo_codegen
+```
 
+You can use the `install_bundle` command to quickly download, install, and run the online bundles in a matter of seconds. For example, the following installs a bundle that includes source code and scripts for auto-generating Avro and `KryoSerializer` classes.
+
+```bash
 # Install bundle in the current workspace
 install_bundle -download bundle-hazelcast-4n5-app-kryo_codegen
 
