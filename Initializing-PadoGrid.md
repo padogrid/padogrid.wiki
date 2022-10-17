@@ -29,6 +29,7 @@ Each product has their own environment file named, `.<product>env.sh`, in the RW
 - `.hadoopenv.sh`
 - `.hazelcastenv.sh` (Hazelcast IMDG and Jet)
 - `.kafkaenv.sh`
+- `.redisenv.sh`
 - `.snappydataenv.sh` (SnappyData and ComputeDB)
 - `.sparkenv.sh`
 
