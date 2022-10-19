@@ -436,7 +436,7 @@ Let's add the IP address to the workspace `setenv.sh` file.
 
 ```bash
 cd_workspace
-vi setenv.sh
+vi vmenv.sh
 ```
 
 Append the new IP address (`3.18.102.53`) to the VM_HOSTS environment variable as follows:
