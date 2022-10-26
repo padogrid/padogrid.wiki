@@ -1,4 +1,4 @@
-## I'm getting "java.lang.NoSuchFieldError: LEADER_CHANGE_SCHEMA_HIGHEST_VERSION" exception in the Confluent server log files during startup.
+## I'm getting "java.lang.NoSuchFieldError: LEADER_CHANGE_SCHEMA_HIGHEST_VERSION" exception in the Confluent server log files during PadoGrid Kafka cluster startup.
 
 Kafka servers log the following exception and fail to start.
 
