@@ -31,6 +31,7 @@
 1. [When I start a PadoGrid Vagrant VM based cluster, I get **"WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!"**.](faq-WARNING-REMOTE-HOST-IDENTIFICATION-HAS-CHANGED)
 1. [When I install a PadoGrid bundle, I get **"ERROR: This bundle requires the following product version(s) configured for the workspace."**](faq-ERROR-This-bundle-requires-the-following-product-versions-configured-for-the-workspace)
 1. [When I run a cluster installed from a PadoGrid bundle, I get an exception, **"Exception in thread "main" java.lang.IncompatibleClassChangeError: Implementing class"**.](faq-bundle-java-lang-IncompatibleClassChangeError)
+1. [I'm getting **java.lang.NoSuchFieldError: LEADER_CHANGE_SCHEMA_HIGHEST_VERSION** exception in the Confluent server log files during startup.](faq-java.lang.NoSuchFieldError-LEADER_CHANGE_SCHEMA_HIGHEST_VERSION)
 
 ## Linux
 
