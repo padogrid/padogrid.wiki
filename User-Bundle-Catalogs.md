@@ -14,18 +14,42 @@ The following shows the PadoGrid's [catalog-bundles](https://github.com/padogrid
 
 ```console
 catalog-bundles/
-├── all-catalog.md
-├── geode
-│   └── images
-├── geode-catalog.md
-├── hazelcast
-│   └── images
-├── hazelcast-catalog.md
+├── BUILD.md
 ├── LICENSE
 ├── README.md
+├── all-catalog.md
+├── coherence-catalog.json
+├── coherence-catalog.md
+├── coherence-catalog.yaml
+├── confluent-catalog.json
+├── confluent-catalog.md
+├── confluent-catalog.yaml
+├── geode
+│   └── images
+├── geode-catalog.json
+├── geode-catalog.md
+├── geode-catalog.yaml
+├── hazelcast
+│   └── images
+├── hazelcast-catalog.json
+├── hazelcast-catalog.md
+├── hazelcast-catalog.yaml
+├── jet-catalog.json
+├── jet-catalog.md
+├── jet-catalog.yaml
+├── kafka-catalog.json
+├── kafka-catalog.md
+├── kafka-catalog.yaml
+├── none-catalog.json
+├── none-catalog.md
+├── none-catalog.yaml
 ├── snappydata
 │   └── images
-└── snappydata-catalog.md
+├── snappydata-catalog.json
+├── snappydata-catalog.md
+├── snappydata-catalog.yaml
+├── update_all_catalogs
+└── update_catalog
 ```
 
 You can folk this repo and use the included scripts to auto-generate the catalog files. To generate all catalogs, run `update_all_catalogs`. You can also generate individual product catalog by running `update_catalog`.
