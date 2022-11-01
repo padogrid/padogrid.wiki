@@ -36,9 +36,17 @@ gh auth login
 - When asked if you would like to authenticate to Git with your GitHub credentials, enter 'Y'.
 - Select **Paste an authentication token** and paste your token.
 
-Alternatively, on macOS, you can install GCM (Git Crendential Manager). Please refer to the link below.
+Alternatively, on macOS, you can install GCM (Git Credential Manager). Please refer to the link below.
 
 https://docs.github.com/en/get-started/getting-started-with-git/caching-your-github-credentials-in-git
+
+The GCM repo also provides installation instructions for macOS, Linux, and Windows. For example, on Linux, you can execute the following command to install GCM.
+
+```bash
+curl -LO https://aka.ms/gcm/linux-install-source.sh &&
+sh ./linux-install-source.sh &&
+git-credential-manager-core configure
+```
 
 ## `ssh` Public Key
 
