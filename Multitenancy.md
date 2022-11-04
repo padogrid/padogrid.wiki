@@ -165,9 +165,9 @@ su padogrid
 # Add 'finance' group
 sudo groupadd finance
 
-# Optionally, add 'padogrid' to the seconary group so that it has access to that
+# Optionally, add 'padogrid' to the secondary group so that it has access to that
 # group's workspaces. Note that you must re-login for this to take effect.
-# (Without this, commands such as 'show_rwe' may report incurate workspace information
+# (Without this, commands such as 'show_rwe' may report inaccurate workspace information
 # if padogrid does not have read permissions to certain artifacts.)
 sudo usermod -aG finance padogrid
 ```
@@ -290,7 +290,7 @@ sudo usermod -aG finance,padogrid mitch
 
 ### Revoking Workspace Privileges
 
-Revoking workspace previleges from a user is analogous to removing a user from the workspace group.
+Revoking workspace privileges from a user is analogous to removing a user from the workspace group.
 
 ```bash
 # Remove the user 'mitch' from the 'finance' group
@@ -416,7 +416,7 @@ chmod -R u=rwX,g=rwX,o-rwx,ug+s .
 setfacl -L -R -d -m u::rwX -m g::rwX -m o::000 .
 ```
 
-### Viewing Workspace ACL Persmissions
+### Viewing Workspace ACL Permissions
 
 ```bash
 cd_rwe
@@ -543,7 +543,7 @@ Or using the browser (JupyterLab):
 Once logged in, from the shell execute PadoGrid commands:
 
 ```bash
-# Display all RWEs and workspaces owne by 'mike'
+# Display all RWEs and workspaces owned by 'mike'
 padogrid
 
 # Display all workspaces in the current RWE owned by 'mike'
