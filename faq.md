@@ -33,6 +33,10 @@
 1. [When I run a cluster installed from a PadoGrid bundle, I get an exception, **"Exception in thread "main" java.lang.IncompatibleClassChangeError: Implementing class"**.](faq-bundle-java-lang-IncompatibleClassChangeError)
 1. [I'm getting **java.lang.NoSuchFieldError: LEADER_CHANGE_SCHEMA_HIGHEST_VERSION** exception in the Confluent server log files during PadoGrid Kafka cluster startup.](faq-java-lang-NoSuchFieldError-LEADER_CHANGE_SCHEMA_HIGHEST_VERSION)
 
+## Hazelcast
+
+1. [I'm getting "Unknown protocol: CP2" exceptions in the Hazelcast member log files when I run a client.](faq-Unknown-protocol-CP2-exceptions-in-the-Hazelcast-member-log-files-when-I-run-a-client)
+
 ## Linux
 
 1. [On Linux, how do I fix **"java.lang.OutOfMemoryError : unable to create new native Thread"**?](faq-On-Linux-how-do-I-fix-java.lang.OutOfMemoryError-unable-to-create-new-native-Thread)
