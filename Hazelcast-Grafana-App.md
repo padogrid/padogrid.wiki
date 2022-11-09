@@ -88,7 +88,7 @@ cd_app grafana
 vi etc/prom-hazelcast.yaml
 ```
 
-Using our example in the [Enabling Prometheus for Management Center](#Enabling-Prometheus-for-Management-Center) section, add `localhost:2222` in the `targets` parameter.
+Using our example in the [Enabling Prometheus for Management Center](#Enabling-Prometheus-for-Management-Center) section, add `localhost:2222` to the `targets` parameter.
 
 ```yaml
 ...
