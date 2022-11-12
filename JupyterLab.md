@@ -355,16 +355,21 @@ Workspaces directory: /home/padogrid/.jupyter/lab/workspace
 
 #### 2. Create `overrides.json`
 
-Do one of the following:
-
-- In the *Application directory* create the `settings` directory if does not exist and edit `overrides.json`.
+In the *Application directory* create the `settings` directory if does not exist.
 
 ```bash
-SETTINGS_DIR="/opt/padogrid/products/miniconda3/share/jupyter/lab/settings"
+SETTINGS_DIR="$(jupyter lab path | grep "Application" | sed 's/^.*://' | xargs)/settings"
 OVERRIDES_FILE="$SETTINGS_DIR/overrides.json"
 if [ ! -d "$SETTINGS_DIR" ]; then
    mkdir $SETTINGS_DIR
 fi
+```
+
+Do one of the following:
+
+- Edit `overrides.json` 
+
+```bash
 vi "$OVERRIDES_FILE"
 ```
 
@@ -380,10 +385,9 @@ Enter the following in `overrides.json`:
 }
 ```
 
-- Create `overrides.json` if it does not exist
+- Or create `overrides.json` if it does not exist
 
 ```bash
-OVERRIDES_FILE="/opt/padogrid/products/miniconda3/share/jupyter/lab/settings/overrides.json"
 if [ ! -f "$OVERRIDES_FILE" ]; then
 cat <<EOF > "$OVERRIDES_FILE"
 {
