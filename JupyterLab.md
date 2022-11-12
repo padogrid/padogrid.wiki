@@ -319,6 +319,84 @@ Using the public IP address, you can now access JupyterLab as shown in the examp
 
 URL: https://xxx.xxx.xxx.xxx:8888/lab/workspaces/rwe-bundles
 
+## Making Markdown Preview default
+
+JupyterLab by default opens markdown files in the Markdown editor. You can override this default behavior in a couple of ways.
+
+
+### From the JupyterLab dashboard
+
+Each user would perform the following steps.
+
+- Select *Settings/Advanced Settings Editor*
+- Select *Markdown Viwer* from the lef pane
+- Select *Document Manager* from the right pane
+- Add the following:
+  - `markdown`: `Markdown Preview`
+
+
+### From the JupyerLab installation
+
+You can configure the JupyterLab installation to override the default settings which would then apply to all users.
+
+#### 1. List Jupyter Lab paths.
+
+```bash
+jupyter lab path
+```
+
+Output:
+
+```console
+Application directory:   /opt/padogrid/products/miniconda3/share/jupyter/lab
+User Settings directory: /home/padogrid/.jupyter/lab/user-settings
+Workspaces directory: /home/padogrid/.jupyter/lab/workspace
+```
+
+#### 2. Create `overrides.json`
+
+Do one of the following:
+
+- In the *Application directory* create the `settings` directory if does not exist and edit `overrides.json`.
+
+```bash
+SETTINGS_DIR="/opt/padogrid/products/miniconda3/share/jupyter/lab/settings"
+OVERRIDES_FILE="$SETTINGS_DIR/overrides.json"
+if [ ! -d "$SETTINGS_DIR" ]; then
+   mkdir $SETTINGS_DIR
+fi
+vi "$OVERRIDES_FILE"
+```
+
+Enter the following in `overrides.json`:
+
+```json
+{
+  "@jupyterlab/docmanager-extension:plugin": {
+     "defaultViewers": {
+       "markdown": "Markdown Preview"
+     }
+   }
+}
+```
+
+- Create `overrides.json` if it does not exist
+
+```bash
+OVERRIDES_FILE="/opt/padogrid/products/miniconda3/share/jupyter/lab/settings/overrides.json"
+if [ ! -f "$OVERRIDES_FILE" ]; then
+cat <<EOF > "$OVERRIDES_FILE"
+{
+  "@jupyterlab/docmanager-extension:plugin": {
+     "defaultViewers": {
+       "markdown": "Markdown Preview"
+     }
+   }
+}
+EOF
+fi
+```
+
 ## References
 
 1. *How do I add a custom port forwarding service on my NETGEAR router?*, https://kb.netgear.com/24290/How-do-I-add-a-custom-port-forwarding-service-on-my-NETGEAR-router
