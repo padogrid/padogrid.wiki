@@ -12,6 +12,7 @@ Most of the clustering software listed below are installable using the `install_
 | Confluent 7.0.0+ | Confluent clusters | https://www.confluent.io/ |
 | Geode | Geode clusters | https://geode.apache.org/releases/](https://geode.apache.org/releases/ |
 | GemFire |Pivotal GemFire clusters | https://network.pivotal.io/products/pivotal-gemfire |
+| Git | Git SCM | https://git-scm.com/downloads|
 | Grafana | Cluster monitoring| https://grafana.com/grafana/download |
 | Hazelcast | Hazelcast Platform/IMDG clusters | https://hazelcast.org/download/ |
 | Hazelcast Desktop | Hazelcast navigation | https://github.com/netcrest/hazelcast-desktop |
