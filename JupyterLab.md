@@ -189,10 +189,10 @@ EOF
 Start JupyterLab
 
 ```bash
-# The '-import' option is introduced in PadoGrid v0.9.21 to import workspace
-# templates. If this option is not specified then the initial web page defaults
+# The '-dashboard' option is introduced in PadoGrid v0.9.22 to import workspace
+# dashboards. If this option is not specified then the initial web page defaults
 # to a blank page.
-start_jupyter -import
+start_jupyter -dashboard
 ```
 
 Use the public IP address of the EC2 instance to login from your browser. For our example, the public IP address is the IP address we used to ssh into the EC2 instance, i.e., `3.19.14.241`.
@@ -285,9 +285,9 @@ c.ServerApp.port = 8888
 9. Start JupyterLab
 
 ```bash
-# Specify '-import' and the pnode.local IP address to import the PadoGrid workspace dashboard.
+# Specify '-dashboard' and the pnode.local IP address to import the PadoGrid workspace dashboard.
 # Your IP address might be different than this example. Hit the tab key to see IP addresses.
-start_jupyter -import -ip 192.168.56.10 -port 8888
+start_jupyter -dashboard -ip 192.168.56.10 -port 8888
 ```
 
 10. Enter the URL in the browser
