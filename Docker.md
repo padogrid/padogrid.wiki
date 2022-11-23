@@ -43,7 +43,8 @@ docker run --name padogrid -d --rm -p 8888:8888 padogrid/padogrid
 podman run --name padogrid -d --rm -p 8888:8888 padogrid/padogrid
 ```
 
-The PadoGrid container URL is https://0.0.0.0:8888/lab/workspaces/myrwe.
+- PadoGrid URL: https://0.0.0.0:8888/lab/workspaces/myrwe
+- Password: `padogrid`
 
 ---
 
