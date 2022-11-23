@@ -31,6 +31,20 @@ docker run -it --rm padogrid/padogrid bash
 podman run -it --rm padogrid/padogrid bash
 ```
 
+Starting PadoGrid 0.9.22, JupyterLab now is part of PadoGrid Docker images. The PadoGrid container exposes port `8888` with a self-signed certificate, allowing end users to access PadoGrid workspaces from their browsers.
+
+To Use JupyterLab, start the PadoGrid container as follows. 
+
+```bash
+# docker
+docker run --name padogrid -d --rm -p 8888:8888 padogrid/padogrid
+
+# podman
+podman run --name padogrid -d --rm -p 8888:8888 padogrid/padogrid
+```
+
+The PadoGrid container URL is https://0.0.0.0:8888/lab/workspaces/myrwe.
+
 ---
 
 **[◀️  Kubernetes](Kubernetes) :link: [Apps ▶️](Apps)**
