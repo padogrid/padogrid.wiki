@@ -10,7 +10,7 @@ In addition to PadoGrid Vagrant VM pods described in the previous section, PadoG
 
 ## Running PadoGrid in Kubernetes
 
-PadoGrid also maintains containers at **docker.io**. You can run PadoGrid in Kubernetes as shown below. The PadoGird container stores workspaces in the `/opt/padogrid/workspaces` directory, which you can mount to a persistent volume as needed.
+PadoGrid also maintains containers at **docker.io**. You can run PadoGrid in Kubernetes as shown below. The PadoGrid container stores workspaces in the `/opt/padogrid/workspaces` directory, which you can mount to a persistent volume as needed.
 
 ```bash
 # kubctl
