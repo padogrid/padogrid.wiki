@@ -129,7 +129,7 @@ From the EC2 instance install JupyterLab:
 # Amazon Linux, Red Hat
 sudo yum install python3-pip
 
-# Amazon Linux, Red Hat
+# Ubuntu
 sudo apt install python3-pip
 
 pip3 install jupyterlab
