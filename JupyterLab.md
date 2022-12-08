@@ -21,9 +21,13 @@ JupyterLab is a browser-based IDE for running Python and R programs in Jupyter N
 
   [Installing and Running JupyterLab on AWS EC2](#installing-and-running-jupyterlab-on-aws-ec2)
 
-- To install JupyterLab on AWS EC2, please follow the instructions provided in the following link.
+- To install JupyperLab on Oracle Cloud Infrastructure (OC), pleae follow the instructions provieded in the following link.
 
-  [Installing JupyterLab on Vagrant Pod (VM)](#installing-and-running-jupyterlab-on-aws-ec2)
+  [Installing and Running JupyterLab on OCI Compute Instances](#installing-and-running-jupyterlab-on-oci-compute-instances)
+
+- To install JupyterLab on Vagran Pod (VM), please follow the instructions provided in the following link.
+
+  [Installing JupyterLab on Vagrant Pod (VM)](#installing-jupyterLab-on-vagrant-pod-vm)
 
 You can verify the installation by running the `jupyter` executable. The PadoGrid Jupyter commands will fail if the `jupyter` executable is not found.
 
@@ -138,7 +142,7 @@ pip3 install jupyterlab
 Create a self-signed certificate to be used for SSL.
 
 ```bash
-switch_workspace myworkspace
+switch_workspace ws-aws-hazelcast
 openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout .mykey.key -out .mycert.pem
 chmod 400 .mycert.pem
 ```
@@ -198,6 +202,72 @@ start_jupyter -dashboard
 Use the public IP address of the EC2 instance to login from your browser. For our example, the public IP address is the IP address we used to ssh into the EC2 instance, i.e., `3.19.14.241`.
 
 https://3.19.14.241:8888/
+
+## Installing and Running JupyterLab on Oracle Cloud Infrastructure (OCI) Compute Instances
+
+You can install JupyterLab on any of PadoGrid installed OCI Compute instances and remotely manage PadoGrid using your browser. Once you have created a VM workspace with OCI instances as described in [Geode Workspacs on VMs](Geode-Workspaces-on-VMs) and [Hazelcast/Jet Workspaces on VMs](HazelcastJet-Workspaces-on-VMs), follow the instructions below to install and run JupyterLab.
+
+```bash
+# ssh into one of the OCI instances
+cd_workspace
+ssh -i private.key opc@150.136.180.153
+```
+
+:pencil2: OCI Cloud Free Tier provides the *Always Free* cloud services that include up to 4 *ARM Ampere A1 Compute VM.Standard.A1.Flex Shape* instances and up to a total of 24 GB of memory. This is enough to run JupyterLab and other PadoGrid components for creating a development environment.
+
+To install JupyterLab on ARM Ampere A1, we need to install Miniconda as shown below.
+
+```bash
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-aarch64.sh
+bash Miniconda3-latest-Linux-aarch64.sh -b -p $(dirname $PADOGRID_HOME)/miniconda3 && rm -f Miniconda3-latest-Linux-aarch64.sh
+conda install pip
+conda update --all
+conda init bash
+pip install jupyterlab
+```
+
+Create a self-signed certificate to be used for SSL.
+
+```bash
+switch_workspace ws-oci-hazelcast
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout .mykey.key -out .mycert.pem
+chmod 400 .mycert.pem
+```
+
+Create encrypted password that you will be using in the browser to login to JupyterLab.
+
+```bash
+jupyter server password
+```
+
+Generate and update a Jupyter server config file.
+
+```bash
+jupyter server --generate-config
+
+cat <<EOF >>  ~/.jupyter/jupyter_server_config.py
+c = get_config()
+c.ServerApp.certfile = u'/home/opc/Padogrid/workspaces/myrwe/myws/.mycert.pem'
+c.ServerApp.keyfile = u'/home/opc/Padogrid/workspaces/myrwe/myws/.mykey.key'
+c.ServerApp.ip = '*'
+EOF
+```
+
+Start JupyterLab
+
+```bash
+# The '-dashboard' option is introduced in PadoGrid v0.9.22 to import workspace
+# dashboards. If this option is not specified then the initial web page defaults
+# to a blank page. The '-default' option is introduced in PadoGrid v0.9.23 to 
+# set the current workspace as the default JupyterLab workspace which does not
+# require the path part in the URL.
+start_jupyter -dashboard -default
+```
+
+Use the public IP address of the ARM Ampere A1 instance to login from your browser. For our example, the public IP address is the IP address we used to ssh into the OCI instance, i.e., `150.136.180.153`. Both of the following open the same workspace dashboard.
+
+https://150.136.180.153:8888/
+https://150.136.180.153:8888/lab/workspaces/myrwe
 
 ## Installing JupyterLab on Vagrant Pod (VM)
 
