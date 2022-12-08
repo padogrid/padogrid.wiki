@@ -133,6 +133,8 @@ setfacl -L -R -d -m u::rwX -m g::000 -m o::000 myws
 
 :pencil2: We set permissions for the default workspace, `myws` to block all other users so that it can be used as a private workspace for the `padogrid` user. You can rename it to a more suitable name as needed.
 
+:pencil2: If you choose to make `myws` available to a group, then follow the example in [Transferring Workspace Ownership](#transferring-workspace-ownership).
+
 3.4. Enable group permissions in RWE's `setenv.sh`
 
 ```bash
@@ -274,6 +276,9 @@ Each user account must be initialized with a default RWE. This is done in the us
 # Login as root
 su -
 
+# Login as root (using sudo)
+sudo -i
+
 # Append 'rwe-finance' as the default RWE for the user 'mitch' in .bashrc'
 echo ". /opt/padogrid/workspaces/rwe-finance/initenv.sh -quiet" >> /home/mitch/.bashrc
 exit
@@ -380,7 +385,7 @@ At the bottom of `setenv.sh` set `GROUP_PERMISSIONS_ENABLED` to "true":
 GROUP_PERMISSIONS_ENABLED="true"
 ```
 
-To dedicate the entire RWE to a group, change group ownership and set permissions. The following example changes the RWE group ownership to `testers` and sets permissions for creating workspaces in the RWE.
+To dedicate the entire RWE to a group, change the group ownership and set permissions. The following example changes the RWE group ownership to `testers` and sets permissions for creating workspaces in the RWE.
 
 ```bash
 switch_rwe rwe-test
@@ -395,6 +400,19 @@ chmod 770 .
 # Create workspace 'ws-finance'.
 create_workspace -name ws-finance -quiet
 
+# Change directory to 'ws-finance' and apply user and group permissions
+cd_workspace ws-finance
+sudo chgrp -R finance .
+# Set permissions for the workspace. Allow only owner and group.
+chmod -R u=rwX,g=rwX,o-rwx,ug+s .
+setfacl -L -R -d -m u::rwX -m g::rwX -m o::000 .
+```
+
+### Transferring Workspace Ownership
+
+The following example transfers the ownership of an existing workspace.
+
+```bash
 # Change directory to 'ws-finance' and apply user and group permissions
 cd_workspace ws-finance
 sudo chgrp -R finance .
