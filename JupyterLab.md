@@ -205,7 +205,7 @@ https://3.19.14.241:8888/
 
 ## Installing and Running JupyterLab on Oracle Cloud Infrastructure (OCI) Compute Instances
 
-You can install JupyterLab on any of PadoGrid installed OCI Compute instances and remotely manage PadoGrid using your browser. Once you have created a VM workspace with OCI instances as described in [Geode Workspacs on VMs](Geode-Workspaces-on-VMs) and [Hazelcast/Jet Workspaces on VMs](HazelcastJet-Workspaces-on-VMs), follow the instructions below to install and run JupyterLab.
+You can install JupyterLab on any of PadoGrid installed OCI Compute instances and remotely manage PadoGrid using your browser. Once you have created a VM workspace with OCI instances as described in [Geode Workspacs on VMs](Geode-Workspaces-on-VMs) and [Hazelcast Workspaces on VMs](Hazelcast-Workspaces-on-VMs), follow the instructions below to install and run JupyterLab.
 
 ```bash
 # ssh into one of the OCI instances
