@@ -268,8 +268,8 @@ start_jupyter -dashboard -default
 
 Use the public IP address of the ARM Ampere A1 instance to login from your browser. For our example, the public IP address is the IP address we used to ssh into the OCI instance, i.e., `150.136.180.153`. Both of the following open the same workspace dashboard.
 
-https://150.136.180.153:8888/
-https://150.136.180.153:8888/lab/workspaces/myrwe
+- https://150.136.180.153:8888/
+- https://150.136.180.153:8888/lab/workspaces/myrwe
 
 ## Installing JupyterLab on Vagrant Pod (VM)
 
