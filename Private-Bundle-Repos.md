@@ -22,7 +22,18 @@ https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/c
 
 ### Caching your GitHub credentials in Git
 
-Follow the instructions in the link below to install GitHub CLI for your OS.
+You can cache your GitHub credentials to prevent repeatedly entering them when you access private repos.
+
+#### 1. Use `git config credential.helper`
+
+Run the following command to temporarily cache your credentials. You can change the timeout value accordingly.
+
+```bash
+# Cache for 1 day (86400 seconds)
+git config --global credential.helper 'cache --timeout=86400'
+```
+
+#### 2. Use GitHub CLI to cache credentials. Follow the instructions in the link below to install GitHub CLI for your OS.
 
 https://github.com/cli/cli#installation
 
@@ -36,7 +47,7 @@ gh auth login
 - When asked if you would like to authenticate to Git with your GitHub credentials, enter 'Y'.
 - Select **Paste an authentication token** and paste your token.
 
-Alternatively, on macOS, you can install GCM (Git Credential Manager). Please refer to the link below.
+#### 3. Alternatively, on macOS, you can install GCM (Git Credential Manager). Please refer to the link below.
 
 https://docs.github.com/en/get-started/getting-started-with-git/caching-your-github-credentials-in-git
 

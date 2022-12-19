@@ -1,5 +1,18 @@
 ## I'm using PadoGrid container. How do I cache git token/password?
 
+There are two (2) options for storing your `git` credentials in the PadoGrid container.
+
+### 1. `git config credential.helper`
+
+Run the following command to temporarily cache your credentials. You can change the timeout value accordingly.
+
+```bash
+# Cache for 1 day (86400 seconds)
+git config --global credential.helper 'cache --timeout=86400'
+```
+
+### 2. Git Credential Manager (GCM)
+
 You can use Git Credential Manager (GCM) to cache Git tokens. The PadoGrid container has GCM already installed.
 
 First, generate a GPG key as follows.
