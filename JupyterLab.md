@@ -23,11 +23,11 @@ JupyterLab is a browser-based IDE for running Python and R programs in Jupyter N
 
 - To install JupyperLab on Oracle Cloud Infrastructure (OC), pleae follow the instructions provieded in the following link.
 
-  [Installing and Running JupyterLab on OCI Compute Instances](#installing-and-running-jupyterlab-on-oci-compute-instances)
+  [Installing and Running JupyterLab on OCI Compute Instances](#installing-and-running-jupyterlab-on-oracle-cloud-infrastructure-oci-compute-instances)
 
 - To install JupyterLab on Vagran Pod (VM), please follow the instructions provided in the following link.
 
-  [Installing JupyterLab on Vagrant Pod (VM)](#installing-jupyterLab-on-vagrant-pod-vm)
+  [Installing JupyterLab on Vagrant Pod (VM)](#installing-jupyterlab-on-vagrant-pod-vm)
 
 You can verify the installation by running the `jupyter` executable. The PadoGrid Jupyter commands will fail if the `jupyter` executable is not found.
 
