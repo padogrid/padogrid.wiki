@@ -222,8 +222,8 @@ wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-aarch64.sh
 bash Miniconda3-latest-Linux-aarch64.sh -b -p $(dirname $PADOGRID_HOME)/miniconda3 && rm -f Miniconda3-latest-Linux-aarch64.sh
 $(dirname $PADOGRID_HOME)/miniconda3/bin/conda init
 . ~/.bashrc
-conda install pip
-conda update --all
+conda install -y pip
+conda update -y --all
 conda init bash
 pip install jupyterlab
 ```
