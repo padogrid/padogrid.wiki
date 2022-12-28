@@ -49,6 +49,12 @@ The port numbers shown in this section are configurable in each cluster's `etc/c
 
 \* Factory default port numbers
 
+In addition to the above port numbers, Geode/GemFire also uses the following UDP port range for member-to-member communications.
+
+| Geode/GemFire Property        | Port        |
+| ----------------------------- | ----------- |
+| gemfire.membership-port-range | 41000-61000 |
+
 ### Hadoop
 
 | Property                           | Port        | Factory    | Default  |

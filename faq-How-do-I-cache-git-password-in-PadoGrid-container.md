@@ -13,9 +13,19 @@ git config --global credential.helper 'cache --timeout=86400'
 
 ### 2. Git Credential Manager (GCM)
 
-You can use Git Credential Manager (GCM) to cache Git tokens. The PadoGrid container has GCM already installed.
+:pencil2: GCM has been removed from PadoGrid containers in order to reduce the image size. 
 
-First, generate a GPG key as follows.
+You can install Git Credenitial Manager (GCM) and store GPG encrypted passwords as follows.
+
+- Install GCM:
+
+```bash
+curl -LO https://aka.ms/gcm/linux-install-source.sh &&
+sh ./linux-install-source.sh &&
+git-credential-manager-core configure
+```
+
+- Generate GPG key:
 
 ```bash
 gpg --gen-key
@@ -31,7 +41,7 @@ uid           [ultimate] testing <foo@foo.com>
 sub   rsa3072 2022-11-27 [E] [expires: 2024-11-26]
 ```
 
-Once a key is generated, initialize the password storage using the public key ID.
+- Initialize the password storage using the public key ID:
 
 ```bash
 # Public key ID from the example
@@ -39,3 +49,7 @@ pass init AAF92CEF6626BCF69B29A2824CB4C718295D4947
 ```
 
 After you use your Git password or personal access token for once, it will be encrypted and cached in the password storage created by the above `pass` command.
+
+## References
+
+1. Git Credential Manager, https://github.com/GitCredentialManager/git-credential-manager
