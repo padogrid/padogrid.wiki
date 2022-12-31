@@ -41,3 +41,4 @@
 
 1. [On Linux, how do I fix **"java.lang.OutOfMemoryError : unable to create new native Thread"**?](faq-On-Linux-how-do-I-fix-java.lang.OutOfMemoryError-unable-to-create-new-native-Thread)
 1. [I'm using PadoGrid container. How do I cache **Git password/access token**?](faq-How-do-I-cache-git-password-in-PadoGrid-container)
+1. [How to enable **X11 forwarding** to display HazelcastDesktop and PadoDesktop?](faq-How-to-enable-X11-forwarding-to-display-HazelcastDesktop-and-PadoDesktop)
