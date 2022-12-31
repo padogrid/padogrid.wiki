@@ -97,7 +97,7 @@ conda update -y --all
 pip install jupyterlab
 ```
 
-## 7. Intialize JupyterLab
+## 7. Initialize JupyterLab
 
 ```bash
 #Create a self-signed certificate to be used for SSL.
