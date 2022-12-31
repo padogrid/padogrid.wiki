@@ -38,33 +38,31 @@ OPTIONS
              One of the PadoGrid commands listed below.
 
 COMMANDS
-add_cluster		kill_cluster		remove_group		start_pod
-add_locator		kill_group		remove_k8s		start_workspace
-add_member		kill_locator		remove_locator		stop_cluster
-add_node		kill_member		remove_member		stop_group
-build_pod		kill_rwe		remove_node		stop_jupyter
-cd_app			kill_workspace		remove_pod		stop_locator
-cd_cluster		list_apps		remove_workspace	stop_member
-cd_docker		list_clusters		setenv.sh		stop_padoweb
-cd_k8s			list_docker		show_bundle		stop_pod
-cd_pod			list_groups		show_cluster		stop_rwe
-cd_rwe			list_k8s		show_group		stop_workspace
-cd_workspace		list_pods		show_jupyter		switch_cluster
-change_version		list_rwes		show_log		switch_pod
-clean_cluster		list_workspaces		show_padoweb		switch_rwe
-create_app		make_cluster		show_pod		switch_workspace
-create_bundle		open_jupyter		show_products		tools
-create_cluster		open_vscode		show_rwe		uninstall_product
-create_docker		pado			show_workspace		update_products
-create_group		padogrid		shutdown_cluster	vm_copy
-create_k8s		pwd_cluster		shutdown_rwe		vm_deploy_bundle
-create_pod		pwd_group		shutdown_workspace	vm_deploy_padogrid
-create_rwe		pwd_pod			start_cluster		vm_download
-create_workspace	pwd_rwe			start_group		vm_exec
-find_padogrid		pwd_workspace		start_jupyter		vm_install
-help_padogrid		remove_app		start_locator		vm_sync
-install_bundle		remove_cluster		start_member		vm_test
-install_padogrid	remove_docker		start_padoweb
+add_cluster		install_padogrid	remove_cluster		start_pod
+add_member		install_rwe		remove_docker		start_workspace
+add_node		kill_cluster		remove_group		stop_cluster
+build_pod		kill_group		remove_k8s		stop_group
+cd_app			kill_member		remove_member		stop_jupyter
+cd_cluster		kill_rwe		remove_node		stop_member
+cd_docker		kill_workspace		remove_pod		stop_pod
+cd_k8s			list_apps		remove_workspace	stop_rwe
+cd_pod			list_clusters		setenv.sh		stop_workspace
+cd_rwe			list_docker		show_bundle		switch_cluster
+cd_workspace		list_groups		show_cluster		switch_group
+change_version		list_k8s		show_group		switch_pod
+clean_cluster		list_pods		show_jupyter		switch_rwe
+create_app		list_rwes		show_log		switch_workspace
+create_bundle		list_workspaces		show_pod		uninstall_product
+create_cluster		make_cluster		show_products		update_products
+create_docker		open_jupyter		show_rwe		vm_copy
+create_group		open_vscode		show_workspace		vm_deploy_bundle
+create_k8s		padogrid		shutdown_cluster	vm_deploy_padogrid
+create_pod		pwd_cluster		shutdown_rwe		vm_download
+create_rwe		pwd_group		shutdown_workspace	vm_exec
+create_workspace	pwd_pod			start_cluster		vm_install
+find_padogrid		pwd_rwe			start_group		vm_show_products
+help_padogrid		pwd_workspace		start_jupyter		vm_sync
+install_bundle		remove_app		start_member		vm_test
 
 SUMMARY
    PadoGrid commands are bash scripts grouped and identifiable by prefixes and postfixes as shown
@@ -104,7 +102,7 @@ SUMMARY
       shutdown_cluster           Gracefully shutdown all active Geode members in the specified cluster
       start_cluster              Start all inactive members in the specified cluster
       stop_cluster               Stop all running members in the current workspace
-      switch_cluster             Switch to the specified cluster in the current workspace
+      switch_cluster
 
    DATANODE (Hadoop)
       add_datanode               Add a new member to the specified cluster in the current workspace
@@ -128,6 +126,7 @@ SUMMARY
       show_group                 Display the status of the specified group of clusters in the specified workspace
       start_group                Start the specified group of clusters in the specified workspace
       stop_group                 Stop the specified group of clusters in the specified workspace
+      switch_group
 
    K8S
       cd_k8s                     Change directory to the specified padogrid Kubernetes cluster directory in the current workspace
@@ -181,26 +180,28 @@ SUMMARY
       show_pod                   Display the pod status in the current workspace
       start_pod                  Start the specified pod in the current workspace
       stop_pod                   Stop the specified pod in the current workspace
-      switch_pod                 Switch to the specified pod in the current workspace
+      switch_pod
 
    RWE
       cd_rwe                     Change directory to the specified root workspaces environment
       create_rwe                 Initialize a padogrid root workspaces environment (RWE)
+      install_rwe                Install the specified bundles in the specified RWE
       kill_rwe                   Kill all workspaces in the specified RWE
       list_rwes                  List all the root workspaces environments initialized by 'create_rwe'
       pwd_rwe                    Display the name of the present (current) working RWE (Root Workspaces Environment)
       show_rwe                   Display all the workspaces in the current padogrid workspaces environment
       shutdown_rwe               Gracefully shutdown all active clusters in the specified RWE
       stop_rwe                   Stop all workspaces in the specified RWE
-      switch_rwe                 Switch to the specified root workspaces environment
+      switch_rwe
 
    VM
       vm_copy                    Copy the specified file or directory to the same path in the specified VMs in padogrid environment
       vm_deploy_bundle           Deploy the specified bundle file to the specified VMs in padogrid environment
       vm_deploy_padogrid         Deploy the padogrid distribution to VMs
-      vm_download                Download all the log and statistics files from the VMs to the local file system
+      vm_download                Download all the log and relevant files from the VMs to the local file system
       vm_exec                    Execute the specified command in the specified VMs except this VM
       vm_install                 Install the specified product on the remote VMs
+      vm_show_products           Display installed product versions in all VMs
       vm_sync                    Synchronize the rmote VMs with the local workspace
       vm_test                    Test the VM workspace configurations
 
@@ -222,7 +223,7 @@ SUMMARY
       shutdown_workspace         Gracefully shutdown all active clusters in the specified workspace
       start_workspace            Start all the clusters in the specified workspace
       stop_workspace             Stop all running clusters in the specified workspace
-      switch_workspace           Switch to the specified workspace
+      switch_workspace
 
    TOOLS (Geode/GemFire)
       t_generate_avro_pdx        Generate PdxSerializable classes based on Avro schema files
@@ -258,7 +259,7 @@ SUMMARY
    TOOLS (Others)
       open_jupyter               Open the current RWE JupyterLab workspace
       show_jupyter               Display Jupyter Notebook server status
-      start_jupyter              Start Jupyter Notebook server
+      start_jupyter              Start a Jupyter server
       stop_jupyter               Stop Jupyter Notebook
       open_vscode                Open the specified workspace in VSCode
 
@@ -278,5 +279,6 @@ SUMMARY
       install_padogrid           Install Padogrid and downloable products
       show_products              Display installed product versions
       uninstall_product          Uninstall the specified product version
-      update_products            Interatively add or update product versions in the current RWE
+      update_products            Iteratively add or update product versions in the current RWE
+      vm_show_products           Display installed product versions in all VMs
 ```
