@@ -1,4 +1,4 @@
-**[◀️  VS Code](VS-Code) :link: [Pado CLASSPATH ▶️](Pado-CLASSPATH) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH) :link: [Hazelcast CLASSPATH ▶️](Hazelcast-CLASSPATH) :link: [SnappyData CLASSPATH ▶️](SnappyData-CLASSPATH) :link: [Redis CLASSPATH ▶️](Redis-CLASSPATH) :link: [Coherence CLASSPATH ▶️](Coherence-CLASSPATH) :link: [Hadoop CLASSPATH ▶️](Hadoop-CLASSPATH) :link: [Kafka CLASSPATH ▶️](Kafka-CLASSPATH) :link: [Spark CLASSPATH ▶️](Spark-CLASSPATH)**
+**[◀️  Eclipse](Eclipse) :link: [PadoGrid on OCI Compute ▶️](PadoGrid-on-OCI-Compute)**
 
 ---
 
@@ -299,4 +299,4 @@ The following bundles provide step-by-step instructions for generating Avro and 
 
 ---
 
-**[◀️  VS Code](VS-Code) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH) :link: [Hazelcast CLASSPATH ▶️](Hazelcast-CLASSPATH) :link: [SnappyData CLASSPATH ▶️](SnappyData-CLASSPATH) :link: [Coherence CLASSPATH ▶️](Coherence-CLASSPATH) :link: [Hadoop CLASSPATH ▶️](Hadoop-CLASSPATH) :link: [Kafka CLASSPATH ▶️](Kafka-CLASSPATH) :link: [Spark CLASSPATH ▶️](Spark-CLASSPATH)**
+**[◀️  Eclipse](Eclipse) :link: [PadoGrid on OCI Compute ▶️](PadoGrid-on-OCI-Compute)**

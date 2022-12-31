@@ -1,4 +1,4 @@
-**[◀️  Pado CLASSPATH](Pado-CLASSPATH) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH) :link: [Home ▶️](https://github.com/padogrid/padogrid/wiki/)**
+**[◀️  Pado CLASSPATH](Pado-CLASSPATH) :link: [ PadoGrid on OCI Compute ▶️](PadoGrid-on-OCI-Compute) :link: [Home ▶️](Home)**
 
 ---
 

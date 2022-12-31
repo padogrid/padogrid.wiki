@@ -60,6 +60,10 @@
 - [Eclipse](https://github.com/padogrid/padogrid/wiki/Eclipse)
 - [KryoSerializer Generator](https://github.com/padogrid/padogrid/wiki/KryoSerializer-Generator)
 
+**Clouds**
+
+- [PadoGrid on OCI Compute](https://github.com/padogrid/padogrid/wiki/PadoGrid-on-OCI-Compute)
+
 **Pado**
 
 - [Pado CLASSPATH](https://github.com/padogrid/padogrid/wiki/Pado-CLASSPATH)
