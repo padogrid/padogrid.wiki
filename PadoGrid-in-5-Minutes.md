@@ -70,7 +70,7 @@ show_cluster -long
 
 ```bash
 # Create default app, 'perf_test'
-create_app
+create_app -product hazelcast -app perf_test
 
 # Change directory to perf_test
 cd_app perf_test/bin_sh
