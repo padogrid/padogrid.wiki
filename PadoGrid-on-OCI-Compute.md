@@ -26,10 +26,10 @@ After VMs are provisioned (Option A), collect the host names (or private IPs) an
 
 | Host Name (Private) | Public IPs      |
 | ------------------- | --------------- |
-| p-1                 | 150.136.138.255 |
-| p-2                 | 129.213.165.178 |
-| p-3                 | 129.213.160.200 |
-| p-4                 | 132.145.213.32  |
+| p-1                 | 150.136.180.153 |
+| p-2                 | 150.214.165.122 |
+| p-3                 | 150.215.160.200 |
+| p-4                 | 132.143.213.132 |
 
 ## 3. SSH into one of the VMs.
 
@@ -65,7 +65,7 @@ curl -fsSL https://raw.githubusercontent.com/padogrid/padogrid/develop/padogrid-
 # Create VM workspace 
 create_workspace -name ws-oci \
 -vm p1,p2,p3,p4 \
--vm-public 150.136.138.255,129.213.165.178,129.213.160.200,132.145.213.32 \
+-vm-public 150.136.180.153,150.214.165.122,150.215.160.200,132.143.213.132 \
 -name ws-oci -vm-java /usr/lib/jvm/java-1.8.0 \
 -vm-key ~/private.key \
 -vm-java /usr/lib/jvm/java-1.8.0 \
@@ -143,7 +143,7 @@ switch_workspace ws-oci
 start_jupyter -default -dashboard
 ```
 
-Use the public IP address of the ARM Ampere A1 instance to login from your browser. For our example, the public IP address is the IP address we used to ssh into the OCI instance, i.e., 150.136.138.255. Both of the following open the same workspace dashboard.
+Use the public IP address of the ARM Ampere A1 instance to login from your browser. For our example, the public IP address is the IP address we used to ssh into the OCI instance, i.e., 150.136.180.153. Both of the following open the same workspace dashboard.
 
 - https://150.136.180.153:8888/
 - https://150.136.180.153:8888/lab/workspaces/myrwe
