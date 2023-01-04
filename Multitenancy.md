@@ -46,9 +46,25 @@ Managing multi-tenant workspaces is made simple by having the `padogrid` system 
 # Create a system account for user 'padogrid'. Set home directory to /home/padogrid
 sudo useradd -m -r -U -s /bin/bash -d /home/padogrid padogrid
 sudo passwd padogrid
+```
 
-# Add padogrid the sudo group
+- Non-Red Hat - Add padogrid the sudo group
+
+```bash
 sudo usermod -aG sudo padogrid
+```
+
+- Red Hat Add padogrid the wheel group
+
+``` bash
+sudo usermod -aG wheel padogrid
+sudo visudo
+```
+
+Uncomment the following in `/etc/sudoers` to configure `sudo` to not ask for a password.
+
+```bash
+%wheel  ALL=(ALL)       NOPASSWD: ALL
 ```
 
 ### 2. Login as `padogrid` and install PadoGrid
@@ -56,7 +72,7 @@ sudo usermod -aG sudo padogrid
 2.1. Create `/opt/padogrid` directory where PadoGrid will be installed (Note that the PadoGrid installation directory of should be `/opt/padogrid` to be consistent with PadoGrid Docker containers.)
 
 ```bash
-su padogrid
+su - padogrid
 sudo mkdir /opt/padogrid
 sudo chown padogrid /opt/padogrid
 sudo chgrp padogrid /opt/padogrid
@@ -79,7 +95,7 @@ Enter the PadoGrid environment base directory path. All of the products will be 
 ...
 ```
 
-2.2. Update `.bashrc` (assuming you have created the default `myrwe` RWE from the previous step)
+2.2. If you are using PadoGrid v0.9.23 or less, then update `.bashrc` (assuming you have created the default `myrwe` RWE from the previous step). Starting v0.9.24, `.bashrc` is automatically updated by `install_padogrid`.
 
 ```bash
 echo ". /opt/padogrid/workspaces/myrwe/initenv.sh -quiet" >> /home/padogrid/.bashrc
@@ -107,7 +123,7 @@ setfacl -L -R -d -m u::rwX -m g::000 -m o::000 myrwe
 3.1. Login as `padogrid`
 
 ```bash
-su padogrid
+su - padogrid
 cd /opt/padogrid
 ```
 
@@ -158,7 +174,7 @@ With the security restrictions established for `rwe-test` in the previous sectio
 4.1. Login as `padogrid`
 
 ```bash
-su padogrid
+su - padogrid
 ```
 
 4.2. Create group
@@ -194,7 +210,7 @@ To grant access to a workspace, users must be added in the group that owns the w
 5.1. Login as `padogrid`
 
 ```bash
-su padogrid
+su - padogrid
 ```
 
 5.2 Create user
@@ -286,7 +302,7 @@ exit
 
 ### Granting Workspace Privileges
 
-Granting workspace privileges for a user is analogous to ddding a user to the workspace group.
+Granting workspace privileges for a user is analogous to adding a user to the workspace group.
 
 ```bash
 # Add the user 'mitch' to the 'finance' and 'padogrid' groups
@@ -604,7 +620,7 @@ The following example shows how to create multiple user accounts, groups, and wo
 
 ```bash
 # Login as padogrid
-su padogrid
+su - padogrid
 
 # Create primary group to which the users will belong to
 PRIMARY_GROUP="staff"
@@ -652,7 +668,7 @@ We can remove all the accounts and the workspace we created in the previous exam
 
 ```bash
 # Login as padogrid
-su padogrid
+su - padogrid
 
 # Remove user/group
 PADOGRID_USERS="mike mary matt mia max"
