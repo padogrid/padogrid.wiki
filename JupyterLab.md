@@ -34,7 +34,7 @@ You can verify the installation by running the `jupyter` executable. The PadoGri
 ## Running JupyterLab in PadoGrid
 
 
-You can run one or more Jupyter servers, each representing PadoGrid workspaces. The workspace dashboard looks similar to the example shown below. The browser display is divided with the workspace's README.md file if exists and three (3) terminals.
+You can run one or more Jupyter servers, each representing a PadoGrid workspace. The workspace dashboard looks similar to the example shown below. The browser display is divided with the workspace's README.md file if exists and three (3) terminals.
 
 ![Jupyter Workspace in Browser](images/jupyter-workspace-browser.png)
 
