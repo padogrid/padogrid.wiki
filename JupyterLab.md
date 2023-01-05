@@ -387,6 +387,37 @@ Using the public IP address, you can now access JupyterLab as shown in the examp
 
 URL: https://xxx.xxx.xxx.xxx:8888/lab/workspaces/rwe-bundles
 
+## X11 Forwarding
+
+If you need to remotely run GUI apps like in the cloud, then you can use configure X11 Forwarding using `ssh -X`. The following example shows how to run HazelcastDesktop from an OCI instance.
+
+First, install X11 on your local machine if you haven't done so.
+
+- macOS: [XQuartz](https://www.xquartz.org/)
+- Windows: [Xming](http://www.straightrunning.com/XmingNotes/)
+
+```bash
+# ssh into your remote machine
+ssh -i private.key opc@150.136.138.255
+
+# install xauth
+sudo yum install xorg-x11-xauth
+```
+
+To enable X11 forwarding, specify the `-X` option as follows.
+
+```bash
+# From your local machine, ssh into the remote machine
+ssh -i private.key -X opc@150.136.138.255
+
+# From the remote machine, run any GUI apps
+create_app -product hazelcast -app desktop
+cd_app desktop/bin_sh
+./desktop
+```
+
+You should see the desktop display on your screen.
+
 ## Making Markdown Preview default
 
 JupyterLab by default opens markdown files in the Markdown editor. You can override this default behavior in a couple of ways.
