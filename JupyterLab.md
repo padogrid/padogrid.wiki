@@ -6,10 +6,10 @@ JupyterLab is a browser-based IDE for running Python and R programs in Jupyter N
 
 | Command | Description |
 | ------- | ----------- |
-| `start_jupyter` | Start Jupyter Notebook server in the current RWE JupyterLab workspace |
+| `start_jupyter` | Start Jupyter server in the current RWE JupyterLab workspace |
 | `open_jupyter`  | Open the current RWE JupyterLab workspace |
-| `show_jupyter`  | Display Jupyter Notebook server status |
-| `stop_jupyter`  | Stop Jupyter Notebook server |
+| `show_jupyter`  | Display Jupyter server status |
+| `stop_jupyter`  | Stop Jupyter server |
 
 ## Installing JupyterLab
 
@@ -33,72 +33,68 @@ You can verify the installation by running the `jupyter` executable. The PadoGri
 
 ## Running JupyterLab in PadoGrid
 
-### Running Locally
 
-If you are running PadoGrid locally on your PC, then you can run `open_jupyer` to open JupyterLab in the browser. This command starts the JupyterLab server if it is not running and then launches the browser with PadoGrid integrated. The screen will look similar to the example shown below. The browser display is divided with the workspace's `README.md` file if exists and three (3) terminals.
-
-```bash
-# Start Jupyter server on the default port 8888 if it's not running and then launch browser
-open_jupyter
-
-# Start Jupyter server on the specified port and then launch browser
-open_jupyter -port 8889
-```
-
-Example Output:
-
-```console
-Saved workspace: /Users/dpark/.jupyter/lab/workspaces/labworkspacesrwe-bundles-5382.jupyterlab-workspace
-
-Notebook server started.
-   http://localhost:8888/lab/workspaces/rwe-bundles
-```
+You can run one or more Jupyter servers, each representing PadoGrid workspaces. The workspace dashboard looks similar to the example shown below. The browser display is divided with the workspace's README.md file if exists and three (3) terminals.
 
 ![Jupyter Workspace in Browser](images/jupyter-workspace-browser.png)
 
-### Running Remotely
+You can start a Jupyter server with or without the PadoGrid workspace dashboard as follows.
 
-You can use `start_jupyter` to launch the Jupyter Notebook server without opening the browser. This command is useful if your workspace is remotely distributed and you are not able to launch the browser from there. Once the Jupyter Notebook server is started using this command, you can launch the browser from your local machine and enter the Jupyter Notebook server URL in the browser to remotely access the PadoGrid workspace.
+- With PadoGrid dashboard:
 
 ```bash
-# Start Jupyter Notebook server on the default port 8888
+# Start Jupyter server with PadoGrid dashboard on the default port 8888
+start_jupyter -dashboard
+
+# Start Jupyter server with PadoGrid dashboard on the specified port
+start_jupyter -dashboard -port 8889
+```
+
+- Without PadoGrid dashboard:
+
+```bash
+# Start Jupyter server on the default port 8888
 start_jupyter
 
-# Start Jupyter Notebook server on the specified port
+# Start Jupyter server on the specified port
 start_jupyter -port 8889
 ```
 
-Example Output:
-
-```console
-Notebook server started.
-   http://localhost:8888/lab/workspaces/rwe-bundles
-
-The workspace in the Jupyter terminals may be incorrect due to JupyterLab limitations. Switch
-into the current workspace by running the following command in each Jupyter terminal.
-
-   switch_rwe rwe-bundles/bundle-hazelcast-4-k8s-cdc_demo
-```
-
-:pencil2: The `open_jupyter` command opens each terminal in the current workspace directory but the workspace context is set by the login shell script, i.e., `.bashrc` or `.bash_profile`. You must explicitly run the `switch_rwe` command in each terminal to switch into the current workspace as described in the `open_jupyter` output. You can copy/paste the command output in each Jupyter terminal.
-
-The Jupyter Notebook server URL can be obtained by running `show_jupyter` which displays all running servers with their URL information.
+The Jupyter server URLs can be obtained by running `show_jupyter` which displays all running servers with their URL information.
 
 ```bash
-# Display running servers
 show_jupyter
 ```
 
-Example Output:
+Output:
 
 ```console
 Currently running servers:
-http://localhost:8888/?token=f169c6368999c83df5179fdece046d136040668e1204af21 :: /Users/dpark/Padogrid/workspaces/rwe-bundles
+https://padomac.local:8889/ :: /Users/dpark/Padogrid/workspaces/myrwe
+https://padomac.local:8888/ :: /Users/dpark/Padogrid/workspaces/rwe-bundles
+
+PadoGrid workspace dashboard(s):
+- https://padomac.local:8889/lab/workspaces/myrwe
+- https://padomac.local:8888/lab/workspaces/rwe-bundles
 ```
+
+Enter the URLs shown in the `show_jupyter` output in the browser or run `open_jupyter` to open the browser.
+
+:pencil2: Starting PadoGrid v0.9.24, this command no longer automatically starts the JupyterLab server due to the JupyterLab's known issue of discarding **Ctrl-C** when the JupyterLab server is started in the background from a script.
+
+```bash
+# Open the default port, 8888, in the browser
+open_jupyter 
+
+# Open the port 8889 in the browser
+open_jupyter -port 8889
+```
+
+:pencil2: The `start_jupyter` command opens each JupyterLab terminal in the current workspace directory but the workspace context is set by the login shell script, i.e., `.bashrc` or `.bash_profile`. You must explicitly run the `switch_rwe` command in each terminal to switch into the current workspace.
 
 ### Stopping Jupyter
 
-You can stop a specific Jupyter Notebook server or all servers with `stop_jupyter`.
+You can stop a specific Jupyter server or all servers with `stop_jupyter`.
 
 ```bash
 # Stop the server running on the default port 8888
