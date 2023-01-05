@@ -21,7 +21,7 @@ JupyterLab is a browser-based IDE for running Python and R programs in Jupyter N
 
   [Installing and Running JupyterLab on AWS EC2](#installing-and-running-jupyterlab-on-aws-ec2)
 
-- To install JupyperLab on Oracle Cloud Infrastructure (OC), pleae follow the instructions provieded in the following link.
+- To install JupyperLab on Oracle Cloud Infrastructure (OCI), pleae follow the instructions provieded in the following link.
 
   [Installing and Running JupyterLab on OCI Compute Instances](#installing-and-running-jupyterlab-on-oracle-cloud-infrastructure-oci-compute-instances)
 
