@@ -80,7 +80,7 @@ PadoGrid workspace dashboard(s):
 
 Enter the URLs shown in the `show_jupyter` output in the browser or run `open_jupyter` to open the browser.
 
-:pencil2: Starting PadoGrid v0.9.24, this command no longer automatically starts the JupyterLab server due to the JupyterLab's known issue of discarding **Ctrl-C** when the JupyterLab server is started in the background from a script.
+:pencil2: Starting PadoGrid v0.9.24, `open_jupyter` no longer automatically starts the Jupyter server due to the JupyterLab's known issue of discarding **Ctrl-C** when the Jupyter server is started in the background from a script.
 
 ```bash
 # Open the default port, 8888, in the browser
