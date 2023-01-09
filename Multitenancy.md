@@ -281,7 +281,7 @@ Adding a new user account is analogous to adding a user in the OS.
 
 ```bash
 # Add the user 'mitch' to the primary group, 'finance' and the secondary group, 'padogrid'
-sudo useradd -m -g finance -G pdogrid -s /bin/bash mitch
+sudo useradd -m -g finance -G padogrid -s /bin/bash mitch
 ```
 
 ### Initializing User Account
