@@ -219,8 +219,8 @@ su - padogrid
 # Create the primary group to which the users will belong to
 sudo groupadd staff
 
-# Add user 'mike' to the primary group
-sudo useradd -m -g staff -s /bin/bash mike
+# Add user 'mike' to the primary group, 'staff', and the secondary group, 'padogrid'
+sudo useradd -m -g staff -G padogrid -s /bin/bash mike
 ```
 
 5.3. Add user to group
@@ -280,8 +280,8 @@ sudo groupdel finance
 Adding a new user account is analogous to adding a user in the OS.
 
 ```bash
-# Add the user 'mitch' to the primary group 'finance'
-sudo useradd -m -g finance -s /bin/bash mitch
+# Add the user 'mitch' to the primary group, 'finance' and the secondary group, 'padogrid'
+sudo useradd -m -g finance -G pdogrid -s /bin/bash mitch
 ```
 
 ### Initializing User Account
