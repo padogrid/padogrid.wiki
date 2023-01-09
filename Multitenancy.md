@@ -258,8 +258,8 @@ sudo groupadd finance
 
 # Optionally, add 'padogrid' to the seconary group so that it has access to that 
 # group's workspaces. Note that you must re-login for this to take effect.
-# (Without this, commands such as 'show_rwe' may report incurate workspace information
-# if padogrid does not have read permissions to certain artifacts.)
+# (Without this, commands such as 'show_rwe' may report inaccurate workspace
+# information if padogrid does not have read permissions to certain artifacts.)
 sudo usermod -aG finance padogrid
 ```
 
@@ -336,7 +336,7 @@ sudo userdel -f -r mitch
 ### Displaying Groups
 
 ```bash
-# Display all defined groups
+# Display all groups that the current user belongs to
 groups
 ```
 
