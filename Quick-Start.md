@@ -109,12 +109,14 @@ unzip -d ~/Padogrid/products/redis-stack-server-6.2.2-v4.catalina.x86_64/ \
 
 ## Initialize RWE
 
-Once you have successfully installed PadoGrid, make sure to source in the RWE `initenv.sh` file PadoGrid generated. It initializes your RWE-wide environment variables. You should also include it in `~/.bashrc` or `~/.bash_profile` so that it gets automatically intialized when you login next time.
+Once you have successfully installed PadoGrid, make sure to source in the RWE `initenv.sh` file PadoGrid generated. It initializes your RWE-wide environment variables. You should also include it in `~/.bashrc` or `~/.bash_profile` so that it gets automatically initialized when you login next time.
 
 ```bash
-# Intialize PadoGrid RWE
+# Initialize PadoGrid RWE
 . ~/Padogrid/workspaces/myrwe/initenv.sh -quiet
-# Append it in .bashrc
+
+# Run the following only if did not use 'install_padogrid' to install
+# PadoGrid.
 echo ". ~/Padogrid/workspaces/myrwe/initenv.sh -quiet" >> ~/.bashrc
 ```
 
