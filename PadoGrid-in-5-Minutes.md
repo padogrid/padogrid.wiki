@@ -16,7 +16,6 @@ curl -fsSL https://raw.githubusercontent.com/padogrid/padogrid/develop/padogrid-
 
 ```bash
 . ~/Padogrid/workspaces/myrwe/initenv.sh -quiet
-echo ". ~/Padogrid/workspaces/myrwe/initenv.sh -quiet" >> ~/.bashrc
 ```
 
 ---
