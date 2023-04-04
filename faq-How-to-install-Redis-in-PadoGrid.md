@@ -7,7 +7,7 @@ cd ~/Padogrid/products/redis-7.0.2
 make
 ```
 
-That's all to it if all goes well. If it fails to build, then you probably need to install missing development packages before trying it again.
+That's all to it if all goes well. If it fails to build, then you probably need to install the missing development packages before trying it again.
 
 ### macOS
 
