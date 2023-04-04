@@ -1,4 +1,4 @@
-**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [▶️  Kafka `perf_test` App](Kafka-perf_test_App)**
+**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [▶️  Kafka `perf_test` App](Kafka-perf_test-App)**
 
 ---
 
@@ -46,4 +46,4 @@ $PADOGRID_HOME/bin_sh/setenv.sh
 
 ---
 
-**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [▶️  Kafka `perf_test` App](Kafka-perf_test_App)**
+**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [▶️  Kafka `perf_test` App](Kafka-perf_test-App)**
