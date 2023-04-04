@@ -129,6 +129,7 @@
 **Kafka/Confluent**
 
 - [Kafka CLASSPATH](https://github.com/padogrid/padogrid/wiki/Kafka-CLASSPATH)
+- [Kafka perf_test App](https://github.com/padogrid/padogrid/wiki/Kafka-perf_test_App)
 
 **Spark**
 
