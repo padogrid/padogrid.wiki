@@ -665,7 +665,22 @@ start_cluster
 show_cluster -long
 ```
 
-Kafka does not provide a web console.
+:pencil2: To monitor Kafka, download [Confluent monitoring tools](https://www.confluent.io/product/confluent-platform/gui-driven-management-and-monitoring/).
+
+### Kafka Confluent
+
+```bash
+# Create the default 'mykafka' cluster.
+make_cluster -product confluent
+# Switch into the 'myconfluent' cluster 
+switch_cluster myconfluent
+# Start the current (switched) cluster
+start_cluster
+# Show detailed cluster status
+show_cluster -long
+```
+
+:pencil2: To monitor Kafka, download [Confluent monitoring tools](https://www.confluent.io/product/confluent-platform/gui-driven-management-and-monitoring/).
 
 ### Spark
 
