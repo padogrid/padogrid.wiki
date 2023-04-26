@@ -1,4 +1,4 @@
-**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [Redis CLASSPATH ▶️](Redis-CLASSPATH)**
+**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [MQTT `perf_test` App ▶️](MQTT-perf_test-App)**
 
 ---
 
@@ -31,4 +31,4 @@ $PADOGRID_HOME/bin_sh/setenv.sh
 
 ---
 
-**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [Redis CLASSPATH ▶️](Redis-CLASSPATH)**
+**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [MQTT `perf_test` App ▶️](MQTT-perf_test-App)**
