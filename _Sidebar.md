@@ -105,11 +105,6 @@
 - [Hazelcast on AWS EC2](https://github.com/padogrid/padogrid/wiki/Hazelcast-on-AWS-EC2)
 - [Reactivating Hazelcast Workspaces on AWS EC2](https://github.com/padogrid/padogrid/wiki/Reactivating-Hazelcast-Workspaces-on-AWS-EC2)
 
-**Redis**
-
-- [Redis CLASSPATH](https://github.com/padogrid/padogrid/wiki/Redis-CLASSPATH)
-- [Redis perf_test App](https://github.com/padogrid/padogrid/wiki/Redis-perf_test-App)
-
 **ComputeDB/SnappyData**
 
 - [SnappyData CLASSPATH](https://github.com/padogrid/padogrid/wiki/SnappyData-CLASSPATH)
@@ -130,6 +125,15 @@
 
 - [Kafka CLASSPATH](https://github.com/padogrid/padogrid/wiki/Kafka-CLASSPATH)
 - [Kafka perf_test App](https://github.com/padogrid/padogrid/wiki/Kafka-perf_test-App)
+
+**Mosquitto**
+- [Mosquitto CLASSPATH](https://github.com/padogrid/padogrid/wiki/Mosquitto-CLASSPATH)
+- [MQTT perf_test App](https://github.com/padogrid/padogrid/wiki/MQTT-perf_test-App)
+
+**Redis**
+
+- [Redis CLASSPATH](https://github.com/padogrid/padogrid/wiki/Redis-CLASSPATH)
+- [Redis perf_test App](https://github.com/padogrid/padogrid/wiki/Redis-perf_test-App)
 
 **Spark**
 

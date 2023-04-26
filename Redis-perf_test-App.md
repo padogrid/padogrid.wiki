@@ -1,4 +1,4 @@
-**[◀️  Redis CLASSPATH](Redis-CLASSPATH) :link: [SnappyData CLASSPATH ▶️](SnappyData-CLASSPATH) :link: [Home ▶️](https://github.com/padogrid/padogrid/wiki/)**
+**[◀️  Redis CLASSPATH](Redis-CLASSPATH) :link: [Spark CLASSPATH ▶️](Spark-CLASSPATH) :link: [Home ▶️](https://github.com/padogrid/padogrid/wiki/)**
 
 ---
 
@@ -239,4 +239,4 @@ The ER capbility provides you a quick way to ingest co-located data into Redisso
 
 ---
 
-**[◀️  Redis CLASSPATH](Redis-CLASSPATH) :link: [SnappyData CLASSPATH ▶️](SnappyData-CLASSPATH) :link: [Home ▶️](https://github.com/padogrid/padogrid/wiki/)**
+**[◀️  Redis CLASSPATH](Redis-CLASSPATH) :link: [Spark CLASSPATH ▶️](Spark-CLASSPATH) :link: [Home ▶️](https://github.com/padogrid/padogrid/wiki/)**
