@@ -99,7 +99,7 @@ stop_cluster -all
 
 ## What's Next? (2 minutes)
 
-In a nutshell, *PadoGrid is a toolkit that oversees a directory structure in which you can sandbox your applications.* Therefore, understanding the directory structure is the first step to harnessing the power of PadoGrid. The directory structure is very simple. Every workspace has the same hierarchy pattern as shown below.
+In a nutshell, *PadoGrid is a toolkit that oversees a directory structure in which you can sandbox your applications.* The directory structure is very simple. Every workspace has the same hierarchy pattern as shown below.
 
 ```console
 rwe
@@ -118,7 +118,7 @@ That's pretty much it!
 
 You navigate through rwe, workspace and component directories using PadoGrid's commands such as `switch_*` and `cd_*` commands. For example, `switch_cluster` switches the current cluster context and `cd_cluster` changes directory to the specified cluster without changing the current cluster context. You will use these commands quite often as you increase the directory structure complexity by adding more and more clusters, workspaces and rwes.
 
-In addition to `switch_*` and `cd_*` commands, there are other commands like `start_*`, `stop_*`, `kill_*`, `show_*`, `clean_*`, `remove_*`, etc. that will quickly become your favorite commands for managing your applications.
+In addition to `switch_*` and `cd_*` commands, there are other commands like `start_*`, `stop_*`, `kill_*`, `show_*`, `clean_*`, `remove_*`, etc. for managing clusters, workspaces and rwes. 
 
 The following manual pages provide the basics of PadoGrid. 
 
@@ -126,9 +126,17 @@ The following manual pages provide the basics of PadoGrid.
 - [Understanding Workspaces](Understanding-Workspaces)
 - [Understanding Clusters](Understanding-Clusters)
 
+The primary purpose of PadoGrid is to allow users to share use case solutions built on top of data grid and relevant products. PadoGrid achieves this by deploying shrink-wrapped solutions in *bundles*, which are described in the following manual page.
+
+- [Understanding Bundles](Understanding-Bundles)
+
+Once you understand the concept of bundles, for more hands-on experience, try the following tutorial bundle which provides step-by-step instructions covering PadoGrid essentials.
+
+<https://github.com/padogrid/bundle-none-tutorial-padogrid>
+
 ---
 
-:pencil2: The best way to quickly get familiar with PadoGrid is to walk through a condensed [cheat sheet](PadoGrid-Cheat-Sheet) that breaks down all the commands. You can view the PadoGrid cheat sheet in a couple of ways.
+:pencil2: The PadoGrid [cheat sheet](PadoGrid-Cheat-Sheet) provides a complete set of commands. You can view the PadoGrid cheat sheet by excuting one of the following commands.
 
 ```bash
 # Man page
