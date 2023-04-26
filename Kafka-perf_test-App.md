@@ -1,4 +1,4 @@
-**[◀️ Kafka CLASSPATH](Kafka-CLASSPATH) :link: [▶️ Mosquitto CLASSPATH](Spark-CLASSPATH) :link: [Home ▶️](https://github.com/padogrid/padogrid/wiki/)**
+**[◀️ Kafka CLASSPATH](Kafka-CLASSPATH) :link: [▶️ Mosquitto CLASSPATH](Mosquitto-CLASSPATH) :link: [Home ▶️](https://github.com/padogrid/padogrid/wiki/)**
 
 ---
 
@@ -172,4 +172,4 @@ The ER capability provides you a quick way to ingest co-located data into Kafka 
 
 ---
 
-**[◀️ Kafka CLASSPATH](Kafka-CLASSPATH) :link: [▶️ Mosquitto CLASSPATH](Spark-CLASSPATH) :link: [Home ▶️](https://github.com/padogrid/padogrid/wiki/)**
+**[◀️ Kafka CLASSPATH](Kafka-CLASSPATH) :link: [▶️ Mosquitto CLASSPATH](Mosquitto-CLASSPATH) :link: [Home ▶️](https://github.com/padogrid/padogrid/wiki/)**
