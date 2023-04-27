@@ -713,6 +713,19 @@ show_cluster -long
 
 :pencil2: To monitor Kafka, download [Confluent monitoring tools](https://www.confluent.io/product/confluent-platform/gui-driven-management-and-monitoring/).
 
+### Mosquitto
+
+```bash
+# Create the default 'mymosquitto' cluster.
+make_cluster -product mosquitto
+# Switch into the 'mymosquitto' cluster 
+switch_cluster mymosquitto
+# Start the current (switched) cluster
+start_cluster
+# Show detailed cluster status
+show_cluster -long
+```
+
 ### Spark
 
 ```bash
