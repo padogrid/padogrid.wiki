@@ -63,6 +63,12 @@ By default, PadoGrid runs each member using the same default product commands an
 "$JAVA" -server -showversion $JAVA_OPTS com.tangosol.net.DefaultCacheServer
 ```
 
+### Confluent 7.0.0+
+
+```bash
+KAFKA_OPTS=... kafka-server-start -daemon ...
+```
+
 ### Geode/GemFire
 
 ```
@@ -114,12 +120,6 @@ HDFS_DATANODE_OPTS=... hdfs --config $HADOOP_CONF_DIR --daemon start datanode
 
 ```bash
 KAFKA_OPTS=... kafka-server-start.sh -daemon ...
-```
-
-### Confluent 7.0.0+
-
-```bash
-KAFKA_OPTS=... kafka-server-start -daemon ...
 ```
 
 ### Mosquitto 1.x, 2.x
