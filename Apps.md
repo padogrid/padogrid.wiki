@@ -41,6 +41,8 @@ The `perf_test` app provides a set of scripts to run performance tests on data g
 - [Coherence `perf_test`](Coherence-perf_test-App)
 - [Geode/GemFire `perf_test`](Geode-perf_test-App)
 - [Hazelcast `perf_test`](Hazelcast-perf_test-App)
+- [Kafka/Confluent `perf_test`](Kafka-perf_test-App)
+- [Mosquitto `perf_test`](Mosquitto-perf_test-App)
 - [Redis `perf_test`](Redis-perf_test-App)
 
 ## jet_demo
