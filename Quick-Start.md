@@ -69,21 +69,47 @@ mkdir -p ~/Padogrid/downloads
 ```bash
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/padogrid_0.9.7.tar.gz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/apache-geode-1.13.2.tgz
+tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hadoop-3.3.1.tar.gz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hazelcast-4.2.tar.gz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hazelcast-enterprise-4.2.tar.gz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hazelcast-jet-4.5-slim.tar.gz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hazelcast-jet-enterprise-4.5.tar.gz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hazelcast-management-center-4.2021.04.tar.gz
+tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/mosquitto-2.0.15.tar.gz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/pivotal-gemfire-9.10.5.tgz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/redis-7.0.2.tar.gz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/redis-stack-server-6.2.2-v4.bionic.x86_64.tar.gz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/snappydata-1.2.0-bin.tar.gz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/spark-3.1.2-bin-hadoop3.2.tgz
-tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hadoop-3.3.1.tar.gz
 unzip -d ~/Padogrid/products/ ~/Padogrid/downloads/fmw_14.1.1.0.0_coherence_quick_Disk1_1of1.zip
 ```
 
-- Redis OSS comes in the form of source code only. You will need to build the distrubtion once installed as follows.
+- If you used `install_padogrid` to install Mosquitto, then you will need to build the distribution as follows.
+
+  **macOS**
+
+  ```bash
+  cd /Users/dpark/Padogrid/products/mosquitto-2.0.10
+  export OPENSSL_ROOT_DIR=<openssl root directory path>
+  cmake install -DDOCUMENTATION=NO -DWITH_PLUGINS=NO .
+  make
+  cd -
+  ```
+
+  **Linux (Debian)**
+
+  ```bash
+  cd /Users/dpark/Padogrid/products/mosquitto-2.0.10
+  sudo apt install g++ libc-ares-dev libssl-dev libcjson-dev
+  make
+  cd -
+  ```
+
+  If you prefer to install a binary distribution then follow the instructions in the following link. (Make sure the `mosquitto` executable is included in `PATH` after the installation.)
+
+  <https://mosquitto.org/download/>
+
+- Redis OSS comes in the form of source code only. You will need to build the distribution once installed as follows.
 
   ```bash
   cd ~/Padogrid/products/redis-7.0.2
