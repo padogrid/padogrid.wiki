@@ -13,26 +13,26 @@ Output:
 
 ```console
 geode/lib
-└── geode-addon-core-0.9.25-SNAPSHOT.jar
+└── geode-addon-core-0.9.25.jar
 hazelcast/lib
-├── hazelcast-addon-common-0.9.25-SNAPSHOT.jar
+├── hazelcast-addon-common-0.9.25.jar
 ├── v3
-│   ├── hazelcast-addon-core-3-0.9.25-SNAPSHOT.jar
-│   └── hazelcast-addon-jet-demo-3-0.9.25-SNAPSHOT.jar
+│   ├── hazelcast-addon-core-3-0.9.25.jar
+│   └── hazelcast-addon-jet-demo-3-0.9.25.jar
 ├── v4
-│   ├── hazelcast-addon-core-4-0.9.25-SNAPSHOT.jar
-│   ├── hazelcast-addon-jet-core-4-0.9.25-SNAPSHOT.jar
-│   └── hazelcast-addon-jet-demo-4-0.9.25-SNAPSHOT.jar
+│   ├── hazelcast-addon-core-4-0.9.25.jar
+│   ├── hazelcast-addon-jet-core-4-0.9.25.jar
+│   └── hazelcast-addon-jet-demo-4-0.9.25.jar
 └── v5
-    └── hazelcast-addon-core-5-0.9.25-SNAPSHOT.jar
+    └── hazelcast-addon-core-5-0.9.25.jar
 kafka/lib
-└── kafka-addon-core-0.9.25-SNAPSHOT.jar
+└── kafka-addon-core-0.9.25.jar
 mosquitto/lib
-└── mqtt-addon-core-0.9.25-SNAPSHOT.jar
+└── mqtt-addon-core-0.9.25.jar
 redis/lib
-└── redisson-addon-core-0.9.25-SNAPSHOT.jar
+└── redisson-addon-core-0.9.25.jar
 snappydata/lib
-└── snappydata-addon-core-0.9.25-SNAPSHOT.jar
+└── snappydata-addon-core-0.9.25.jar
 ```
 
 To use the addon jar files in your apps, the following padogrid jar files are required.
