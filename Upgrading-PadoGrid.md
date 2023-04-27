@@ -65,6 +65,7 @@ if [ "$IN_POD" != "true" ]; then
    export SNAPPYDATA_HOME="/Users/dpark/Padogrid/products/snappydata-1.3.1-bin"
    export HADOOP_HOME="/Users/dpark/Padogrid/products/hadoop-3.3.2"
    export KAFKA_HOME="/Users/dpark/Padogrid/products/kafka_2.13-2.8.0"
+   export MOSQUITTO_HOME="/Users/dpark/Padogrid/products/mosquitto-2.0.15"
    export SPARK_HOME="/Users/dpark/Padogrid/products/spark-3.2.1-bin-without-hadoop"
    export PRODUCT_HOME="$HAZELCAST_HOME"
 fi
