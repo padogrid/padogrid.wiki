@@ -96,6 +96,13 @@ In addition to the above port numbers, Geode/GemFire also uses the following UDP
 | jmx.startPort                      | 12701       | N/A        | enabled  |
 | prometheus.startPort               |  8791       | N/A        | enabled  |
 
+### Mosquitto
+
+| Property                           | Port        | Factory    | Default  |
+| ---------------------------------- | ----------- | ---------- | -------  |
+| tcp.startPort                      |  \***1883** | \***1883** | required |
+
+
 ### Redis
 
 | Property                           | Port        | Factory    | Default  |
@@ -153,6 +160,7 @@ The following products do not have port conflicts. They can be run together with
 - Hadoop
 - Hazelcast or Jet (but not both)
 - Kafka/Confluent
+- Mosquitto
 - Spark
 
 The products with conflicting port numbers are listed below. You can create non-conflicting clusters using the `-port` option as shown in the subsequent section.
@@ -171,6 +179,7 @@ make_cluster -product geode
 make_cluster -product hazelcast
 make_cluster -product hadoop
 make_cluster -product kafka
+make_cluster -product mosquitto
 make_cluster -product redis
 make_cluster -product spark
 
