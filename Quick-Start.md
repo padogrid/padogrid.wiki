@@ -117,11 +117,11 @@ unzip -d ~/Padogrid/products/ ~/Padogrid/downloads/fmw_14.1.1.0.0_coherence_quic
   ```
 - Redis Stack distributions for macOS come without the top (home) directory. Make sure to create the home directory before unzipping the distribution. The directory name must be same as the distribution file name without the file extension as shown in the example below.
 
-```bash
-mkdir ~/Padogrid/products/redis-stack-server-6.2.2-v4.catalina.x86_64
-unzip -d ~/Padogrid/products/redis-stack-server-6.2.2-v4.catalina.x86_64/ \
-      ~/Padogrid/downloads/redis-stack-server-6.2.2-v4.catalina.x86_64.zip
-```
+  ```bash
+  mkdir ~/Padogrid/products/redis-stack-server-6.2.2-v4.catalina.x86_64
+  unzip -d ~/Padogrid/products/redis-stack-server-6.2.2-v4.catalina.x86_64/ \
+           ~/Padogrid/downloads/redis-stack-server-6.2.2-v4.catalina.x86_64.zip
+  ```
 
 - For Coherence, download the Quick Installer and follow the instructions in the following link.
 
@@ -180,6 +180,7 @@ By default, the `install_padogrid` installs all the products in your home direct
 │   ├── hazelcast-jet-enterprise-4.5.tar.gz
 │   ├── hazelcast-management-center-4.2021.04.tar.gz
 │   ├── hadoop-3.3.1.tar.gz
+│   ├── mosquitto-2.0.15.tar.gz
 │   ├── padogrid_0.9.7.tar.gz
 │   ├── redis-7.0.2.tar.gz
 │   ├── redis-stack-server-6.2.2-v4.bionic.x86_64.tar.gz
@@ -193,6 +194,7 @@ By default, the `install_padogrid` installs all the products in your home direct
 │   ├── hazelcast-jet-enterprise-4.5
 │   ├── hazelcast-management-center-4.2021.04
 │   ├── hadoop-3.3.1
+│   ├── mosquitto-2.0.15
 │   ├── padogrid_0.9.7
 │   ├── redis-7.0.2
 │   ├── redis-stack-server-6.2.2-v4.bionic.x86_64
@@ -253,6 +255,7 @@ tree -L 2 ~/Padogrid/
 │   ├── hazelcast-jet-4.5-slim
 │   ├── hazelcast-jet-enterprise-4.5
 │   ├── hazelcast-management-center-4.2021.04
+│   ├── mosquitto-2.0.15
 │   ├── Oracle/coherence
 │   ├── padogrid_0.9.7
 │   ├── pivotal-gemfire-9.10.6
@@ -404,6 +407,7 @@ if [ "$IN_POD" != "true" ]; then
    export HAZELCAST_MC_HOME="/home/dpark/Padogrid/products/hazelcast-management-center-4.2021.04"
    export JET_HOME="/home/dpark/Padogrid/products/hazelcast-jet-4.5-slim"
    export JET_MC_HOME=""
+   export MOSQUITTO_HOME=""
    export REDIS_HOME=""
    export SNAPPYDATA_HOME=""
    export SPARK_HOME="/home/dpark/Padogrid/products/spark-3.1.2"
@@ -435,6 +439,7 @@ if [ "$IN_POD" != "true" ]; then
   #export COHERENCE_HOME=""
   #export GEMFIRE_HOME=""
   #export GEODE_HOME=""
+  #export MOSQUITTO_HOME=""
   #export REDIS_HOME=""
   #export SNAPPYDATA_HOME=""
   #export SPARK_HOME=""
