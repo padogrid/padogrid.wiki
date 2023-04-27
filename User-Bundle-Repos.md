@@ -85,6 +85,7 @@ where
 | jet                  | Hazelcast Jet OSS or Enterprise    |
 | jet-enterprise       | Hazelcast Jet Enterprise           |
 | kafka                | Apache Kafka                       |
+| mosquitto            | Mosquitto MQTT Broker (OSS)        |
 | none                 | Product not required or emphasized |
 | pado                 | Netcrest Pado                      |
 | redis                | Redis                              |
