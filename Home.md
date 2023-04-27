@@ -60,6 +60,7 @@ PadoGrid natively supports the following data grid and analytics products.
   <img src="images/redis.png" width="200" height="80" hspace="14" alt="Redis" />
   </a>
 </p> 
+
 ---
 
 **:link: [PadoGrid in 5 Minutes ▶️](PadoGrid-in-5-Minutes)**
