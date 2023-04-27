@@ -44,7 +44,9 @@ PadoGrid includes the following components:
       1. [Coherence](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/coherence/apps/perf_test)
       3. [Geode/GemFire](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/geode/apps/perf_test)
       4. [Hazelcast](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/hazelcast/apps/perf_test)
-      4. [Mosquitto/MQTT](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/mqtt/apps/perf_test)
+      5. [Kafka/Confluent](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/kafka/apps/perf_test)
+      6. [Mosquitto/MQTT](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/mqtt/apps/perf_test)
+      7. [Redis](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/redis/apps/perf_test)
 
    5. jet_demo
       1. [Jet](https://github.com/padogrid/padogrid/tree/develop/padogrid-deployment/src/main/resources/hazelcast/apps/jet_demo)
