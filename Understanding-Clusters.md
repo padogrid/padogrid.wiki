@@ -26,8 +26,8 @@ Interally, PadoGrid sets the following environment variables when you switch clu
 
 | Environment Variables     | Descriptions             | Default |
 | ------------------------- | ------------------------ | ------- |
-| PRODUCT                   | Product name. Valid values are `coherence`, `geode`, `gemfire`, `hadoop`, `hazelcast`, `jet`, `redis`, `snappydata`, and `spark`. | N/A |
-| CLUSTER                   | Cluster name. If the `-cluster` is not specified then the PadoGrid commands default to this value. | Coherence: `mycoherence`, ComputeDB: `mysnappy`, Geode: `mygeode`, GemFire: `mygemfire`, Hazelcast Platform/IMDG: `myhz`, Hazelcast Jet: `myjet`, Redis: `myredis`, SnappyData: `mysnappy`, Spark: `myspark` |
+| PRODUCT                   | Product name. Valid values are `coherence`, `geode`, `gemfire`, `hadoop`, `hazelcast`, `jet`, `mosquitto`, `redis`, `snappydata`, and `spark`. | N/A |
+| CLUSTER                   | Cluster name. If the `-cluster` is not specified then the PadoGrid commands default to this value. | Coherence: `mycoherence`, ComputeDB: `mysnappy`, Geode: `mygeode`, GemFire: `mygemfire`, Hazelcast Platform/IMDG: `myhz`, Hazelcast Jet: `myjet`, Mosquitto: `mymosquitto`, Redis: `myredis`, SnappyData: `mysnappy`, Spark: `myspark` |
 | POD                       | Pod name. If the `-pod` option is not specified then the PadoGrid commands default to this value. | local |
 
 ## Cluster `setenv.sh`
@@ -120,6 +120,12 @@ KAFKA_OPTS=... kafka-server-start.sh -daemon ...
 
 ```bash
 KAFKA_OPTS=... kafka-server-start -daemon ...
+```
+
+### Mosquitto 1.x, 2.x
+
+```bash
+mosquitto -d -p ... -c $CONFIG_FILE
 ```
 
 ### Redis 6.x, 7.x
