@@ -15,13 +15,13 @@ cd_app my_perf_test; cd bin_sh
 ./test_ingestion -run
 ```
 
-Each app comes with `README.md` which provides detailed instructions. For some apps, you may need to build them before you can execute them. In that case, you will see the `bin_sh/build_app` command. Simply run that command and it will automatically download the necessary files and build the app environment for you. For example, the `deskop` app requires you to build as shown in the example below.
+Each app comes with `README.md` which provides detailed instructions. For some apps, you may need to build them before you can execute them. In that case, you will see the `bin_sh/build_app` command. Simply run that command and it will automatically download the necessary files and build the app environment for you. For example, to ingest mock data, the `perf_test` app requires you to run the `build_app` command as follows.
 
 ```console
 # If you don't specify the -name option then the app folder is created
 # using the app name.
-create_app -app desktop
-cd_app desktop
+create_app -app perf_test
+cd_app perf_test
 
 # View README.md for instructions
 less README.md
@@ -30,9 +30,12 @@ less README.md
 cd bin_sh
 ./build_app
 
-# Run desktop
-cd ../hazelcast-desktop_0.1.4/bin_sh
-./desktop
+# Ingest mock data using test_group to a data grid
+./test_group -run -prop ../etc/group-factory.properties
+
+# Ingest mock data using test_group to a database
+./test_group -db -run -prop ../etc/group-factory.properties
+
 ```
 
 ---

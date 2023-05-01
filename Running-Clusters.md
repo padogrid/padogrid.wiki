@@ -71,7 +71,7 @@ cd_cluster
 cat etc/cluster.properties
 ```
 
-7. Similarly, `create_cluster` places the default data grid configuration file in the `etc` or `run` directory. You can edit it or replace it with your configuration file.
+7. Similarly, `create_cluster` places the default data grid configuration file in the `etc` or `run` directory. You can edit or replace it with your configuration file.
 
 ```console
 
@@ -94,8 +94,11 @@ cat etc/hazelcast-jet.xml
 # Kafka
 cat etc/server*.properties
 
+# Mosquitto
+cat etc/mosquitto-*.conf
+
 # Redis
-cat run/member_name/redis.conf
+cat run/<member_name>/redis.conf
 
 # SnappyData/ComputeDB
 cat bin_sh/setenv.sh
