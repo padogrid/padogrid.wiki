@@ -15,25 +15,25 @@ brew install mosquitto
 ### Linux (Debian, Ubuntu)
 
 ```bash
-apt install mosquitto
+sudo apt install mosquitto
 ```
 
 ### Linux (Alpine)
 
 ```bash
-apk add mosquitto
+sudo apk add mosquitto
 ```
 
 ### Linux (Alpine)
 
 ```bash
-apk add mosquitto
+sudo apk add mosquitto
 ```
 
 ### Linux (RedHat,Oracle Linux, Fedora, CentOS)
 
 ```bash
-dnf install mosquitto
+sudo dnf install mosquitto
 ```
 
 ## Building Mosquitto
