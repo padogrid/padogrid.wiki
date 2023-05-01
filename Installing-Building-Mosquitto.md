@@ -4,7 +4,7 @@
 
 ## Installing Mosquitto
 
-Mosquitto can be installed via a package manager, i.e., `apt`, `apk`, `dnf`, `brew`, etc. 
+Mosquitto can be installed via a package manager, i.e., `brew`, `apt`, `apk`, `dnf`, etc. 
 
 ### macOS
 
@@ -16,12 +16,6 @@ brew install mosquitto
 
 ```bash
 sudo apt install mosquitto
-```
-
-### Linux (Alpine)
-
-```bash
-sudo apk add mosquitto
 ```
 
 ### Linux (Alpine)
