@@ -1,4 +1,4 @@
-**[◀️  MQTT CLASSPATH](MQTT-CLASSPATH) :link: [MQTT `perf_test` App ▶️](MQTT-perf_test-App)**
+**[◀️  Mosquitto CLASSPATH](Mosquitto-CLASSPATH) :link: [MQTT `perf_test` App ▶️](MQTT-perf_test-App)**
 
 ---
 
@@ -120,4 +120,4 @@ make
 
 ---
 
-**[◀️  MQTT CLASSPATH](MQTT-CLASSPATH) :link: [MQTT `perf_test` App ▶️](MQTT-perf_test-App)**
+**[◀️  Mosquitto CLASSPATH](Mosquitto-CLASSPATH) :link: [MQTT `perf_test` App ▶️](MQTT-perf_test-App)**
