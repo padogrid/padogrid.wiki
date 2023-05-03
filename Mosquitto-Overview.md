@@ -23,7 +23,7 @@ At a first glance, the solution could be offered by HAProxy that can bridge Mosq
 
 **Our solution is to cluster Mosquitto brokers from the client side.**
 
-Normally, when we talk about clustering, we think about it in the servers' point of view. Instead, our solution is to support clustering from the clients' point of view. The main idea is to have client applications to create virtual clusters by keeping track of brokers themselves. This is possible for MQTT brokers since they do not store data, and for the most part, they are stateless. They merely pass data from publishers to subscribers, and data loss and consistency are handled by QoS. If a broker fails then we can safely pick another broker from the virtutal cluster to complete the failed broker operations.
+Normally, when we talk about clustering, we think about it in the servers' point of view. Instead, our solution is to support clustering from the clients' point of view. The main idea is to have client applications to create virtual clusters by keeping track of brokers themselves. This is possible for MQTT brokers since they do not store data, and for the most part, they are stateless. They merely pass data from publishers to subscribers, and data loss and consistency are handled by QoS. If a broker fails then we can safely pick another broker from the virtual cluster to complete the failed broker operations.
 
 *There is one caveat to virtual clusters: retained messages. See [`HaMqttClient` Tradeoffs](#hamqttclient-tradeoffs).*
 
@@ -31,7 +31,7 @@ Normally, when we talk about clustering, we think about it in the servers' point
 
 ### QoS 0 - at most once
 
-This "fire-and-forget" service level guarantees a best-effort delivery. It does not guarantee the message will be delivered to the subscriber but it guarantees that the subscriber will not receive duplicate messages.
+This "fire-and-forget" service level guarantees a best-effort delivery. It does not guarantee the message will be delivered to the subscriber but it does guarantee that the subscriber will not receive duplicate messages.
 
 Our solution cannot provide this service level since there is a possiblity of delivering duplicate messages. For example, if there is a network failure after the broker has delivered the message to the subscriber but before the client completes the transaction, then our solution resends the message using another broker, effectively deliverying a duplicate message. This is not a bad thing, however. Most applications prefer duplicate messages over lost messages. In fact, the higher level, QoS 1 delivers duplicate messages.
 
@@ -43,7 +43,7 @@ Because our solution cannot support QoS 0 but does better than QoS 0, we introdu
 
 ### QoS 1 - at least once
 
-QoS 1 guarantees that a message is delivered at least onece to the receiver. That is, a message can potentially be delivered multiple times.
+QoS 1 guarantees that a message is delivered at least once to the receiver. That is, a message can potentially be delivered multiple times.
 
 Our solution is compliant with this service level as QoS 0.5 is our baseline.
 
@@ -51,7 +51,7 @@ Our solution is compliant with this service level as QoS 0.5 is our baseline.
 
 QoS 2 guarantees that each message is received only once by the receiver.
 
-Our solution is compliant with this service level since it guarantees the message will not be delivered if there is any broker communication failure. We can safely resend the failed message to another broker with QoS 2 still intact.
+Our solution is compliant with this service level since it guarantees the message will not be delivered if there is a broker communication failure. We can safely resend the failed message to another broker with QoS 2 still intact.
 
 ## Solution: `HaMqttClient`
 
@@ -63,7 +63,7 @@ Our solution is compliant with this service level since it guarantees the messag
 
 - **`HaMqttClient` supports multiple clusters.** You can configure multiple clusters, each having their own set of brokers. Moreover, a broker can belong to multiple clusters.
 
-- **`HaMqttClient` implements Paho's `IMqttClient` interface and all of the additional methods in the implementation class, `MqttClient`.** This makes migrating Paho applications to `HaMqttClient` very simple.
+- **`HaMqttClient` implements Paho's `IMqttClient` interface and all of the additional methods in the implementation class, `MqttClient`.** This makes migrating Paho applications to `HaMqttClient` as simple as changing a single line of code.
 
 - **`HaMqttClient` can dynamically scale in or out.** You can remove or add brokers in each cluster at any time.
 
@@ -71,11 +71,11 @@ Our solution is compliant with this service level since it guarantees the messag
 
 ## `HaMqttClient` Tradeoffs
 
-- **Multiple retained messages.** Since `HaMqttClient` subscribes to multiple brokers, multiple retained messages will be delivered for a given topic. There are workarounds to this limitation. See [HaMqttClient Limitations: Multiple Retained Messages](https://github.com/padogrid/padogrid/tree/develop/mqtt-addon-core#multiple-retained-messages)
+- **Multiple retained messages.** Since `HaMqttClient` subscribes to multiple brokers, multiple retained messages will be delivered for a given topic. There are workarounds to this limitation. See [HaMqttClient Limitations: Multiple Retained Messages](https://github.com/padogrid/padogrid/tree/develop/mqtt-addon-core#multiple-retained-messages).
 
-- **Cluster configuration inconsistency.** Since clusters must be configured by each client, a degree of discipline is required to prevent inconsistent configuration between clients. This can be easily handled by creating a cluster management tool that can synchronize client configurations.
+- **Potential cluster configuration inconsistency.** Since clusters must be configured by each client, a degree of discipline is required to prevent inconsistent configurations between clients. This can be easily handled by creating a cluster management tool that can synchronize client configurations.
 
-- **`MqttClient` wraps Paho's `MqttClient`, which has some connectivity issues.** For example, creating two `MqttClient` instances and inovoking `MqttClient.connect()` causes the second instance to fail with a protocol error. `HaMqttClient` has a defensive mechanism to handle such an error. In worst scenario, if the error cannot be handled, then the broker will be removed from the live list to the dead list and a new connection will be made in the next probing cycle. The client may never experience this error but there may be a brief period of time when load balancing is performed on less than full cluster capacity.
+- **`MqttClient` wraps Paho's `MqttClient`, which has some connectivity issues.** For example, creating two `MqttClient` instances and invoking `MqttClient.connect()` causes the second instance to fail with a protocol error. `HaMqttClient` has a defensive mechanism to handle such an error. In worst scenario, if the error cannot be handled, then the broker will be removed from the live list to the dead list and a new connection will be made in the next probing cycle. The client may never experience this error since it is handled behind the scene, but there may be a brief period of time when load balancing maybe performed on less than full cluster capacity.
 
 ---
 
