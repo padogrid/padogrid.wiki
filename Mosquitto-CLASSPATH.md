@@ -1,4 +1,4 @@
-**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [Installing/Building Mosquitto ▶️](Installing-Building-Mosquitto)**
+**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [Mosquitto Overview ▶️](Mosquitto-Overview)**
 
 ---
 
@@ -31,4 +31,4 @@ $PADOGRID_HOME/bin_sh/setenv.sh
 
 ---
 
-**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [Installing/Building Mosquitto ▶️](Installing-Building-Mosquitto)**
+**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [Mosquitto Overview ▶️](Mosquitto-Overview)**
