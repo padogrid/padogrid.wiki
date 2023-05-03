@@ -43,6 +43,7 @@ cd mosquitto-2.0.15
 export OPENSSL_ROOT_DIR=/usr/local/Cellar/openssl\@1.1$
 cmake install -DDOCUMENTATION=NO -DWITH_PLUGINS=NO -DWITH_WEBSOCKETS=YES .
 make
+sudo make install
 ```
 
 ### Linux (Debian, Ubuntu)
@@ -51,6 +52,7 @@ make
 cd mosquitto-2.0.15
 sudo apt install -y g++ libc-ares-dev libssl-dev libcjson-dev libwebsockets-dev
 make
+sudo make install
 ```
 
 ### Linux (Alpine)
@@ -71,12 +73,13 @@ sudo vi /etc/ld.so.conf
 # Add the following line in /etc/ld.so.conf:
 /usr/local/lib64
 
-cd ../..
+cd ..
 vi config.mk
 # Enable websockets in config.mk:
 WITH_WEBSOCKETS:=yes"
 
 make
+sudo make install
 ```
 
 ## Linux (RedHat,Oracle Linux, Fedora, CentOS)
@@ -97,7 +100,7 @@ sudo vi /etc/ld.so.conf
 /usr/local/lib64
 
 sudo /sbin/ldconfig
-cd ../..
+cd ..
 git clone https://github.com/warmcat/libwebsockets.git
 cd libwebsockets
 cmake .
@@ -110,6 +113,7 @@ vi config.mk
 WITH_WEBSOCKETS:=yes"
 
 make
+sudo make install
 ```
 
 ---
