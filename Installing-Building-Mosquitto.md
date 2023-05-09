@@ -1,4 +1,4 @@
-**[◀️  Mosquitto Overview](Mosquitto-Overview) :link: [MQTT `perf_test` App ▶️](MQTT-perf_test-App)**
+**[◀️  Mosquitto Overview](Mosquitto-Overview) :link: [Clustering MQTT ▶️](Clustering-MQTT)**
 
 ---
 
@@ -118,4 +118,4 @@ sudo make install
 
 ---
 
-**[◀️  Mosquitto Overview](Mosquitto-Overview) :link: [MQTT `perf_test` App ▶️](MQTT-perf_test-App)**
+**[◀️  Mosquitto Overview](Mosquitto-Overview) :link: [Clustering MQTT ▶️](Clustering-MQTT)**

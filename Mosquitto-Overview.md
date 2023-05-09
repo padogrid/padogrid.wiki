@@ -23,13 +23,13 @@ At a first glance, the solution could be offered by HAProxy that can bridge Mosq
 
 **Our solution is to cluster Mosquitto brokers from the client side.**
 
-Normally, when we talk about clustering, we think about it in the servers' point of view. Instead, our solution is to support clustering from the clients' point of view. The main idea is to have client applications to create virtual clusters by keeping track of brokers themselves. This is possible for MQTT brokers since they do not store data, and for the most part, they are stateless. They merely pass data from publishers to subscribers, and data loss and consistency are handled by QoS. If a broker fails then we can safely pick another broker from the virtual cluster to complete the failed broker operations.
+Normally, when we talk about clustering, we think about it in the servers' point of view. Instead, our solution is to support clustering from the clients' point of view. The main idea is to have client applications to create *virtual clusters* by keeping track of brokers themselves. This is possible for MQTT brokers since they do not store data, and for the most part, they are stateless. They merely pass data from publishers to subscribers, and data loss and consistency are handled by QoS. If a broker fails then we can safely pick another broker from the virtual cluster to complete the failed broker operations.
 
 *There is one caveat to virtual clusters: retained messages. See [`HaMqttClient` Tradeoffs](#hamqttclient-tradeoffs).*
 
 ## QoS
 
-### QoS 0 - at most once
+### QoS 0 - at most once delivery
 
 This "fire-and-forget" service level guarantees a best-effort delivery. It does not guarantee the message will be delivered to the subscriber but it does guarantee that the subscriber will not receive duplicate messages.
 
@@ -41,13 +41,13 @@ Because our solution cannot support QoS 0 but does better than QoS 0, we introdu
 
 *QoS 0.5 is only used to describe our solution. The virtual cluster understands only QoS 0, 1, and 2. If you configure it to QoS 0, then you will get QoS 0.5 effect.*
 
-### QoS 1 - at least once
+### QoS 1 - at least once delivery
 
 QoS 1 guarantees that a message is delivered at least once to the receiver. That is, a message can potentially be delivered multiple times.
 
-Our solution is compliant with this service level as QoS 0.5 is our baseline.
+Our solution is compliant with this service level since QoS 0.5 is the baseline.
 
-### QoS 2 - exactly once
+### QoS 2 - exactly once delivery
 
 QoS 2 guarantees that each message is received only once by the receiver.
 
