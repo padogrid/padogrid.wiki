@@ -12,6 +12,53 @@ switch_cluster mymosquitto
 start_cluster
 ```
 
+## Running Client Commands
+
+PadoGrid includes two (2) MQTT client commands for publishing and subscribing to [virtual clusters](#virtual-clusters): `publish_cluster` and `subscribe_cluster`. They work similarly as Mosquitto's `mosquitto_pub` and `mosquitto_sub` except that they can publish and subscribe to one or more brokers aka a virtual cluster. They are also fully integrated with PadoGrid's MQTT clusters such that they automatically create a virtual cluster over a physical cluster. This feature is shonw in the following examples.
+
+**Terminal 1**
+
+```bash
+# Virtual cluster subscription
+subscribe_cluster -t test/#
+
+# Mosquitto requires three (3) command executions
+mosquitto_sub -p 1883 -t test/#
+mosquitto_sub -p 1884 -t test/#
+mosquitto_sub -p 1885 -t test/#
+```
+
+**Terminal 2**
+
+```bash
+# Virtual cluster publication
+publish_cluster -t test/topic1 -m "hello, world"
+
+# Mosquitto cannot achieve this except to conditionally target each endpoint
+for port in 1883 1884 1885; do
+   if [ "$(mosquitto_pub -p $port -t test/topic1 -m "hello, world" 2>&1 > /dev/null)" == "" ]; then
+       break;
+   fi
+done
+```
+
+
+The above commands publish and subscribe to the `mymosquitto` cluster started in the previous section. There are options to both commands for explcitly specifying the cluster and endpoints as shown in the examples below.
+
+```bash
+# Messaging by cluster name
+subscribe_cluster -cluster mymosquitto -qos 2 -t test/#
+publish_cluster -cluster mymosquitto -qos 2 -t test/topic1
+
+# Messaging by endpoints
+subscribe_cluster -endpoints tcp://localhost:1883-1885  -qos 2 -t test/#
+publish_cluster -endpoints tcp://localhost:1883-1885  -qos 2 -t test/topic1
+
+# Messaging by configuration file
+subscribe_cluster -config mqtt5-client.yaml -qos 2 -t test/#
+publish_cluster -config mqtt5-client.yaml -qos 2 -t test/topic1
+```
+
 ## Running `perf_test`
 
 PadoGrid also provides the `perf_test` app for measuring MQTT broker performance metrics. As with other products, you create and run an instance of the `perf_test` app as follows.
@@ -37,7 +84,7 @@ By default, the `test_group` script concurrently publishes data to two topics, `
 
 ## Virtual Clusters
 
-To provide clustering services for Mosquitto which does not support clustering and HA, PadoGrid provides the `HaMqttClient` API that can be used to create *virtual clusters* from the client applications. `HaMqttClient` is driven by Paho, allowing a client application to cluster any Paho supported MQTT brokers such as Mosquitto.
+To provide a clustering service for Mosquitto, PadoGrid provides the `HaMqttClient` API that can be used to create *virtual clusters* from the client applications. `HaMqttClient` is driven by Paho, allowing a client application to cluster any Paho supported MQTT brokers such as Mosquitto.
 
 Creating a virtual cluster is typically done in a configuration file. For example, the `perf_test` app is configured as follows.
 
@@ -122,6 +169,8 @@ clusters:
       serverURIs: [tcp://10.1.2.1-5]
 ```
 
+![Multiple Clusters](images/mqtt-multiple-clusters.drawio.png)
+
 The example above has three (3) clusters defined. The `mqtt-test` cluster clusters the brokers available on the Internet. These brokers are free to use and maintained by the respective companies. The `mylocal` cluster clusters a set of localhost brokers. The `enterprise` cluster clusters a range of IP addresses with the default port, 1883.
 
 Using the `HaMqttClient` API, you obtain each instance by name as follows.
@@ -157,13 +206,14 @@ The subsequent sections show how applications can access edge clusters via an en
 
 This example shows how to configure the application to receive filtered messages from the edge cluster and forward them to the enterprise cluster. It does not override the edge cluster's QoS. The default QoS value of -1 passes on the subscriber's QoS to the publisher that forwards the messages.
 
+
 ```yaml
 clusters:
   - name: edge
     connection:
       serverURIs: [tcp://localhost:31001-31020]
     bridges:
-      # 'in' fowards incoming messages to the target cluster, 'enterprise'
+      # 'in' forwards incoming messages to the target cluster, 'enterprise'
       in:
         - cluster: cluster-enterprise
           topicFilters: [test/#]
@@ -173,9 +223,13 @@ clusters:
       serverURIs: [tcp://localhost:32001-32010]
 ```
 
+A common use case of bridging incoming messages is to place the bridge app in DMZ between firewalls to provide access to the edge devices to enterprise applications as shown in the diagram below. However, this way of bridging does not provide the HA service since the bridge app itself cannot be clustered. Data loss may occur if the bridge app fails.
+
+![MQTT In Bridge](images/mqtt-in-bridge.drawio.png)
+
 ### Example 2: Bridging Outgoing Messages
 
-This example shows how to configure the application to send the messages to the edge cluster which in turn sends filtered messages to the enterprise cluster. It overrides the edge cluster's QoS with 2.
+This example shows how to configure the application to send the messages to the edge cluster which in turn sends filtered messages directly to the enterprise cluster. It overrides the edge cluster's QoS with 2.
 
 ```yaml
 clusters:
@@ -193,6 +247,10 @@ clusters:
       serverURIs: [tcp://localhost:32001-32010]
 ```
 
+With outgoing messages, edge devices themselves directly bridge the enterprise cluster as shown in the diagram below. This means, unlike incoming messages, outgoing messages fully utilize HA. Data loss will not occur until edge devices themselves fail.
+
+![MQTT In Bridge](images/mqtt-out-bridge.drawio.png)
+
 ### No HA Support for Bridged Clusters
 
 Because the virtual clusters are maintained by the application, there is no HA support for bridged clusters, and therefore, data loss may occur but only for incoming bridges.
@@ -203,27 +261,37 @@ For outgoing bridges, since the application itself is publishing data, if the ap
 
 If data loss is of a concern, then bridging outgoing messages may solve your problem but it does have one caveat. It must be configured at the edge devices. Each edge device must have access to the enterprise cluster, which may not be feasible for your company. 
 
-So, how do we solve this problem? Meet [Sticky Clusters](#sticky-clusters). To solve this problem, first, we need to understand FoS.
+So, how do we solve this problem? Meet [Sticky Clusters](#sticky-clusters). Buf first, before we dive into sticky clusters, we need to understand FoS.
 
 ## FoS (Failover Service)
 
-FoS provides a failover service over MQTT brokers. Like QoS, FoS has four (4) levels of service: -1, 0, 1, and 2.
+FoS provides a failover service over MQTT brokers. FoS has four (4) levels of service: 0, 1, 2, and 3. FoS is primarily used for creating [sticky clusters](#sticky-clusters) to provide HA services over bridged brokers. Bridged brokers forward messages from broker to broker whereas bridged clusters forward messages from cluster to cluster.
 
-### FoS -1 - all subscribers, all connections
+:exclamation: If FoS is not set or set to an invalid value, then it defaults to 0. **With FoS 0, the virtual cluster must not contain bridged brokers. Otherwise, the application will receive duplicate messages since it subscribes to all the brokers in the cluster.**
 
-FoS -1 is the default level. It makes subscriptions and connections to all endpoints.
+### FoS 0 - all subscribers, all connections
 
-### FoS 0 - one subscriber, two connections
+FoS 0 is the default level. It makes subscriptions and connections to all endpoints. Unless you want to create a [sticky cluster](#sticky-clusters), normally, this level should be used.
+
+![FoS 0](images/mqtt-fos0.drawio.png)
+
+### FoS 1 - one subscriber, two connections
 
 This level opens connections to two endpoints, but sticks topic subscriptions only to one endpoint. No subscriptions are made to the other endpoint. Only when the sticky endpoint fails, subscriptions are made to the other endpoint at that time. Failover is quick but there is a subscription delay which could lead to a brief period of data loss.
 
-### FoS 1 - two subscribers, two connections
+![FoS 1](images/mqtt-fos1.drawio.png)
 
-Like FoS 0, this level opens two (2) connections but increases the number of endpoints that make subscriptions to two (2). That means, with FoS 1, `HaMqttClient` receives duplicate messages, one from each endpoint. `HaMqttClient`, however, sticks to one of the endpoints and delivers data only from that endpoint to the application. It discards the data from the other endpoint. The other endpoint is a standby and replaces the sticky endpoint upon failure. Failover is immediate with no data loss.
+### FoS 2 - two subscribers, two connections
 
-### FoS 2 - select subscribers, select connections
+Like FoS 1, this level opens two (2) connections but increases the number of endpoints that make subscriptions to two (2). That means, with FoS 2, `HaMqttClient` receives duplicate messages, one from each endpoint. `HaMqttClient`, however, sticks to one of the endpoints and delivers data only from that endpoint to the application. It discards the data from the other endpoint. The other endpoint is a standby and replaces the sticky endpoint upon failure. Failover is immediate with no data loss.
 
-FoS 2 allows configuration of both `subscriberCount` and `liveEndpointCount`. By default, FoS 2 makes subscriptions to all of the endpoints. This is rather expensive and wasteful if there are many endpoints. The higher the counts the higher the HA but at the expense of higher volume of duplicate data and higher network traffic.
+![FoS 2](images/mqtt-fos2.drawio.png)
+
+### FoS 3 - select subscribers, select connections
+
+FoS 3 allows configuration of both `subscriberCount` and `liveEndpointCount`. By default, FoS 3 makes subscriptions to all of the endpoints. This is rather expensive and wasteful if there are many endpoints. The higher the counts the higher the HA but at the expense of higher volume of duplicate data and higher network traffic.
+
+![FoS 3](images/mqtt-fos3.drawio.png)
 
 ## FoS Parameters
 
@@ -231,18 +299,18 @@ FoS simplifies the subscription configuration by overriding the following parame
 
 | Parameter           | Default Value   | Description |
 | ------------------  | --------------- | ----------- |
-| `fos`               | `-1`            | Failover Service level. Valid values are `-1`, `0`, `1`, `2`. |
+| `fos`               | `0`             | Failover Service level. Valid values are `0`, `1`, `2`, `3`. |
 | `subscriberCount`   | `-1`            | Maximum number of clients allowed to make suscriptions. `-1` for all clients. |
 | `liveEndpointCount` | `-1`            | Maximum number of client connections allowed. `-1` for all clients.|
 
-FoS overrides the default values of the above parameters as shown in the table below. For example, `fos: 0` sets `subscriberCount: 1` and `liveEndpointCount: 2`. These parameters are hard wired and not configurable for FoS -1, 0, and 1. To configure them, use FoS 2. If FoS is not set or invalid, then `HaMqttClient` defaults to FoS -1.
+FoS overrides the default values of the above parameters as shown in the table below. For example, `fos: 1` sets `subscriberCount: 1` and `liveEndpointCount: 2`. These parameters are hard wired and not configurable for FoS 1, 2, and 3. To configure them, select FoS 3. If FoS is not set or invalid, then `HaMqttClient` defaults to FoS 0.
 
 | `fos`   | `subscriberCount` | `liveEndpointCount` | Parameters Configurable? |
 | ------- | ----------------- | ------------------- | ------------------------ |
-| `-1`    | **`-1`**          | **`-1`**            | No                       |
-| `0`     | **`1`**           | **`2`**             | No                       |
-| `1`     | **`2`**           | **`2`**             | No                       |
-| `2`     | -1                | `-1`                | Yes                      |
+| `0`     | **`-1`**          | **`-1`**            | No                       |
+| `1`     | **`1`**           | **`2`**             | No                       |
+| `2`     | **`2`**           | **`2`**             | No                       |
+| `3`     | -1                | `-1`                | Yes                      |
 
 The above table shows the fixed values that cannot be configured in bold font.
 
@@ -257,27 +325,29 @@ To create a proxy cluster, we also need help from the MQTT brokers. The brokers 
 
 Mosquitto supports #1, but unfortunately, support for #2 seems to be broken (v2.0.15). It looks like the fix described in [Issue #1263](https://github.com/eclipse/mosquitto/issues/1263) has never materialized.
 
-Assuming you are able to bridge brokers and FoS set to 0, 1, or 2, you can create a virtual cluster with HA fully intact. These FoS levels stick to a single broker to guarantee the delivery of non-duplicate data to the application. Creating a sticky cluster is quite simple. Set `fos` and `serverURIs` as shown in the following example.
+Assuming you are able to bridge brokers and FoS set to 1, 2, or 3, you can create a virtual cluster with HA fully intact. These FoS levels stick to a single broker to guarantee the delivery of non-duplicate data to the application. Creating a sticky cluster is quite simple. Set `fos` and `serverURIs` as shown in the following example.
 
 ```yaml
 clusters:
   - name: enterprise
-    fos: 1
+    fos: 2
     connection:
       serverURIs: [tcp://localhost:32001-32010]
 ```
+
+![Sticky Cluster](images/mqtt-sticky-cluster.drawio.png)
 
 ## FoS Selection Guidelines
 
 It is important that you select the right FoS level for your application based on the following guidelines. 
 
-- Do NOT set FoS (or set it to -1) if you do not have bridged brokers.
+- Do NOT set FoS (or set it to 0) if you do not have bridged brokers.
 
-- Always start with FoS 1 to avoid data loss during failover.
+- Always start with FoS 2 to avoid data loss during failover.
 
-- Select FoS 2 if your application requires additional protection from data loss due to unstable endpoints. If your cluster includes endpoints that are running in an unstable environment then you can increase `subscriberCount` and `liveEndpointCount` to increase HA which effectively stabilizes the environment.
+- Select FoS 3 if your application requires additional protection from data loss due to unstable endpoints. If your cluster includes endpoints that are running in an unstable environment then you can increase `subscriberCount` and `liveEndpointCount` to increase HA which effectively stabilizes the environment.
 
-- Select FoS 0 if your application can tolerate a brief period of data loss during failover and has resource contraints. 
+- Select FoS 1 if your application can tolerate a brief period of data loss during failover and has resource contraints. 
 
 ---
 
