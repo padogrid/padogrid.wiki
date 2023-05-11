@@ -147,7 +147,8 @@ tcp://10-12.1.2.1
 clusters:
   - name: ${cluster.name}
     connection:
-      serverURIs: [tcp://test.mosquitto.org:1883-1884, ws://broker.emqx.io:8083]
+      # Free Internet brokers
+      serverURIs: [tcp://test.mosquitto.org:1883, ws://test.mosquitto.org:8080, tcp://broker.emqx.io:1883, tcp://broker.hivemq.com:1883, ws://broker.hivemq.com:8000, tcp://mqtt.flespi.io:1883, tcp://broker.emqx.io:1883, ws://broker.emqx.io:8083]
 ```
 
 ## Working with Multiple Clusters
