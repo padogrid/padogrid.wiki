@@ -40,7 +40,7 @@ If you are unable to install Mosquitto using a package manager or the latest ver
 
 ```bash
 cd mosquitto-2.0.15
-export OPENSSL_ROOT_DIR=/usr/local/Cellar/openssl\@1.1$
+export OPENSSL_ROOT_DIR=/usr/local/opt/openssl
 cmake install -DDOCUMENTATION=NO -DWITH_PLUGINS=NO -DWITH_WEBSOCKETS=YES .
 make
 sudo make install
