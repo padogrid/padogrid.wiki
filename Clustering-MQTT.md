@@ -14,7 +14,7 @@ start_cluster
 
 ## Running Client Commands
 
-PadoGrid includes two (2) MQTT client commands for publishing and subscribing to [virtual clusters](#virtual-clusters): `publish_cluster` and `subscribe_cluster`. They work similarly as Mosquitto's `mosquitto_pub` and `mosquitto_sub` except that they can publish and subscribe to one or more brokers aka a virtual cluster. They are also fully integrated with PadoGrid's MQTT clusters such that they automatically create a virtual cluster over a physical cluster. This feature is shonw in the following examples.
+PadoGrid includes two (2) MQTT client commands for publishing and subscribing to [virtual clusters](#virtual-clusters): `publish_cluster` and `subscribe_cluster`. They work similarly as Mosquitto's `mosquitto_pub` and `mosquitto_sub` except that they can publish and subscribe to one or more brokers aka a virtual cluster. They are also fully integrated with PadoGrid's MQTT clusters such that they automatically create a virtual cluster over a physical cluster. This feature is shown in the following examples.
 
 **Terminal 1**
 
@@ -100,6 +100,8 @@ clusters:
       serverURIs: [tcp://localhost:1883-1885]
 ```
 
+![Virtual Cluster](images/mqtt-virtual-cluster.drawio.png)
+
 The `persistence` element defines the Paho's persistence settings. `HaMqttClient` supports Paho's `MemoryPersistence` and `MqttDefaultFilePersistence` along with application custom classes. The `properties` element defines the arguments to the persistence class. In the example, it sets the `path` property to the system property `persistence.dir`, which `perf_test` supplies with the JVM argument `-Dpersistence.dir`.
 
 :pencil2: You can pass in system properties using the `${}` notation and environment variables using the `${env:}` notation in the configuration file.
@@ -124,6 +126,7 @@ The following shows the use of the range wildcard.
 ```console
 # defaults to port 1883
 tcp://10.1.2.1-10
+# ports specified
 tcp://10.1.2.1-10:1883
 tcp://10.1.2.1-10:1883-1885
 tcp://test.mosquitto.org:1883-1884
@@ -148,12 +151,12 @@ clusters:
   - name: ${cluster.name}
     connection:
       # Free Internet brokers
-      serverURIs: [tcp://test.mosquitto.org:1883, ws://test.mosquitto.org:8080, tcp://broker.emqx.io:1883, tcp://broker.hivemq.com:1883, ws://broker.hivemq.com:8000, tcp://mqtt.flespi.io:1883, tcp://broker.emqx.io:1883, ws://broker.emqx.io:8083]
+      serverURIs: [tcp://test.mosquitto.org:1883, ws://test.mosquitto.org:8080, tcp://broker.emqx.io:1883, ws://broker.emqx.io:8083, tcp://broker.hivemq.com:1883, ws://broker.hivemq.com:8000]
 ```
 
 ## Working with Multiple Clusters
 
-You can configure any number of virtual clusters limited only by the your machine's available system resources. By default, each cluster attempts to make connections to all brokers. If you have too many clusters and brokers, then you could potentially run out of system resources such as file descriptors, CPUs, and memory. Given the lightness of MQTT, however, you can easily cluster thousands of brokers.
+You can configure any number of virtual clusters limited only by your machine's available system resources. By default, each cluster attempts to make connections to all brokers. If you have too many clusters and brokers, then you could potentially run out of system resources such as file descriptors, CPUs, and memory. Given the lightness of MQTT, however, you can easily cluster thousands of brokers.
 
 The `clusters` element takes an array of clusters. It is important that each cluster has a unique name, otherwise, one will overwrite another. The following shows an example.
 
@@ -161,7 +164,13 @@ The `clusters` element takes an array of clusters. It is important that each clu
 clusters:
   - name: mqtt-test
     connection:
-      serverURIs: [tcp://test.mosquitto.org:1883-1884, tcp://broker.emqx.io:8083]
+      serverURIs: 
+        - tcp://test.mosquitto.org:1883
+        - ws://test.mosquitto.org:8080
+        - tcp://broker.emqx.io:1883
+        - ws://broker.emqx.io:8083
+        - tcp://broker.hivemq.com:1883
+        - ws://broker.hivemq.com:8000
   - name: mylocal
     connection:
       serverURIs: [tcp://localhost:1883-1885]
@@ -290,7 +299,7 @@ Like FoS 1, this level opens two (2) connections but increases the number of end
 
 ### FoS 3 - select subscribers, select connections
 
-FoS 3 allows configuration of both `subscriberCount` and `liveEndpointCount`. By default, FoS 3 makes subscriptions to all of the endpoints. This is rather expensive and wasteful if there are many endpoints. The higher the counts the higher the HA but at the expense of higher volume of duplicate data and higher network traffic.
+FoS 3 allows configuration of both `subscriberCount` and `liveEndpointCount`. By default, FoS 3 makes subscriptions to all of the endpoints. This is rather expensive and wasteful if there are many endpoints. The higher the counts the higher the HA but at the expense of higher volume of duplicate data and higher network traffic. Hence, in this level, it is important that you adjust `subscriberCount` and `liveEndpointCount` to minimally impact the application performance.
 
 ![FoS 3](images/mqtt-fos3.drawio.png)
 
@@ -326,7 +335,9 @@ To create a proxy cluster, we also need help from the MQTT brokers. The brokers 
 
 Mosquitto supports #1, but unfortunately, support for #2 seems to be broken (v2.0.15). It looks like the fix described in [Issue #1263](https://github.com/eclipse/mosquitto/issues/1263) has never materialized.
 
-Assuming you are able to bridge brokers and FoS set to 1, 2, or 3, you can create a virtual cluster with HA fully intact. These FoS levels stick to a single broker to guarantee the delivery of non-duplicate data to the application. Creating a sticky cluster is quite simple. Set `fos` and `serverURIs` as shown in the following example.
+Assuming you are able to bridge brokers and FoS set to 1, 2, or 3, you can create a virtual cluster with HA fully intact. These FoS levels stick to a single broker to guarantee the delivery of non-duplicate data to the application.
+
+Creating a sticky cluster is quite simple. Set `fos` and `serverURIs` as shown in the following example.
 
 ```yaml
 clusters:
