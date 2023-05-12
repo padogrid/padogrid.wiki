@@ -14,13 +14,13 @@ start_cluster
 
 ## Running Client Commands
 
-PadoGrid includes two (2) MQTT client commands for publishing and subscribing to [virtual clusters](#virtual-clusters): `publish_cluster` and `subscribe_cluster`. They work similarly as Mosquitto's `mosquitto_pub` and `mosquitto_sub` except that they can publish and subscribe to one or more brokers aka a virtual cluster. They are also fully integrated with PadoGrid's MQTT clusters such that they automatically create a virtual cluster over a physical cluster. This feature is shown in the following examples.
+PadoGrid includes two (2) MQTT client commands for publishing and subscribing to [virtual clusters](#virtual-clusters): `vc_publish` and `vc_subscribe`. They work similarly as Mosquitto's `mosquitto_pub` and `mosquitto_sub` except that they can publish and subscribe to one or more brokers aka a virtual cluster. They are also fully integrated with PadoGrid's MQTT clusters such that they automatically create a virtual cluster over a physical cluster. This feature is shown in the following examples.
 
 **Terminal 1**
 
 ```bash
 # Virtual cluster subscription
-subscribe_cluster -t test/#
+vc_subscribe -t test/#
 
 # Mosquitto requires three (3) command executions
 mosquitto_sub -p 1883 -t test/#
@@ -32,7 +32,7 @@ mosquitto_sub -p 1885 -t test/#
 
 ```bash
 # Virtual cluster publication
-publish_cluster -t test/topic1 -m "hello, world"
+vc_publish -t test/topic1 -m "hello, world"
 
 # Mosquitto cannot achieve this except to conditionally target each endpoint
 for port in 1883 1884 1885; do
@@ -47,16 +47,16 @@ The above commands publish and subscribe to the `mymosquitto` cluster started in
 
 ```bash
 # Messaging by cluster name
-subscribe_cluster -cluster mymosquitto -qos 2 -t test/#
-publish_cluster -cluster mymosquitto -qos 2 -t test/topic1
+vc_subscribe -cluster mymosquitto -qos 2 -t test/#
+vc_publish -cluster mymosquitto -qos 2 -t test/topic1
 
 # Messaging by endpoints
-subscribe_cluster -endpoints tcp://localhost:1883-1885  -qos 2 -t test/#
-publish_cluster -endpoints tcp://localhost:1883-1885  -qos 2 -t test/topic1
+vc_subscribe -endpoints tcp://localhost:1883-1885  -qos 2 -t test/#
+vc_publish -endpoints tcp://localhost:1883-1885  -qos 2 -t test/topic1
 
 # Messaging by configuration file
-subscribe_cluster -config mqtt5-client.yaml -qos 2 -t test/#
-publish_cluster -config mqtt5-client.yaml -qos 2 -t test/topic1
+vc_subscribe -config mqtt5-client.yaml -qos 2 -t test/#
+vc_publish -config mqtt5-client.yaml -qos 2 -t test/topic1
 ```
 
 ## Running `perf_test`
