@@ -313,7 +313,7 @@ FoS simplifies the subscription configuration by overriding the following parame
 | `subscriberCount`   | `-1`            | Maximum number of clients allowed to make suscriptions. `-1` for all clients. |
 | `liveEndpointCount` | `-1`            | Maximum number of client connections allowed. `-1` for all clients.|
 
-FoS overrides the default values of the above parameters as shown in the table below. For example, `fos: 1` sets `subscriberCount: 1` and `liveEndpointCount: 2`. These parameters are hard wired and not configurable for FoS 1, 2, and 3. To configure them, select FoS 3. If FoS is not set or invalid, then `HaMqttClient` defaults to FoS 0.
+FoS overrides the default values of the above parameters as shown in the table below. For example, `fos: 1` sets `subscriberCount: 1` and `liveEndpointCount: 2`. These parameters are hard wired and not configurable for FoS 0, 1, and 2. To configure them, select FoS 3. If FoS is not set or invalid, then `HaMqttClient` defaults to FoS 0.
 
 | `fos`   | `subscriberCount` | `liveEndpointCount` | Parameters Configurable? |
 | ------- | ----------------- | ------------------- | ------------------------ |
@@ -331,20 +331,20 @@ A sticky cluster is a special cluster that sticks to a single broker for all sub
 To create a proxy cluster, we also need help from the MQTT brokers. The brokers must be capable of providing the following bridging services.
 
 1. Ability to bridge multiple brokers.
-2. Ability to prevent cyclic (looping) messages. The bridged brokers must not send messages back to the originated broker.
+2. Ability to prevent cyclic (looping) messages. The bridged brokers must not send messages back to the originating broker.
 
-Mosquitto supports #1, but unfortunately, support for #2 seems to be broken (v2.0.15). It looks like the fix described in [Issue #1263](https://github.com/eclipse/mosquitto/issues/1263) has never materialized.
+Mosquitto supports #1, but unfortunately, support for #2 is limited to only two (2) brokers. 
 
 Assuming you are able to bridge brokers and FoS set to 1, 2, or 3, you can create a virtual cluster with HA fully intact. These FoS levels stick to a single broker to guarantee the delivery of non-duplicate data to the application.
 
-Creating a sticky cluster is quite simple. Set `fos` and `serverURIs` as shown in the following example.
+Creating a sticky cluster is quite simple. Set `fos` and `serverURIs` as shown in the following example, which restricts the number of brokers to two (2) due to the Mosquitto limitation described earlier.
 
 ```yaml
 clusters:
   - name: enterprise
     fos: 2
     connection:
-      serverURIs: [tcp://localhost:32001-32010]
+      serverURIs: [tcp://localhost:32001-32002]
 ```
 
 ![Sticky Cluster](images/mqtt-sticky-cluster.drawio.png)
