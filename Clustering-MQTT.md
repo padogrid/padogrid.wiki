@@ -261,15 +261,15 @@ With outgoing messages, edge devices themselves directly bridge the enterprise c
 
 ![MQTT In Bridge](images/mqtt-out-bridge.drawio.png)
 
-### No HA Support for Bridged Clusters
+### Understanding HA Support for Bridged Clusters
 
-Because the virtual clusters are maintained by the application, there is no HA support for bridged clusters, and therefore, data loss may occur but only for incoming bridges.
+Because the virtual clusters are created and maintained by each application, the HA support is tightly coupled with applications.  
 
-For incoming bridges, if the application goes down, then the enterprise application connected to the enterprise cluster stops receiving data. The edge applications connected to the edge cluster may continue to send data but they never reach the enterprise application since the bridge that the application hosts has been taken out. This leads to data loss.
+For incoming bridges, if the application goes down, then the enterprise application connected to the enterprise cluster stops receiving data. The edge applications connected to the edge cluster may continue to send data but they never reach the enterprise application since the bridge that the application hosts has been taken out. This leads to data loss. This also means **incoming bridges do not support HA.**
 
-For outgoing bridges, since the application itself is publishing data, if the application goes down, no additional data will be sent. This means there is no data loss since data is no longer published.
+For outgoing bridges, since the application itself is publishing data, if the application goes down, no additional data will be sent. This means there is no data loss since data is no longer published. Hence, **outgoing bridges fully support HA.**
 
-If data loss is of a concern, then bridging outgoing messages may solve your problem but it does have one caveat. It must be configured at the edge devices. Each edge device must have access to the enterprise cluster, which may not be feasible for your company. 
+If data loss is of a concern, then bridging outgoing messages may solve your problem but it does have a drawback. It must be configured at the edge devices, and thus, each edge device must have access to the enterprise cluster, which may not be feasible for your company. 
 
 So, how do we solve this problem? Meet [Sticky Clusters](#sticky-clusters). Buf first, before we dive into sticky clusters, we need to understand FoS.
 
@@ -333,11 +333,11 @@ To create a proxy cluster, we also need help from the MQTT brokers. The brokers 
 1. Ability to bridge multiple brokers.
 2. Ability to prevent cyclic (looping) messages. The bridged brokers must not send messages back to the originating broker.
 
-Mosquitto supports #1, but unfortunately, support for #2 is limited to only two (2) brokers. 
+Mosquitto supports both services but it can only bridge two (2) brokers at a time. Unfortunately, this limits the maximum cluster size to two (2) endpoints.
 
-Assuming you are able to bridge brokers and FoS set to 1, 2, or 3, you can create a virtual cluster with HA fully intact. These FoS levels stick to a single broker to guarantee the delivery of non-duplicate data to the application.
+With bridged brokers and FoS set to 1, 2, or 3, we can create a virtual cluster with HA fully intact. These FoS levels stick to a single broker guaranteeing the delivery of non-duplicate data to the application.
 
-Creating a sticky cluster is quite simple. Set `fos` and `serverURIs` as shown in the following example, which restricts the number of brokers to two (2) due to the Mosquitto limitation described earlier.
+Creating a sticky cluster is quite simple. Set `fos` and `serverURIs` as shown in the following example, which restricts the number of brokers to two (2).
 
 ```yaml
 clusters:
@@ -348,6 +348,22 @@ clusters:
 ```
 
 ![Sticky Cluster](images/mqtt-sticky-cluster.drawio.png)
+
+One of the Mosquitto brokers must bridge the other one. The following example configures the `tcp://localhost:32001` broker to bridge `tcp://localhost:32002`.
+
+The first broker's `mosquitto.conf` file:
+
+```
+connection bridged-01
+address localhost:32002
+remote_clientid bridged-01
+cleansession false
+notifications false
+start_type automatic
+topic # both 0
+bridge_protocol_version mqttv50
+try_private true
+```
 
 ## FoS Selection Guidelines
 
