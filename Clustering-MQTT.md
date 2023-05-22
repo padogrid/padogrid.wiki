@@ -269,9 +269,7 @@ For incoming bridges, if the application goes down, then the enterprise applicat
 
 For outgoing bridges, since the application itself is publishing data, if the application goes down, no additional data will be sent. This means there is no data loss since data is no longer published. Hence, **outgoing bridges fully support HA.**
 
-If data loss is of a concern, then bridging outgoing messages may solve your problem but it does have a drawback. It must be configured at the edge devices, and thus, each edge device must have access to the enterprise cluster, which may not be feasible for your company. 
-
-So, how do we solve this problem? Meet [Sticky Clusters](#sticky-clusters). Buf first, before we dive into sticky clusters, we need to understand FoS.
+In addition to *bridged clusters*, we can also leverage *bridged brokers* to provide HA. This is achieved by creating [*sticky clusters*](#sticky-clusters). But first, before we dive into sticky clusters, we need to define FoS levels.
 
 ## FoS (Failover Service)
 
