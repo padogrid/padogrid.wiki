@@ -1,4 +1,4 @@
-**[◀️  Installing Building Mosquitto](Installing-Building-Mosquitto) :link: [MQTT `perf_test` App ▶️](MQTT-perf_test-app)**
+**[◀️  Installing Building Mosquitto](Installing-Building-Mosquitto) :link: [Cluster Archetypes ▶️](Cluster-Archetypes)**
 
 ---
 
@@ -14,7 +14,7 @@ start_cluster
 
 ## Running Client Commands
 
-PadoGrid includes two (2) MQTT client commands for publishing and subscribing to [virtual clusters](#virtual-clusters): `vc_publish` and `vc_subscribe`. They work similarly as Mosquitto's `mosquitto_pub` and `mosquitto_sub` except that they can publish and subscribe to one or more brokers aka a virtual cluster. They are also fully integrated with PadoGrid's MQTT clusters such that they automatically create a virtual cluster over a physical cluster. This feature is shown in the following examples.
+PadoGrid includes two (2) MQTT client commands for publishing and subscribing to [virtual clusters](#virtual-clusters): `vc_publish` and `vc_subscribe`. They work similarly as Mosquitto's `mosquitto_pub` and `mosquitto_sub` except that they can publish and subscribe to one or more brokers via a virtual cluster. They are also fully integrated with PadoGrid's MQTT clusters such that they automatically create a virtual cluster over a physical cluster. This feature is shown in the following examples.
 
 **Terminal 1**
 
@@ -22,7 +22,7 @@ PadoGrid includes two (2) MQTT client commands for publishing and subscribing to
 # Virtual cluster subscription
 vc_subscribe -t test/#
 
-# Mosquitto requires three (3) command executions
+# Mosquitto equivalent of vc_subscribe. mosquitto_sub can only subscribed to a single broker.
 mosquitto_sub -p 1883 -t test/#
 mosquitto_sub -p 1884 -t test/#
 mosquitto_sub -p 1885 -t test/#
@@ -34,7 +34,7 @@ mosquitto_sub -p 1885 -t test/#
 # Virtual cluster publication
 vc_publish -t test/topic1 -m "hello, world"
 
-# Mosquitto cannot achieve this except to conditionally target each endpoint
+# Mosquitto equivalent of vc_publish. mosquitto_pub cannot achieve this except to conditionally target each endpoint.
 for port in 1883 1884 1885; do
    if [ "$(mosquitto_pub -p $port -t test/topic1 -m "hello, world" 2>&1 > /dev/null)" == "" ]; then
        break;
@@ -80,7 +80,7 @@ cd_app perf_test_mosquitto/bin_sh
 ./test_group -run
 ```
 
-By default, the `test_group` script concurrently publishes data to two topics, `test/topic1` and `test/topic2`. The first topic publishes 1 KiB payloads, and the second topic publishes 10 KiB payloads. You can view the throughput and latency metrics recorded in the `results` directory. You should see the subscriber (Terminal 1) receiving messages from the two topics.
+By default, the `test_group` script runs the `etc/group.properties` file, which is configured to concurrently publish data to two topics, `test/topic1` and `test/topic2`. The first topic publishes 1 KiB payloads, and the second topic publishes 10 KiB payloads. You can view the throughput and latency metrics recorded in the `results` directory. You should see the subscriber (Terminal 1) receiving messages from the two topics.
 
 ## Virtual Clusters
 
@@ -110,7 +110,7 @@ The `clusters` element defines the virtual cluster name, which must be unique wi
 
 The `connection` element is equivalent to Paho's `MqttConnectionOptions`. You can configure any options supported by `MqttConnectionOptions` using this element.
 
-The most important `connection` option is `serverURIs`. It is required to create a vritual cluster. By default. `HaMqttClient` sets this option to `[tcp://localhost:1883-1885]` as shown above. This effectively clusters three (3) brokers with port numbers, 1883, 1884, and 1885 running on `localhost`.
+The most important `connection` option is `serverURIs`. It defines a list of endpoints that form a virtual cluster. By default, `HaMqttClient` sets this option to `[tcp://localhost:1883-1885]` as shown above. This effectively clusters three (3) brokers with port numbers, 1883, 1884, and 1885 running on `localhost`.
 
 The `serverURIs` option supports the range wildcard, `-`, for listing ports and the last octet of IPv4 addresses.
 
@@ -156,7 +156,9 @@ clusters:
 
 ## Working with Multiple Clusters
 
-You can configure any number of virtual clusters limited only by your machine's available system resources. By default, each cluster attempts to make connections to all brokers. If you have too many clusters and brokers, then you could potentially run out of system resources such as file descriptors, CPUs, and memory. Given the lightness of MQTT, however, you can easily cluster thousands of brokers.
+You can configure any number of virtual clusters limited only by your machine's available system resources. By default, each cluster attempts to make connections to all brokers. If you have too many clusters and brokers, then you could potentially run out of system resources such as file descriptors, CPUs, and memory.
+
+`HaMqttClient` is built on top of Paho's `MqttClient`, which spawns four (4) threads per endpoint connection. Having too many endpoints in a virtual cluster can lead to a larger number of threads. For a large number of endpoints, it is recommnended that you split them into multiple virtual clusters and aggregate them via bridges (See [Bridging Clusters](#bridging-clusters).) 
 
 The `clusters` element takes an array of clusters. It is important that each cluster has a unique name, otherwise, one will overwrite another. The following shows an example.
 
@@ -367,14 +369,14 @@ try_private true
 
 It is important that you select the right FoS level for your application based on the following guidelines. 
 
-- Do NOT set FoS (or set it to 0) if you do not have bridged brokers.
+- For non-bridged brokers, always select FoS 0 (default).
 
-- Always start with FoS 2 to avoid data loss during failover.
+- For bridged brokers, select FoS 2 to avoid data loss during failover.
 
-- Select FoS 3 if your application requires additional protection from data loss due to unstable endpoints. If your cluster includes endpoints that are running in an unstable environment then you can increase `subscriberCount` and `liveEndpointCount` to increase HA which effectively stabilizes the environment.
+- For bridged brokers, select FoS 3 and apply [Archetype 7](https://github.com/padogrid/padogrid/wiki/Cluster-Archetypes##archetype-7) to attain a higher level of availability and scalability than FoS 2.
 
-- Select FoS 1 if your application can tolerate a brief period of data loss during failover and has resource contraints. 
+- For bridged brokers, select FoS 1 if your application has resource constraints and can tolerate a brief period of data loss during failover.
 
 ---
 
-**[◀️  Installing Building Mosquitto](Installing-Building-Mosquitto) :link: [MQTT `perf_test` App ▶️](MQTT-perf_test-app)**
+**[◀️  Installing Building Mosquitto](Installing-Building-Mosquitto) :link: [Cluster Archetypes ▶️](Cluster-Archetypes)**
