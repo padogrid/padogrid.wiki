@@ -580,7 +580,7 @@ swtich_cluster myhz
 start_cluster
 ```
 
-## Tear Down
+## Teardown
 
 If you want to remove the cluster from all the VMs, then you must first stop the cluster and execute the `remove_cluster` command. The workspace can be removed using the `remove_workspace` command. 
 
