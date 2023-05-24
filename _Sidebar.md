@@ -131,6 +131,7 @@
 - [Mosquitto Overview](https://github.com/padogrid/padogrid/wiki/Mosquitto-Overview)
 - [Installing/Building Mosquitto](https://github.com/padogrid/padogrid/wiki/Installing-Building-Mosquitto)
 - [Clustering MQTT](https://github.com/padogrid/padogrid/wiki/Clustering-MQTT)
+- [Cluster Archetypes](https://github.com/padogrid/padogrid/wiki/Cluster-Archetypes)
 - [MQTT perf_test App](https://github.com/padogrid/padogrid/wiki/MQTT-perf_test-App)
 
 **Redis**
