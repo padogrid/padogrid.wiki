@@ -373,7 +373,7 @@ It is important that you select the right FoS level for your application based o
 
 - For bridged brokers, select FoS 2 to avoid data loss during failover.
 
-- For bridged brokers, select FoS 3 and apply [Archetype 7](https://github.com/padogrid/padogrid/wiki/Cluster-Archetypes##archetype-7) to attain a higher level of availability and scalability than FoS 2.
+- For bridged brokers, select FoS 3 and apply [Archetype 7](https://github.com/padogrid/padogrid/wiki/Cluster-Archetypes#archetype-7) to attain a higher level of availability and scalability than FoS 2.
 
 - For bridged brokers, select FoS 1 if your application has resource constraints and can tolerate a brief period of data loss during failover.
 
