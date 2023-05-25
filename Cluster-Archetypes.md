@@ -2,13 +2,15 @@
 
 ---
 
-Virtual cluster configuration possibilities can be summarized in seven (7) archetypes. Each archetype represents a messaging architecture that applications can select and apply based their requirements.
+To simplify configuring virtual clusters, we identify common use cases in terms of seven (7) archetypes. Each archetype represents a messaging architecture that applications can select and apply based on their requirements.
+
+Each archetype defined in this section is presented in the bundle, [Mosquitto/MQTT Virtual Cluster Tutorial](https://github.com/padogrid/bundle-mosquitto-tutorial-virtual-clusters).
 
 --- 
 
 ## Archetype 1
 
-Archetype 1 refers to a baseline virtual cluster providing the effect of a *fan-out* architecture: **one publisher and many subscribers**. In Archetype 1, the receiver subscribes to all the brokers in the virtual cluster. The sender delivers each message using a single publisher that is connected to one of the brokers and the receiver receives the message from that broker. The publisher is selected by one of the following methods. The default method is `publisherType: STICKY`. The publisher "sticks" to one endpoint for all operations.
+Archetype 1 refers to a baseline virtual cluster providing the effect of a *fan-out* architecture: **one publisher and many subscribers**. In Archetype 1, the receiver subscribes to all the brokers in the virtual cluster. The sender delivers each message using a single publisher that is connected to one of the brokers. The receiver receives the message via the subscriber connected to that broker. The publisher is selected by one of the methods shown below. The default method is `publisherType: STICKY`. The publisher "sticks" to one endpoint for all operations.
 
 - By `publisherType`. Valid values are `STICKY`, `RANDOM`, `ROUND_ROBIN`, and `ALL`.
 - By endpoint name. Each endpoint is identifiable by a unqiue name.
@@ -27,7 +29,7 @@ clusters:
 
 ## Archetype 2
 
-Archetype 2 is inverse of Archetype 1. Instead of targeting individual brokers, it targets all brokers in the virutal cluster providing the effect of a *fan-in* architecture: **many publishers and one subscriber**. Since each receiver has one active subscriber, they receive non-duplicate messages from one of the brokers. As far as the application is concerned, there is no difference between Archetype 1 and Archetype 2. They both send and receive messages via their respective virtual cluster. Archetype 2 is useful in an environment where the reachability of IoT devices is not guaranteed due to poor wireless networks, device mobility and failures, firewalls, etc. Unlike Archetype 1, which expects a stable network for the publisher to reach all the IoT devices, Archetype 2 broadcasts to all the brokers allowing each IoT device to receive data regardless of the network issues.
+Archetype 2 is inverse of Archetype 1. Instead of targeting individual brokers, it targets all brokers in the virutal cluster providing the effect of a *fan-in* architecture: **many publishers and one subscriber**. Since each receiver has one active subscriber, they receive messages from only one broker. From the applicaton perspective, there is no difference between Archetype 1 and Archetype 2. They both send and receive messages via their respective virtual cluster with the same result. Archetype 2 is useful in an environment where the reachability of IoT devices is not guaranteed due to poor wireless networks, device mobility and failures, firewalls, and etc. Unlike Archetype 1, which relies on a stable network for the publisher to reach endpoints, Archetype 2 relies on broadcasted messages to reach endpoints regardless of network issues.
 
 ```yaml
 defaultCluster: edge
@@ -66,7 +68,7 @@ clusters:
 
 ## Archetype 4
 
-Archetype 4 creates an incoming bridge.
+Archetype 4 creates an incoming bridge. See [Bridging Incomming Messages](https://github.com/padogrid/padogrid/wiki/Clustering-MQTT#example-1-bridging-incoming-messages) for details.
 
 ```yaml
 clusters:
@@ -89,7 +91,7 @@ clusters:
 
 ## Archetype 5
 
-Archetype 5 creates an outgoing bridge.
+Archetype 5 creates an outgoing bridge. See [Bridging Outgoing Messages](https://github.com/padogrid/padogrid/wiki/Clustering-MQTT#example-2-bridging-outgoing-messages) for details.
 
 ```yaml
 clusters:
@@ -128,7 +130,7 @@ clusters:
 
 ## Archetype 7
 
-Archetype 7 increases the level of availability and scalability of Archetype 6 by including additional clusters. Instead of limiting to two (2) brokers in Archetype 6, Archetype 7 creates multiple clusters to increase the number of brokers.
+Archetype 7 increases the level of availability and scalability of Archetype 6 by including additional clusters. Instead of limiting to two (2) brokers by Archetype 6, Archetype 7 creates multiple clusters to increase the number of brokers.
 
 ```yaml
 clusters:
@@ -149,6 +151,10 @@ clusters:
 ```
 
 ![Archetype 7](images/mqtt-archetype7.drawio.png)
+
+## References
+
+1.  *Mosquitto/MQTT Virtual Cluster Tutorial*, PadoGrid Bundles, https://github.com/padogrid/bundle-mosquitto-tutorial-virtual-clusters.
 
 ---
 
