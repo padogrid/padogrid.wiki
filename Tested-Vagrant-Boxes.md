@@ -15,6 +15,7 @@ The following boxes have successfully been tested with Avahi disabled.
 | ubuntu/trusty64      | 14.04 LTS  | 428 MB | Official Ubuntu Server Trusty Tahr build     |
 | ubuntu/bionic64      | 18.04 LTS  | 323 MB | Official Ubuntu Bionic Beaver build          |
 | ubuntu/focal64       | 20.04 LTS  | 576 MB | Official Ubuntu Focal Fossa build            |
+| ubuntu/jammy64       | 22.04 LTS  | 620 MB | Official Ubuntu Jammy Jellyfish build        |
 | hashicorp/bionic64   | 18.04 LTS  | 494 MB | A standard Ubuntu 64-bit box                 |
 | ARTACK/debian-jessie | 8.11.1     | 692 MB | A generic Debeian Jessie image 64-bit        | 
 | generic/centos8      | 8.3        | 975 MB | A generic CentOS image                       |
@@ -28,6 +29,7 @@ The following boxes have successfully been tested with Avahi enabled.
 | ubuntu/trusty64      | 14.04 LTS  | 428 MB | Official Ubuntu Server Trusty Tahr build     |
 | ubuntu/bionic64      | 18.04 LTS  | 323 MB | Official Ubuntu Bionic Beaver build          |
 | ubuntu/focal64       | 20.04 LTS  | 576 MB | Official Ubuntu Focal Fossa build            |
+| ubuntu/jammy64       | 22.04 LTS  | 620 MB | Official Ubuntu Jammy Jellyfish build        |
 | hashicorp/bionic64   | 18.04 LTS  | 494 MB | A standard Ubuntu 64-bit box                 |
 | ARTACK/debian-jessie | 8.11.1     | 692 MB | A generic Debeian Jessie image 64-bit        | 
 
@@ -40,6 +42,7 @@ The following boxes properly install Avahi and the host OS is able to resolve th
 | -------------------- | ---------- | ------ | -------------------------------------------- |
 | generic/centos8      | 8.3        | 975 MB | A generic CentOS image                       |
 | generic/alpine38     | v3.2.12    |  94 MB | A generic Alpine Linux image                 |
+| generic/alpine317    | v4.2.16    | 121 MB | A generic Alpine Linux image                 |
 
   ## Linux JDK Downloads
 
@@ -48,7 +51,7 @@ The following boxes properly install Avahi and the host OS is able to resolve th
 Azul Zulu maintains OpenJDK distributions for multiple Linux builds 
 
 - Zulu Open JDK: https://www.azul.com/downloads/zulu-community/
-- All Linux varients, x86 64-bit, 32-bit, ARM 64-bit, glibc v2.5+, glibc v3.5+.
+- All Linux variants, x86 64-bit, 32-bit, ARM 64-bit, glibc v2.5+, glibc v3.5+.
 - Ubuntu, RHEL, CentOS, Alpine, Debian, Fedora, Amazon Linux, Oracle Linux, etc.
 
 ### Oracle JDK
@@ -74,8 +77,9 @@ CentOS requires
 create_pod -quiet \
   -box ubuntu/trusty64 \
   -pod ubuntu_trusty \
+  -avahi \
   -count 2 \
-  -dir /Users/dpark/Padogrid/products/linux
+  -dir /Users/dpark/Padogrid/products/linux-ubuntu
 ```
 
 ### Ubuntu 18.04 LTS
@@ -85,8 +89,33 @@ create_pod -quiet \
 create_pod -quiet \
   -box ubuntu/bionic64 \
   -pod ubuntu_bionic \
-  -pm 1024 -nm 1024 -count 2 \
-  -dir /Users/dpark/Padogrid/products/linux
+  -avahi \
+  -count 2 \
+  -dir /Users/dpark/Padogrid/products/linux-ubuntu
+```
+
+### Ubuntu 20.04 LTS
+
+```bash
+# 576 MB
+create_pod -quiet \
+  -box ubuntu/focal64 \
+  -pod ubuntu_focal \
+  -avahi \
+  -count 2 \
+  -dir /Users/dpark/Padogrid/products/linux-ubuntu
+```
+
+### Ubuntu 22.04 LTS
+
+```bash
+# 576 MB
+create_pod -quiet \
+  -box ubuntu/jammy64 \
+  -pod ubuntu_jammy \
+  -avahi \
+  -count 2 \
+  -dir /Users/dpark/Padogrid/products/linux-ubuntu
 ```
 
 ### Hashicorp Ubuntu 18.04 LTS
@@ -96,8 +125,9 @@ create_pod -quiet \
 create_pod -quiet \
   -box hashicorp/bionic64 \
   -pod ubuntu_bionic \
+  -avahi \
   -count 2 \
-  -dir /Users/dpark/Padogrid/products/linux
+  -dir /Users/dpark/Padogrid/products/linux-ubuntu
 ```
 
 ### ARTACK Debian 8.11.1
@@ -107,8 +137,9 @@ create_pod -quiet \
 create_pod -quiet \
   -box ARTACK/debian-jessie \
   -pod debian_jessie \
+  -avahi \
   -count 2 \
-  -dir /Users/dpark/Padogrid/products/linux
+  -dir /Users/dpark/Padogrid/products/linux-debian
 ```
 
 
@@ -121,6 +152,7 @@ The generic/centos8 box is large and takes more time to install.
 create_pod -quiet \
   -box generic/centos8 \
   -pod pod_centos8 \
+  -avahi \
   -count 2 \
   -dir /Users/dpark/Padogrid/products/linux-centos
 ```
@@ -150,8 +182,8 @@ vagrant plugin list
 create_pod -quiet \
   -box debian/jessie64 \
   -pod debian_jessie \
-  -pm 1024 -nm 1024 -count 2 \
-  -dir /Users/dpark/Padogrid/products/linux
+  -count 2 \
+  -dir /Users/dpark/Padogrid/products/linux-debian
 ```
 
 The `debian/jessie64` box does not include the Guest Addition plugin. Even after installing the `vagrant-vbguest` plugin as described in the previous section, unfortunately, this box fails with the following error messages.
@@ -170,12 +202,20 @@ umount: /mnt: not mounted
 ```bash
 create_pod -quiet \
   -box generic/alpine38 \
-  -pod pod_alpine \
+  -pod alpine38 \
   -count 2 \
   -dir /Users/dpark/Padogrid/products/linux-alpine
 ```
 
-The `generic/alpine38` box is compact and takes less time to install but it mounts shared folders with the root user. There is no way to change the ownership of the shared folders.
+```bash
+create_pod -quiet \
+  -box generic/alpine317 \
+  -pod alpine317 \
+  -count 2 \
+  -dir /Users/dpark/Padogrid/products/linux-alpine
+```
+
+The Alpine boxes are compact and take less time to install but they mount shared folders with the root user. There is no way to change the ownership of the shared folders.
 
 ---
 

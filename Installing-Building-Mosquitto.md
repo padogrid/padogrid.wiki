@@ -50,7 +50,12 @@ sudo make install
 
 ```bash
 cd mosquitto-2.0.15
-sudo apt install -y g++ libc-ares-dev libssl-dev libcjson-dev libwebsockets-dev
+sudo apt install -y g++ libc-ares-dev libssl-dev libcjson-dev libwebsockets-dev make
+
+vi config.mk
+# Enable websockets in config.mk:
+WITH_WEBSOCKETS:=yes
+
 make
 sudo make install
 ```
@@ -76,7 +81,7 @@ sudo vi /etc/ld.so.conf
 cd ..
 vi config.mk
 # Enable websockets in config.mk:
-WITH_WEBSOCKETS:=yes"
+WITH_WEBSOCKETS:=yes
 
 make
 sudo make install
@@ -110,7 +115,7 @@ cd ..
 
 vi config.mk
 # Enable websockets in config.mk:
-WITH_WEBSOCKETS:=yes"
+WITH_WEBSOCKETS:=yes
 
 make
 sudo make install
