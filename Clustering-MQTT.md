@@ -96,8 +96,9 @@ persistence:
       value: ${persistence.dir}
 clusters:
   - name: ${cluster.name}
-    connection:
-      serverURIs: [tcp://localhost:1883-1885]
+    connections:
+      - connection:
+          serverURIs: [tcp://localhost:1883-1885]
 ```
 
 ![Virtual Cluster](images/mqtt-virtual-cluster.drawio.png)
@@ -149,9 +150,10 @@ tcp://10-12.1.2.1
 ```yaml
 clusters:
   - name: ${cluster.name}
-    connection:
-      # Free Internet brokers
-      serverURIs: [tcp://test.mosquitto.org:1883, ws://test.mosquitto.org:8080, tcp://broker.emqx.io:1883, ws://broker.emqx.io:8083, tcp://broker.hivemq.com:1883, ws://broker.hivemq.com:8000]
+    connections:
+      - connection:
+          # Free Internet brokers
+          serverURIs: [tcp://test.mosquitto.org:1883, ws://test.mosquitto.org:8080, tcp://broker.emqx.io:1883, ws://broker.emqx.io:8083, tcp://broker.hivemq.com:1883, ws://broker.hivemq.com:8000]
 ```
 
 ## Working with Multiple Clusters
@@ -165,20 +167,23 @@ The `clusters` element takes an array of clusters. It is important that each clu
 ```yaml
 clusters:
   - name: mqtt-test
-    connection:
-      serverURIs: 
-        - tcp://test.mosquitto.org:1883
-        - ws://test.mosquitto.org:8080
-        - tcp://broker.emqx.io:1883
-        - ws://broker.emqx.io:8083
-        - tcp://broker.hivemq.com:1883
-        - ws://broker.hivemq.com:8000
+    connections:
+      - connection:
+          serverURIs: 
+            - tcp://test.mosquitto.org:1883
+            - ws://test.mosquitto.org:8080
+            - tcp://broker.emqx.io:1883
+            - ws://broker.emqx.io:8083
+            - tcp://broker.hivemq.com:1883
+            - ws://broker.hivemq.com:8000
   - name: mylocal
-    connection:
-      serverURIs: [tcp://localhost:1883-1885]
+    connections:
+      - connection:
+          serverURIs: [tcp://localhost:1883-1885]
   - name: enterprise
-    connection:
-      serverURIs: [tcp://10.1.2.1-5]
+    connections:
+      - connection:
+          serverURIs: [tcp://10.1.2.1-5]
 ```
 
 ![Multiple Clusters](images/mqtt-multiple-clusters.drawio.png)
@@ -222,8 +227,9 @@ This example shows how to configure the application to receive filtered messages
 ```yaml
 clusters:
   - name: edge
-    connection:
-      serverURIs: [tcp://localhost:31001-31020]
+    connections:
+      - connection:
+          serverURIs: [tcp://localhost:31001-31020]
     bridges:
       # 'in' forwards incoming messages to the target cluster, 'enterprise'
       in:
@@ -231,8 +237,9 @@ clusters:
           topicFilters: [test/#]
           qos: -1
   - name: enterprise
-    connection:
-      serverURIs: [tcp://localhost:32001-32010]
+    connections:
+      - connection:
+          serverURIs: [tcp://localhost:32001-32010]
 ```
 
 A common use case of bridging incoming messages is to place the bridge app in DMZ between firewalls to provide access to the edge devices to enterprise applications as shown in the diagram below. However, this way of bridging does not provide the HA service since the bridge app itself cannot be clustered. Data loss may occur if the bridge app fails.
@@ -246,8 +253,9 @@ This example shows how to configure the application to send the messages to the 
 ```yaml
 clusters:
   - name: edge
-    connection:
-      serverURIs: [tcp://localhost:31001-31020]
+    connections:
+      - connection:
+          serverURIs: [tcp://localhost:31001-31020]
     bridges:
       # 'out' sends outgoing messages to the target cluster, 'enterprise'
       out:
@@ -255,8 +263,9 @@ clusters:
           topicFilters: [test/#]
           qos: 2
   - name: cluster-enterprise
-    connection:
-      serverURIs: [tcp://localhost:32001-32010]
+    connections:
+      - connection:
+          serverURIs: [tcp://localhost:32001-32010]
 ```
 
 With outgoing messages, edge devices themselves directly bridge the enterprise cluster as shown in the diagram below. This means, unlike incoming messages, outgoing messages fully utilize HA. Data loss will not occur until edge devices themselves fail.
@@ -343,8 +352,9 @@ Creating a sticky cluster is quite simple. Set `fos` and `serverURIs` as shown i
 clusters:
   - name: enterprise
     fos: 2
-    connection:
-      serverURIs: [tcp://localhost:32001-32002]
+    connections:
+      - connection:
+          serverURIs: [tcp://localhost:32001-32002]
 ```
 
 ![Sticky Cluster](images/mqtt-sticky-cluster.drawio.png)
