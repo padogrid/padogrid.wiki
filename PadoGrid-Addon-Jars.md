@@ -28,7 +28,7 @@ hazelcast/lib
 kafka/lib
 └── kafka-addon-core-0.9.25.jar
 mosquitto/lib
-└── mqtt-addon-core-0.9.25.jar
+└── padogrid-mqtt-0.9.25.jar
 redis/lib
 └── redisson-addon-core-0.9.25.jar
 snappydata/lib

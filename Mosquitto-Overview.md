@@ -71,7 +71,7 @@ Our solution is compliant with this service level since it guarantees the messag
 
 ## `HaMqttClient` Tradeoffs
 
-- **Multiple retained messages.** Since `HaMqttClient` subscribes to multiple brokers, multiple retained messages will be delivered for a given topic. There are workarounds to this limitation. See [HaMqttClient Limitations: Multiple Retained Messages](https://github.com/padogrid/padogrid/tree/develop/mqtt-addon-core#multiple-retained-messages).
+- **Multiple retained messages.** Since `HaMqttClient` subscribes to multiple brokers, multiple retained messages will be delivered for a given topic. There are workarounds to this limitation. See [HaMqttClient Limitations: Multiple Retained Messages](https://github.com/padogrid/padogrid/tree/develop/padogrid-mqtt#multiple-retained-messages).
 
 - **Potential cluster configuration inconsistency.** Since clusters must be configured by each client, a degree of discipline is required to prevent inconsistent configurations between clients. This can be easily handled by creating a cluster management tool that can synchronize client configurations.
 
