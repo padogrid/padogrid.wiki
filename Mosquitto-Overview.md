@@ -2,30 +2,31 @@
 
 ---
 
-Mosquitto is a light-weight MQTT broker maintained by Eclipse. By design, it is made to run on small edge devices with limited resources. At startup, it takes ~830 KB of memory (PSS) for `mqtt` and ~2700 KB for `websockets`. As clients connect and send messages, the CPU and memory usages increase but only by a small and manageable amount. This makes Mosquitto ideal for running as a permanent service everywhere including edge devices and enterprise machines.
+Mosquitto is a light-weight MQTT broker maintained by Eclipse. By design, it is made to run on small edge devices with limited resources. At startup, it takes ~830 KB of memory (PSS) for `mqtt` and ~2700 KB for `websockets`. 
 
 Keeping Mosquitto resource friendly comes with a few limitations, however.
 
-1. It runs as a standalone server. It is a single point of failure. If it fails, then your application fails.
-2. Because it is a stanalone server, it can only scale up. Scaling out is out of question. 
-3. It is single threaded. Even scaling up may not be enough to improve performance.
+1. It runs as a standalone server.
+2. It has no support for high availability (HA).
+3. It is single threaded.
+4. It does not scale.
 
-Clearly, with these limitations, Mosquitto is not meant for enterprise applications, which must be resilient to failures and able to scale out as needed. To lift the limitations, we need a way to cluster Mosquitto brokers. Within the cluster, we can provide an auto-failover service such that if one broker fails then the application automatically switches to another broker. We can scale in or out by simply removing or adding brokers. We can also provide a load-balancing service to increase the overall performance.
+Clearly, with these limitations, Mosquitto is not meant for enterprise applications, which must be resilient to failures and able to scale out as needed. To lift the limitations, we need a way to cluster Mosquitto brokers. By clustering, we can
 
-To summarize, our clustering solution must
+1. Provide an HA service.
+2. Scale out by simply launching more brokers.
+3. Provide a load-balancing service to increase the overall performance.
 
-- Lift all the Mosquitto limitations listed above.
-- Run Mosquitto as is requiring no changes whatsoever.
-- Be free of any Mosquitto dependencies.
+More formally, the clustering solution must
+
+- Lift the standalone server limitations.
+- Run Mosquitto as is requiring no modifications.
+- Not include any external dependencies to Mosquitto.
 - Conform to all MQTT QoS levels.
-
-At a first glance, the solution could be offered by HAProxy that can bridge Mosquitto brokers and clients, but unfortunately, it won't be able to handle client topic subscriptions. Publishing messages can be easily handled via HAProxy but handling lost subscriptions due to a broker failure is another matter. Using HAProxy also makes clustering very rigid and complex as it must be configured for each cluster individually.
 
 **Our solution is to cluster Mosquitto brokers from the client side.**
 
-Normally, when we talk about clustering, we think about it in the servers' point of view. Instead, our solution is to support clustering from the clients' point of view. The main idea is to have client applications to create *virtual clusters* by keeping track of brokers themselves. This is possible for MQTT brokers since they do not store data, and for the most part, they are stateless. They merely pass data from publishers to subscribers, and data loss and consistency are handled by QoS. If a broker fails then we can safely pick another broker from the virtual cluster to complete the failed broker operations.
-
-*There is one caveat to virtual clusters: retained messages. See [`HaMqttClient` Tradeoffs](#hamqttclient-tradeoffs).*
+Normally, clustering is done from the server side, but to keep Mosquitto brokers unchanged, our solution clusters them from the client side. We do this by introducing the concept of *virtual clusters*. A virtual cluster is a highly available and  scalable collection of endpoint connections maintained by the client. Creating virtual clusters is possible for MQTT brokers since they do not store data, and for the most part, they are stateless. They merely pass data from publishers to subscribers, and data loss and consistency are handled by QoS. With a proper failover mechanism in place, if a broker fails, the virtual cluster seamlessly continues broker services uninterrupted.
 
 ## QoS
 
