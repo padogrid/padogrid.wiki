@@ -162,7 +162,7 @@ You can configure any number of virtual clusters limited only by your machine's 
 
 `HaMqttClient` is built on top of Paho's `MqttClient`, which spawns four (4) threads per endpoint connection. Having too many endpoints in a virtual cluster can lead to a larger number of threads. For a large number of endpoints, it is recommnended that you split them into multiple virtual clusters and aggregate them via bridges (See [Bridging Clusters](#bridging-clusters).) 
 
-The `clusters` element takes an array of clusters. It is important that each cluster has a unique name, otherwise, one will overwrite another. The following shows an example.
+The `clusters` element takes an array of clusters. It is important that each cluster has a unique name, otherwise, one will overwrite the other. The following shows an example.
 
 ```yaml
 clusters:
@@ -211,11 +211,11 @@ myTestCluster.close();
 
 `Mosquitto` supports broker bridges for forwarding messages from broker to broker. Bridging is important for those applications that do not have direct access to edge brokers. By bridging a central broker and and edge brokers, applications can send or receive data to or from the edge brokers via the central broker.
 
-`HaMqttClient` also supports bridging similar to Mosquitto's except that it is done from the client side.
+`HaMqttClient` also supports bridging similar to Mosquitto except that it is done from the client side.
 
 - Bridge clusters as opposed to brokers
 - Filter topics to control both incoming and outgoing messages
-- Option to override QoS per topic filter
+- Override QoS per topic filter
 
 The subsequent sections show how applications can access edge clusters via an enterprise (central) cluster.
 
@@ -290,7 +290,7 @@ FoS provides a failover service over MQTT brokers. FoS has four (4) levels of se
 
 ### FoS 0 - all subscribers, all connections
 
-FoS 0 is the default level. It makes subscriptions and connections to all endpoints. Unless you want to create a [sticky cluster](#sticky-clusters), normally, this level should be used.
+FoS 0 is the default level. It makes subscriptions and connections to all endpoints. Unless you want to create a [sticky cluster](#sticky-clusters), this level should be used.
 
 ![FoS 0](images/mqtt-fos0.drawio.png)
 
@@ -308,7 +308,7 @@ Like FoS 1, this level opens two (2) connections but increases the number of end
 
 ### FoS 3 - select subscribers, select connections
 
-FoS 3 allows configuration of both `subscriberCount` and `liveEndpointCount`. By default, FoS 3 makes subscriptions to all of the endpoints. This is rather expensive and wasteful if there are many endpoints. The higher the counts the higher the HA but at the expense of higher volume of duplicate data and higher network traffic. Hence, in this level, it is important that you adjust `subscriberCount` and `liveEndpointCount` to minimally impact the application performance.
+FoS 3 allows configuration of both `subscriberCount` and `liveEndpointCount`. By default, FoS 3 makes subscriptions to all of the endpoints. This is rather expensive and wasteful if there are many endpoints. The higher the counts the higher the degree of HA but at the expense of increased duplicate data and network traffic. Hence, in this level, it is important that you adjust `subscriberCount` and `liveEndpointCount` to minimally impact the application performance.
 
 ![FoS 3](images/mqtt-fos3.drawio.png)
 
@@ -335,9 +335,9 @@ The above table shows the fixed values that cannot be configured in bold font.
 
 ## Sticky Clusters
 
-A sticky cluster is a special cluster that sticks to a single broker for all subscriptions. By sticking to one broker, it blocks the delivery of data from other brokers in the cluster. This pattern is particularly useful for bridging brokers with HA intact. For this reason, it is also called a *proxy* cluster.
+A sticky cluster is a special cluster that sticks to a single broker for all subscriptions. By sticking to one broker, it blocks the delivery of data from other brokers in the cluster. This pattern is particularly useful for bridging brokers with HA intact.
 
-To create a proxy cluster, we also need help from the MQTT brokers. The brokers must be capable of providing the following bridging services.
+To create a sticky cluster, we also need help from the MQTT brokers. The brokers must be capable of providing the following bridging services.
 
 1. Ability to bridge multiple brokers.
 2. Ability to prevent cyclic (looping) messages. The bridged brokers must not send messages back to the originating broker.
@@ -346,7 +346,7 @@ Mosquitto supports both services but it can only bridge two (2) brokers at a tim
 
 With bridged brokers and FoS set to 1, 2, or 3, we can create a virtual cluster with HA fully intact. These FoS levels stick to a single broker guaranteeing the delivery of non-duplicate data to the application.
 
-Creating a sticky cluster is quite simple. Set `fos` and `serverURIs` as shown in the following example, which restricts the number of brokers to two (2).
+A sticky cluster is created by configuring `fos` and `serverURIs`. For example, the following creates a sticky cluster named `enterprise` with FoS 2.
 
 ```yaml
 clusters:
@@ -359,7 +359,7 @@ clusters:
 
 ![Sticky Cluster](images/mqtt-sticky-cluster.drawio.png)
 
-One of the Mosquitto brokers must bridge the other one. The following example configures the `tcp://localhost:32001` broker to bridge `tcp://localhost:32002`.
+To complete the sticky cluster, the brokers themselves must be bridged. The following Mosquitto example configures the `tcp://localhost:32001` broker to bridge `tcp://localhost:32002`.
 
 The first broker's `mosquitto.conf` file:
 
@@ -374,6 +374,8 @@ topic # both 0
 bridge_protocol_version mqttv50
 try_private true
 ```
+
+:exclamation: The second broker must not be configured with a bridge; otherwise, cyclic (looping) messages will occur.
 
 ## FoS Selection Guidelines
 
