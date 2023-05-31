@@ -4,7 +4,7 @@
 
 Running multiple clusters on your local machine requires careful selection of unique ports to prevent conflicts. This section lists the default port numbers of each product and provides a non-conflicting multi-cluster example.
 
-## Default Port Numbers
+## Default Cluster Port Numbers
 
 The port numbers shown in this section are configurable in each cluster's `etc/cluster.properties` file.
 
@@ -209,6 +209,34 @@ To stop all clusters:
 
 ```bash
 stop_workspace -all
+```
+
+## Additional Default Port Numbers 
+
+### JupyterLab
+
+| Command         | Port        | Factory    | Default  |
+| --------------- | ----------- | ---------- | -------  |
+| `start_jupyter` |  \***8888** | \***8888** | required |
+
+* Factory default port numbers
+
+To start JupyterLab:
+
+```bash
+start_jupyter
+```
+
+To view status of JupyterLab:
+
+```bash
+show_jupyter
+```
+
+To stop JupyterLab:
+
+```bash
+stop_jupyter
 ```
 
 ----
