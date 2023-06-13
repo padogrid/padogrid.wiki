@@ -2,7 +2,7 @@
 
 ---
 
-To simplify configuring virtual clusters, we identify common use cases in terms of seven (7) archetypes. Each archetype represents a messaging architecture that applications can select and apply based on their requirements.
+To simplify configuring virtual clusters, we identify common use cases in terms of eight (8) archetypes. Each archetype represents a messaging architecture that applications can select and apply based on their requirements.
 
 Each archetype defined in this section is presented in the bundle, [Mosquitto/MQTT Virtual Cluster Tutorial](https://github.com/padogrid/bundle-mosquitto-tutorial-virtual-clusters).
 
@@ -150,6 +150,25 @@ clusters:
 ```
 
 ![Archetype 7](images/mqtt-archetype7.drawio.png)
+
+---
+
+## Archetype 8
+
+Archetype 8 combines Archetype 1 (fan-in) and Archetype 2 (fan-out) to provide a *butterfly* architecture: **many publishers and many subscribers**. In Archetype 8, the `HaMqttClient` publishes and subscribes to all the brokers in the virutal cluster. This architecture is useful when edge devices are completely sandboxed and do not have access to MQTT brokers other than their `localhost` broker.
+
+```yaml
+clusters:
+  - name: curator
+    publisherType: ALL
+    connections:
+      - connection:
+          serverURIs: [tcp://localhost:1883-1892]
+```
+
+![Archetype 8](images/mqtt-archetype8.drawio.png)
+
+---
 
 ## References
 
