@@ -77,14 +77,14 @@ To create a workspaces volume and expose JupyterLab, Hazelcast, Prometheus, and 
 
 ```bash
 # docker
-docker run --name padogrid -d --rm \
+docker run --name padogrid -h padogrid -d --rm \
    --mount type=volume,source=padogrid,target=/opt/padogrid/workspaces \
    -p 8888:8888 -p 5701:5701 -p 5702:5702 -p 5703:5703 -p 8080:8080 \
    -p 9401:9401 -p 9402:9402 -p 9403:9403 -p 3000:3000 -p 9090:9090 \
    -e PADOGRID_HTTPS_ENABLED=true padogrid/padogrid
 
 # podman
-podman run --name padogrid -d --rm \
+podman run --name padogrid -h padogrid -d --rm \
    --mount type=volume,source=padogrid,target=/opt/padogrid/workspaces \
    -p 8888:8888 -p 5701:5701 -p 5702:5702 -p 5703:5703 -p 8080:8080 \
    -p 9401:9401 -p 9402:9402 -p 9403:9403 -p 3000:3000 -p 9090:9090 \
