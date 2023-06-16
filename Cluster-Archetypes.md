@@ -1,4 +1,4 @@
-**[◀️  Clustering MQTT](Clustering-MQTT) :link: [MQTT `perf_test` App ▶️](MQTT-perf_test-app)**
+**[◀️  Clustering MQTT](Clustering-MQTT) :link: [Enabling Mosquitto SSL/TLS ▶️](Enabling-Mosquitto-SSL-TLS)**
 
 ---
 
@@ -176,4 +176,4 @@ clusters:
 
 ---
 
-**[◀️  Clustering MQTT](Clustering-MQTT) :link: [MQTT `perf_test` App ▶️](MQTT-perf_test-app)**
+**[◀️  Clustering MQTT](Clustering-MQTT) :link: [Enabling Mosquitto SSL/TLS ▶️](Enabling-Mosquitto-SSL-TLS)**
