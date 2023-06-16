@@ -88,20 +88,49 @@ Output:
 
 ## 3. Configure Mosquitto brokers
 
+We now configure each broker with the generated certificates. Due to Mosquitto configuration limitations, we need to supply tailored configuration files for each broker. We do this by generating a TLS specific configuration file, `tls.conf`, for each broker. The following generates `tls.conf` in each broker's working directory.
+
 ```bash
-cd_cluster mosquitto_tls
-vi etc/mosquitto.conf
+# Change directory into the broker run directory
+cd_cluster mosquitto_tls/run
+
+# Generate tls.conf file for each broker.
+port=8883
+for i in *-0?; do
+cat > $i/tls.conf << EOF
+listener $port
+cafile ../../tls/ca/ca.crt
+certfile ../../tls/broker/broker.crt
+keyfile ../../tls/broker/broker.key
+require_certificate true
+EOF
+let port=port+1
+done
+unset port
 ```
 
-Enter the certficate file paths in `etc/mosquitto.conf` as follows.
+View generated `tls.conf` files.
 
-```shell
+```bash
+cat *-0?/tls.conf
+```
+
+Output:
+
+```console
+listener 8883
 cafile ../../tls/ca/ca.crt
-
-# Path to the PEM encoded server certificate.
 certfile ../../tls/broker/broker.crt
-
-# Path to the PEM encoded keyfile.
+keyfile ../../tls/broker/broker.key
+require_certificate true
+listener 8884
+cafile ../../tls/ca/ca.crt
+certfile ../../tls/broker/broker.crt
+keyfile ../../tls/broker/broker.key
+require_certificate true
+listener 8885
+cafile ../../tls/ca/ca.crt
+certfile ../../tls/broker/broker.crt
 keyfile ../../tls/broker/broker.key
 require_certificate true
 ```
