@@ -1,4 +1,4 @@
-**[◀️  Enabling Mosquitto SSL TLS(Enabling-Mosquitto-SSL-TLS) :link: [Redis CLASSPATH ▶️](Redis-CLASSPATH) :link: [Home ▶️](https://github.com/padogrid/padogrid/wiki/)**
+**[◀️  Enabling Mosquitto SSL TLS](Enabling-Mosquitto-SSL-TLS) :link: [Redis CLASSPATH ▶️](Redis-CLASSPATH) :link: [Home ▶️](https://github.com/padogrid/padogrid/wiki/)**
 
 ---
 
@@ -118,4 +118,4 @@ Stop Time: Fri Apr 21 15:00:00 EDT 2023
 
 ---
 
-**[◀️  Clustering MQTT](Clustering-MQTT) :link: [Redis CLASSPATH ▶️](Redis-CLASSPATH) :link: [Home ▶️](https://github.com/padogrid/padogrid/wiki/)**
+**[◀️  Enabling Mosquitto SSL TLS](Enabling-Mosquitto-SSL-TLS) :link: [Redis CLASSPATH ▶️](Redis-CLASSPATH) :link: [Home ▶️](https://github.com/padogrid/padogrid/wiki/)**
