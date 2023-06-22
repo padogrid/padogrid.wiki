@@ -104,7 +104,7 @@ Once installed, change directory to `simulator` and run the `chart` command as f
 ```bash
 cd_app simulator/bin_sh
 ./build_app
-./chart -t edge/broker1/sin
+./chart -t edge/broker1/sine
 ```
 
 The simulator in each `padogrid-mqtt` container publishes to numerous topics. You can find the topic names from the `vc_subscribe` output or the `simulator.yaml` file.
