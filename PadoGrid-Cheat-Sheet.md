@@ -38,31 +38,34 @@ OPTIONS
              One of the PadoGrid commands listed below.
 
 COMMANDS
-add_cluster		install_padogrid	remove_cluster		start_pod
-add_member		install_rwe		remove_docker		start_workspace
-add_node		kill_cluster		remove_group		stop_cluster
-build_pod		kill_group		remove_k8s		stop_group
-cd_app			kill_member		remove_member		stop_jupyter
-cd_cluster		kill_rwe		remove_node		stop_member
-cd_docker		kill_workspace		remove_pod		stop_pod
-cd_k8s			list_apps		remove_workspace	stop_rwe
-cd_pod			list_clusters		setenv.sh		stop_workspace
-cd_rwe			list_docker		show_bundle		switch_cluster
-cd_workspace		list_groups		show_cluster		switch_group
-change_version		list_k8s		show_group		switch_pod
-clean_cluster		list_pods		show_jupyter		switch_rwe
-create_app		list_rwes		show_log		switch_workspace
-create_bundle		list_workspaces		show_pod		uninstall_product
-create_cluster		make_cluster		show_products		update_products
-create_docker		open_jupyter		show_rwe		vm_copy
-create_group		open_vscode		show_workspace		vm_deploy_bundle
-create_k8s		padogrid		shutdown_cluster	vm_deploy_padogrid
-create_pod		pwd_cluster		shutdown_rwe		vm_download
-create_rwe		pwd_group		shutdown_workspace	vm_exec
-create_workspace	pwd_pod			start_cluster		vm_install
-find_padogrid		pwd_rwe			start_group		vm_show_products
-help_padogrid		pwd_workspace		start_jupyter		vm_sync
-install_bundle		remove_app		start_member		vm_test
+add_cluster		install_rwe		remove_member		stop_mc
+add_member		kill_cluster		remove_node		stop_member
+add_node		kill_group		remove_pod		stop_pod
+build_pod		kill_member		remove_workspace	stop_rwe
+cd_app			kill_rwe		setenv.sh		stop_workspace
+cd_cluster		kill_workspace		show_bundle		switch_cluster
+cd_docker		list_apps		show_cluster		switch_group
+cd_k8s			list_clusters		show_group		switch_pod
+cd_pod			list_docker		show_jupyter		switch_rwe
+cd_rwe			list_groups		show_log		switch_workspace
+cd_workspace		list_k8s		show_mc			tools
+change_version		list_pods		show_pod		uninstall_product
+clean_cluster		list_rwes		show_products		update_products
+cp_sub			list_workspaces		show_rwe		vc_publish
+create_app		make_cluster		show_workspace		vc_start
+create_bundle		open_jupyter		shutdown_cluster	vc_subscribe
+create_cluster		open_vscode		shutdown_rwe		vm_copy
+create_docker		padogrid		shutdown_workspace	vm_deploy_bundle
+create_group		pwd_cluster		start_cluster		vm_deploy_padogrid
+create_k8s		pwd_group		start_group		vm_download
+create_pod		pwd_pod			start_jupyter		vm_exec
+create_rwe		pwd_rwe			start_mc		vm_install
+create_script		pwd_workspace		start_member		vm_show_products
+create_workspace	remove_app		start_pod		vm_sync
+find_padogrid		remove_cluster		start_workspace		vm_test
+help_padogrid		remove_docker		stop_cluster
+install_bundle		remove_group		stop_group
+install_padogrid	remove_k8s		stop_jupyter
 
 SUMMARY
    PadoGrid commands are bash scripts grouped and identifiable by prefixes and postfixes as shown
@@ -70,7 +73,7 @@ SUMMARY
    some of the product native commands.
 
    Prefixes
-      cp_ (Hazelcast CP Subsystem), t_ (tools), vm_ (VMs).
+      cp_ (Hazelcast CP Subsystem), t_ (tools), vc_ (Virtual Clusters), vm_ (VMs).
 
    Postfixes
       _app, _bundle, _cluster, _datanode, _docker, _group, _jupyter, _k8s, _leader, _locator, _master, _member,
@@ -273,12 +276,15 @@ SUMMARY
       cp_show_group_names        Display all CP group names in the specified cluster
       cp_show_members            Display all active CP members in the specified cluster in the specified cluster
 
+   Virtual Clusters (MQTT)
+      vc_publish                 Publish messages to an MQTT virtual cluster
+      vc_start                   Start MQTT virtual clusters
+      vc_subscribe               Subscribe to the specified topic filter in the specified MQTT virtual cluster
+
    MISCELLANEOUS
       find_padogrid              Find the specified installation in all RWEs
       help_padogrid              Display PadoGrid help page
       install_padogrid           Install Padogrid and downloable products
-      show_products              Display installed product versions
       uninstall_product          Uninstall the specified product version
       update_products            Iteratively add or update product versions in the current RWE
-      vm_show_products           Display installed product versions in all VMs
 ```
