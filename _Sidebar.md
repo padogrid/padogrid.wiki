@@ -133,6 +133,7 @@
 - [Clustering MQTT](https://github.com/padogrid/padogrid/wiki/Clustering-MQTT)
 - [Cluster Archetypes](https://github.com/padogrid/padogrid/wiki/Cluster-Archetypes)
 - [Enabling Mosquitto SSL/TLS](https://github.com/padogrid/padogrid/wiki/Enabling-Mosquitto-SSL-TLS)
+- [Mosquitto Docker Compose](https://github.com/padogrid/padogrid/wiki/Mosquitto-Docker-Compose)
 - [MQTT perf_test App](https://github.com/padogrid/padogrid/wiki/MQTT-perf_test-App)
 
 **Redis**

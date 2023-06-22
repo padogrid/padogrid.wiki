@@ -1,4 +1,4 @@
-**[◀️  Clustering MQTT](Clustering-MQTT) :link: [MQTT `perf_test` App ▶️](MQTT-perf_test-app)**
+**[◀️  Clustering MQTT](Clustering-MQTT) :link: [Mosquitto Docker Compose ▶️](Mosquitto-Docker-Compose)**
 
 ---
 
@@ -276,4 +276,4 @@ stop_cluster
 
 ---
 
-**[◀️  Clustering MQTT](Clustering-MQTT) :link: [MQTT `perf_test` App ▶️](MQTT-perf_test-app)**
+**[◀️  Clustering MQTT](Clustering-MQTT) :link: [Mosquitto Docker Compose ▶️](Mosquitto-Docker-Compose)**

@@ -2,7 +2,7 @@
 
 ---
 
-This article describes how to create a Docker environment and launch a Hazelcast cluster using `docker-compose`.
+This page describes how to create a Docker environment and launch a Hazelcast cluster using `docker-compose`.
 
 :exclamation: You must first install Docker and Docker Compose. See [References](#References) for download links.
 
@@ -91,7 +91,7 @@ If you have changed the Hazelcast cluster name, then add the `<cluster-name>` el
 </hazelcast>
 ```
  
-## Tear Down
+## Teardown
 
 Ctrl-C from the `docker-compose up` command and prune the containers.
 
