@@ -15,80 +15,48 @@ docker-compose up
 - [SnappyData Docker Compose](SnappyData-Docker-Compose)
 
 
-## Running PadoGrid using Docker and Podman
+## Docker Hub
 
 PadoGrid Docker images are available at the following link in Docker Hub:
 
 - https://hub.docker.com/repository/docker/padogrid/padogrid
 
-You can run it using `docker` or `podman` as folllows.
+## Starting PadoGrrid Container
+
+It is recommended that you start PadoGrid with a volume mounted to save your PadoGrid environment. Note that you can also share the same volume with more than one PadoGrid container.
+
+The following creates a padogrid volume and exposes JupyterLab, Hazelcast, Mosquitto, Prometheus, and Grafana ports:
 
 ```bash
 # docker
-docker run -it --rm padogrid/padogrid bash
+docker run --name padogrid -h padogrid -d \
+   --mount type=volume,source=padogrid,target=/opt/padogrid \
+   -p 8888:8888 -p 5701:5701 -p 5702:5702 -p 5703:5703 -p 8080:8080 \
+   -p 9401:9401 -p 9402:9402 -p 9403:9403 -p 3000:3000 -p 9090:9090 \
+   -e PADOGRID_HTTPS_ENABLED=true padogrid/padogrid
 
 # podman
-podman run -it --rm padogrid/padogrid bash
+podman run --name padogrid -h padogrid -d \
+   --mount type=volume,source=padogrid,target=/opt/padogrid \
+   -p 8888:8888 -p 5701:5701 -p 5702:5702 -p 5703:5703 -p 8080:8080 \
+   -p 1883:1883 -p 1884:1883 -p 1885:1883 -p 5703:5703 \
+   -p 9401:9401 -p 9402:9402 -p 9403:9403 -p 3000:3000 -p 9090:9090 \
+   -e PADOGRID_HTTPS_ENABLED=true padogrid/padogrid
 ```
 
-PadoGrid creates workspaces in the container's `/opt/padogrid/workspaces`. If you want to keep your workspaces contents, then you can create a volumen as follows.
-
-```bash
-# docker
-docker run -it --rm --mount type=volume,source=padogrid,target=/opt/padogrid/workspaces padogrid/padogrid bash
-
-# podman
-docker run -it --rm --mount type=volume,source=padogrid,target=/opt/padogrid/workspaces padogrid/padogrid bash
-```
-
-Starting PadoGrid 0.9.22, JupyterLab is a part of PadoGrid Docker images. The PadoGrid container exposes port `8888`, allowing end users to access PadoGrid workspaces from their browsers.
-
-To Use JupyterLab, start the PadoGrid container as follows. 
-
-```bash
-# docker
-docker run --name padogrid -d --rm -p 8888:8888 padogrid/padogrid
-docker run --name padogrid -d --rm --mount type=volume,source=padogrid,target=/opt/padogrid/workspaces -p 8888:8888 padogrid/padogrid
-
-# podman
-podman run --name padogrid -d --rm -p 8888:8888 padogrid/padogrid
-podman run --name padogrid -d --rm --mount type=volume,source=padogrid,target=/opt/padogrid/workspaces -p 8888:8888 padogrid/padogrid
-```
-
-- PadoGrid URL: http://0.0.0.0:8888
-- Password: `padogrid`
-
-To start the PadoGrid container with HTTPS enabled:
-
-```bash
-# docker
-docker run --name padogrid -d --rm -p 8888:8888 -e PADOGRID_HTTPS_ENABLED=true padogrid/padogrid
-docker run --name padogrid -d --rm --mount type=volume,source=padogrid,target=/opt/padogrid/workspaces -p 8888:8888 -e PADOGRID_HTTPS_ENABLED=true padogrid/padogrid
-
-# podman
-podman run --name padogrid -d --rm -p 8888:8888 -e PADOGRID_HTTPS_ENABLED=true padogrid/padogrid
-podman run --name padogrid -d --rm --mount type=volume,source=padogrid,target=/opt/padogrid/workspaces -p 8888:8888 -e PADOGRID_HTTPS_ENABLED=true padogrid/padogrid
-```
+### Login from browser
 
 - PadoGrid URL: https://0.0.0.0:8888
 - Password: `padogrid`
 
-To create a workspaces volume and expose JupyterLab, Hazelcast, Prometheus, and Grafana ports:
+### Login from shell
 
 ```bash
-# docker
-docker run --name padogrid -h padogrid -d --rm \
-   --mount type=volume,source=padogrid,target=/opt/padogrid/workspaces \
-   -p 8888:8888 -p 5701:5701 -p 5702:5702 -p 5703:5703 -p 8080:8080 \
-   -p 9401:9401 -p 9402:9402 -p 9403:9403 -p 3000:3000 -p 9090:9090 \
-   -e PADOGRID_HTTPS_ENABLED=true padogrid/padogrid
+# Docker
+docker exec -it padogrid /bin/bash
 
-# podman
-podman run --name padogrid -h padogrid -d --rm \
-   --mount type=volume,source=padogrid,target=/opt/padogrid/workspaces \
-   -p 8888:8888 -p 5701:5701 -p 5702:5702 -p 5703:5703 -p 8080:8080 \
-   -p 9401:9401 -p 9402:9402 -p 9403:9403 -p 3000:3000 -p 9090:9090 \
-   -e PADOGRID_HTTPS_ENABLED=true padogrid/padogrid
+# Podman
+poman exec -it padogrid /bin/bash
 ```
 
 | Port | For                         |
@@ -98,6 +66,9 @@ podman run --name padogrid -h padogrid -d --rm \
 | 5702 | Hazelcast Member 2          |
 | 5703 | Hazelcast Member 3          |
 | 8080 | Hazelcast Management Center |
+| 1883 | Mosquitto Broker 1          |
+| 1884 | Mosquitto Broker 2          |
+| 1885 | Mosquitto Broker 3          |
 | 8888 | JupyterLab                  |
 | 9090 | Prometheus                  |
 | 9401 | Hazelcast Member 1 Debug    |
@@ -105,6 +76,18 @@ podman run --name padogrid -h padogrid -d --rm \
 | 9403 | Hazelcast Member 3 Debug    |
 
 For a complete list of port numbers, see [Default Port Numbers](Default-Port-Numbers) .
+
+## Removing PadoGrid Container 
+
+```bash
+# docker
+docker stop padogrid
+docker rm padogrid
+
+# podman
+docker stop padogrid
+docker rm padogrid
+```
 
 ---
 
