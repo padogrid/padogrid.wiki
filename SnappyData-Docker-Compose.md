@@ -4,7 +4,7 @@
 
 # SnappyData Docker Compose
 
-This article describes how to create a Docker environment and launch a SnappyData cluster using `docker-compose`.
+This page describes how to create a Docker environment and launch a SnappyData cluster using `docker-compose`.
 
 :exclamation: You must first install Docker and Docker Compose. See [References](#References) for download links.
 
