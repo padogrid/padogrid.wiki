@@ -12,6 +12,7 @@ docker-compose up
 
 - [Geode Docker Compose](Geode-Docker-Compose)
 - [Hazelcast Docker Compose](Hazelcast-Docker-Compose)
+- [Mosquitto Docker Compose](Mosquitto-Docker-Compose)
 - [SnappyData Docker Compose](SnappyData-Docker-Compose)
 
 
