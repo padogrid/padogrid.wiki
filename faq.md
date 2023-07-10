@@ -37,6 +37,10 @@
 
 1. [I'm getting **"Unknown protocol: CP2"** exceptions in the Hazelcast member log files when I run a client.](faq-Unknown-protocol-CP2-exceptions-in-the-Hazelcast-member-log-files-when-I-run-a-client)
 
+## Mosquitto
+
+1. [I'm gettng "Exception in thread "main" java.lang.ClassCastException: **class org.bouncycastle.asn1.pkcs.PrivateKeyInfo cannot be cast to class org.bouncycastle.openssl.PEMKeyPair"**.](faq-PEMKeyPair)
+
 ## Linux
 
 1. [On Linux, how do I fix **"java.lang.OutOfMemoryError : unable to create new native Thread"**?](faq-On-Linux-how-do-I-fix-java.lang.OutOfMemoryError-unable-to-create-new-native-Thread)
