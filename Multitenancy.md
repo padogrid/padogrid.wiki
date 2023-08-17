@@ -54,7 +54,7 @@ sudo passwd padogrid
 sudo usermod -aG sudo padogrid
 ```
 
-- Red Hat Add padogrid the wheel group
+- Red Hat - Add `padogrid` in the `wheel` group
 
 ``` bash
 sudo usermod -aG wheel padogrid
