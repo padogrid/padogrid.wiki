@@ -6,7 +6,7 @@ As with other products, we install Miniconda3 in the PadoGrid's `products` direc
 
 ### 1. Install Miniconda3
 
-**x86_64:**
+**liunx/amd64 (x86_64):**
 
 ```bash
 cd $PADOGRID_ENV_BASE_PATH/downloads
@@ -14,7 +14,7 @@ curl -sSL -O https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.
 bash Miniconda3-latest-Linux-x86_64.sh  -b -p $PADOGRID_ENV_BASE_PATH/products/miniconda3
 ```
 
-**aarch64:**
+**linux/arm64 (aarch64):**
 
 ```bash
 cd $PADOGRID_ENV_BASE_PATH/downloads
