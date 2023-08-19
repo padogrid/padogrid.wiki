@@ -22,6 +22,7 @@
 1. [Is there a way to try out all of the PadoGrid supported products at once without manually verifying port conflicts?](faq-Is-there-a-way-to-try-out-all-of-the-supported-products-at-once)
 1. [How do I setup **multi-tenant** PadoGrid workspaces?](faq-How-do-I-setup-multi-tenant-PadoGrid-workspaces)
 1. [In my environment, PadoGrid bash auto-completion prepends `\` to environment variables. How do I fix this?](faq-PadoGrid-bash-auto-completion-prepends-backslash-to-environment-variables)
+1. [How do I install Miniconda3 in PadoGrid environment?](faq-How-do-I-install-Miniconda3-in-PadoGrid-environment)
 
 ## Error Messages
 
