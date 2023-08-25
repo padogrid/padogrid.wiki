@@ -70,11 +70,55 @@ docker exec -it padogrid /bin/bash
 
 From inside the container, install the X11 server and run your GUI apps.
 
+:pencil2: The following works with **padogrid/padogrid:0.9.28+** images which include X11 client packages. Starting 0.9.28, PadoGrid Docker images are built on Ubuntu instead of Alpine in order to provide better support for Python and AI/ML bundles.
+
+**Ubuntu**
+
+From your host OS get <token> by running the following.
+
+```bash
+xauth list
+```
+
+Output:
+
+```console
+myhost.local/unix:0  MIT-MAGIC-COOKIE-1  2a7842352bdc123b2cf92c01bf0e822b
+```
+
+Copy the entire line of the output of `xauth list`.
+
+From inside the container execute the following.
+
+```bash
+# Install xauth and add your token to .Xauthority
+sudo install -y xauth
+touch ~/.Xauthority
+
+# Add the copied line to .Xauthority. Depending on your Docker environment, you may
+# need to replace the host name, e.g., `myhost.local/unix` with the host IP address.
+xauth add myhost.local/unix:0  MIT-MAGIC-COOKIE-1  2a7842352bdc123b2cf92c01bf0e822b
+xauth list
+
+# Run your GUI app
+install_padogrid -product hazelcast-desktop
+update_products -product hazelcast-desktop
+create_app -product hazelcast -app desktop
+cd_app desktop/bin_sh
+./desktop
+```
+
+You should see the desktop display on your screen.
+
+**Alpine**
+
 ```bash
 # Install X11 server
 sudo apk add xfce4 lxdm mesa-dri-gallium
 
 # Run your GUI app
+install_padogrid -product hazelcast-desktop
+update_products -product hazelcast-desktop
 create_app -product hazelcast -app desktop
 cd_app desktop/bin_sh
 ./desktop

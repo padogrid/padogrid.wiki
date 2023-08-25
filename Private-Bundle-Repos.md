@@ -1,4 +1,4 @@
-**[◀️ User Bundle Catalogs](User-Bundle-Catalogs) :link: [Gitea Repos ▶️](Gitea-Repos)**
+**[◀️ User Bundle Catalogs](User-Bundle-Catalogs) :link: [Running Bundles in Container ▶️](Running-Bundles-in-Container)**
 
 ---
 
@@ -115,5 +115,4 @@ install_bundle -connect ssh -user user1 -download bundle-hazelcast-4-k8s-minishi
 
 ---
 
-**[◀️ User Bundle Catalogs](User-Bundle-Catalogs) :link: [Gitea Repos ▶️](Gitea-Repos)**
-
+**[◀️ User Bundle Catalogs](User-Bundle-Catalogs) :link: [Running Bundles in Container ▶️](Running-Bundles-in-Container)**
