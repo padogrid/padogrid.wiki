@@ -1,4 +1,4 @@
-**[◀️  Gitea Repos](Gitea-Repo) :link: [Tested Vagrant Boxes ▶️](Tested-Vagrant-Boxes)**
+**[◀️  Gitea Repos](Gitea-Repos) :link: [Tested Vagrant Boxes ▶️](Tested-Vagrant-Boxes)**
 
 ---
 
@@ -440,4 +440,4 @@ remove_pod -pod mypod
 
 ---
 
-**[◀️  Gitea Repos](Gitea-Repo) :link: [Tested Vagrant Boxes ▶️](Tested-Vagrant-Boxes)**
+**[◀️  Gitea Repos](Gitea-Repos) :link: [Tested Vagrant Boxes ▶️](Tested-Vagrant-Boxes)**
