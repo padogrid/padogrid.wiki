@@ -1,4 +1,4 @@
-**[◀️ Running Bundles in Containter](Running-Bundles-in-Containter) :link: [Understanding PadoGrid Pods ▶️](Understanding-Padogrid-Pods)**
+**[◀️ Running Bundles in Container](Running-Bundles-in-Containter) :link: [Understanding PadoGrid Pods ▶️](Understanding-Padogrid-Pods)**
 
 ---
 
@@ -54,4 +54,4 @@ lib/
 
 ---
 
-**[◀️ Running Bundles in Containter](Running-Bundles-in-Containter) :link: [Understanding PadoGrid Pods ▶️](Understanding-Padogrid-Pods)**
+**[◀️ Running Bundles in Container](Running-Bundles-in-Containter) :link: [Understanding PadoGrid Pods ▶️](Understanding-Padogrid-Pods)**
