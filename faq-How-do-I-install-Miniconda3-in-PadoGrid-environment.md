@@ -1,8 +1,8 @@
 ## How do I install Miniconda3 in PadoGrid environment?
 
-Miniconda3 can be installed anywhere on your file system. However, by making it part of PadoGrid, you can maintaine all of the products in one place. This is especially desireable if you are using a PadoGrid container for running bundles.
+Miniconda3 can be installed anywhere on your file system. However, by making it part of PadoGrid, you can maintain all of the products in one place. This is especially desirable if you are using a PadoGrid container for running bundles. By mounting the entire `/opt/padogrid` directory in the container, you can reinstate the same PadoGrid environment including Miniconda3 when you restart the container.
 
-As with other products, we install Miniconda3 in the PadoGrid's `products` directory as follows.
+As with other products, install Miniconda3 in the PadoGrid's `products` directory as follows.
 
 ### 1. Install Miniconda3
 
