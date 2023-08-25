@@ -1,4 +1,4 @@
-**[◀️ PadoGrid Addon Jars](PadoGrid-Addon-Jars) :link: [Running Bundles in Container ▶️](Running-Bundles-in-Container)**
+**[◀️ Private Bundle Repos](Private-Bundle-Repos) :link: [Running Bundles in Container ▶️](Running-Bundles-in-Container)**
 
 ---
 
@@ -93,4 +93,4 @@ install_bundle -githost gitea -download bundle-hazelcast-4-k8s-minishift
 
 ---
 
-**[◀️ PadoGrid Addon Jars](PadoGrid-Addon-Jars) :link: [Running Bundles in Container ▶️](Running-Bundles-in-Container)**
+**[◀️ Private Bundle Repos](Private-Bundle-Repos) :link: [Running Bundles in Container ▶️](Running-Bundles-in-Container)**
