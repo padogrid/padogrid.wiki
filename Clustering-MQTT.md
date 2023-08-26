@@ -16,7 +16,7 @@ start_cluster
 
 PadoGrid includes two (2) MQTT client commands for publishing and subscribing to [virtual clusters](#virtual-clusters): `vc_publish` and `vc_subscribe`. They work similarly as Mosquitto's `mosquitto_pub` and `mosquitto_sub` except that they can publish and subscribe to one or more brokers via a virtual cluster. They are also fully integrated with PadoGrid's MQTT clusters such that they automatically create a virtual cluster over a physical cluster. This feature is shown in the following examples.
 
-**Terminal 1**
+![Terminal 1](images/terminal.png) Terminal 1
 
 ```bash
 # Virtual cluster subscription
@@ -28,7 +28,7 @@ mosquitto_sub -p 1884 -t test/#
 mosquitto_sub -p 1885 -t test/#
 ```
 
-**Terminal 2**
+![Terminal 2](images/terminal.png) Terminal 2
 
 ```bash
 # Virtual cluster publication
@@ -65,7 +65,7 @@ PadoGrid also provides the `perf_test` app for measuring MQTT broker performance
 
 Open two terminals and execute the following.
 
-**Terminal 1**
+![Terminal 1](images/terminal.png) Terminal 1
 
 ```bash
 create_app -product mosquitto -app perf_test -name perf_test_mosquitto
@@ -73,7 +73,7 @@ cd_app perf_test_mosquitto/bin_sh
 ./subscribe_topic test/#
 ```
 
-**Terminal 2**
+![Terminal 2](images/terminal.png) Terminal 2
 
 ```bash
 cd_app perf_test_mosquitto/bin_sh
@@ -242,7 +242,7 @@ clusters:
           serverURIs: [tcp://localhost:32001-32010]
 ```
 
-A common use case of bridging incoming messages is to place the bridge app in DMZ between firewalls to provide access to the edge devices to enterprise applications as shown in the diagram below. However, this way of bridging does not provide the HA service since the bridge app itself cannot be clustered. Data loss may occur if the bridge app fails.
+A common use case for bridging incoming messages is to place the bridge app in DMZ between firewalls to provide access to the edge devices to enterprise applications as shown in the diagram below. However, this way of bridging does not provide the HA service since the bridge app itself cannot be clustered. Data loss may occur if the bridge app fails.
 
 ![MQTT In Bridge](images/mqtt-in-bridge.drawio.png)
 
