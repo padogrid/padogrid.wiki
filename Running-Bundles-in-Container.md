@@ -20,7 +20,7 @@ For intern bundles that are equipped with GUI apps, you can use X11 to display t
 
 *The PadoGrid versions previous to 0.9.28-SNAPSHOT-3 do not include X11 client packages and hence, you must install them manually.*
 
-### 1. Install and run X11 Server
+### 1. From host OS
 
 First, install and run X11 Server on you host OS following the link that applies to your OS.
 
@@ -28,9 +28,7 @@ First, install and run X11 Server on you host OS following the link that applies
 - Windows: [Xming](http://www.straightrunning.com/XmingNotes/), [MobaXterm](https://mobaxterm.mobatek.net/)
 - Linux: Install X11 Server package. For example, on Ubuntu, `sudo apt install xorg openbox`.
 
-### 2. From host OS
-
-List the display authorization entries. 
+Upon complestion of X11 Server installation, list the display authorization entries. 
 
 ```bash
 xauth list
@@ -69,7 +67,7 @@ oc run padogrid --image=docker.io/padogrid/padogrid
 oc exec -it padogrid -- bash
 ```
 
-### 3. From inside the container
+### 2. From inside the container
 
 Run `ping` to verify that your host OS is reachable from the container.
 
