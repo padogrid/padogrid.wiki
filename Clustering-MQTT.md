@@ -103,6 +103,8 @@ clusters:
 
 ![Virtual Cluster](images/mqtt-virtual-cluster.drawio.png)
 
+See [Default `HaMqttClient` Configuration File](https://github.com/padogrid/padogrid/blob/develop/padogrid-mqtt/src/main/resources/mqttv5-client.yaml) for details.
+
 The `persistence` element defines the Paho's persistence settings. `HaMqttClient` supports Paho's `MemoryPersistence` and `MqttDefaultFilePersistence` along with application custom classes. The `properties` element defines the arguments to the persistence class. In the example, it sets the `path` property to the system property `persistence.dir`, which `perf_test` supplies with the JVM argument `-Dpersistence.dir`.
 
 :pencil2: You can pass in system properties using the `${}` notation and environment variables using the `${env:}` notation in the configuration file.
