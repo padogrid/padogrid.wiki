@@ -54,7 +54,7 @@ QoS 2 guarantees that each message is received only once by the receiver.
 
 Our solution is compliant with this service level since it guarantees the message will not be delivered if there is a broker communication failure. We can safely resend the failed message to another broker with QoS 2 still intact.
 
-## Solution: `HaMqttClient`
+## Solution: [`HaMqttClient`](https://github.com/padogrid/padogrid/blob/develop/padogrid-mqtt/README.md)
 
 `HaMqttClient` takes a novel approach of clustering servers from the client side. It includes support for clustering MQTT brokers (Mosquitto and others) by periodically probing and capturing network reachable brokers. It treats each broker as a standalone server and reels in if detected to its live broker list. For all client MQTT operations, it only uses the brokers in the live list. This means it performs load balancing and failover only on the live brokers for any client operations. This makes it fast and seamless.
 

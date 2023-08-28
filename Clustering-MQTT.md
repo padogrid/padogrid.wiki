@@ -4,7 +4,7 @@
 
 ## Starting Mosquitto Cluster
 
-PadoGrid clusters Mosquitto brokers like any other clustering products. The same cluster lifecycle management commands apply to Mosquitto brokers. For example, the following commands create and run a new default cluster named `mymosquitto` consisting of three (3) Mossquitto brokers.
+[PadoGrid clusters Mosquitto brokers](https://github.com/padogrid/padogrid/blob/develop/padogrid-mqtt/README.md) like any other clustering products. The same cluster lifecycle management commands apply to Mosquitto brokers. For example, the following commands create and run a new default cluster named `mymosquitto` consisting of three (3) Mossquitto brokers.
 
 ```bash
 make_cluster -product mosquitto
@@ -34,7 +34,8 @@ mosquitto_sub -p 1885 -t test/#
 # Virtual cluster publication
 vc_publish -t test/topic1 -m "hello, world"
 
-# Mosquitto equivalent of vc_publish. mosquitto_pub cannot achieve this except to conditionally target each endpoint.
+# Mosquitto equivalent of vc_publish. mosquitto_pub cannot achieve this except to conditionally
+# target each endpoint.
 for port in 1883 1884 1885; do
    if [ "$(mosquitto_pub -p $port -t test/topic1 -m "hello, world" 2>&1 > /dev/null)" == "" ]; then
        break;
