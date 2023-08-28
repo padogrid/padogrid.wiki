@@ -16,9 +16,9 @@ All intern bundles are runnable inside a PadoGrid container since they do not ha
 
 For intern bundles that are equipped with GUI apps, you can use X11 to display them on your host OS.
 
-**X11 PadoGrid Docker Image:** 0.9.28-SNAPSHOT-4+
+**X11 PadoGrid Docker Image:** 0.9.28+
 
-*The PadoGrid versions previous to 0.9.28-SNAPSHOT-4 do not include X11 client packages and hence, you must install them manually.*
+*The PadoGrid container image versions previous to 0.9.28 do not include X11 client packages and hence, you must install them manually.*
 
 ### 1. From host OS
 
