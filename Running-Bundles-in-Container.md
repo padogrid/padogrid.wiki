@@ -22,13 +22,13 @@ For intern bundles that are equipped with GUI apps, you can use X11 to display t
 
 ### 1. From host OS
 
-First, install and run X11 Server on you host OS following the link that applies to your OS.
+First, install and run an X11 server on you host OS following the link that applies to your OS.
 
 - macOS: [XQuartz](https://www.xquartz.org/)
 - Windows: [Xming](http://www.straightrunning.com/XmingNotes/), [MobaXterm](https://mobaxterm.mobatek.net/)
-- Linux: Install X11 Server package. For example, on Ubuntu, `sudo apt install xorg openbox`.
+- Linux: Use the package manager to install X11 packages. For example, on Ubuntu, `sudo apt install xorg openbox`.
 
-Upon completion of X11 Server installation, list the display authorization entries. 
+Upon completion of installing and running X11, list the display authorization entries.
 
 ```bash
 xauth list
@@ -69,13 +69,7 @@ oc exec -it padogrid -- bash
 
 ### 2. From inside the container
 
-Run `ping` to verify that your host OS is reachable from the container.
-
-```bash
-ping 192.168.1.10
-```
-
-Copy/paste the display authorization entry to the `xauth add` command as follows.
+Copy/paste the display authorization entry to the `xauth add` command and set the `DISPLAY`  environment variable as follows.
 
 ```
 touch ~/.Xauthority
