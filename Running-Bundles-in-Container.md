@@ -28,7 +28,7 @@ First, install and run X11 Server on you host OS following the link that applies
 - Windows: [Xming](http://www.straightrunning.com/XmingNotes/), [MobaXterm](https://mobaxterm.mobatek.net/)
 - Linux: Install X11 Server package. For example, on Ubuntu, `sudo apt install xorg openbox`.
 
-Upon complestion of X11 Server installation, list the display authorization entries. 
+Upon completion of X11 Server installation, list the display authorization entries. 
 
 ```bash
 xauth list
