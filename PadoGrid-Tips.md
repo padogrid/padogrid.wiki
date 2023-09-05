@@ -1,0 +1,45 @@
+![PadoGrid](https://github.com/padogrid/padogrid/raw/develop/images/padogrid-3d-16x16.png) [*PadoGrid*](https://github.com/padogrid) | [*Catalogs*](https://github.com/padogrid/catalog-bundles/blob/master/all-catalog.md) | [*Manual*](https://github.com/padogrid/padogrid/wiki) | [*FAQ*](https://github.com/padogrid/padogrid/wiki/faq) | [*Releases*](https://github.com/padogrid/padogrid/releases) | [*Templates*](https://github.com/padogrid/padogrid/wiki/Using-Bundle-Templates) | [*Pods*](https://github.com/padogrid/padogrid/wiki/Understanding-Padogrid-Pods) | [*Kubernetes*](https://github.com/padogrid/padogrid/wiki/Kubernetes) | [*Docker*](https://github.com/padogrid/padogrid/wiki/Docker) | [*Apps*](https://github.com/padogrid/padogrid/wiki/Apps) | [*Quick Start*](https://github.com/padogrid/padogrid/wiki/Quick-Start)
+
+---
+
+# PadoGrid Tips
+
+1. Want to try PadoGrid without installing it on your host? [PadoGrid Tutorial](https://github.com/padogrid/bundle-none-tutorial-padogrid) shows you how.
+
+1. In need of MQTT brokers with High Availability? Checkout the [archetypes](https://github.com/padogrid/padogrid/wiki/Cluster-Archetypes) offered by [`HaMqttClient`](https://github.com/padogrid/padogrid/blob/develop/padogrid-mqtt/README.md).
+
+1. Want to forecast future events in real time? [Neural Network: LSTM RNN](https://github.com/padogrid/bundle-hazelcast-5-app-ml_lstm-cluster-ml_jet).
+
+1. In need of benchmarking IMDG products? [IMDG Product Benchmark Tests](https://github.com/padogrid/bundle-none-imdg-benchmark-tests).
+
+1. New to Hazelcast? Come and play in [PadoGrid Hazelcast Playground](https://github.com/padogrid/bundle-hazelcast-5-playground-python).
+
+1. Checkout the [bundle catalogs](https://github.com/padogrid/catalog-bundles/blob/master/all-catalog.md) for a large collection of ready-to-run use cases.
+
+1. Using Power BI with GemFire? [Bundle: Power BI](https://github.com/padogrid/bundle-geode-1-app-perf_test_powerbi-cluster-powerbi) provides step-by-step instructions.
+
+1. Need a continuous numerical data feed simulator? Try [Data Feed Simulator](https://github.com/padogrid/bundle-none-app-simulator).
+
+1. Want to learn how to configure HAProxy for TLS termination? [Configuring HAProxy for TLS Termination - Mosquitto, Grafana, Prometheus, Hazelcast Management Center](https://github.com/padogrid/bundle-none-tutorial-docker-haproxy).
+
+1. Working with Avro and Kryo? Pick one: [Geode/GemFire Kryo/Avro Code Generator](https://github.com/padogrid/bundle-geode-1-app-kryo_codegen) or [Hazelcast Kryo/Avro Code Generator](https://github.com/padogrid/bundle-hazelcast-4n5-app-kryo_codegen).
+
+1. What happens when a cluster split-brain occurs in Geode/GemFire? [Geode/GemFire Split-Brain](https://github.com/padogrid/bundle-geode-1-app-perf_test_sb-cluster-sb).
+
+1. What happens when a cluster split-brain occurs in Hazelcast? [Hazelcast Split-Brain](https://github.com/padogrid/bundle-hazelcast-3-app-perf_test_sb-cluster-sb).
+
+1. Testing cluster scalability? It's as simple as running [`add_member`/`remove_member`](https://github.com/padogrid/padogrid/wiki/Running-Clusters) in PadoGrid.
+
+1. Monitor Hazelcast with Grafana/Prometheus. [Hazelcast Grafana App](https://github.com/padogrid/padogrid/wiki/Hazelcast-Grafana-App).
+
+1. Monitor Geode/GemFire with Grafana/Prometheus. [Geode Grafana App](https://github.com/padogrid/padogrid/wiki/Geode-Grafana-App).
+
+1. Try Geode/GemFire WAN an easy way. [Geode/GemFire WAN](https://github.com/padogrid/bundle-geode-1-app-perf_test_wan-cluster-ln-ny).
+
+1. How do I integrate database with Geode/GemFire? [GemFire/Geode and MySQL Sync](https://github.com/padogrid/bundle-geode-1-docker-dbsync_mysql).
+
+1. Hands on integration: Database-->Kafka-->Geode/GemFire-->Power BI. Over 20 endpoints. [Debezium-ksqlDB-Confluent Geode Connector](https://github.com/padogrid/bundle-geode-1-docker-debezium_ksqldb_confluent)
+
+---
+
+![PadoGrid](https://github.com/padogrid/padogrid/raw/develop/images/padogrid-3d-16x16.png) [*PadoGrid*](https://github.com/padogrid) | [*Catalogs*](https://github.com/padogrid/catalog-bundles/blob/master/all-catalog.md) | [*Manual*](https://github.com/padogrid/padogrid/wiki) | [*FAQ*](https://github.com/padogrid/padogrid/wiki/faq) | [*Releases*](https://github.com/padogrid/padogrid/releases) | [*Templates*](https://github.com/padogrid/padogrid/wiki/Using-Bundle-Templates) | [*Pods*](https://github.com/padogrid/padogrid/wiki/Understanding-Padogrid-Pods) | [*Kubernetes*](https://github.com/padogrid/padogrid/wiki/Kubernetes) | [*Docker*](https://github.com/padogrid/padogrid/wiki/Docker) | [*Apps*](https://github.com/padogrid/padogrid/wiki/Apps) | [*Quick Start*](https://github.com/padogrid/padogrid/wiki/Quick-Start)

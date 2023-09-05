@@ -1,5 +1,6 @@
 - [**FAQ**](https://github.com/padogrid/padogrid/wiki/faq)
 - [**PadoGrid Cheat Sheet**](https://github.com/padogrid/padogrid/wiki/PadoGrid-Cheat-Sheet)
+- [**Tips**](https://github.com/padogrid/padogrid/wiki/PadoGrid-Tips)
 
 **Overview**
 
