@@ -101,7 +101,7 @@ make
 sudo make install
 
 sudo vi /etc/ld.so.conf
-# Add the following line in /etc/ld.so.conf:"
+# Add the following line in /etc/ld.so.conf:
 /usr/local/lib64
 
 sudo /sbin/ldconfig
@@ -119,6 +119,24 @@ WITH_WEBSOCKETS:=yes
 
 make
 sudo make install
+```
+
+Test:
+
+```bash
+mosquitto --version
+```
+
+If the above command displays the following error message:
+
+```console
+mosquitto: error while loading shared libraries: libwebsockets.so.19: cannot open shared object file: No such file or directory
+```
+
+then set `LD_LIBRARY_PATH` as follows. Note that your directory path maybe different the one shown below.
+
+```bash
+export LD_LIBRARY_PATH=/usr/local/lib
 ```
 
 ---
