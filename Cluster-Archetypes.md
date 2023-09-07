@@ -129,7 +129,7 @@ clusters:
 
 ## Archetype 7
 
-Archetype 7 increases the level of availability and scalability of Archetype 6 by including additional clusters. Instead of limiting to two (2) brokers by Archetype 6, Archetype 7 creates multiple clusters to increase the number of brokers.
+Archetype 7 increases the level of availability and scalability of Archetype 6 by including additional broker pairs. Instead of limiting to one broker pair by Archetype 6, Archetype 7 creates multiple pairs to increase the number of brokers.
 
 ```yaml
 clusters:
