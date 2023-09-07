@@ -262,6 +262,12 @@ Start JupyterLab
 start_jupyter -dashboard -default
 ```
 
+Add port `8888` to the`public` zone in the firewall.
+
+```bash
+sudo  firewall-cmd --zone=public --add-port=8888/tcp
+```
+
 Use the public IP address of the ARM Ampere A1 instance to login from your browser. For our example, the public IP address is the IP address we used to ssh into the OCI instance, i.e., `150.136.180.153`. Both of the following open the same workspace dashboard.
 
 - https://150.136.180.153:8888/
