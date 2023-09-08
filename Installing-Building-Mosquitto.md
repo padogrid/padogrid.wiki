@@ -46,6 +46,12 @@ make
 sudo make install
 ```
 
+If the`cmake` command fails then install the command line tools and repeat.
+
+```bash
+xcode-select --install
+```
+
 ### Linux (Debian, Ubuntu)
 
 ```bash
