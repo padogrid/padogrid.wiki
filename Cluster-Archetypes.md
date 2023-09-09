@@ -170,6 +170,53 @@ clusters:
 
 ---
 
+## Archetype 9
+
+Archetype 9 integrates various endpoints in virtual clusters by configuring plugins. There are three (3) types of [`HaMqttClient` plugins](https://github.com/padogrid/padogrid/blob/develop/padogrid-mqtt/README.md#hamqttclient-plugins): `IHaMqttPlugin`, `IHaMqttConnectorPublisher`, and `IHaMqttConnectorSubscriber`. `IHaMqttPlugin` for embedding application logic in virtual clusters. `IHaMqttConnectorPublisher` and `IHaMqttConnectorSubscriber` are for creating connectors that can bridge targets other than MQTT brokers. For example, the following diagram shows a virtual cluster writing edge device data to QuestDB and Hazelcast via two subcriber connectors (`IHaMqttConnectorSubscriber`). 
+
+```yaml
+plugins:
+  - name: questdb
+    description: Stream JSON messages to QuestDB
+    enabled: true
+    context: CLUSTER
+    className: padogrid.mqtt.connectors.QuestDbJsonConnector
+    properties:
+      - key: endpoint
+        value: localhost:9009
+    subscriptions:
+      - topicFilters: [test/#]
+        qos: 1
+  - name: hazelcast
+    description: Stream JSON messages to Hazelcast
+    enabled: true
+    context: CLUSTER
+    className: padogrid.mqtt.connectors.HazelcastJsonConnector
+    properties:
+      - key: clusterName
+        value: dev
+      - key: endpoints
+        value: localhost:5701,localhost:5702
+      - key: dsType
+        value: MAP
+      - key: keyType
+        value: UUID
+    subscriptions:
+      - topicFilters: [test/#]
+        qos: 1
+
+clusters:
+  - name: edge
+    pluginNames: [questdb, hazelcast]
+    connections:
+      - connection:
+          serverURIs: [tcp://localhost:1883-1892]
+```
+
+![Archetype 9](images/mqtt-archetype9.drawio.png)
+
+---
+
 ## References
 
 1.  *Mosquitto/MQTT Virtual Cluster Tutorial*, PadoGrid Bundles, https://github.com/padogrid/bundle-mosquitto-tutorial-virtual-clusters.
