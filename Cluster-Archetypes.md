@@ -172,7 +172,7 @@ clusters:
 
 ## Archetype 9
 
-Archetype 9 integrates various endpoints in virtual clusters by configuring plugins. There are three (3) types of [`HaMqttClient` plugins](https://github.com/padogrid/padogrid/blob/develop/padogrid-mqtt/README.md#hamqttclient-plugins): `IHaMqttPlugin`, `IHaMqttConnectorPublisher`, and `IHaMqttConnectorSubscriber`. `IHaMqttPlugin` for embedding application logic in virtual clusters. `IHaMqttConnectorPublisher` and `IHaMqttConnectorSubscriber` are for creating connectors that can bridge targets other than MQTT brokers. For example, the following diagram shows a virtual cluster writing edge device data to QuestDB and Hazelcast via two subcriber connectors (`IHaMqttConnectorSubscriber`). 
+Archetype 9 integrates various endpoints in virtual clusters by configuring plugins. There are three (3) types of [`HaMqttClient` plugins](https://github.com/padogrid/padogrid/blob/develop/padogrid-mqtt/README.md#hamqttclient-plugins): `IHaMqttPlugin`, `IHaMqttConnectorPublisher`, and `IHaMqttConnectorSubscriber`. `IHaMqttPlugin` is for embedding application logic in virtual clusters. `IHaMqttConnectorPublisher` and `IHaMqttConnectorSubscriber` are for creating connectors that can bridge targets other than MQTT brokers. For example, the following diagram shows a virtual cluster writing edge device data to QuestDB and Hazelcast via two subcriber connectors (`IHaMqttConnectorSubscriber`). 
 
 ```yaml
 plugins:
