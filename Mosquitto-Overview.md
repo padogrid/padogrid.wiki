@@ -40,7 +40,7 @@ Our solution cannot provide this service level since there is a possiblity of de
 
 Because our solution cannot support QoS 0 but does better than QoS 0, we introduce QoS 0.5 to describe this discrepancy. QoS 0.5 is equivalent to QoS 1 if the broker fails but the failover broker is successful. On the other hand, it is equivalent to QoS 0 if there is only one broker remain in the virtual cluster and a failover cannot be achieved.
 
-*QoS 0.5 is only used to describe our solution. The virtual cluster understands only QoS 0, 1, and 2. If you configure it to QoS 0, then you will get QoS 0.5 effect.*
+*QoS 0.5 is only used to describe our solution. The virtual cluster understands only QoS 0, 1, and 2. If you configure it to QoS 0, then you will get the QoS 0.5 effect.*
 
 ### QoS 1 - at least once delivery
 
