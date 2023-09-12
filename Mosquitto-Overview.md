@@ -7,9 +7,12 @@ Mosquitto is a light-weight MQTT broker maintained by Eclipse. By design, it is 
 Keeping Mosquitto resource friendly comes with a few limitations, however.
 
 1. It runs as a standalone server.
-2. It has no support for high availability (HA).
-3. It is single threaded.
-4. It does not scale.
+2. It is limited to one-way traffic to a single active backup broker with no support for client failover.
+3. It has no support for high availability (HA).
+4. It is single threaded.
+5. It does not scale.
+
+![Standalone](images/mqtt-standalone.drawio.png)
 
 Clearly, with these limitations, Mosquitto is not meant for enterprise applications, which must be resilient to failures and able to scale out as needed. To lift the limitations, we need a way to cluster Mosquitto brokers. By clustering, we can
 
@@ -27,6 +30,8 @@ More formally, the clustering solution must
 **Our solution is to cluster Mosquitto brokers from the client side.**
 
 Normally, clustering is done from the server side, but to keep Mosquitto brokers unchanged, our solution clusters them from the client side. We do this by introducing the concept of *virtual clusters*. A virtual cluster is a highly available and  scalable collection of endpoint connections maintained by the client. Creating virtual clusters is possible for MQTT brokers since they do not store data, and for the most part, they are stateless. They merely pass data from publishers to subscribers, and data loss and consistency are handled by QoS. With a proper failover mechanism in place, if a broker fails, the virtual cluster seamlessly continues broker services uninterrupted.
+
+![Virtual Clsuter](images/mqtt-vc.drawio.png)
 
 ## QoS
 
