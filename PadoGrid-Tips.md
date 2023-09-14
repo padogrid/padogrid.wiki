@@ -22,7 +22,7 @@
 
 1. Want to learn how to configure HAProxy for TLS termination? [Configuring HAProxy for TLS Termination - Mosquitto, Grafana, Prometheus, Hazelcast Management Center](https://github.com/padogrid/bundle-none-tutorial-docker-haproxy).
 
-1. Working with Avro and Kryo? Pick one: [Geode/GemFire Kryo/Avro Code Generator](https://github.com/padogrid/bundle-geode-1-app-kryo_codegen) or [Hazelcast Kryo/Avro Code Generator](https://github.com/padogrid/bundle-hazelcast-4n5-app-kryo_codegen).
+1. Working with Avro and Kryo? Take a pick: [Geode/GemFire Kryo/Avro Code Generator](https://github.com/padogrid/bundle-geode-1-app-kryo_codegen) or [Hazelcast Kryo/Avro Code Generator](https://github.com/padogrid/bundle-hazelcast-4n5-app-kryo_codegen).
 
 1. What happens when a cluster split-brain occurs in Geode/GemFire? [Geode/GemFire Split-Brain](https://github.com/padogrid/bundle-geode-1-app-perf_test_sb-cluster-sb).
 
