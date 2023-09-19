@@ -59,31 +59,10 @@ Output:
 myhost.local:0  MIT-MAGIC-COOKIE-1  2a7842352bdc123b2cf92c01bf0e822b
 ```
 
-Your output may contain more than one (1) entry. We need the one with the host name that the containers can access. For Docker Kubernetes and Minikube, you can use the entry as is. However, for CRC, you need to use the host OS IP address. For our example, we can replace the host name with its IP address (192.168.1.10) as follows.
+Your output may contain more than one (1) entry. We need the one with the host name that the containers can access.
 
 ```console
 192.168.1.10:0  MIT-MAGIC-COOKIE-1  2a7842352bdc123b2cf92c01bf0e822b
-```
-
-Start PadoGrid pod.
-
-#### Docker Kubernetes and Minikube:
-
-```bash
-kubectl run padogrid --image=docker.io/padogrid/padogrid
-kubectl exec -it padogrid -- bash
-```
-
-#### CRC: Starting PadoGrid in CRC may require a service account.
-
-```bash
-# Create a service account with 'anyuid' for starting PadoGrid pods
-oc create serviceaccount myserviceaccount
-oc adm policy add-scc-to-user anyuid -z myserviceaccount
-
-# Run and login to the padogrid pod
-oc run padogrid --image=docker.io/padogrid/padogrid
-oc exec -it padogrid -- bash
 ```
 
 ### 2. From inside the container
