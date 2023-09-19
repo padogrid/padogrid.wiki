@@ -59,7 +59,7 @@ Output:
 myhost.local:0  MIT-MAGIC-COOKIE-1  2a7842352bdc123b2cf92c01bf0e822b
 ```
 
-Your output may contain more than one (1) entry. We need the one with the host name that the containers can access. If the container does not resolve the host name then use the IP address instead.
+Your output may contain more than one (1) entry. We need the one with the host name that the containers can access. If the container is unable to resolve the host name then use the IP address instead.
 
 ```console
 myhost.local:0  MIT-MAGIC-COOKIE-1  2a7842352bdc123b2cf92c01bf0e822b
