@@ -2,7 +2,7 @@
 
 ---
 
-Bundles with the Docker tag ![Docker](images/padogrid-host-os.drawio.svg) can be installed and run on your host OS. This section provides instructions for installing PadoGrid on your host OS.
+Bundles with the Host OS tag ![Docker](images/padogrid-host-os.drawio.svg) can be installed and run on your host OS. This section provides instructions for installing PadoGrid on your host OS.
 
 ## Installing PadoGrid
 

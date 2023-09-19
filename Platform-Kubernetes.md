@@ -2,7 +2,7 @@
 
 ---
 
-Bundles with the Docker tag ![Docker](images/padogrid-kubernetes.drawio.svg) can be installed and run in Kubernetes. This section provides instructions for starting and running a PadoGrid pod.
+Bundles with the Kubernetes tag ![Docker](images/padogrid-kubernetes.drawio.svg) can be installed and run in Kubernetes. This section provides instructions for starting and running a PadoGrid pod.
 
 ## Starting PadoGrid Pod
 
