@@ -20,9 +20,9 @@ For intern bundles that are equipped with GUI apps, you can use X11 to display t
 
 *The PadoGrid container image versions previous to 0.9.28 do not include X11 client packages and hence, you must install them manually.*
 
-### 1. From host OS
+### 1. From the host OS
 
-First, install and run an X11 server on you host OS following the link that applies to your OS.
+First, install and run an X11 server on your host OS following the link that applies to your OS.
 
 - macOS: [XQuartz](https://www.xquartz.org/)
 - Windows: [Xming](http://www.straightrunning.com/XmingNotes/), [MobaXterm](https://mobaxterm.mobatek.net/)
