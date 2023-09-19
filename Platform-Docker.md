@@ -1,4 +1,4 @@
-**[◀️ Platform: Host OS](Platform-VM) :link: [Platform: VM ▶️](Platform-Kubernetes)**
+**[◀️ Platform: Host OS](Platform-OS) :link: [Platform: VM ▶️](Platform-Kubernetes)**
 
 ---
 
@@ -124,4 +124,4 @@ podman rm padogrid
 
 ---
 
-**[◀️ Platform: Host OS](Platform-VM) :link: [Platform: VM ▶️](Platform-Kubernetes)**
+**[◀️ Platform: Host OS](Platform-OS) :link: [Platform: VM ▶️](Platform-Kubernetes)**
