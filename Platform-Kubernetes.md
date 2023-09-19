@@ -1,4 +1,4 @@
-**[◀️ Platform: Docker](Platform-Docker) :link: [Platform: VM ▶️](Platform-VM)**
+**[◀️ Platform: Docker](Platform-Docker) :link: [Integrated Tools ▶️](Integrated-Tools)**
 
 ---
 
@@ -157,4 +157,4 @@ oc delete serviceaccounts myserviceaccount
 
 ---
 
-**[◀️ Platform: Docker](Platform-Docker) :link: [Platform: VM ▶️](Platform-VM)**
+**[◀️ Platform: Docker](Platform-Docker) :link: [Integrated Tools ▶️](Integrated-Tools)**

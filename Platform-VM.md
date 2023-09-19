@@ -1,4 +1,4 @@
-**[◀️ Platform: Kubernetes](Platform-Kubernetes) :link: [Integrated Tools  ▶️](Integrated-Tools)**
+**[◀️ Platform: Host OS](Platform-Host-OS) :link: [Platform: Docker  ▶️](Platform-Docker)**
 
 ---
 
@@ -30,4 +30,4 @@ Once installed, source in `~/.bashrc` or lanuch a new terminal to initialize Pad
 
 ---
 
-**[◀️ Platform: Kubernetes](Platform-Kubernetes) :link: [Integrated Tools  ▶️](Integrated-Tools)**
+**[◀️ Platform: Host OS](Platform-Host-OS) :link: [Platform: Docker  ▶️](Platform-Docker)**

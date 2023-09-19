@@ -1,4 +1,4 @@
-**[◀️ PadoGrid Configuration Files](PadoGrid-Configuration-Files) :link: [Platform: Docker ▶️](Platform-Docker)**
+**[◀️ PadoGrid Configuration Files](PadoGrid-Configuration-Files) :link: [Platform: VM ▶️](Platform-VM)**
 
 ---
 
@@ -30,4 +30,4 @@ Once installed, source in `~/.bashrc` or lanuch a new terminal to initialize Pad
 
 ---
 
-**[◀️ PadoGrid Configuration Files](PadoGrid-Configuration-Files) :link: [Platform: Docker ▶️](Platform-Docker)**
+**[◀️ PadoGrid Configuration Files](PadoGrid-Configuration-Files) :link: [Platform: VM ▶️](Platform-VM)**
