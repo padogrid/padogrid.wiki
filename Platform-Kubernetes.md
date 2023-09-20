@@ -2,9 +2,11 @@
 
 ---
 
-Bundles with the Kubernetes tag ![Docker](images/padogrid-kubernetes.drawio.svg) can be installed and run in Kubernetes. This section provides instructions for starting and running a PadoGrid pod.
+*![Docker](images/padogrid-kubernetes.drawio.svg) This section provides instructions for starting and running a PadoGrid pod in Kubernetes.*
 
 ## Starting PadoGrid Pod
+
+The `padogrid.yaml` file maintained in the PadoGrid repo deploys a single replica of PadoGrid container.
 
 ### Kubernetes
 
@@ -12,9 +14,17 @@ Bundles with the Kubernetes tag ![Docker](images/padogrid-kubernetes.drawio.svg)
 kubectl apply -f https://raw.githubusercontent.com/padogrid/padogrid/develop/padogrid-deployment/src/main/resources/common/k8s/padogrid.yaml
 ```
 
+To access JupyterLab running in the PadoGrid container, you may need to forward its port to your host OS.
+
+```bash
+kubectl port-forward svc/padogrid 8888
+```
+
+✏️  *Depending on the bundle you are installing, additional port numbers may need to be forwarded. Please see the bundle instructions for details.*
+
 Once the pod is started, from the browser, login to JupyerLab as follows.
 
-- JupyterLab URL: <http://localhost:8888/lab/workspaces/myrwe>
+- JupyterLab URL: <http://localhost:8888>
 - Password: `padogrid`
 
 You can also login directly to the PadoGrid pod as follows.
@@ -46,6 +56,8 @@ To login to PadoGrid via JupyerLab:
 ```bash
 oc expose svc padogrid --port 8888
 ```
+
+✏️  *Depending on the bundle you are installing, additional port numbers may need to be exposed. Please see the bundle instructions for details.*
 
 View the exposed route:
 
@@ -86,11 +98,11 @@ oc exec -it padogrid-556797b799-57cg4 -- bash
 
 ## Running GUI Apps from Container
 
-For intern bundles that are equipped with GUI apps, you can use X11 to display them on your host OS.
+For bundles that are equipped with GUI apps, you can use X11 to display them on your host OS.
 
 **X11 PadoGrid Docker Image:** 0.9.28+
 
-*The PadoGrid container image versions previous to 0.9.28 do not include X11 client packages and hence, you must install them manually.*
+*The PadoGrid container image versions previous to 0.9.28 do not include X11 client packages, and hence, you must install them manually.*
 
 ### 1. From the host OS
 
@@ -117,6 +129,8 @@ Your output may contain more than one (1) entry. We need the one with the host n
 ```console
 192.168.1.10:0  MIT-MAGIC-COOKIE-1  2a7842352bdc123b2cf92c01bf0e822b
 ```
+
+✏️  *The trailing number, `:0` indicates the primary monitor. If you have a second monitor, it would be `:1`.*
 
 ### 2. From inside the container
 
@@ -145,13 +159,13 @@ The desktop app window should display on your primary screen.
 Docker Kubernetes and Minikube:
 
 ```bash
-kubectl delete deploy padogrid
+kubectl delete -f https://raw.githubusercontent.com/padogrid/padogrid/develop/padogrid-deployment/src/main/resources/common/k8s/padogrid.yaml
 ```
 
 CRC:
 
 ```bash
-oc delete deploy padogrid
+oc delete -f https://raw.githubusercontent.com/padogrid/padogrid/develop/padogrid-deployment/src/main/resources/common/k8s/padogrid.yaml
 oc delete serviceaccounts myserviceaccount
 ```
 

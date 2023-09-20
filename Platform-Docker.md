@@ -2,7 +2,7 @@
 
 ---
 
-Bundles with the Docker tag ![Docker](images/padogrid-docker.drawio.svg) can be installed and run in the PadoGrid container. This section provides instructions for starting and running the PadoGrid container.
+*![Docker](images/padogrid-docker.drawio.svg) This section provides instructions for starting and running the PadoGrid container.*
 
 ## Starting PadoGrid Container
 
@@ -14,14 +14,14 @@ docker run --name padogrid --hostname padogrid -d -p 8888:8888 padogrid/padogrid
 podman run --name padogrid --hostname padogrid -d -p 8888:8888 padogrid/padogrid
 ```
 
-Depending on the bundle, additional port numbers may need to be exposed. Please see the bundle instructions for details.
+✏️  *Depending on the bundle you are installing, additional port numbers may need to be exposed. Please see the bundle instructions for details.*
 
 Once the container is started, from the browser, login to JupyerLab as follows.
 
-- JupyterLab URL: <http://localhost:8888/lab/workspaces/myrwe>
+- JupyterLab URL: <http://localhost:8888>
 - Password: `padogrid`
 
-You can also login to the container as follows.
+You can also login directly to the container as follows.
 
 ```bash
 # Docker
@@ -39,7 +39,7 @@ For bundles that are equipped with GUI apps, you can use X11 to display them on 
 
 *The PadoGrid container image versions previous to 0.9.28 do not include X11 client packages and hence, you must install them manually.*
 
-### 1. From host OS
+### 1. From the host OS
 
 First, install and run an X11 server on you host OS following the link that applies to your OS.
 
@@ -64,6 +64,8 @@ Your output may contain more than one (1) entry. We need the one with the host n
 ```console
 myhost.local:0  MIT-MAGIC-COOKIE-1  2a7842352bdc123b2cf92c01bf0e822b
 ```
+
+✏️  *The trailing number, `:0` indicates the primary monitor. If you have a second monitor, it would be `:1`.*
 
 ### 2. From inside the container
 
