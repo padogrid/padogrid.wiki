@@ -148,6 +148,12 @@ Use the public IP address of the ARM Ampere A1 instance to login from your brows
 - https://150.136.180.153:8888/
 - https://150.136.180.153:8888/lab/workspaces/myrwe
 
+Add port `8888` to the public zone in the firewall.
+
+```bash
+sudo  firewall-cmd --zone=public --add-port=8888/tcp
+```
+
 ## References
 
 1. Oracle® Linux 8 Configuring the Firewall, https://docs.oracle.com/cd/F22978_01/8/firewall/F20786.pdf
