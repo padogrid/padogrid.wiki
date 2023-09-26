@@ -44,7 +44,7 @@ create_workspace -name myws3
 ```bash
 switch_rwe myrwe-new
 cd ..
-cp -r myrwe-new/* myrwe-dupe/
+cp -r myrwe-new/. myrwe-dupe/
 ```
 
 6. Test the duplicated RWE.
