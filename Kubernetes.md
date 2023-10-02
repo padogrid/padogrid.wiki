@@ -8,41 +8,152 @@ In addition to PadoGrid Vagrant VM pods described in the previous section, PadoG
 
 - [Go To Hazelcast Kubernetes](Hazelcast-Kubernetes)
 
-## Running PadoGrid in Kubernetes
+PadoGrid maintains containers at **docker.io**. The PadoGrid container stores workspaces in the `/opt/padogrid/workspaces` directory, which you can mount to a persistent volume as needed.
 
-PadoGrid also maintains containers at **docker.io**. You can run PadoGrid in Kubernetes as shown below. The PadoGrid container stores workspaces in the `/opt/padogrid/workspaces` directory, which you can mount to a persistent volume as needed.
+## 1. Running PadoGrid in Kubernetes
+
+### 1.1. Run PadoGrid
+
+You can run PadoGrid in Kubernetes using one of the following options.
+
+1. Using `padogrid.yaml`:
+
+```bash
+kubectl apply -f https://raw.githubusercontent.com/padogrid/padogrid/develop/padogrid-deployment/src/main/resources/common/k8s/padogrid.yaml
+```
+
+2. Using container image:
 
 ```bash
 # kubctl
 kubectl run padogrid --image=docker.io/padogrid/padogrid
-
-# oc
-oc run padogrid --image=docker.io/padogrid/padogrid
 ```
 
-To login to the PadoGrid pod, make sure to specify the command, `bash`, as follows.
+### 1.2. Login to PadoGrid
+
+You can login to PadoGrid using one of the following options.
+
+1. To login to PadoGrid via JupyerLab:
+
+```bash
+kubectl port-forward svc/padogrid 8888:8888
+```
+
+- JupyterLab URL: <http://localhost:8888>
+- Password: padogrid
+
+2. To login directly to the PadoGrid pod:
 
 ```bash
 # kubctl
 kubectl exec -it padogrid -- bash
-
-# oc
-oc exec -it padogrid -- bash
 ```
 
-If you have a Hazelcast cluster running in the same namespace (project) as PadoGrid, then you can run the `perf_test` app as follows.
+### 1.3. Delete PadoGrid
+
+You can delete PadoGrid using one of the following options.
+
+1. To delete the PadoGrid deployment via `padogrid.yaml`:
 
 ```bash
-export NAMESPACE=<Kubernetes namespace/project>
-export HAZELCAST_SERVICE=<Hazelcast Kubernetes service>
-# Default cluster name is "dev".
-export HAZELCAST_CLUSTER_NAME=<cluster name>
-create_app
-cd_app perf_test; cd bin_sh
-./test_ingestion -run
+kubectl apply -f https://raw.githubusercontent.com/padogrid/padogrid/develop/padogrid-deployment/src/main/resources/common/k8s/padogrid.yaml
 ```
 
-To delete the PadoGrid pod:
+2. To delete the PadoGrid pod:
+
+```bash
+# kubctl
+kubectl delete pod paodgrid
+```
+
+## 2. Running PadoGrid in OpenShift
+
+PadoGrid runs as a non-root user (padogrid/1001). To run a non-root user container in OpenShift, we need to add the project's `default` user to the `nonroot` SSC (Security Context Constraints).
+
+```bash
+# Create project
+oc new-project padogrid
+
+# Add the nonroot SCC to the 'default' user in the 'padogrid' project
+oc adm policy add-scc-to-user nonroot system:serviceaccount:padogrid:default
+```
+
+### 2.1. Run PadoGrid
+
+You can run PadoGrid in OpenShift using one of the following options.
+
+1. Using `padogrid.yaml`:
+
+```bash
+oc apply -f https://raw.githubusercontent.com/padogrid/padogrid/develop/padogrid-deployment/src/main/resources/common/k8s/padogrid.yaml
+```
+
+2. Using container image:
+
+```bash
+# oc
+oc run padogrid --image=docker.io/padogrid/padogrid
+```
+
+### 2.2. Login to PadoGrid
+
+You can login to PadoGrid using one of the following options.
+
+1. To login to PadoGrid via JupyerLab:
+
+```bash
+oc expose svc padogrid --port 8888
+```
+
+View the exposed route:
+
+```bash
+oc get route
+```
+
+Output:
+
+```console
+NAME       HOST/PORT                            PATH   SERVICES   PORT   TERMINATION   WILDCARD
+padogrid   padogrid-padogrid.apps-crc.testing          padogrid   8888                 None
+```
+
+The `HOST/PORT` column shows the JupyterLab address.
+
+- JupyterLab URL: <http://padogrid-padogrid.apps-crc.testing>
+- Password: padogrid
+
+2. To login directly to the PadoGrid pod:
+
+```bash
+oc get pods
+```
+
+Output:
+
+```console
+NAME                        READY   STATUS    RESTARTS   AGE
+padogrid-556797b799-57cg4   1/1     Running   0          4m4s
+```
+
+Login:
+
+```bash
+# Login to padogrid pod
+oc exec -it padogrid-556797b799-57cg4 -- bash
+```
+
+### 2.3. Delete PadoGrid
+
+You can delete PadoGrid using one of the following options.
+
+1. To delete the PadoGrid deployment via `padogrid.yaml`:
+
+```bash
+kubectl apply -f https://raw.githubusercontent.com/padogrid/padogrid/develop/padogrid-deployment/src/main/resources/common/k8s/padogrid.yaml
+```
+
+2. To delete the PadoGrid pod:
 
 ```bash
 # kubctl
@@ -52,7 +163,7 @@ kubectl delete pod paodgrid
 oc delete pod padogrid
 ```
 
-## Deploying PadoGrid in OpenShift
+## 3. Deploying PadoGrid in OpenShift
 
 PadoGrid runs using the fixed user, **padogrid**. If you deploy PadoGrid using `oc new-app`, then you would need to create a service account to allow the container to use the fixed userid as shown in the example below. 
 
@@ -113,6 +224,21 @@ whami
 ```console
 padogrid
 ```
+
+## 4. Ingesting Data
+
+If you have a Hazelcast cluster running in the same namespace (project) as PadoGrid, then you can run the `perf_test` app as follows.
+
+```bash
+export NAMESPACE=<Kubernetes namespace/project>
+export HAZELCAST_SERVICE=<Hazelcast Kubernetes service>
+# Default cluster name is "dev".
+export HAZELCAST_CLUSTER_NAME=<cluster name>
+create_app
+cd_app perf_test; cd bin_sh
+./test_ingestion -run
+```
+
 
 ---
 
