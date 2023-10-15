@@ -164,7 +164,7 @@ Once you have successfully installed PadoGrid, make sure to source in the RWE `i
 # Initialize PadoGrid RWE
 . ~/Padogrid/workspaces/myrwe/initenv.sh -quiet
 
-# Run the following only if did not use 'install_padogrid' to install
+# Run the following only if you did not use 'install_padogrid' to install
 # PadoGrid.
 echo ". ~/Padogrid/workspaces/myrwe/initenv.sh -quiet" >> ~/.bashrc
 ```
@@ -185,7 +185,7 @@ update_products -product java
 
 **This completes PadoGrid installation.**
 
-The subequent sections provide directory structure details and workspace examples.
+The subsequent sections provide directory structure details and workspace examples.
 
 ----
 
@@ -566,7 +566,7 @@ You can create any number of clusters in a workspace using the `make_cluster` co
 | `show_mc`        | Show the current Hazelcast management center status.    |
 | `stop_cluster`   | Stop the current cluster.                               |
 
-:pencil: *Note that instead of running these commands for the current cluster, you can also use the `-cluster` option to specify the cluster that you want to target.*
+✏️ : *Note that instead of running these commands for the current cluster, you can also use the `-cluster` option to specify the cluster that you want to target.*
 
 If you have not installed the the products described in the subequent sections, then run `install_padogrid` or manually install them and include their paths in the RWE `setenv.sh` file or the workspace `setenv.sh` file as described in the [Adding or Changing Products](#adding-or-changing-products) section.
 
@@ -717,7 +717,7 @@ start_cluster
 show_cluster -long
 ```
 
-:pencil2: To monitor Kafka, download [Confluent monitoring tools](https://www.confluent.io/product/confluent-platform/gui-driven-management-and-monitoring/).
+✏️ : To monitor Kafka, download [Confluent monitoring tools](https://www.confluent.io/product/confluent-platform/gui-driven-management-and-monitoring/).
 
 ### Kafka Confluent
 
@@ -732,7 +732,7 @@ start_cluster
 show_cluster -long
 ```
 
-:pencil2: To monitor Kafka, download [Confluent monitoring tools](https://www.confluent.io/product/confluent-platform/gui-driven-management-and-monitoring/).
+✏️ : To monitor Kafka, download [Confluent monitoring tools](https://www.confluent.io/product/confluent-platform/gui-driven-management-and-monitoring/).
 
 ### Mosquitto
 
