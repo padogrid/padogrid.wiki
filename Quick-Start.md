@@ -89,7 +89,7 @@ unzip -d ~/Padogrid/products/ ~/Padogrid/downloads/fmw_14.1.1.0.0_coherence_quic
   **macOS**
 
   ```bash
-  cd /Users/dpark/Padogrid/products/mosquitto-2.0.10
+  cd /home/dpark/Padogrid/products/mosquitto-2.0.10
   export OPENSSL_ROOT_DIR=<openssl root directory path>
   cmake install -DDOCUMENTATION=NO -DWITH_PLUGINS=NO .
   make
@@ -99,7 +99,7 @@ unzip -d ~/Padogrid/products/ ~/Padogrid/downloads/fmw_14.1.1.0.0_coherence_quic
   **Linux (Debian)**
 
   ```bash
-  cd /Users/dpark/Padogrid/products/mosquitto-2.0.10
+  cd /home/dpark/Padogrid/products/mosquitto-2.0.10
   sudo apt install g++ libc-ares-dev libssl-dev libcjson-dev
   make
   cd -
@@ -123,9 +123,32 @@ unzip -d ~/Padogrid/products/ ~/Padogrid/downloads/fmw_14.1.1.0.0_coherence_quic
            ~/Padogrid/downloads/redis-stack-server-6.2.2-v4.catalina.x86_64.zip
   ```
 
-- For Coherence, download the Quick Installer and follow the instructions in the following link.
+- For Coherence, download the [Quick Installer](https://www.oracle.com/middleware/technologies/coherence-downloads.html) and follow the instructions in the link below.
 
   [Installing Oracle Coherence for Java](https://docs.oracle.com/en/middleware/standalone/coherence/14.1.1.0/install/installing-oracle-coherence-java.html#GUID-1E5D2FA7-579E-49DB-A23E-E4F63AAE3F46)
+
+  The following example shows how to install Coherence in the PadoGrid products directory.
+
+  ```bash
+  unzip -d /tmp/ ~/Downloads/fmw_14.1.1.0.0_coherence_quick_Disk1_1of1.zip
+  java -jar /tmp/fmw_14.1.1.0.0_coherence_quick.jar ORACLE_HOME=/home/dpark/Padogrid/products/Oracle
+  rm /tmp/fmw_14.1.1.0.0_coherence_quick.jar
+  ```
+
+  Upon installation, run `update_products` and enter `/home/dpark/Padogrid/products/Oracle/coherence` for the Coherence home path as shown below.
+
+  ```bash
+  update_products
+  ```
+
+  Output:
+
+  ```console
+  ...
+  Enter Coherence home path. Leave blank to skip.
+  []:
+  /home/dpark/Padogrid/products/Oracle/coherence
+  ...
 
 5. Run `create_rwe` and follow the instructions.
 
@@ -222,9 +245,7 @@ tar -C ~/Padogrid/products -xzf ~/Downloads/pivotal-gemfire-9.10.6.tgz
 
 ### Coherence
 
-Coherence installation is a bit involved. Follow the installation steps provided in the following Coherence link:
-
-[Installing Oracle Coherence for Java](https://docs.oracle.com/en/middleware/standalone/coherence/14.1.1.0/install/installing-oracle-coherence-java.html#GUID-1E5D2FA7-579E-49DB-A23E-E4F63AAE3F46)
+Coherence installation is a bit involved. Plese see the [Manual Installation](#manual-installation) section for instructions.
 
 For our example, we will assume you have installed Coherence in the following directory:
 
@@ -400,7 +421,7 @@ if [ "$IN_POD" != "true" ]; then
    export PADOGRID_HOME="/home/dpark/Padogrid/products/padogrid_0.9.7"
    export PADO_HOME=""
    export JAVA_HOME="/etc/alternatives/java_sdk_1.8.0"
-   export COHERENCE_HOME=""
+   export COHERENCE_HOME="/home/dpark/Padogrid/products/Oracle/coherence"
    export GEMFIRE_HOME=""
    export GEODE_HOME="/home/dpark/Padogrid/products/apache-geode-1.13.2"
    export HAZELCAST_HOME="/home/dpark/Padogrid/products/hazelcast-4.2"
@@ -459,7 +480,7 @@ update_products
 
 ```console
 Products Directoy:
-   /Users/dpark/Padogrid/products
+   /home/dpark/Padogrid/products
 
 The following product versions are found in the products directory.
 The current workspace versions are highlighted.
@@ -507,7 +528,7 @@ Output:
 
 ```console
 Products Directoy:
-   /Users/dpark/Padogrid/products
+   /home/dpark/Padogrid/products
 
 The following product versions are found in the products directory.
 The current workspace versions are highlighted.
