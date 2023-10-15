@@ -46,8 +46,8 @@ Output:
 
 ```console
 lib/
-├── padogrid-common-0.9.18.jar
-└── padogrid-tools-0.9.18.jar
+├── padogrid-common-0.9.25.jar
+└── padogrid-tools-0.9.25.jar
 ```
 
 ❗️ Note that if you are running client apps outside the workspaces and they depend on PadoGrid addon services, then you must explicitly include these jar files in the client's class path. This explicit class path setting is not necessary for the apps running inside the workspaces, however, since PadoGrid automatically includes the addon jar files in their class path.
