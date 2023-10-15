@@ -2,7 +2,7 @@
 
 ---
 
-:alarm_clock: In a hurry? Try [PadoGrid in 5 Minutes](PadoGrid-in-5-Minutes).
+⏰ In a hurry? Try [PadoGrid in 5 Minutes](PadoGrid-in-5-Minutes).
 
 ---
 
@@ -566,7 +566,7 @@ You can create any number of clusters in a workspace using the `make_cluster` co
 | `show_mc`        | Show the current Hazelcast management center status.    |
 | `stop_cluster`   | Stop the current cluster.                               |
 
-✏️ : *Note that instead of running these commands for the current cluster, you can also use the `-cluster` option to specify the cluster that you want to target.*
+✏️  *Note that instead of running these commands for the current cluster, you can also use the `-cluster` option to specify the cluster that you want to target.*
 
 If you have not installed the the products described in the subequent sections, then run `install_padogrid` or manually install them and include their paths in the RWE `setenv.sh` file or the workspace `setenv.sh` file as described in the [Adding or Changing Products](#adding-or-changing-products) section.
 
@@ -717,7 +717,7 @@ start_cluster
 show_cluster -long
 ```
 
-✏️ : To monitor Kafka, download [Confluent monitoring tools](https://www.confluent.io/product/confluent-platform/gui-driven-management-and-monitoring/).
+✏️  To monitor Kafka, download [Confluent monitoring tools](https://www.confluent.io/product/confluent-platform/gui-driven-management-and-monitoring/).
 
 ### Kafka Confluent
 
@@ -732,7 +732,7 @@ start_cluster
 show_cluster -long
 ```
 
-✏️ : To monitor Kafka, download [Confluent monitoring tools](https://www.confluent.io/product/confluent-platform/gui-driven-management-and-monitoring/).
+✏️  To monitor Kafka, download [Confluent monitoring tools](https://www.confluent.io/product/confluent-platform/gui-driven-management-and-monitoring/).
 
 ### Mosquitto
 
