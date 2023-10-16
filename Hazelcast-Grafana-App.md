@@ -251,9 +251,10 @@ cd_app grafana
 ls etc/dashboards
 ```
 
-The following folders of dashboards are bundled with this distribution.
+The following dashboard folders are included in this distribution.
 
-- **padogrid-perf_test** - A set of dashboards for monitoring the entire cluster and map operations executed by the `perf_test` app.
+- **padogrid-perf_test** - A set of dashboards for monitoring the metrics specific to the `perf_test` app.
+- **Hazelcast** - A set of dashboards for monitoring one or more Hazelcast clusters. The dashboards resemble the Management Center including additional metrics.
 
 To import the default folder, i.e., `padogrid-perf_test`, first, make sure Grafana is running, and run the `import_folder` command as folllows:
 
@@ -265,10 +266,13 @@ cd bin_sh
 To import other folders, specify the `-folder` or `-all` option.
 
 ```bash
-# To import a folder in 'etc/dashboards'
+# To import the padogrid-perf_test folder in 'etc/dashboards':
 ./import_folder -folder padogrid-perf_test
 
-# To imporal all folders in 'etc/dashboards'
+# To import the Hazelcast folder in 'etc/dashboards':
+./import_folder -folder Hazelcast
+
+# To imporal all folders in 'etc/dashboards':
 ./import_folder -all
 ```
 
@@ -280,7 +284,7 @@ The `padogrid-perf_test` folder includes the `perf_test` app dashboards. To view
 create_app
 ```
 
-For `perf_test details, see [perf_test README.md](https://github.com/padogrid/padogrid/blob/develop/padogrid-deployment/src/main/resources/hazelcast/apps/perf_test/README.md).
+For `perf_test` details, see [perf\_test README](https://github.com/padogrid/padogrid/blob/develop/padogrid-deployment/src/main/resources/hazelcast/apps/perf_test/README.md).
 
 ## 7. Exporting Dashboards
 
@@ -318,7 +322,13 @@ Default: ./create_folder -folder padogrid-perf_test
 
 ## 10. Screenshots
 
-![Grafana Screenshot](images/grafana-screenshot.png)
+### 10.1. padogrid_perf_test Folder
+
+![perf_test Folder](https://github.com/padogrid/padogrid/blob/develop/images/grafana-screenshot.png?raw=true)
+
+### 10.2. Hazelcast Folder
+
+![Hazelcast Folder](https://github.com/padogrid/padogrid/blob/develop/images/grafana-hazelcast-screenshot.png?raw=true)
 
 ## 11. Teardown
 
