@@ -6,6 +6,7 @@ PadoGrid supports bash auto-completion. All the options can be auto-completed by
 
 ```bash
 padogrid <tab><tab>
+padogrid <tab><tab>
 -?                  create_docker       list_pods           show_cluster        stop_jupyter
 -product            create_group        list_rwes           show_group          stop_mc
 -rwe                create_k8s          list_workspaces     show_jupyter        stop_member
