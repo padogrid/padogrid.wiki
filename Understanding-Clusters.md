@@ -69,7 +69,7 @@ By default, PadoGrid runs each member using the same default product commands an
 KAFKA_OPTS=... kafka-server-start -daemon ...
 ```
 
-### Geode/GemFire
+### Geode 1.x/GemFire 9.x
 
 ```
 gfsh start locator $GFSH_OPTS $JAVA_OPTS
