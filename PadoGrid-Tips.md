@@ -42,7 +42,7 @@
 
 1. Need Grafana dashboards for monitoring Hazelcast in Kubernetes? [Hazelcast Kubernetes Helm Charts](https://github.com/padogrid/bundle-hazelcast-3n4n5-k8s-kubectl_helm).
 
-1. Need Hazelcast Managment Center dashboards in Granana? [Hazelcast Grafana Dashboards](https://github.com/padogrid/padogrid/wiki/Hazelcast-Grafana-App).
+1. Need Hazelcast Managment Center dashboards in Granana? Check out [Hazelcast Grafana Dashboards](https://github.com/padogrid/padogrid/wiki/Hazelcast-Grafana-App).
 
 ---
 
