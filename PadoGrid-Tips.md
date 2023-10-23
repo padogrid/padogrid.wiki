@@ -38,9 +38,11 @@
 
 1. How do I integrate database with Geode/GemFire? [GemFire/Geode and MySQL Sync](https://github.com/padogrid/bundle-geode-1-docker-dbsync_mysql).
 
-1. Hands on integration: Database-->Kafka-->Geode/GemFire-->Power BI. Over 20 endpoints. [Debezium-ksqlDB-Confluent Geode Connector](https://github.com/padogrid/bundle-geode-1-docker-debezium_ksqldb_confluent)
+1. Hands on integration: Database-->Kafka-->Geode/GemFire-->Power BI. Over 20 endpoints! [Debezium-ksqlDB-Confluent Geode Connector](https://github.com/padogrid/bundle-geode-1-docker-debezium_ksqldb_confluent)
 
 1. Need Grafana dashboards for monitoring Hazelcast in Kubernetes? [Hazelcast Kubernetes Helm Charts](https://github.com/padogrid/bundle-hazelcast-3n4n5-k8s-kubectl_helm).
+
+1. Need Hazelcast Managment Center dashboards in Granana? [Hazelcast Grafana Dashboards](https://github.com/padogrid/padogrid/wiki/Hazelcast-Grafana-App).
 
 ---
 
