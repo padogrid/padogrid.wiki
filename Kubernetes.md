@@ -10,11 +10,25 @@ In addition to PadoGrid Vagrant VM pods described in the previous section, PadoG
 
 PadoGrid maintains containers at **docker.io**. The PadoGrid container stores workspaces in the `/opt/padogrid/workspaces` directory, which you can mount to a persistent volume as needed.
 
-## 1. Running PadoGrid in Kubernetes
+## 1. Environment Variables
 
-### 1.1. Run PadoGrid
+The following environment variables are supported by the configuration file, [padogrid.yaml]( https://raw.githubusercontent.com/padogrid/padogrid/develop/padogrid-deployment/src/main/resources/common/k8s/padogrid.yaml).
 
-You can run PadoGrid in Kubernetes using one of the following options.
+| Environment Variable   | Default   | Description |
+| ---------------------- | --------- | ----------- |
+| HAZELCAST_CLUSTER_NAME | dev       | Hazelcast cluster name. |
+| HAZELCAST_SERVICE      | hazelcast | The Kubernets service for the `perf_test` app for connecting to the Hazelcast cluster. |
+| NAMESPACE              | \<Kubernetes namespace\>  | Kubernetes namespace set by the configuration file. |
+| PADOGRID_HTTPS_ENABLED | false     | JupyterLab protocol. "false" for HTTP, "true" for HTTPS. |
+| PADOGRID_SERVICE_NAME  | padogrid  | PadoGrid service name. |
+
+Except for `PADOGRID_HTTPS_ENABLED`, you can change the environment varaiable values at any time from the PadoGrid pod. For example, the `per_test` app uses `NAMESPACE`, `HAZELCAST_SERVICE`, and `HAZELCAST_CLUSTER_NAME` to determine the connection endpoint. See [Ingesting Data](#ingesting-data) for details.
+
+## 2. Running PadoGrid on Kubernetes
+
+### 2.1. Run PadoGrid
+
+You can run PadoGrid on Kubernetes using one of the following options.
 
 1. Using `padogrid.yaml`:
 
@@ -29,7 +43,7 @@ kubectl apply -f https://raw.githubusercontent.com/padogrid/padogrid/develop/pad
 kubectl run padogrid --image=docker.io/padogrid/padogrid
 ```
 
-### 1.2. Login to PadoGrid
+### 2.2. Login to PadoGrid
 
 You can login to PadoGrid using one of the following options.
 
@@ -49,7 +63,7 @@ kubectl port-forward svc/padogrid 8888:8888
 kubectl exec -it padogrid -- bash
 ```
 
-### 1.3. Delete PadoGrid
+### 2.3. Delete PadoGrid
 
 You can delete PadoGrid using one of the following options.
 
@@ -66,9 +80,9 @@ kubectl apply -f https://raw.githubusercontent.com/padogrid/padogrid/develop/pad
 kubectl delete pod paodgrid
 ```
 
-## 2. Running PadoGrid in OpenShift
+## 3. Running PadoGrid on OpenShift
 
-PadoGrid runs as a non-root user (padogrid/1001). To run a non-root user container in OpenShift, we need to add the project's `default` user to the `nonroot` SSC (Security Context Constraints).
+PadoGrid runs as a non-root user (padogrid/1001). To run a non-root user container on OpenShift, we need to add the project's `default` user to the `nonroot` SSC (Security Context Constraints).
 
 ```bash
 # Create project
@@ -78,9 +92,9 @@ oc new-project padogrid
 oc adm policy add-scc-to-user nonroot system:serviceaccount:padogrid:default
 ```
 
-### 2.1. Run PadoGrid
+### 3.1. Run PadoGrid
 
-You can run PadoGrid in OpenShift using one of the following options.
+You can run PadoGrid on OpenShift using one of the following options.
 
 1. Using `padogrid.yaml`:
 
@@ -95,7 +109,7 @@ oc apply -f https://raw.githubusercontent.com/padogrid/padogrid/develop/padogrid
 oc run padogrid --image=docker.io/padogrid/padogrid
 ```
 
-### 2.2. Login to PadoGrid
+### 3.2. Login to PadoGrid
 
 You can login to PadoGrid using one of the following options.
 
@@ -143,7 +157,7 @@ Login:
 oc exec -it padogrid-556797b799-57cg4 -- bash
 ```
 
-### 2.3. Delete PadoGrid
+### 3.3. Delete PadoGrid
 
 You can delete PadoGrid using one of the following options.
 
@@ -163,7 +177,7 @@ kubectl delete pod paodgrid
 oc delete pod padogrid
 ```
 
-## 3. Deploying PadoGrid in OpenShift
+## 4. Deploying PadoGrid on OpenShift
 
 PadoGrid runs using the fixed user, **padogrid**. If you deploy PadoGrid using `oc new-app`, then you would need to create a service account to allow the container to use the fixed userid as shown in the example below. 
 
@@ -225,7 +239,7 @@ whami
 padogrid
 ```
 
-## 4. Ingesting Data
+## 5. Ingesting Data
 
 If you have a Hazelcast cluster running in the same namespace (project) as PadoGrid, then you can run the `perf_test` app as follows.
 
@@ -238,7 +252,6 @@ create_app
 cd_app perf_test; cd bin_sh
 ./test_ingestion -run
 ```
-
 
 ---
 
