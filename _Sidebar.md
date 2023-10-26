@@ -66,10 +66,10 @@
 
 **Platforms**
 
-- [Platform Host OS](https://github.com/padogrid/padogrid/wiki/Platform-Host-OS)
-- [Platform VM](https://github.com/padogrid/padogrid/wiki/Platform-VM)
-- [Platform Docker](https://github.com/padogrid/padogrid/wiki/Platform-Docker)
-- [Platform Kubernetes](https://github.com/padogrid/padogrid/wiki/Platform-Kubernetes)
+- [Platform: Host OS](https://github.com/padogrid/padogrid/wiki/Platform-Host-OS)
+- [Platform: VM](https://github.com/padogrid/padogrid/wiki/Platform-VM)
+- [Platform: Docker](https://github.com/padogrid/padogrid/wiki/Platform-Docker)
+- [Platform: Kubernetes](https://github.com/padogrid/padogrid/wiki/Platform-Kubernetes)
 
 **Clouds**
 
