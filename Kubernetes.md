@@ -10,7 +10,20 @@ In addition to PadoGrid Vagrant VM pods described in the previous section, PadoG
 
 PadoGrid maintains containers at **docker.io**. The PadoGrid container stores workspaces in the `/opt/padogrid/workspaces` directory, which you can mount to a persistent volume as needed.
 
-## 1. Environment Variables
+## 1. Docker Hub
+
+PadoGrid Docker images are available at the following links at Docker Hub:
+
+- <https://hub.docker.com/repository/docker/padogrid/padogrid>
+  - The main PadoGrid container image that includes JupyterLab and Hazelcast-OSS.
+
+- <https://hub.docker.com/repository/docker/padogrid/padogrid-base>
+  - The base PadoGrid container image for building light-weight images.
+
+- <https://hub.docker.com/repository/docker/padogrid/padogrid-mqtt>
+  - The MQTT Padogrid container image that includes a [data feed simulator](https://github.com/padogrid/bundle-none-app-simulator) for generating continous numerical data.
+
+## 2. Environment Variables
 
 The following environment variables are supported by the configuration file, [padogrid.yaml]( https://raw.githubusercontent.com/padogrid/padogrid/develop/padogrid-deployment/src/main/resources/common/k8s/padogrid.yaml).
 
@@ -24,9 +37,9 @@ The following environment variables are supported by the configuration file, [pa
 
 Except for `PADOGRID_HTTPS_ENABLED`, you can change the environment varaiable values at any time from the PadoGrid pod. For example, the `per_test` app uses `NAMESPACE`, `HAZELCAST_SERVICE`, and `HAZELCAST_CLUSTER_NAME` to determine the connection endpoint. See [Ingesting Data](#ingesting-data) for details.
 
-## 2. Running PadoGrid on Kubernetes
+## 3. Running PadoGrid on Kubernetes
 
-### 2.1. Run PadoGrid
+### 3.1. Run PadoGrid
 
 You can run PadoGrid on Kubernetes using one of the following options.
 
@@ -43,7 +56,7 @@ kubectl apply -f https://raw.githubusercontent.com/padogrid/padogrid/develop/pad
 kubectl run padogrid --image=docker.io/padogrid/padogrid
 ```
 
-### 2.2. Login to PadoGrid
+### 3.2. Login to PadoGrid
 
 You can login to PadoGrid using one of the following options.
 
@@ -63,7 +76,7 @@ kubectl port-forward svc/padogrid 8888:8888
 kubectl exec -it padogrid -- bash
 ```
 
-### 2.3. Delete PadoGrid
+### 3.3. Delete PadoGrid
 
 You can delete PadoGrid using one of the following options.
 
@@ -80,7 +93,7 @@ kubectl apply -f https://raw.githubusercontent.com/padogrid/padogrid/develop/pad
 kubectl delete pod paodgrid
 ```
 
-## 3. Running PadoGrid on OpenShift
+## 4. Running PadoGrid on OpenShift
 
 PadoGrid runs as a non-root user (padogrid/1001). To run a non-root user container on OpenShift, we need to add the project's `default` user to the `nonroot` SSC (Security Context Constraints).
 
@@ -92,7 +105,7 @@ oc new-project padogrid
 oc adm policy add-scc-to-user nonroot system:serviceaccount:padogrid:default
 ```
 
-### 3.1. Run PadoGrid
+### 4.1. Run PadoGrid
 
 You can run PadoGrid on OpenShift using one of the following options.
 
@@ -109,7 +122,7 @@ oc apply -f https://raw.githubusercontent.com/padogrid/padogrid/develop/padogrid
 oc run padogrid --image=docker.io/padogrid/padogrid
 ```
 
-### 3.2. Login to PadoGrid
+### 4.2. Login to PadoGrid
 
 You can login to PadoGrid using one of the following options.
 
@@ -157,7 +170,7 @@ Login:
 oc exec -it padogrid-556797b799-57cg4 -- bash
 ```
 
-### 3.3. Delete PadoGrid
+### 4.3. Delete PadoGrid
 
 You can delete PadoGrid using one of the following options.
 
@@ -177,7 +190,7 @@ kubectl delete pod paodgrid
 oc delete pod padogrid
 ```
 
-## 4. Deploying PadoGrid on OpenShift
+## 5. Deploying PadoGrid on OpenShift
 
 PadoGrid runs using the fixed user, **padogrid**. If you deploy PadoGrid using `oc new-app`, then you would need to create a service account to allow the container to use the fixed userid as shown in the example below. 
 
@@ -239,7 +252,7 @@ whami
 padogrid
 ```
 
-## 5. Ingesting Data
+## 6. Ingesting Data
 
 If you have a Hazelcast cluster running in the same namespace (project) as PadoGrid, then you can run the `perf_test` app as follows.
 

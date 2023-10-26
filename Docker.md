@@ -15,14 +15,28 @@ docker-compose up
 - [Mosquitto Docker Compose](Mosquitto-Docker-Compose)
 - [SnappyData Docker Compose](SnappyData-Docker-Compose)
 
+## 1. Docker Hub
 
-## Docker Hub
+PadoGrid Docker images are available at the following links at Docker Hub:
 
-PadoGrid Docker images are available at the following link in Docker Hub:
+- <https://hub.docker.com/repository/docker/padogrid/padogrid>
+  - The main PadoGrid container image that includes JupyterLab and Hazelcast-OSS.
 
-- https://hub.docker.com/repository/docker/padogrid/padogrid
+- <https://hub.docker.com/repository/docker/padogrid/padogrid-base>
+  - The base PadoGrid container image for building light-weight images.
 
-## Starting PadoGrrid Container
+- <https://hub.docker.com/repository/docker/padogrid/padogrid-mqtt>
+  - The MQTT Padogrid container image that includes a [data feed simulator](https://github.com/padogrid/bundle-none-app-simulator) for generating continous numerical data.
+
+## 2. Environment Variables
+
+The following environment variables are supported by the container
+
+| Environment Variable   | Default   | Description |
+| ---------------------- | --------- | ----------- |
+| PADOGRID_HTTPS_ENABLED | false     | JupyterLab protocol. "false" for HTTP, "true" for HTTPS. |
+
+## 3. Starting PadoGrrid Container
 
 It is recommended that you start PadoGrid with a volume mounted to save your PadoGrid environment. Note that you can also share the same volume with more than one PadoGrid container.
 
@@ -45,12 +59,12 @@ podman run --name padogrid -h padogrid -d \
    -e PADOGRID_HTTPS_ENABLED=true padogrid/padogrid
 ```
 
-### Login from browser
+### 3.1. Login from browser
 
 - PadoGrid URL: https://0.0.0.0:8888
 - Password: `padogrid`
 
-### Login from shell
+### 3.2. Login from shell
 
 ```bash
 # Docker
@@ -78,7 +92,7 @@ poman exec -it padogrid /bin/bash
 
 For a complete list of port numbers, see [Default Port Numbers](Default-Port-Numbers) .
 
-## Removing PadoGrid Container 
+## 4. Removing PadoGrid Container 
 
 ```bash
 # docker
