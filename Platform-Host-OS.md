@@ -1,4 +1,4 @@
-**[◀️ PadoGrid Configuration Files](PadoGrid-Configuration-Files) :link: [Platform: VM ▶️](Platform-VM)**
+**[◀️ KryoSerializer Generator](KryoSerializer-Generator) :link: [Platform: VM ▶️](Platform-VM)**
 
 ---
 
@@ -40,4 +40,4 @@ PadoGrid automatically integrates its workspaces with JupyterLab and VS Code to 
 
 ---
 
-**[◀️ PadoGrid Configuration Files](PadoGrid-Configuration-Files) :link: [Platform: VM ▶️](Platform-VM)**
+**[◀️ KryoSerializer Generator](KryoSerializer-Generator) :link: [Platform: VM ▶️](Platform-VM)**

@@ -64,6 +64,13 @@
 - [Eclipse](https://github.com/padogrid/padogrid/wiki/Eclipse)
 - [KryoSerializer Generator](https://github.com/padogrid/padogrid/wiki/KryoSerializer-Generator)
 
+**Platforms**
+
+- [Platform Host OS](https://github.com/padogrid/padogrid/wiki/Platform-Host-OS)
+- [Platform VM](https://github.com/padogrid/padogrid/wiki/Platform-VM)
+- [Platform Docker](https://github.com/padogrid/padogrid/wiki/Platform-Docker)
+- [Platform Kubernetes](https://github.com/padogrid/padogrid/wiki/Platform-Kubernetes)
+
 **Clouds**
 
 - [PadoGrid on OCI Compute](https://github.com/padogrid/padogrid/wiki/PadoGrid-on-OCI-Compute)

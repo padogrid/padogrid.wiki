@@ -1,4 +1,4 @@
-**[◀️  Eclipse](Eclipse) :link: [PadoGrid on OCI Compute ▶️](PadoGrid-on-OCI-Compute)**
+**[◀️  Eclipse](Eclipse) :link: [Platform Host OS ▶️](Platform-Host-OS)**
 
 ---
 
@@ -299,4 +299,4 @@ The following bundles provide step-by-step instructions for generating Avro and 
 
 ---
 
-**[◀️  Eclipse](Eclipse) :link: [PadoGrid on OCI Compute ▶️](PadoGrid-on-OCI-Compute)**
+**[◀️  Eclipse](Eclipse) :link: [Platform Host OS ▶️](Platform-Host-OS)**
