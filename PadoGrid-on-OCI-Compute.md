@@ -1,4 +1,4 @@
-**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [Pado CLASSPATH ▶️](Pado-CLASSPATH) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH) :link: [Hazelcast CLASSPATH ▶️](Hazelcast-CLASSPATH) :link: [SnappyData CLASSPATH ▶️](SnappyData-CLASSPATH) :link: [Coherence CLASSPATH ▶️](Coherence-CLASSPATH) :link: [Hadoop CLASSPATH ▶️](Hadoop-CLASSPATH) :link: [Kafka CLASSPATH ▶️](Kafka-CLASSPATH) :link: [Mosquitto CLASSPATH ▶️](Mosquitto-CLASSPATH) :link: [Redis CLASSPATH ▶️](Redis-CLASSPATH) :link: [Spark CLASSPATH ▶️](Spark-CLASSPATH)**
+**[◀️  Platform Kubernetes](Platform-Kubernetes) :link: [Pado CLASSPATH ▶️](Pado-CLASSPATH) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH) :link: [Hazelcast CLASSPATH ▶️](Hazelcast-CLASSPATH) :link: [SnappyData CLASSPATH ▶️](SnappyData-CLASSPATH) :link: [Coherence CLASSPATH ▶️](Coherence-CLASSPATH) :link: [Hadoop CLASSPATH ▶️](Hadoop-CLASSPATH) :link: [Kafka CLASSPATH ▶️](Kafka-CLASSPATH) :link: [Mosquitto CLASSPATH ▶️](Mosquitto-CLASSPATH) :link: [Redis CLASSPATH ▶️](Redis-CLASSPATH) :link: [Spark CLASSPATH ▶️](Spark-CLASSPATH)**
 
 ---
 
@@ -160,5 +160,4 @@ sudo  firewall-cmd --zone=public --add-port=8888/tcp
 
 ---
 
-**[◀️  KryoSerializer Generator](KryoSerializer-Generator) :link: [Pado CLASSPATH ▶️](Pado-CLASSPATH) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH) :link: [Hazelcast CLASSPATH ▶️](Hazelcast-CLASSPATH) :link: [SnappyData CLASSPATH ▶️](SnappyData-CLASSPATH) :link: [Coherence CLASSPATH ▶️](Coherence-CLASSPATH) :link: [Hadoop CLASSPATH ▶️](Hadoop-CLASSPATH) :link: [Kafka CLASSPATH ▶️](Kafka-CLASSPATH) :link: [Mosquitto CLASSPATH ▶️](Mosquitto-CLASSPATH) :link: [Redis CLASSPATH ▶️](Redis-CLASSPATH) :link: [Spark CLASSPATH ▶️](Spark-CLASSPATH)**
-
+**[◀️  Platform Kubernetes](Platform-Kubernetes) :link: [Pado CLASSPATH ▶️](Pado-CLASSPATH) :link: [Geode CLASSPATH ▶️](Geode-CLASSPATH) :link: [Hazelcast CLASSPATH ▶️](Hazelcast-CLASSPATH) :link: [SnappyData CLASSPATH ▶️](SnappyData-CLASSPATH) :link: [Coherence CLASSPATH ▶️](Coherence-CLASSPATH) :link: [Hadoop CLASSPATH ▶️](Hadoop-CLASSPATH) :link: [Kafka CLASSPATH ▶️](Kafka-CLASSPATH) :link: [Mosquitto CLASSPATH ▶️](Mosquitto-CLASSPATH) :link: [Redis CLASSPATH ▶️](Redis-CLASSPATH) :link: [Spark CLASSPATH ▶️](Spark-CLASSPATH)**
