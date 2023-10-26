@@ -37,11 +37,11 @@ The following environment variables are supported by the configuration file, [pa
 
 Except for `PADOGRID_HTTPS_ENABLED`, you can change the environment varaiable values at any time from the PadoGrid pod. For example, the `per_test` app uses `NAMESPACE`, `HAZELCAST_SERVICE`, and `HAZELCAST_CLUSTER_NAME` to determine the connection endpoint. See [Ingesting Data](#ingesting-data) for details.
 
-## 3. Running PadoGrid on Kubernetes
+## 3. Running PadoGrid in Kubernetes
 
 ### 3.1. Run PadoGrid
 
-You can run PadoGrid on Kubernetes using one of the following options.
+You can run PadoGrid in Kubernetes using one of the following options.
 
 1. Using `padogrid.yaml`:
 
@@ -93,9 +93,9 @@ kubectl apply -f https://raw.githubusercontent.com/padogrid/padogrid/develop/pad
 kubectl delete pod paodgrid
 ```
 
-## 4. Running PadoGrid on OpenShift
+## 4. Running PadoGrid in OpenShift
 
-PadoGrid runs as a non-root user (padogrid/1001). To run a non-root user container on OpenShift, we need to add the project's `default` user to the `nonroot` SSC (Security Context Constraints).
+PadoGrid runs as a non-root user (padogrid/1001). To run a non-root user container in OpenShift, we need to add the project's `default` user to the `nonroot` SSC (Security Context Constraints).
 
 ```bash
 # Create project
@@ -107,7 +107,7 @@ oc adm policy add-scc-to-user nonroot system:serviceaccount:padogrid:default
 
 ### 4.1. Run PadoGrid
 
-You can run PadoGrid on OpenShift using one of the following options.
+You can run PadoGrid in OpenShift using one of the following options.
 
 1. Using `padogrid.yaml`:
 
@@ -190,7 +190,7 @@ kubectl delete pod paodgrid
 oc delete pod padogrid
 ```
 
-## 5. Deploying PadoGrid on OpenShift
+## 5. Deploying PadoGrid in OpenShift
 
 PadoGrid runs using the fixed user, **padogrid**. If you deploy PadoGrid using `oc new-app`, then you would need to create a service account to allow the container to use the fixed userid as shown in the example below. 
 
