@@ -78,6 +78,7 @@ poman exec -it padogrid /bin/bash
 | Port | For                         |
 | ---- | --------------------------- |
 | 3000 | Grafana                     |
+| 5006 | Hazelcast Playground Bundle |
 | 5701 | Hazelcast Member 1          |
 | 5702 | Hazelcast Member 2          |
 | 5703 | Hazelcast Member 3          |
