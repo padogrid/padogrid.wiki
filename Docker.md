@@ -47,6 +47,7 @@ The following creates a padogrid volume and exposes JupyterLab, Hazelcast, Mosqu
 docker run --name padogrid -h padogrid -d \
    --mount type=volume,source=padogrid,target=/opt/padogrid \
    -p 8888:8888 -p 5701:5701 -p 5702:5702 -p 5703:5703 -p 8080:8080 \
+   -p 1883:1883 -p 1884:1883 -p 1885:1883 -p 5006:5006 \
    -p 9401:9401 -p 9402:9402 -p 9403:9403 -p 3000:3000 -p 9090:9090 \
    -e PADOGRID_HTTPS_ENABLED=true padogrid/padogrid
 
@@ -54,7 +55,7 @@ docker run --name padogrid -h padogrid -d \
 podman run --name padogrid -h padogrid -d \
    --mount type=volume,source=padogrid,target=/opt/padogrid \
    -p 8888:8888 -p 5701:5701 -p 5702:5702 -p 5703:5703 -p 8080:8080 \
-   -p 1883:1883 -p 1884:1883 -p 1885:1883 -p 5703:5703 \
+   -p 1883:1883 -p 1884:1883 -p 1885:1883 -p 5006:5006 \
    -p 9401:9401 -p 9402:9402 -p 9403:9403 -p 3000:3000 -p 9090:9090 \
    -e PADOGRID_HTTPS_ENABLED=true padogrid/padogrid
 ```
@@ -77,6 +78,7 @@ poman exec -it padogrid /bin/bash
 | Port | For                         |
 | ---- | --------------------------- |
 | 3000 | Grafana                     |
+| 5006 | Hazelcast Playground Bundle |
 | 5701 | Hazelcast Member 1          |
 | 5702 | Hazelcast Member 2          |
 | 5703 | Hazelcast Member 3          |
