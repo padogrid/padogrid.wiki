@@ -78,11 +78,9 @@ export PATH=~/bin:$PATH
 
 ### 5.2. Prometheus
 
----
+#### 5.2.1. Installing and Starting Prometheus
 
-#### 5.2.1. PadoGrid 0.9.22+
-
-PadoGrid 0.9.22 includes integrated support for Prometheus and Grafana, greatly simplifying the installation and management steps.
+PadoGrid includes integrated support for Prometheus and Grafana, greatly simplifying the installation and management steps.
 
 Install Prometheus using `install_padogrid` and `update_products`:
 
@@ -98,64 +96,7 @@ cd_app grafana/bin_sh
 ./start_prometheus
 ```
 
----
-
-#### 5.2.2. PadoGrid 0.9.21 or Older Versions
-
-*If you are using PadoGrid 0.9.21 or older, then we recommend upgrading PadoGrid to the latest version and follow the instructions in the previous section.*
-
-Download and install Prometheus:
-
-**URL:** [https://prometheus.io/download](https://prometheus.io/download/)
-
-If you have enabled Prometheus for Management Center, then you must also include the Management Center as one of the targets in the Prometheus configuration files.
-
-```bash
-cd_app grafana
-vi etc/prometheus.yml
-```
-Using our example in the [3. Enabling Prometheus for Management Center](#3-Enabling-Prometheus-for-Management-Center) section, add `localhost:2222` in the `targets` parameter.
-
-```yaml
-...
-  scrape_configs:
-...
-      static_configs:
-        - targets: [localhost:2222, localhost:8091, localhost:8092, localhost:8093, localhost:8094, localhost:8095, localhost:8096, localhost:8097, localhost:8098, localhost:8099, localhost:8100]
-...
-```
-
-To run Prometheus, include its home directory in your `PATH` and run the `prometheus` executable as follows:
-
-**Unix:**
-
-```bash
-export PATH=$PATH:<path to Prometheus installation directory>
-
-# Using relative path:
-cd_app grafana
-prometheus --config.file=etc/prometheus.yml
-
-# Using absolute path
-prometheus --config.file=$PADOGRID_WORKSPACE/apps/grafana/etc/prometheus.yml
-```
-
-**Cygwin:**
-
-```bash
-export PATH=$PATH:<path to Prometheus installation directory>
-
-# Using relative path:
-cd_app grafana
-prometheus.exe --config.file=$(cygpath -wp etc/prometheus.yml)
-
-# Using absolute path
-prometheus --config.file=$(cygpath -wp "$PADOGRID_WORKSPACE/apps/grafana/etc/prometheus.yml")
-```
-
----
-
-#### 5.2.3. Monitoring Prometheus
+#### 5.2.2. Monitoring Prometheus
 
 You can monitor Prometheus from your browser:
 
@@ -176,7 +117,7 @@ curl -G http://localhost:9090/federate -d 'match[]={__name__!=""}'
 
 ---
 
-#### 5.3.1. PadoGrid 0.9.22+
+#### 5.3.1. Installing and StartingGrafana
 
 Install Grafana  using `install_padogird` and `update_products`:
 
@@ -197,35 +138,7 @@ cd_app grafana/bin_sh
 ./start_grafana
 ```
 
----
-
-#### 5.3.2. PadoGrid 0.9.21 or Older Versions
-
-Download and install Grafana:
-
-**URL:** [https://grafana.com/grafana/download](https://grafana.com/grafana/download)
-
-Include Grafana in your `PATH` and run the following (`GRAFANA_HOME` is the Grafana installation root directory path):
-
-**Unix**
-
-```bash
-export GRAFANA_HOME=<grafana-installation-directory>
-export PATH=$PATH:$GRAFANA_HOME/bin
-grafana-server -homepath $GRAFANA_HOME
-```
-
-**Cygwin**
-
-```bash
-export GRAFANA_HOME=<grafana-installation-directory>
-export PATH=$PATH:$GRAFANA_HOME/bin
-grafana-server -homepath $(cygpath -wp "$GRAFANA_HOME")
-```
-
----
-
-#### 5.3.3. Monitoring Grafana
+#### 5.3.2. Monitoring Grafana
 
 Once Grafana is running, use your web browser to set the user account as follows:
 
@@ -253,38 +166,73 @@ ls etc/dashboards
 
 The following dashboard folders are included in this distribution.
 
-- **padogrid-perf_test** - A set of dashboards for monitoring the metrics specific to the `perf_test` app.
-- **Hazelcast** - A set of dashboards for monitoring one or more Hazelcast clusters. The dashboards resemble the Management Center including additional metrics.
+- **Hazelcast-perf_test** - A set of dashboards for monitoring the metrics specific to the `perf_test` app.
+- **Hazelcast** - A set of dashboards for monitoring a single Hazelcast cluster.
+- **HazelcastDual** - A set of dashboards for comparing two (2) Hazelcast clusters side-by-side.
+- **HazelcastAll** - A set of dashboards for federating multiple Hazelcast clusters.
+- **Padogrid** - A set of dashboards for PadoGrid specific dashboards.
 
-To import the default folder, i.e., `padogrid-perf_test`, first, make sure Grafana is running, and run the `import_folder` command as folllows:
+If Hazelcast is running on Kubernetes, then you need to change the default label value to `namespace` or `service` by executing `padogrid_update_cluster_templating` as follows.
+
+```bash
+./padogrid_update_cluster_templating -label namespace
+```
+
+The above command changes the default label, `job`, to `namespace` so that the Hazelcast metrics can be filtered by Kubernetes namespace. For non-Kubernetes, `padogrid_update_cluster_templating` is not necessary since the dashboards are predefined with the default label, `job`.
+ 
+To import all folders, run `import_folder -all` as follows.
+
+```bash
+cd bin_sh
+./import_folder -all
+```
+
+To import the default folder, i.e., `Hazelcast-perf_test`, run `import_folder` as follows.
 
 ```bash
 cd bin_sh
 ./import_folder
 ```
 
-To import other folders, specify the `-folder` or `-all` option.
+To import folders individually, specify the `-folder` option.
 
 ```bash
-# To import the padogrid-perf_test folder in 'etc/dashboards':
-./import_folder -folder padogrid-perf_test
+# To import the Hazelcast-perf_test folder in 'etc/dashboards':
+./import_folder -folder Hazelcast-perf_test
 
 # To import the Hazelcast folder in 'etc/dashboards':
 ./import_folder -folder Hazelcast
 
-# To imporal all folders in 'etc/dashboards':
+# To import the HazelcastDual folder in 'etc/dashboards':
+./import_folder -folder HazelcastDual
+
+# To import the HazelcastAll folder in 'etc/dashboards':
+./import_folder -folder HazelcastAll
+
+# To import the Padogrid folder in 'etc/dashboards':
+./import_folder -folder Padogrid
+
+# To import all folders in 'etc/dashboards':
 ./import_folder -all
 ```
 
 ### 6.1.  App: `perf_test`
 
-The `padogrid-perf_test` folder includes the `perf_test` app dashboards. To view data in these dashboards, you must run the `perf_test` ingestion and transaction scripts. The following command creates the default app, perf_test, in your workspace.
+The `Hazelcast-perf_test` folder includes the `perf_test` app dashboards. To view data in these dashboards, you must run the `perf_test` ingestion and transaction scripts. The following command creates the default app, `perf_test`, in your workspace.
 
 ```bash
 create_app
 ```
 
 For `perf_test` details, see [perf\_test README](https://github.com/padogrid/padogrid/blob/develop/padogrid-deployment/src/main/resources/hazelcast/apps/perf_test/README.md).
+
+### 6.2. Hazelcast Dashboards
+
+The `Hazelcast*` folders contain the main dashboard with the prefix, `00Main`. The main dashboard is the main console for navigating all the dashboards in the respective folder. It has the layout similar to the Management Center as shown in the screen shot in Section [10.2 Hazelcast Folder](#102-hazelcast-folder).
+
+To quickly activate the dashboards with data, you can run [`perf_test`](../perf_test/README.md) with the `group-workflow-*.properties` files.
+
+The Hazelcast dasboards support multiple clusters. If you are running Prometheus in PadoGrid, then to include multiple clusters, you must add them in the `etc/prometheus.yml` file. You can use the the included [`etc/prometheus-clusters.yml`](etc/prometheus-clusters.yml) as an example. This file configures two (2) Hazelast clusters named, 'myhz' and 'myhz2'.
 
 ## 7. Exporting Dashboards
 
@@ -306,9 +254,27 @@ You must convert the exported dashboards to templates by executing the `export_t
 ./export_to_template
 ```
 
+### 8.1. Synchronizing `Hazelcast*` Folders
+
+## 8. Synchronizing Folders
+
+If you made changes to dashboards from the browser and want to save them in the local file system in the form of templates then execute the `padogrid_sync_folders` command. This command exports all of the dashboards in the `Hazelcast*` folders, creates templates, applies the required Grafana variables to the templates, and re-imports the templates to Grafana.
+
+```bash
+# Using 'job':
+./padogrid_sync_folders -label job
+# To make dashboards editable
+./padogrid_sync_folders -label job -editable
+
+# For Kubernetes:
+./padogrid_sync_folders -label namespace
+# To make dashboards editable
+./padogrid_sync_folders -label namespace -editable
+```
+
 ## 9. Other Commands
 
-The `bin_sh` directory contains several other useful commands. You can display the usage of each command by specifying the `-?` option as shown below.
+The `bin_sh` directory contains many useful commands for working with dashboards. You can display the usage of each command by specifying the `-?` option as shown below.
 
 ```bash
 ./create_folder -?
@@ -317,7 +283,7 @@ Usage:
 
    Creates the specified Grafana folder.
 
-Default: ./create_folder -folder padogrid-perf_test
+Default: ./create_folder -folder Hazelcast-perf_test
 ```
 
 ## 10. Screenshots
@@ -332,24 +298,10 @@ Default: ./create_folder -folder padogrid-perf_test
 
 ## 11. Teardown
 
-### 11.1. PadoGrid 0.9.22+
-
 ```bash
 cd_app grafana/bin_sh
 ./stop_grafana
 ./stop_prometheus
-```
-
-### 11.2. PadoGrid 0.9.21 or Older Versions
-
-Fnd the Prometheus and Grafana process IDs and send the TERM signal.
-
-```bash
-ps -efwww | grep grafana-server
-kill -15 <grafana-pid>
-
-ps -efwww | grep prometheus
-kill -15 <prometheus-pid>
 ```
 
 ---
