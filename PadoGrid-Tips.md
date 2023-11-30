@@ -34,13 +34,15 @@
 
 1. Monitor Geode/GemFire with Grafana/Prometheus. [Geode Grafana App](https://github.com/padogrid/padogrid/wiki/Geode-Grafana-App).
 
+1. In need of quickly testing and monitoring multiple Hazelcast clusters on your laptop? [Hazelcast Multi-Cluster Demo](https://github.com/padogrid/bundle-hazelcast-5-cluster-wan-app-grafana) does all the heavy lifting and more for you.
+
 1. Try Geode/GemFire WAN an easy way. [Geode/GemFire WAN](https://github.com/padogrid/bundle-geode-1-app-perf_test_wan-cluster-ln-ny).
 
 1. How do I integrate database with Geode/GemFire? [GemFire/Geode and MySQL Sync](https://github.com/padogrid/bundle-geode-1-docker-dbsync_mysql).
 
 1. Hands on integration: Database-->Kafka-->Geode/GemFire-->Power BI. Over 20 endpoints! [Debezium-ksqlDB-Confluent Geode Connector](https://github.com/padogrid/bundle-geode-1-docker-debezium_ksqldb_confluent)
 
-1. Need Grafana dashboards for monitoring Hazelcast in Kubernetes? [Hazelcast Kubernetes Helm Charts](https://github.com/padogrid/bundle-hazelcast-3n4n5-k8s-kubectl_helm).
+1. Need comprehensive sets of Grafana dashboards for monitoring multiple Hazelcast clusters running on Kubernetes? [Hazelcast Kubernetes Helm Charts](https://github.com/padogrid/bundle-hazelcast-3n4n5-k8s-kubectl_helm).
 
 1. Need Hazelcast Managment Center dashboards in Granana? Check out [Hazelcast Grafana Dashboards](https://github.com/padogrid/padogrid/wiki/Hazelcast-Grafana-App).
 
