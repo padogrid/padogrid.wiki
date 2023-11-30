@@ -96,6 +96,23 @@ Login:
 oc exec -it padogrid-556797b799-57cg4 -- bash
 ```
 
+## Changing JupyterLab Password
+
+To change the JupyterLab password, follow the steps below.
+
+- Login to PadoGrid as described above.
+- Enter a new password by running the following.
+
+```bash
+jupyter server password
+```
+
+- Stop the JupyterLab instance. The following will stop the JupyterLab instance and the PadoGrid container will automatically restart a new instance. You will need to refresh your browser for the new password to get activated.
+
+```bash
+stop_jupyter
+```
+
 ## Running GUI Apps from Container
 
 For bundles that are equipped with GUI apps, you can use X11 to display them on your host OS.
