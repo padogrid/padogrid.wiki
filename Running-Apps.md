@@ -2,10 +2,12 @@
 
 ---
 
-Before you can run apps, you must first install them by executing the `create_app` command.
+Before you can run apps, you must first install them by executing the `create_app` command. It is important that before you execute this command, you have your product installed and updated as described in [Updating Products](Updating-Products). This is because some apps may refer to the product installation to extract necessary artifacts.
+
+The following command installs the Hazelcast `perf_test` app under the name `my_perf_test`.
 
 ```console
-create_app -app perf_test -name my_perf_test
+create_app -product hazelcast -app perf_test -name my_perf_test
 ```
 
 The above example installs the `perf_test` app in the `my_perf_test` folder. You can change directory into that folder using the `cd_app` command and run the app using one of the scripts provided in the `bin_sh` directory.
