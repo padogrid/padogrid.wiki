@@ -17,7 +17,7 @@ The following is a list of software required by PadoGrid.
 | [JDK 1.8+](https://www.oracle.com/technetwork/java/javase/downloads/index.html) | No | The JDK version range is defined by each product. All the products support up to JDK 11 with some supporting later versions as well. Java is not required if you are running Kubernetes or Docker apps. |
 | [Maven 3.x+](https://maven.apache.org/download.cgi) | No | Maven is required only when installing bundles or apps. |
 | [`git`](https://github.com/git-guides/install-git) | No | Git is required only when installing bundles or apps. |
-| [`jq`](https://stedolan.github.io/jq)   | No | Some apps, e.g., `grafana`, depends on `jq`. |
+| [`jq`](https://stedolan.github.io/jq)   | No | Some apps, e.g., `grafana`, depend on `jq`. |
 
 ## Install PadoGrid
 
@@ -67,7 +67,7 @@ mkdir -p ~/Padogrid/downloads
 4. Untar the downloaded product distributions. The following example shows a complete list of downloaded product distributions.
 
 ```bash
-tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/padogrid_0.9.7.tar.gz
+tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/padogrid_0.9.32.tar.gz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/apache-geode-1.13.2.tgz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hadoop-3.3.1.tar.gz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hazelcast-4.2.tar.gz
@@ -153,7 +153,7 @@ unzip -d ~/Padogrid/products/ ~/Padogrid/downloads/fmw_14.1.1.0.0_coherence_quic
 5. Run `create_rwe` and follow the instructions.
 
 ```bash
-~/Padogrid/products/padogrid_0.9.7/bin_sh/create_rwe
+~/Padogrid/products/padogrid_0.9.32/bin_sh/create_rwe
 ```
 
 ## Initialize RWE
@@ -204,7 +204,7 @@ By default, the `install_padogrid` installs all the products in your home direct
 │   ├── hazelcast-management-center-4.2021.04.tar.gz
 │   ├── hadoop-3.3.1.tar.gz
 │   ├── mosquitto-2.0.15.tar.gz
-│   ├── padogrid_0.9.7.tar.gz
+│   ├── padogrid_0.9.32.tar.gz
 │   ├── redis-7.0.2.tar.gz
 │   ├── redis-stack-server-6.2.2-v4.bionic.x86_64.tar.gz
 │   ├── snappydata-1.2.0-bin.tar.gz
@@ -218,7 +218,7 @@ By default, the `install_padogrid` installs all the products in your home direct
 │   ├── hazelcast-management-center-4.2021.04
 │   ├── hadoop-3.3.1
 │   ├── mosquitto-2.0.15
-│   ├── padogrid_0.9.7
+│   ├── padogrid_0.9.32
 │   ├── redis-7.0.2
 │   ├── redis-stack-server-6.2.2-v4.bionic.x86_64
 │   ├── snappydata-1.2.0-bin
@@ -278,7 +278,7 @@ tree -L 2 ~/Padogrid/
 │   ├── hazelcast-management-center-4.2021.04
 │   ├── mosquitto-2.0.15
 │   ├── Oracle/coherence
-│   ├── padogrid_0.9.7
+│   ├── padogrid_0.9.32
 │   ├── pivotal-gemfire-9.10.6
 │   ├── redis-7.0.2
 │   └── spark-3.1.2-bin-hadoop3.2
@@ -335,20 +335,21 @@ Output:
 |   ___/  /  /_\  \   |  |  |  |  |  |  | |  | |_ | |      /     |  | |  |  |  |
 |  |     /  _____  \  |  '--'  |  '--'  | |  |__| | |  |\  \----.|  | |  '--'  |
 | _|    /__/     \__\ |_______/ \______/   \______| | _| '._____||__| |_______/
-Copyright 2020 Netcrest Technologies, LLC. All rights reserved.
-v0.9.7
-Manual: https://github.com/padogrid/padogrid/wiki
+Copyright (c) 2020-2023 Netcrest Technologies, LLC. All rights reserved.
+Version: v0.9.32
+ Manual: https://github.com/padogrid/padogrid/wiki
+Bundles: https://github.com/padogrid/catalog-bundles/blob/master/all-catalog.md
 
 Root Workspaces Environments (RWEs)
 -----------------------------------
 /home/dpark/Padogrid/workspaces
 └── myrwe
-    └── myws [java_1.8.0_265, padogrid_0.9.7]
+    └── myws [java_1.8.0_265, padogrid_0.9.32]
 
 Current Workspace
 -----------------
            PRODUCT: hazelcast
-   Product Version: 4.2
+   Product Version: 5.3.6
 PADOGRID_WORKSPACE: /home/dpark/Padogrid/workspaces/myrwe/myws
            CLUSTER: myhz
       CLUSTER_TYPE: imdg
@@ -418,7 +419,7 @@ The RWE `setenv.sh` has contents similar to the following. You can freely set th
 
 ```bash
 if [ "$IN_POD" != "true" ]; then
-   export PADOGRID_HOME="/home/dpark/Padogrid/products/padogrid_0.9.7"
+   export PADOGRID_HOME="/home/dpark/Padogrid/products/padogrid_0.9.32"
    export PADO_HOME=""
    export JAVA_HOME="/etc/alternatives/java_sdk_1.8.0"
    export COHERENCE_HOME="/home/dpark/Padogrid/products/Oracle/coherence"
@@ -487,12 +488,13 @@ The current workspace versions are highlighted.
 
 PadoGrid
    [0] (none)
-   [1] 0.9.7
-   [2] 0.9.6
-   [3] 0.9.5
-   [4] 0.9.4
+   [1] 0.9.32
+   [2] 0.9.31
+   [3] 0.9.30
+   [4] 0.9.29
+   ...
 Enter a version to add [0]: 1
-Selected: [1] 0.9.7
+Selected: [1] 0.9.32
 
 Pado
    [0] (none)

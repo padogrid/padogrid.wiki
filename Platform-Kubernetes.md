@@ -4,6 +4,8 @@
 
 *![Docker](images/padogrid-kubernetes.drawio.svg) This section provides instructions for starting and running a PadoGrid pod in Kubernetes.*
 
+---
+
 ## Starting PadoGrid Pod
 
 The `padogrid.yaml` file maintained in the PadoGrid repo deploys a single replica of PadoGrid container.
@@ -141,7 +143,7 @@ Output:
 myhost.local:0  MIT-MAGIC-COOKIE-1  2a7842352bdc123b2cf92c01bf0e822b
 ```
 
-Your output may contain more than one (1) entry. We need the one with the host name that the containers can access. For Docker Kubernetes and Minikube, you can use the entry as is. However, for CRC, you need to use the host OS IP address. For our example, we can replace the host name with its IP address (192.168.1.10) as follows.
+Your output may contain more than one (1) entry. We need the one with the host name that the containers can access. For Docker Kubernetes and Minikube, you can use the entry as is. However, for OphenShift Local (CRC), you need to use the host OS IP address. For our example, we can replace the host name with its IP address (192.168.1.10) as follows.
 
 ```console
 192.168.1.10:0  MIT-MAGIC-COOKIE-1  2a7842352bdc123b2cf92c01bf0e822b
@@ -179,7 +181,7 @@ Docker Kubernetes and Minikube:
 kubectl delete -f https://raw.githubusercontent.com/padogrid/padogrid/develop/padogrid-deployment/src/main/resources/common/k8s/padogrid.yaml
 ```
 
-CRC:
+OpenShift Local (CRC):
 
 ```bash
 oc delete -f https://raw.githubusercontent.com/padogrid/padogrid/develop/padogrid-deployment/src/main/resources/common/k8s/padogrid.yaml

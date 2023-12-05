@@ -80,7 +80,7 @@ The `create_pod` command above creates a pod as follows. Note that you can repla
 | Vagrant Box               | hashicorp/bionic64                         |
 | Host OS Product Directory | /Users/dpark/Padogrid/products/linux       |
 
-:exclamation: If Avahi is disabled (default) then you need to use the IP addresses instead.
+❗️ If Avahi is disabled (default) then you need to use the IP addresses instead.
 
 4. Build and start pod (Vagrant VMs).
 

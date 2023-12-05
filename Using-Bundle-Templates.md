@@ -23,7 +23,7 @@ With the `-checkout` option specified, PaodGrid checks out your bundle in the fo
 
 To use the bundle repo name as the workspace name specify the `-checkout default` option. If you specify other than `default`, then that name will be used as as the workspace name. For example, `-checkout mybundle` creates a new workspace named, `mybundle`, if it does not exist.
 
-:exclamation: *If you are using PadoGrid versions older than 0.9.7, then replace the `-checkout` option with `-download -workspace`. Starting 0.9.7, `-checkout` replaces `-workspace`.*
+❗️ *If you are using PadoGrid versions older than 0.9.7, then replace the `-checkout` option with `-download -workspace`. Starting 0.9.7, `-checkout` replaces `-workspace`.*
 
 ```bash
 # Switch workspace to the check out bundle

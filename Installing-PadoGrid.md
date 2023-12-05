@@ -12,7 +12,7 @@ You can install PadoGrid in three (3) different ways. Auto installation is recom
 
 ## 1. Auto Installation: `install_padogrid`
 
-You can automatically install a PadoGrid release along with data grid products by running the `install_padogrid` script. This script is included in PadoGrid distributions starting version 0.9.7 so that you can automatically upgrade releases. If you have installed a prior version of PadoGrid or you are installing PadoGrid for the first time, then you can download and run [`install_padogrid`](https://raw.githubusercontent.com/padogrid/padogrid/develop/padogrid-deployment/src/main/resources/common/bin_sh/install_padogrid). The following example uses the `curl` command to download the `install_padogrid` script.
+You can automatically install a PadoGrid release along with data grid products by running the `install_padogrid` script. This script is included in PadoGrid distributions starting version 0.9.32 so that you can automatically upgrade releases. If you have installed a prior version of PadoGrid or you are installing PadoGrid for the first time, then you can download and run [`install_padogrid`](https://raw.githubusercontent.com/padogrid/padogrid/develop/padogrid-deployment/src/main/resources/common/bin_sh/install_padogrid). The following example uses the `curl` command to download the `install_padogrid` script.
 
 ```bash
 # Download install_script
@@ -46,7 +46,7 @@ mkdir -p ~/Padogrid/downloads
 3. Untar the PadoGrid distriubtion in the `~/Padogrid/products` directory.
 
 ```bash
-tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/padogrid_0.9.7.tar.gz
+tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/padogrid_0.9.32.tar.gz
 ```
 
 4. Download products of your choice from the following link and place them in the `~/Padogrid/downloads` directory.
@@ -100,7 +100,7 @@ mkdir -p ~/Padogrid/downloads
 
 ```console
 mkdir -p ~/Padogrid/products
-tar -C ~/Padogrid/products/ -xzf padogrid-deployment/target/assembly/padogrid_0.9.7.tar.gz
+tar -C ~/Padogrid/products/ -xzf padogrid-deployment/target/assembly/padogrid_0.9.32.tar.gz
 ```
 
 Follow the steps 4 and 5 described in the [Manual Installation](#2-manual-installation) section.

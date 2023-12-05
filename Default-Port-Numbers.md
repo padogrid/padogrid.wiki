@@ -174,23 +174,23 @@ The products with conflicting port numbers are listed below. You can create non-
 The following example creates clusters in the current workspace with non-conflicting ports. Once created, you can start all of them with the `start_workspace` command.
 
 ```bash
-make_cluster -product coherence
-make_cluster -product geode
-make_cluster -product hazelcast
-make_cluster -product hadoop
-make_cluster -product kafka
-make_cluster -product mosquitto
-make_cluster -product redis
-make_cluster -product spark
+create_cluster -product coherence
+create_cluster -product geode
+create_cluster -product hazelcast
+create_cluster -product hadoop
+create_cluster -product kafka
+create_cluster -product mosquitto
+create_cluster -product redis
+create_cluster -product spark
 
 # To avoid geode/gemfire port conflicts (default: 10334)
-make_cluster -product gemfire -port 10434
+create_cluster -product gemfire -port 10434
 
 # To avoid hazelcast/jet port conflicts (default: 5701)
-make_cluster -product jet -port 5751
+create_cluster -product jet -port 5751
 
 # To avoid geode/snappdata port conflicts (default: 10334)
-make_cluster -product snappydata -port 12334
+create_cluster -product snappydata -port 12334
 ```
 
 To start all clusters:

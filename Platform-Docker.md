@@ -4,6 +4,8 @@
 
 *![Docker](images/padogrid-docker.drawio.svg) This section provides instructions for starting and running the PadoGrid container.*
 
+---
+
 ## Starting PadoGrid Container
 
 ```bash

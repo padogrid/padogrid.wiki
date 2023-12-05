@@ -2,7 +2,7 @@
 
 ---
 
-In addition to PadoGrid Vagrant VM pods described in the previous section, PadoGrid also includes Kubernetes support for running data grids in containers on **minikube**, **GKE**, **minishift**, **CRC**, and **OpenShift**. Instead of using Helm charts, PadoGrid provides *kustomization* support for dynamically patching and customizing your Kubernetes environment. It includes configuration files for deploying a data grid cluster, custom metrics API, Prometheus adapter, and HPA (Horizontal Pod Autoscaler).
+In addition to PadoGrid Vagrant VM pods described in the previous section, PadoGrid also includes Kubernetes support for running data grids in containers on **minikube**, **GKE**, **minishift**, **OpenShift Local (CRC)**, and **OpenShift**. Instead of using Helm charts, PadoGrid provides *kustomization* support for dynamically patching and customizing your Kubernetes environment. It includes configuration files for deploying a data grid cluster, custom metrics API, Prometheus adapter, and HPA (Horizontal Pod Autoscaler).
 
 - [Go To Geode Kubernetes](Geode-Kubernetes)
 
@@ -19,6 +19,9 @@ PadoGrid Docker images are available at the following links at Docker Hub:
 
 - <https://hub.docker.com/repository/docker/padogrid/padogrid-base>
   - The base PadoGrid container image for building light-weight images.
+
+- <https://hub.docker.com/repository/docker/padogrid/padogrid-grafana>
+  - The Grafana Padogrid container image that installs PadoGrid Grafana Dashboards to Granana instances.
 
 - <https://hub.docker.com/repository/docker/padogrid/padogrid-mqtt>
   - The MQTT Padogrid container image that includes a [data feed simulator](https://github.com/padogrid/bundle-none-app-simulator) for generating continous numerical data.
@@ -37,7 +40,26 @@ The following environment variables are supported by the configuration file, [pa
 
 Except for `PADOGRID_HTTPS_ENABLED`, you can change the environment varaiable values at any time from the PadoGrid pod. For example, the `per_test` app uses `NAMESPACE`, `HAZELCAST_SERVICE`, and `HAZELCAST_CLUSTER_NAME` to determine the connection endpoint. See [Ingesting Data](#ingesting-data) for details.
 
-## 3. Running PadoGrid in Kubernetes
+### 2.1. PadoGrid Hazelcast Dashboard (PHD) Environment Variables
+
+The `padogrid/padogrid-grafana` container image currently includes only Hazelcast dashboards. It is an installer container that terminates upon installation of PHD to the specified Grafana instance. It supports the following environment variables. Please see [Docker Hub](https://hub.docker.com/repository/docker/padogrid/padogrid-grafana) for instructions on running the PHD container.
+
+| Env Variable | Default | Description |
+| ------------------ | --------| ---------- |
+| PADOGRID_GRAFANA_PROTOCOL |  http | http or https |
+| PADOGRID_GRAFANA_HOST | localhost |  Grafana host name or address |
+| PADOGRID_GRAFANA_PORT | 3000 | Grafana port number |
+| PADOGRID_GRAFANA_USER_NAME | admin | Grafana user with admin privileges |
+| PADOGRID_GRAFANA_PASSWORD | admin | Grafana user password |
+| PADOGRID_GRAFANA_LABEL | job | Prometheus label to filter. Allowed values are `job`, `namespace`, or `service`. For Prometheus running on Kubernetes, this environment variable should be set to `namespace` or `service`. All others should be set to `job`. |
+| PADOGRID_GRAFANA_EDITABLE | false | By default, all PHD dashboards are in the read-only mode. Set this enviroment variable to `true` to make the dashboards editable. |
+| PADOGRID_GRAFANA_DATASOURCE_REGEX | /.*/ | By default, PHD includes all Prometheus data source instances defined in Grafana. Set this environment variable to a regex expression to filter data sources. The regex expression must be enclosed in forward-slashes, e.g., `/.*/`. |
+
+---
+
+✏️  *The subsequent sections are for the main container image only.*
+
+## 3. Running PadoGrid on Kubernetes
 
 ### 3.1. Run PadoGrid
 
@@ -93,9 +115,9 @@ kubectl apply -f https://raw.githubusercontent.com/padogrid/padogrid/develop/pad
 kubectl delete pod paodgrid
 ```
 
-## 4. Running PadoGrid in OpenShift
+## 4. Running PadoGrid on OpenShift
 
-PadoGrid runs as a non-root user (padogrid/1001). To run a non-root user container in OpenShift, we need to add the project's `default` user to the `nonroot` SSC (Security Context Constraints).
+PadoGrid runs as a non-root user (padogrid/1001). To run a non-root user container on OpenShift, we need to add the project's `default` user to the `nonroot` SSC (Security Context Constraints).
 
 ```bash
 # Create project
@@ -107,7 +129,7 @@ oc adm policy add-scc-to-user nonroot system:serviceaccount:padogrid:default
 
 ### 4.1. Run PadoGrid
 
-You can run PadoGrid in OpenShift using one of the following options.
+You can run PadoGrid on OpenShift using one of the following options.
 
 1. Using `padogrid.yaml`:
 
@@ -190,7 +212,7 @@ kubectl delete pod paodgrid
 oc delete pod padogrid
 ```
 
-## 5. Deploying PadoGrid in OpenShift
+## 5. Deploying PadoGrid on OpenShift
 
 PadoGrid runs using the fixed user, **padogrid**. If you deploy PadoGrid using `oc new-app`, then you would need to create a service account to allow the container to use the fixed userid as shown in the example below. 
 

@@ -33,20 +33,21 @@ Our example outputs the following:
 |   ___/  /  /_\  \   |  |  |  |  |  |  | |  | |_ | |      /     |  | |  |  |  |
 |  |     /  _____  \  |  '--'  |  '--'  | |  |__| | |  |\  \----.|  | |  '--'  |
 | _|    /__/     \__\ |_______/ \______/   \______| | _| '._____||__| |_______/
-Copyright 2020 Netcrest Technologies, LLC. All rights reserved.
-v0.9.7
-Manual: https://github.com/padogrid/padogrid/wiki
+Copyright (c) 2020-2023 Netcrest Technologies, LLC. All rights reserved.
+v0.9.32
+ Manual: https://github.com/padogrid/padogrid/wiki
+Bundles: https://github.com/padogrid/catalog-bundles/blob/master/all-catalog.md
 
 Root Workspaces Environments (RWEs)
 -----------------------------------
 /home/dpark/Padogrid/workspaces
 └── myrwe
-    └── myws [imdg_3.12.6, padogrid_0.9.7]
+    └── myws [java_11.0.15.12022-04-22LTS, padogrid_0.9.32]
 
 Current Workspace
 -----------------
            PRODUCT: hazelcast
-   Product Version: 3.12.6
+   Product Version: 5.3.6
 PADOGRID_WORKSPACE: /home/dpark/Padogrid/workspaces/myrwe/myws
            CLUSTER: myhz
       CLUSTER_TYPE: imdg
@@ -66,9 +67,9 @@ show_rwe
 
 ```console
 /home/dpark/Padogrid/workspaces/myrwe
-└── myws [imdg_3.12.6, padogrid_0.9.7]
+└── myws [java_11.0.15.12022-04-22LTS, padogrid_0.9.32]
     └── clusters
-        └── mycluster
+        └── myhz
 ```
 
 ## Viewing Workspace Summary
@@ -83,7 +84,7 @@ show_workspace
 
 ```console
 Workspace:
-   myws [imdg_3.12.6, padogrid_0.9.7]
+   myws [java_11.0.15.12022-04-22LTS, padogrid_0.9.32]
 
 RWE Directory:
    /home/dpark/Padogrid/workspaces/myrwe
@@ -95,7 +96,10 @@ Workspace Type:
    local
 
 clusters
-└── mycluster
+└── myhz
+
+Switch Command:
+   switch_rwe myrwe myws
 ```
 
 ---

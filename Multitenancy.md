@@ -87,7 +87,7 @@ chmod 750 /opt/padogrid
 
 Inputs:
 
-:exclamation: Enter **`/opt/padogrid`** at the prompt.
+❗️ Enter **`/opt/padogrid`** at the prompt.
 
 ```console
 Enter the PadoGrid environment base directory path. All of the products will be installed in this directory.  [/opt/padogrid/Padogrid]:
@@ -114,11 +114,11 @@ chmod -R u=rwX,g-rwx,o-rwx myrwe
 setfacl -L -R -d -m u::rwX -m g::000 -m o::000 myrwe
 ```
 
-:pencil2: The default RWE, `myrwe`, should be used as a private RWE for `padogrid`. If you choose to make `myrwe` available to users, then set file permissions as described in Step 3.3.
+✏️  The default RWE, `myrwe`, should be used as a private RWE for `padogrid`. If you choose to make `myrwe` available to users, then set file permissions as described in Step 3.3.
 
 ### 3. Create an RWE and set permissions to RWE files
 
-:exclamation: **You must follow the steps shown in the example below for creating all new RWEs.**
+❗️ **You must follow the steps shown in the example below for creating all new RWEs.**
 
 3.1. Login as `padogrid`
 
@@ -147,9 +147,9 @@ chmod -R u=rwX,g-rwx,o-rwx myws
 setfacl -L -R -d -m u::rwX -m g::000 -m o::000 myws
 ```
 
-:pencil2: We set permissions for the default workspace, `myws` to block all other users so that it can be used as a private workspace for the `padogrid` user. You can rename it to a more suitable name as needed.
+✏️  We set permissions for the default workspace, `myws` to block all other users so that it can be used as a private workspace for the `padogrid` user. You can rename it to a more suitable name as needed.
 
-:pencil2: If you choose to make `myws` available to a group, then follow the example in [Transferring Workspace Ownership](#transferring-workspace-ownership).
+✏️  If you choose to make `myws` available to a group, then follow the example in [Transferring Workspace Ownership](#transferring-workspace-ownership).
 
 3.4. Enable group permissions in RWE's `setenv.sh`
 
@@ -169,7 +169,7 @@ GROUP_PERMISSIONS_ENABLED="true"
 
 With the security restrictions established for `rwe-test` in the previous section, PadoGrid effectively isolates each workspace from others by group. To access a workspace, a user must now belong to the group that owns the workspace.
 
-:exclamation: **You must follow the steps shown in the example below for creating all new workspaces.**
+❗️ **You must follow the steps shown in the example below for creating all new workspaces.**
 
 4.1. Login as `padogrid`
 
@@ -205,7 +205,7 @@ setfacl -L -R -d -m u::rwX -m g::rwX -m o::000 ws-finance
 
 To grant access to a workspace, users must be added in the group that owns the workspace.
 
-:exclamation: **You must follow the steps shown in the example below for adding users to a group.**
+❗️ **You must follow the steps shown in the example below for adding users to a group.**
 
 5.1. Login as `padogrid`
 
@@ -271,9 +271,9 @@ Removing a group is analogous to deleting a group in the OS.
 sudo groupdel finance
 ```
 
-:pencil2: Note that if there are existing RWEs and workspaces that belong to the removing group, then they will be assigned to a new numerical group ID.
+✏️  Note that if there are existing RWEs and workspaces that belong to the removing group, then they will be assigned to a new numerical group ID.
 
-:pencil2: For this command to take effect, the users belonged to the removed group must re-login.
+✏️  For this command to take effect, the users belonged to the removed group must re-login.
 
 ### Adding User Account
 
@@ -560,7 +560,7 @@ Each user would take the following steps to access their workspace.
 2. Switch to the workspace
 3. Start using the workspace. The workspace is completely isolated. The user can only view the workspaces owend by the groups he/she belongs to and cannot browse other workspaces. This applies to all RWEs. 
 
-:pencil2: The `/opt/padogrid/downloads` and `/opt/padogrid/products` directories are accessible by all users. The `padogrid` administrator can make product distributions and artifacts available in `/opt/padogrid/downloads` and install any products in `/opt/padogrid/products`.
+✏️  The `/opt/padogrid/downloads` and `/opt/padogrid/products` directories are accessible by all users. The `padogrid` administrator can make product distributions and artifacts available in `/opt/padogrid/downloads` and install any products in `/opt/padogrid/products`.
 
 Example:
 

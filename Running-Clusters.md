@@ -4,17 +4,14 @@
 
 Let's experiment some of the cluster specific commands in the default `myws` workspace. Keep in mind that PadoGrid unifies all the supported products, i.e., the same commands apply to all the products.
 
-1. Create a new cluster. When you created a workspace, you also created the default cluster such as `mycoherence`, `mygeode`,  `mygemfire`, `myhadoop`, `myhz`, `myjet`, `mykafka`, `mysnappy`, or `myspark`. Instead of using the default cluster, let's create a new cluster named `finance`.
+1. Create a new cluster. When you created a workspace, you also created the default cluster such as `mycoherence`, `mygeode`,  `mygemfire`, `myhadoop`, `myhz`, `myjet`, `mykafka`, 'mymosquitto`, `myredis`, `mysnappy`, or `myspark`. Instead of using the default cluster, let's create a new cluster named `finance`.
 
 ```console
 # Create a Hazelcast cluster
-make_cluster -product hazelcast -cluster finance
-
-# Or if you are already in a Hazelcast cluster, then you can also use 'create_cluster'
-create_cluster -cluster finance
+create_cluster -product hazelcast -cluster finance
 ```
 
-:key: If you have not entered the license key when you created the workspace with Hazelcast Enterprise or Jet Enterprise distribution then the above command displays the following message.
+🔑 If you have not entered the license key when you created the workspace with Hazelcast Enterprise or Jet Enterprise distribution then the above command displays the following message.
 
 ```console
 WORKSPACE
@@ -37,7 +34,7 @@ all workspaces to inherit the license key(s).
 -----------------------------------------------------------------------------------
 ```
 
-:key: If you see the above message, then you should enter your license key in one of the listed files. You won't be able to run the cluster without a valid license key. This message appears only if you have Hazelcast Enterprise or Jet Enterprise installed.
+🔑 If you see the above message, then you should enter your license key in one of the listed files. You won't be able to run the cluster without a valid license key. This message appears only if you have Hazelcast Enterprise or Jet Enterprise installed.
 
 2. By default, the `create_cluster` command adds two (2) members. If you want a member to the cluster then execute the `add_member` command. Let's add three (3) more members.
 

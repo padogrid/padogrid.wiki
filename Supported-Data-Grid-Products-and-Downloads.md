@@ -4,7 +4,9 @@
 
 ## Data Grid Products
 
-PadoGrid supports the following data products. To use PadoGrid, at least one of the these products must be installed.
+PadoGrid supports the following clustering products. To use PadoGrid effectively, at least one of these products should be installed.
+
+✏️  Note that Mosquitto clusters are formed using the PadoGrid's MQTT API. Mosquitto does not support clustering.
 
 - [Geode 1.x](https://geode.apache.org/releases/)
 - [GemFire 9.x](https://network.pivotal.io/products/pivotal-gemfire)

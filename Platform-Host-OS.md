@@ -6,6 +6,8 @@
 
 ✏️  *PadoGrid installation steps for the host OS and VM are identical.*
 
+---
+
 ## Installing PadoGrid
 
 The following displays the installer usage.

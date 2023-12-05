@@ -17,14 +17,14 @@ The RWE `setenv.sh` has contents similar to the following. You can freely set th
 
 ```bash
 if [ "$IN_POD" != "true" ]; then
-   export PADOGRID_HOME="/home/dpark/Padogrid/products/padogrid_0.9.7"
+   export PADOGRID_HOME="/home/dpark/Padogrid/products/padogrid_0.9.32"
    export PADO_HOME=""
    export JAVA_HOME="/etc/alternatives/java_sdk_1.8.0"
    export COHERENCE_HOME=""
    export GEMFIRE_HOME=""
    export GEODE_HOME="/home/dpark/Padogrid/products/apache-geode-1.13.2"
-   export HAZELCAST_HOME="/home/dpark/Padogrid/products/hazelcast-4.2"
-   export HAZELCAST_MC_HOME="/home/dpark/Padogrid/products/hazelcast-management-center-4.2021.04"
+   export HAZELCAST_HOME="/home/dpark/Padogrid/products/hazelcast-5.3.6"
+   export HAZELCAST_MC_HOME="/home/dpark/Padogrid/products/hazelcast-management-center-5.3.3""
    export JET_HOME="/home/dpark/Padogrid/products/hazelcast-jet-4.5-slim"
    export JET_MC_HOME=""
    export MOSQUITTO_HOME=""
@@ -45,14 +45,14 @@ cd_workspace
 vi setenv.sh
 ```
 
-The workspace `setenv.sh` file has contents similar to the following. You can freely set the paths in this file. The following example downgrades Hazelcast from 4.2 (see above) to 4.1.2. All others are left unchanged to use the default values set in the RWE `setenv.sh` file.
+The workspace `setenv.sh` file has contents similar to the following. You can freely set the paths in this file. The following example downgrades Hazelcast from 5.3.6 (see above) to 5.2.3. All others are left unchanged to use the default values set in the RWE `setenv.sh` file.
 
 ```bash
 if [ "$IN_POD" != "true" ]; then
   #export PADOGRID_HOME=
   #export PADO_HOME=
   #export JAVA_HOME=
-  export HAZELCAST_HOME="/home/dpark/Padogrid/products/hazelcast-4.1.2"
+  export HAZELCAST_HOME="/home/dpark/Padogrid/products/hazelcast-5.2.3"
   export HAZELCAST_MC_HOME="$HAZELCAST_HOME/management-center"
   #export JET_HOME=""
   #export JET_MC_HOME=""
@@ -86,12 +86,13 @@ The current workspace versions are highlighted.
 
 PadoGrid
    [0] (none)
-   [1] 0.9.7
-   [2] 0.9.6
-   [3] 0.9.5
-   [4] 0.9.4
+   [1] 0.9.32
+   [2] 0.9.31
+   [3] 0.9.30
+   [4] 0.9.29
+   ...
 Enter a version to add [0]: 1
-Selected: [1] 0.9.7
+Selected: [1] 0.9.32
 
 Pado
    [0] (none)
@@ -134,14 +135,14 @@ The current workspace versions are highlighted.
 
 Hazelcast OSS
    [0] (none)
-   [1] 4.2.1
-   [2] 4.2
-   [3] 4.1.2
-   [4] 4.1
-   [5] 4.0.3
-   [6] 4.0.2
-   [7] 3.8.1
-   [8] 3.8
+   [1] 5.3.6-slim
+   [2] 5.3.6
+   [3] 5.3.2-slim
+   [4] 5.3.2
+   [5] 4.2.5
+   [6] 4.2.1
+   [7] 3.12.12
+   [8] 3.8.1
 Enter a version to add [0]:
 ```
 

@@ -2,7 +2,7 @@
 
 ---
 
-PadoGrid supports bash auto-completion. All the options can be auto-completed by typing the tab key twice, i.e., `<tab><tab>`. For example, the main command, `padogrid`, displays all the supported sub-commands as follows:
+PadoGrid supports bash auto-completion. All the options can be auto-completed by typing the tab key twice, i.e., `<tab><tab>`. For example, the main command, `padogrid`, displays all the supported subcommands as follows:
 
 ```bash
 padogrid <tab><tab>
@@ -31,7 +31,17 @@ create_docker       list_rwes           show_jupyter        stop_rwe
 create_group        list_workspaces     show_log            stop_workspace
 ```
 
-:exclamation: There is a well-known bash auto-completion bug in macOS and RHEL that prepends a backslash if you hit the tab key followed by an environment variable. If this happens to you then a workaround is to add the following command in `.bashrc` or `.bash_profile`. *Note that this is a macOS and RHEL bash bug and is NOT contributed by PadoGrid.*
+All the subcommands can directly be executed without the `padogrid` command. For example, the following `switch_cluster` commands are equivalent.
+
+```bash
+# Using padogrid
+padogrid switch_cluster myhz
+
+# Without padogrid
+switch_clsuter myhz
+```
+
+❗️ There is a well-known bash auto-completion bug in macOS and RHEL that prepends a backslash if you hit the tab key followed by an environment variable. If this happens to you then a workaround is to add the following command in `.bashrc` or `.bash_profile`. *Note that this is a macOS and RHEL bash bug and is NOT contributed by PadoGrid.*
 
 ```bash
 # Fixes bash auto-complete bug that prepends '\' to env variables
