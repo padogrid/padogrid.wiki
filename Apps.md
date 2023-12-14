@@ -32,7 +32,7 @@ PadoGrid works with Granfana and Prometheus out of the box. The `grafana` app in
 - [Geode/GemFire Grafana](Geode-Grafana-App)
 - [Hazelcast Grafana](Hazelcast-Grafana-App)
 
-![Grafana Screenshot](images/grafana-screenshot.png)
+![Grafana Screenshot](https://github.com/padogrid/padogrid/blob/develop/images/grafana-hazelcast-all-screenshot.png?raw=true)
 
 ## perf_test
 
