@@ -92,7 +92,7 @@ From inside the container execute the following.
 
 ```bash
 # Install xauth and add your token to .Xauthority
-sudo install -y xauth
+sudo apt install -y xauth
 touch ~/.Xauthority
 
 # Add the copied line to .Xauthority. Depending on your Docker environment, you may
@@ -129,4 +129,4 @@ You should see the desktop display on your screen.
 ## References
 
 1. Running GUI's with Docker on Mac OS X, <https://cntnr.io/running-guis-with-docker-on-mac-os-x-a14df6a76efc>
-1. Install X-Window in Aplpine Linux, <https://troglobit.com/2017/09/10/install-x-window-in-alpine-linux/>
+1. Install X-Window in Alpine Linux, <https://troglobit.com/2017/09/10/install-x-window-in-alpine-linux/>
