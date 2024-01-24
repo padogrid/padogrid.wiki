@@ -24,7 +24,7 @@
 
 1. Working with Avro and Kryo? Take a pick: [Geode/GemFire Kryo/Avro Code Generator](https://github.com/padogrid/bundle-geode-1-app-kryo_codegen) or [Hazelcast Kryo/Avro Code Generator](https://github.com/padogrid/bundle-hazelcast-4n5-app-kryo_codegen).
 
-1. What happens when a cluster split-brain occurs in Geode/GemFire? [Geode/GemFire Split-Brain](https://github.com/padogrid/bundle-geode-1-app-perf_test_sb-cluster-sb).
+1. How to detect and recover from a cluster split-brain problem in Geode/GemFire? The [Geode/GemFire Split-Brain](https://github.com/padogrid/bundle-geode-1-app-perf_test_sb-cluster-sb) bundle walks through all possible scenarios and provides tools and guidelines to quickly recover from the disaster.
 
 1. What happens when a cluster split-brain occurs in Hazelcast? [Hazelcast Split-Brain](https://github.com/padogrid/bundle-hazelcast-3-app-perf_test_sb-cluster-sb).
 

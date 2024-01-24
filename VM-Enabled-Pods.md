@@ -57,6 +57,7 @@ switch_workspace ws-geode
 # Configure 1024 MiB for primary node and 2048 MiB for data nodes. Enable Avahi to allow hostname
 # lookup of *.local hostnames via mDNS, i.e., pnode.local, node-01.local, etc.
 create_pod -quiet \
+  -ip 192.168.56.10 \
   -avahi \
   -pod mypod \
   -pm 1024 \
@@ -70,6 +71,7 @@ The `create_pod` command above creates a pod as follows. Note that you can repla
 
 | Item                      | Value                                      |         
 | ------------------------- | ------------------------------------------ |
+| First node IP address     | 192.168.56.10                              |
 | Avahi Enabled             | true                                       |
 | Pod Name                  | mypod                                      |
 | VM Names                  | mypod.pnode, mypod.node-01, mypod.node-02  |

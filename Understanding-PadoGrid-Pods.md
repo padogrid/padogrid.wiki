@@ -2,11 +2,11 @@
 
 ---
 
-We define a *PadoGrid pod* as a collection of VMs configured to run one ore more data grid clusters. In PadoGrid environment, a pod refers to a collection of VirtualBox VMs created and managed by Vagrant on your local machine. To simplify Vagrant configuration, PadoGrid provides commands for building pods and assigning them to individual data grid clusters. With a single command, for example, you can build and run a cluster that spans multiple VMs. As with the local clusters, all of the PadoGrid apps remain intact and are readily available for the pod clusters.
+We define a *pod* as a collection of VMs configured to run one or more clusters. In PadoGrid environments, a pod refers to a collection of VirtualBox VMs created and managed by Vagrant on your local machine. To simplify Vagrant configuration, PadoGrid provides commands for building pods and assigning them to individual clusters. With a single command, for example, you can build and run a cluster that spans multiple VMs. As with the local clusters, all of the PadoGrid apps remain intact and are readily available for the pod clusters.
 
 ## Pod Type
 
-There are two types of pods: *local* and *non-local*. The local pod runs on your host OS and non-local pods run on guest OS VMs. By default, PadoGrid creates data grid clusters on the local pod, which gets implicitly created for you when you install PadoGrid. The non-local pods, on the other hand, must explicitly be created by running the `create_pod` command.
+There are two types of pods: *local* and *non-local*. The local pod runs on your host OS and non-local pods run on guest OS's. By default, PadoGrid creates clusters on the local pod, which gets implicitly created for you when you install PadoGrid. The non-local pods, on the other hand, must explicitly be created by running the `create_pod` command.
 
 ## Pod Name
 
@@ -14,7 +14,7 @@ Each pod is identifiable by a unique name. The local pod type has the `local` po
 
 ## Nodes
 
-A node is essentially a fully configured VM for running a data grid member. There are two types of nodes that belong to a pod: *primary node* and *data nodes*. The primary node is typically used to manage data grid clusters and run client applications. The data nodes, on the other hand, run data grid members. The current implementation dedicates one member per data node.
+A node is essentially a VM that is fully configured to run a cluster member or an app. There are two types of nodes that belong to a pod: *primary node* and *data nodes*. The primary node is typically used to manage clusters and run client applications. The data nodes, on the other hand, run members. The current implementation dedicates one member per data node.
 
 ## Pod Properties
 
@@ -22,23 +22,32 @@ There are several pod properties that you can optionally set for creating pods p
 
 | Property | Default | Description |
 | -------- | ------- | ----------- |
-| pod.name | local | Unique pod name. |
-| pod.type | local | Pod type. Valid types are `"local"` and `"vagrant"` |
-| pod.box.image| ubuntu/trusty64 | Vagrant box image name. You can choose another from the Vagrant repo: [https://app.vagrantup.com/boxes/search](https://app.vagrantup.com/boxes/search) |
-| pod.avahi.enabled | false | Avahi enablement flag. Set it to true to enable Avahi for resolving hostnames to IP addresses. |
+| pod.name | local   | Unique pod name. |
+| pod.type | local   | Pod type. Valid types are `"local"` and `"vagrant"` |
+| pod.box.image| ubuntu/jammy64 | Vagrant box image name. You can choose another from the [Vagrant repo](https://app.vagrantup.com/boxes/search). Not all Vagrant boxes will work in PadoGrid since most of them are customized images. The [Tested Vagrant Boxes](https://github.com/padogrid/padogrid/wiki/Tested-Vagrant-Boxes) section of the PadoGrid manual provides a list of recommended Vagrant boxes. |
 | node.name.primary | pnode | Primary node name. The primary node is not a data node. It should be used to manage data grid clusters and run client programs.|
 | node.name.prefix | node | Data node name prefix. Each data node name begins with this prefix followed by a number assigned by the pod builder.|
-| node.ip.lastOctet | 10 | The last octet of the primary node IP address. The pod buillder assigns incremented IP addresses to all nodes starting from this octect. |
+| node.ip.lastOctet | 10 | The last octet of the primary node IP address. The pod buillder assigns incremented IP addresses to all nodes starting from this octect. **Deprecated. Starting PadoGrid 0.9.33, the last octet of the IP address is extracted from the IP address specified by the `create_pod -ip` command.** |
 | node.memory.primary | 2048 | Primary node memory size in MiB. |
 |node.memory.data | 2048 | Data node memory size in MiB. |
 | node.count | 2 | Number of data nodes. A node represents a VM. |
-| host.productsDir | $PADOGRID_WORKSPACE/products | Host products directory path. |
+| host.productsDir | $PADOGRID_WORKSPACE/products/linux | Host products directory path where Linux products are installed. |
 
 ## Creating VirtualBox Private Network (host-only)
 
 To create a pod, you must first create a host-only network in VirtualBox to setup a private network with your host OS so that the VMs and the host OS can communicate each other.
 
-### Linux/macOS
+### Linux/MacOS
+
+#### VirtualBox 7.x
+
+- Open the VirtualBox Manager (tested with v7.0).
+- Select "Tools" at the upper left corner.
+- Select th "Host-only Netowrks" tab.
+- Select the "Create" button at the top.
+- Enter "Lower Bound" and "Upper Bound" IP addresses. VirtualBox 7.x has deprecated host-only adapters in favor of host-only networks. When you create a pod, you will need to supply an IP address in this range.
+
+#### VirtualBox 6.x, 5.x
 
 - Open the VirtualBox Manager (tested with v6.0).
 - Select "Tools" at the upper left corner
@@ -68,6 +77,8 @@ ifconfig vboxnet0
 
 ### Windows
 
+#### VitualBox 6.x, 5.x
+
 - Open the VirtualBox Manager (tested with v5.2.30).
 - Select "File/Host Network Manager..."
 - Select the "Create" button at the upper left.
@@ -89,37 +100,26 @@ Pods share the `products` directory. Before you create a pod, you must first ins
 
 ### Installed Linux Software Example
 
-At a minimum, you need Java and a data grid product installed for your Guest OS. The following is an example list of software that you should consider installing on your host OS.
+At a minimum, you need JDK and one of the supported data grid products, i.e., Geode, GemFire, Hazelcast, Jet, etc., installed for your Guest OS. The following is an example list of software that you should consider installing on your host OS.
 
 ```console
-/Users/dpark/Padogrid/products/
-├── apache-geode-1.11.0
-├── grafana-6.2.5
-├── hazelcast-enterprise-4.0
-├── hazelcast-jet-enterprise-4.0
-├── jdk1.8.0_212
-├── jq-1.6
-├── pivotal-gemfire-9.9.1
-└── prometheus-2.10.0.linux-amd64
-```
-
-### Symbolic Link Example
-
-```console
-# Change directory to the workspace directory
-cd_workspace
-ln -s /Users/dpark/Padogrid/products products
-ls -l products
-lrwxr-xr-x  1 dpark  staff    23 Dec 25 17:02 products -> /Users/dpark/Padogrid/products
+/Users/dpark/Padogrid/products/linux
+├── apache-geode-1.15.1
+├── grafana-10.2.0
+├── hazelcast-enterprise-5.3.6
+├── jdk-11.0.21
+├── jq-linux-amd64
+├── vmware-gemfire-10.0.2
+└── prometheus-2.49.1.linux-amd64
 ```
 
 ## Pod Example
 
-When you create a pod, the `create_pod` command will prompt for a host private IP address. This address must be a host-only network address. For our example in the previous section, that address would be `192.168.56.1`. Note that you can create multiple host-only networks and configure pods with different networks. Having pods on different networks enables WAN replication tests, for example.
+When you create a pod, the `create_pod` command will prompt for a host private IP address. This address must be a host-only network address. For our example in the previous section, that address would be `192.168.56.1`. Note that you can create multiple host-only networks and configure pods with different networks. Having pods on different networks enables WAN replication tests.
 
-The folllowing example creates pod VMs with Avahi enabled. Avahi provides local network discovery service that resolves hostnames to their IP addresses. Note that Avahi may not work for some Vagrant boxes. See [Tested Vagrant Boxes](Tested-Vagrant-Boxes) section for details. By default, `create_pod` adds the primary node and two (2) data nodes.
+The following shows how to create a pod named `mypod` and run a cluster named `finance` on it. Note that the cluster we associate with the pod has no product dependencies. It can be any PadoGrid supported product, e.g., Geode, Hazelcast, etc.
 
-```console
+```bash
 create_pod -avahi -pod mypod
 ```
 
@@ -132,50 +132,53 @@ by entering 'Ctrl-C'.
 Pod name [mypod]:
 Primary node name [pnode]:
 Data node name prefix [node]:
-This machine has the following IP addresses. Choose one from the list. The IP address
-must be a private IP address.
-192.168.56.1
-192.168.99.1
-Host private IP address [192.168.56.1]:
-First node IP address' octect [10]:
+Enter the host-only IP address for the first VM. This IP address must be
+in the range defined by a host-only interface. You can create a host-only
+interface by selecting the Tools/Host-only Adapters/Networks menu
+from the VirtualBox console. IP address typically begins from 192.168.56.2.
+Enter the host-only IP address for the first VM [192.168.56.2]:
 Primary node memory size in MiB [2048]:
 Data node memory size in MiB [2048]:
 Number of data nodes  [2]:
 Products installation directory path.
-Enter only Unix absolute path. Windows path not allowed.
-[/home/dpark/Padogrid/workspaces/myrwe/myws/products]:
+[/Users/dpark/Padogrid/products/linux]:
 
-Vagrant box image [ubuntu/trusty64]:
+Install Avahi? This allows VMs to enable local network discovery service via
+the mDNS/DNS-SD protocol. All VM host names can be looked up with the suffix
+'.local', i.e., pnode.local, node-01.local, etc.
+Enter 'true' or 'false' [true]:
+Vagrant box image [ubuntu/jammy64]:
 
 You have entered the following.
                        Pod name: mypod
               Primary node name: pnode
           Data node name prefix: node
-        Host private IP address: 192.168.56.1
-      Node IP addres last octet: 10
+     First host-only IP address: 192.168.56.2
  Primary node memory size (MiB): 2048
     Data node memory size (MiB): 2048
                 Data node count: 2
-             Products directory: /home/dpark/Padogrid/workspaces/myrwe/myws/products
-              Vagrant box image: ubuntu/trusty64
+             Products directory: /Users/dpark/Padogrid/products/linux
+                  Avahi enabled: true
+              Vagrant box image: ubuntu/jammy64
 Enter 'c' to continue, 'r' to re-enter, 'q' to quit: c
 
 -------------------------------------------------------------------
-               WORKSPACE: /home/dpark/Padogrid/workspaces/myrwe/myws
+               WORKSPACE: /Users/dpark/Padogrid/workspaces/rwe-bundles/bundle-geode-1-app-perf_test_sb-cluster-sb
              Pod Created: mypod
                 POD_TYPE: vagrant
-           POD_BOX_IMAGE: ubuntu/trusty64
+           POD_BOX_IMAGE: ubuntu/jammy64
        NODE_NAME_PRIMARY: pnode
         NODE_NAME_PREFIX: node
-      NODE_PRIMARY_COUNT: 1
-      NODE_IP_LAST_OCTET: 10
+         HOST_PRIVATE_IP: 192.168.56.2
 NODE_PRIMARY_MEMORY_SIZE: 2048
    Data NODE_MEMORY_SIZE: 2048
+      NODE_PRIMARY_COUNT: 1
          Data NODE_COUNT: 2
-       HOST_PRODUCTS_DIR: /home/dpark/Padogrid/products
-           POD_BOX_IMAGE: ubuntu/trusty64
+       HOST_PRODUCTS_DIR: /Users/dpark/Padogrid/products/linux
+           AVAHI_ENABLED: true
+           POD_BOX_IMAGE: ubuntu/jammy64
 
-POD_DIR: /home/dpark/Padogrid/workspaces/myrwe/myws/pods/mypod
+POD_DIR: /Users/dpark/Padogrid/workspaces/rwe-bundles/bundle-geode-1-app-perf_test_sb-cluster-sb/pods/mypod
 
 The specified pod has successfully been created and configured.
 To add more nodes, run 'add_node'.
@@ -183,7 +186,7 @@ To remove nodes, run 'remove_node'.
 The parameters have been saved in the following file (You can edit this
 file before running 'build_pod'):
 
-ETC_DIR: /home/dpark/Padogrid/workspaces/myrwe/myws/pods/mypod/etc/pod.properties
+ETC_DIR: /Users/dpark/Padogrid/workspaces/rwe-bundles/bundle-geode-1-app-perf_test_sb-cluster-sb/pods/mypod/etc/pod.properties
 
 The pod is ready to be built. Execute the following command to build the pod.
 
@@ -193,16 +196,16 @@ The pod is ready to be built. Execute the following command to build the pod.
 
 For our example, let's add one (1) more data node by executing `add_node`.
 
-```console
+```bash
 # Add one (1) more data node.
 add_node -pod mypod
 ```
 
-Let's view the `mypod` details by executing `show_pod`
+Let's view the `mypod` details by executing `show_pod`.
 
-```console
-# View the pod details
-show_pod -long -pod mypod
+```bash
+# View the pod properties
+show_pod -pod mypod -long
 ```
 
 **Output:**
@@ -211,50 +214,61 @@ show_pod -long -pod mypod
          WORKSPACE: /home/dpark/Padogrid/workspaces/myrwe/myws
                POD: mypod
           POD_TYPE: vagrant
+      POD_CLUSTERS:
          POD State: Down
  NODE_NAME_PRIMARY: pnode
   NODE_NAME_PREFIX: node
 NODE_PRIMARY_COUNT: 1
    Data NODE_COUNT: 3
-NODE_IP_LAST_OCTET: 10
            POD_DIR: /home/dpark/Padogrid/workspaces/myrwe/myws/pods/mypod
 ```
 
 We have configured the pod with one (1) primary node and a total of three (3) data nodes. Let's create a data grid cluster that will use this pod by executing the `create_cluster` command.
 
-```console
-# Create a cluster to run on the 'mypod' pod. The create_cluster command
-# automatically adds members to the cluster to match the number of data nodes
-# in the pod. In this example, it adds two (2) members.
-create_cluster -pod mypod -cluster finance
+```bash
+create_cluster -product geode -pod mypod -cluster finance
 ```
 
 We are now ready to build the pod by executing the `build_pod` command, which downloads and configures the Vagrant image.
 
-```console
-# Build the pod. This command builds and launches the PadoGrid pod environment with
-# one (1) primary node and three (3) data nodes.
+```bash
 build_pod -pod mypod
 ```
 
 Upon completion of the `build_pod` command, change directory to the pod directory and login to the primary node as shown below.
 
-```console
+```bash
+# Older versions of Vagrant box images may require a login password. If it prompts
+# for a password, then enter 'vagrant'.
 cd_pod mypod
 vagrant ssh
+
+# You can also login to any of the nodes using ssh.
+ssh vagrant@192,168.56.2
+ssh vagrant@192,168.56.3
+ssh vagrant@192,168.56.4
+ssh vagrant@192,168.56.5
+
+# If you enabled Avahi, then you can also login using the VM host names.
+ssh vagrant@pnode.local
+ssh vagrant@node-01.local
+ssh vagrant@node-02.local
+ssh vagrant@node-03.local
 ```
 
 Once logged on to the primary node, switch cluster to `finance` and start the cluster.
-
-```console
+ 
+```bash
 switch_cluster finance
+
+# Start the finance cluster
 start_cluster
 
 # Check the cluster status.
 show_cluster
 ```
 
-Your client apps can connect to the cluster from any of the nodes including the host OS. You can use the data node IP addresses or their host names described in the [Multicast DNS (mDNS)](#Multicast-DNS-mDNS) section to connect to the cluster.
+Your client apps can connect to the cluster from any of the nodes including the host OS. You can use the data node IP addresses or their host names described in the [Multicast DNS (mDNS)](#multicast-dns-mdns) section to connect to the cluster.
 
 The following sections show Geode and Hazelcast `perf_test`  examples.
 
@@ -286,6 +300,7 @@ Run `perf_test`.
 cd_app perf_test; cd bin_sh
 ./test_ingestion -run
 ```
+
 
 ### Hazelcast
 
@@ -326,6 +341,11 @@ Each pod runs in their own directory under the parent directory:
 
 ```console
 ls -l $PADOGRID_WORKSPACE/pods
+```
+
+**Output:**
+
+```console
 -rw-r--r--  1 dpark  staff  3138 Jul  8 21:07 README.md
 drwxr-xr-x  5 dpark  staff   160 Jul 10 14:20 mypod
 ```
@@ -334,20 +354,21 @@ Each pod has the following directory structure:
 
 ```console
 mypod/
-└── Vagrantfile/
-    ├── bin_sh/
-    │   ├── build_app
-    │   ├── configure_nodes
-    │   ├── setenv.sh
-    │   └── etc/
-    │       ├── pod.properties
-    │       └── template-Vagrantfile-*
-    └── log/         
+├── Vagrantfile
+├── bin_sh/
+│   ├── build_app
+│   ├── configure_nodes
+│   └── setenv.sh
+├── bootstrap.sh
+├── etc/
+│   ├── pod.properties
+│   └── template-Vagrantfile-*
+└── log/
 ```
 
 **Vagrantfile**
 
-The Vagrant configuration file generated by the `build_pod` command. Note that the `build_pod` command actually invokes `bin_sh/build_app` to generate this file.
+The Vagrant configuration file generated by the `build_pod` command. Note that `build_pod` actually invokes `bin_sh/build_app` to generate this file.
 
 **bin_sh/**
 
@@ -366,7 +387,7 @@ The Vagrant configuration file generated by the `build_pod` command. Note that t
 
 ## Multicast DNS (mDNS)
 
-PadoGrid relies on Avahi to resolve hostnames to IP addresses. Avahi implements the mDNS/DNS-SD protocol to provide a zero-configration service and is fully compatible with macOS X. The `build_pod` command you executed in the [Pod Example](#Pod-Example) section automatically installs `avahi` on all guest OS nodes. 
+PadoGrid relies on Avahi to resolve hostnames to IP addresses. Avahi implements the mDNS/DNS-SD protocol to provide a zero-configration service and is fully compatible with MacOS X. The `build_pod` command you executed in the [Pod Example](#pod-example) section automatically installs `avahi` on all guest OS nodes. 
 
 For more information on `avahi` and mDNS see the links below:
 
@@ -375,7 +396,7 @@ For more information on `avahi` and mDNS see the links below:
 
 ### Host OS
 
-**macOS:** If your host OS is MacOS, then it supports mDNS out of the box as metioned above. You can immediately use the guest OS node names.
+**MacOS:** If your host OS is MacOS, then it supports mDNS out of the box as metioned above. You can immediately use the guest OS node names.
 
 **Linux:** If your host OS is Linux then you may need to install `avahi` if it hasn't been installed already. Run the following command to install it.
 
@@ -393,39 +414,33 @@ yum install avahi
 
 ```console
 # PadoGrid pods
-192.168.56.10	pnode.local
-192.168.56.11	node-01.local
-192.168.56.12	node-02.local
+192.168.56.2	pnode.local
+192.168.56.3	node-01.local
+192.168.56.4	node-02.local
+192.168.56.5	node-03.local
 ```
 
 ### Guest OS
 
 PadoGrid automatically configures mDNS by installing `avahi` on all Guest OS virtual machines.
 
-## Stopping Pod
+## Stopping a Pod
 
 ```console
 # The following stops (halts) mypod.
 stop_pod -pod mypod
 ```
 
-## Rebuilding Pod
+## Rebuilding a Pod
 
-Except for the `node.count` property, if you make any changes to the `etc/pod.properties` file, e.g., you increased the node memory size, then you will need to rebuild the pod as follows:
+If you make any changes to the `etc/pod.properties` file, for example, you increased the node memory size, then you will need to rebuild the pod as follows:
 
 ```console
 # Destroy and rebuild the pod
 vagrant destroy -f && build_pod -pod mypod
 ```
 
-If you changed `node.count` only, then you can rebuild the pod as follows. Note that you can also use `add_node` and `remove_node` to adjust the node count.
-
-```bash
-# Rebuild the pod
-build_pod -pod mypod
-```
-
-## Removing Pod
+## Removing a Pod
 
 You should stop the pod first before removing it. Otherwise, you would need to stop (halt) nodes (VMs) individually using the VirtualBox Manager. Optionally, you might want to create a pod backup by running the `create_bundle` command before removing the pod as shown below. You can reinstall the backup later to reproduce the same pod environment using the `install_bundle` command.
 
