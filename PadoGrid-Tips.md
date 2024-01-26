@@ -8,6 +8,8 @@
 
 1. In need of MQTT brokers with High Availability? Checkout the [archetypes](https://github.com/padogrid/padogrid/wiki/Cluster-Archetypes) offered by [`HaMqttClient`](https://github.com/padogrid/padogrid/blob/develop/padogrid-mqtt/README.md).
 
+1. Want to cluster MQTT brokers? [Try PadoGrid's Mosquitto clusters](https://github.com/padogrid/padogrid/wiki/Clustering-MQTT)
+
 1. Want to forecast future events in real time? [Neural Network: LSTM RNN](https://github.com/padogrid/bundle-hazelcast-5-app-ml_lstm-cluster-ml_jet).
 
 1. In need of benchmarking IMDG products? [IMDG Product Benchmark Tests](https://github.com/padogrid/bundle-none-imdg-benchmark-tests).

@@ -24,6 +24,34 @@ curl -fsSL https://raw.githubusercontent.com/padogrid/padogrid/develop/padogrid-
      | /bin/bash -s -- -no-stty -quiet -product hazelcast-oss
 ```
 
+The `-product` option takes one of the following.
+
+```console
+confluent
+derby
+geode
+grafana-enterprise
+grafana-oss
+hadoop
+hazelcast-desktop
+hazelcast-enterprise
+hazelcast-mc
+hazelcast-oss
+jet-enterprise
+jet-oss
+kafka
+mosquitto
+pado
+padodesktop
+padoeclipse
+padogrid
+padoweb
+prometheus
+redis-oss
+snappydata
+spark
+```
+
 Once installed, source in `~/.bashrc` or lanuch a new terminal to initialize PadoGrid.
 
 ```bash
