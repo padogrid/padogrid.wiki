@@ -8,7 +8,7 @@ This section describes how to to enable SSL/TLS for a Mosquitto cluster. We walk
 ## 1. Create Mosquitto cluster
 
 ```bash
-make_cluster -product mosquitto -cluster mosquitto_tls
+create_cluster -product mosquitto -cluster mosquitto_tls
 switch_cluster mosquitto_tls
 ```
 

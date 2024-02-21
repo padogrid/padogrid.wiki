@@ -100,7 +100,7 @@ To test GUI apps, install and run Hazelcast Desktop.
 
 ```bash
 install_padogrid -product hazelcast-desktop
-update_products -product hazelcast-desktop
+update_padogrid -product hazelcast-desktop
 install_app -product hazelcast -app desktop
 cd_app desktop/bin_sh
 ./desktop

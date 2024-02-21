@@ -67,12 +67,12 @@ if [ "$IN_POD" != "true" ]; then
 fi
 ```
 
-## `update_products` Command
+## `update_padogrid` Command
 
-The `update_products` command allows you to change products without manually editing the `setenv.sh` files. This is an interactive command that lists products from which you can select the ones you want to apply to the current RWE, the current workspace, or all the workspaces in the current RWE.
+The `update_padogrid` command allows you to change products without manually editing the `setenv.sh` files. This is an interactive command that lists products from which you can select the ones you want to apply to the current RWE, the current workspace, or all the workspaces in the current RWE.
 
 ```bash
-update_products
+update_padogrid
 ```
 
 **Example Output:**
@@ -121,7 +121,7 @@ Enter a version to add [0]:
 You can also change a single product by specifying the `-product` option. For example, the following changes the Hazelcast OSS product version.
 
 ```bash
-update_products -product hazelcast-oss
+update_padogrid -product hazelcast-oss
 ```
 
 Output:
@@ -149,7 +149,7 @@ Enter a version to add [0]:
 Run the following to view the usage.
 
 ```bash
-update_products -?
+update_padogrid -?
 ```
 
 **[◀️ Viewing PadoGrid Summaries](Viewing-PadoGrid-Summaries) :link: [Upgrading PadoGrid ▶️](Upgrading-PadoGrid)**

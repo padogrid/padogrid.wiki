@@ -7,14 +7,14 @@
 ```bash
 install_padogrid -product padodesktop
 install_padogrid -product gemfire
-update_products -product padodesktop
-update_products -product gemfire
+update_padogrid -product padodesktop
+update_padogrid -product gemfire
 ```
 
 2. Create and start a Geode/GemFire cluster with **PadoLite enabled**.
 
 ```bash
-make_cluster -product gemfire -type padolite -cluster mygemfire
+create_cluster -product gemfire -type padolite -cluster mygemfire
 switch_cluster mygemfire
 start_cluster
 ```

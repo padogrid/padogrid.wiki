@@ -60,7 +60,7 @@ Java is typically installed in the following directories.
 Enter the Java home path (`JAVA_HOME`) when the following command prompts for your input.
 
 ```bash
-update_products -product java
+update_padogrid -product java
 ```
 
 3. Start the default Hazelcast cluster, `myhz`

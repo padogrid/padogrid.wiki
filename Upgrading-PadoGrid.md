@@ -25,11 +25,11 @@ if [ "$IN_POD" != "true" ]; then
 fi
 ```
 
-You can also use the `update_products` command to interactively update the Java and PadoGrid versions as follows.
+You can also use the `update_padogrid` command to interactively update the Java and PadoGrid versions as follows.
 
 ```bash
-update_products -product java
-update_products -product padogrid
+update_padogrid -product java
+update_padogrid -product padogrid
 ```
 
 Upon changing paths, to make the changes to take effect, you need to switch to the workspace once.

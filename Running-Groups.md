@@ -48,13 +48,13 @@ Output:
 3. Create a Jet cluster using the default name, `myjet`.
 
 ```bash
-make_cluster -product jet -cluster myjet
+create_cluster -product jet -cluster myjet
 ```
 
 4. Create a Spark cluster using the default name, `myspark`.
 
 ```bash
-make_cluster -product spark -cluster myspark
+create_cluster -product spark -cluster myspark
 ```
 
 5. Add the `mykafka` and `myspark` clusters to `mygroup`.

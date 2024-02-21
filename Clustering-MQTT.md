@@ -7,7 +7,7 @@
 [PadoGrid clusters Mosquitto brokers](https://github.com/padogrid/padogrid/blob/develop/padogrid-mqtt/README.md) like any other clustering products. The same cluster lifecycle management commands apply to Mosquitto brokers. For example, the following commands create and run a new default cluster named `mymosquitto` consisting of three (3) Mossquitto brokers.
 
 ```bash
-make_cluster -product mosquitto
+create_cluster -product mosquitto
 switch_cluster mymosquitto
 start_cluster
 ```

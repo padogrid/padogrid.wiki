@@ -102,7 +102,7 @@ xauth list
 
 # Run your GUI app
 install_padogrid -product hazelcast-desktop
-update_products -product hazelcast-desktop
+update_padogrid -product hazelcast-desktop
 create_app -product hazelcast -app desktop
 cd_app desktop/bin_sh
 ./desktop
@@ -118,7 +118,7 @@ sudo apk add xfce4 lxdm mesa-dri-gallium
 
 # Run your GUI app
 install_padogrid -product hazelcast-desktop
-update_products -product hazelcast-desktop
+update_padogrid -product hazelcast-desktop
 create_app -product hazelcast -app desktop
 cd_app desktop/bin_sh
 ./desktop

@@ -7,7 +7,7 @@ ERROR: This bundle requires the following product version(s) configured for the 
           hazelcast=3
 
        Use the following commands to verify and install products.
-          show_products, update_products, install_products, change_version
+          show_padogrid, update_padogrid, install_padogrid
 
        Command aborted.
 ```
@@ -20,15 +20,15 @@ ERROR: This bundle requires the following product version(s) configured for the 
   install_padogrid -product hazelcast
   ```
 
-- If you see this error message despite you have the correct version of the product already installed, then your workspace needs to be updated with that product version. This can be achieve by running the `update_products` command.
+- If you see this error message despite you have the correct version of the product already installed, then your workspace needs to be updated with that product version. This can be achieve by running the `update_padogrid` command.
 
   Example:
 
   ```bash
-  update_products -product hazelcast
+  update_padogrid -product hazelcast
   ```
 
-- If you see this error message despite you have updated the product version, then you do not have a cluster created with that product version in the current workspace. You can run the `make_cluster -product <product_name>` command to create a temporary cluster. Once a cluster is created, switch to that cluster by running `switch_cluster <cluster_name>` to set the cluster context.
+- If you see this error message despite you have updated the product version, then you do not have a cluster created with that product version in the current workspace. You can run the `create_cluster -product <product_name>` command to create a temporary cluster. Once a cluster is created, switch to that cluster by running `switch_cluster <cluster_name>` to set the cluster context.
 
   Example:
 

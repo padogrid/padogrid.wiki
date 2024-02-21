@@ -2,7 +2,7 @@
 
 ---
 
-Under each workspace, you can create one or more clusters of your choice of the supported products. A cluster is created by running the `make_cluster` or `create_cluster` command which by default adds two (2) members. You can add more members by using the `add_member` command.
+Under each workspace, you can create one or more clusters of your choice of the supported products. A cluster is created by running the `create_cluster` command which by default adds two (2) members. You can add more members by using the `add_member` command.
 
 ## `create_cluster`
 
@@ -19,13 +19,6 @@ create_cluster -cluster mygeode2
 # Create a Hazelcast cluster by specifying the product
 create_cluster -product hazelcast -cluster myhz2
 ```
-
-## `make_cluster`
-
-❗️ *The `make_cluster` command is deprecated as of PadoGrid v0.9.29. It will be removed in the future. Please use `create_cluster` instead.*
-
-The `make_cluster` command is for creating heterogenous product clusters. If your current cluster runs Geode, for example, then you can use the `make_cluster -product hazelcast` command to create a Hazelcast cluster. Similary, you can use the `-product` option to create other product clusters. The supported products are `coherence`, `geode`, `hazelcast`, `kafka`, `redis`, `spark`, `gemfire`, `hadoop`, `jet`, `mosquitto`, and `snappydata`.
-
 
 ## Cluster Environment Variables
 

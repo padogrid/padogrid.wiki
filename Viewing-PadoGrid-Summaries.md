@@ -12,7 +12,7 @@ show_jupyter
 show_log
 show_mc
 show_pod
-show_products
+show_padogrid
 show_rwe
 show_workspace
 ```

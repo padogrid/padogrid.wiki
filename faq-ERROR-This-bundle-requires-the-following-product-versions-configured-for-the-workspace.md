@@ -15,7 +15,7 @@ ERROR: This bundle requires the following product version(s) configured for the 
           geode=1
 
        Use the following commands to verify and install products.
-          show_products, update_products, install_products, change_version
+          show_padogrid, update_padogrid, install_padogrid
 
        Command aborted.
 ```

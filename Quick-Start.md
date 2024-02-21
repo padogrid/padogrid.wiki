@@ -135,10 +135,10 @@ unzip -d ~/Padogrid/products/ ~/Padogrid/downloads/fmw_14.1.1.0.0_coherence_quic
   rm /tmp/fmw_14.1.1.0.0_coherence_quick.jar
   ```
 
-  Upon installation, run `update_products` and enter `/home/dpark/Padogrid/products/Oracle/coherence` for the Coherence home path as shown below.
+  Upon installation, run `update_padogrid` and enter `/home/dpark/Padogrid/products/Oracle/coherence` for the Coherence home path as shown below.
 
   ```bash
-  update_products
+  update_padogrid
   ```
 
   Output:
@@ -177,10 +177,10 @@ Java is required to run most of the products. If Java is not installed then inst
 install_padogrid -?
 ```
 
-If Java is installed, you can set `JAVA_HOME` in PadoGrid by running the interactive command, [`update_products`](#update_products-command), as follows.
+If Java is installed, you can set `JAVA_HOME` in PadoGrid by running the interactive command, [`update_padogrid`](#update_padogrid-command), as follows.
 
 ```bash
-update_products -product java
+update_padogrid -product java
 ```
 
 **This completes PadoGrid installation.**
@@ -469,12 +469,12 @@ if [ "$IN_POD" != "true" ]; then
 fi
 ```
 
-### `update_products` Command
+### `update_padogrid` Command
 
-The `update_products` command allows you to update products without manually editing the `setenv.sh` files. This is an interactive command that lists products from which you can select the ones you want to apply to the current RWE, the current workspace, or all the workspaces in the current RWE.
+The `update_padogrid` command allows you to update products without manually editing the `setenv.sh` files. This is an interactive command that lists products from which you can select the ones you want to apply to the current RWE, the current workspace, or all the workspaces in the current RWE.
 
 ```bash
-update_products
+update_padogrid
 ```
 
 **Example Output:**
@@ -523,7 +523,7 @@ Enter a version to add [0]:
 You can also update a single product by specifying the `-product` option. For example, the following updates the Hazelcast OSS product version.
 
 ```bash
-update_products -product hazelcast-oss
+update_padogrid -product hazelcast-oss
 ```
 
 Output:
@@ -551,17 +551,16 @@ Enter a version to add [0]:
 Run the following to view the usage.
 
 ```bash
-update_products -?
+update_padogrid -?
 ```
 
 ## Creating and Starting Clusters
 
-You can create any number of clusters in a workspace using the `make_cluster` command. This section shows how to create and start a cluster for each product. The commands used in this section are listed below.
+You can create any number of clusters in a workspace using the `create_cluster` command. This section shows how to create and start a cluster for each product. The commands used in this section are listed below.
 
 | Command          | Decription                                              |
 |----------------- | ------------------------------------------------------- |
-| `make_cluster`   | Make new clusters. Use the `-product` option to specify the product name. |
-| `create_cluster` | Create new clusters specific to the current product. Unlike `make_cluster`, this command applies only to the current cluster's product. It does not have the `-product` option but includes product specific options. |
+| `create_cluster`   | Create new clusters. Use the `-product` option to specify the product name. |
 | `switch_cluster` | Switch into the specified cluster.                      |
 | `start_cluster`  | Start the current (or switched) cluster.                |
 | `show_cluster`   | Show the current cluster status.                        |
@@ -576,7 +575,7 @@ If you have not installed the the products described in the subequent sections, 
 
 ```bash
 # Create the default 'mygeode' cluster.
-make_cluster -product geode
+create_cluster -product geode
 # Switch into the 'mygeode' cluster 
 switch_cluster mygeode
 # Start `mygeode' cluster
@@ -593,7 +592,7 @@ Pulse URL: [http://localhost:7070/pulse](http://localhost:7070/pulse)
 
 ```bash
 # Create the default 'mygemfire' cluster.
-make_cluster -product gemfire
+create_cluster -product gemfire
 # Switch into the 'mygemfire' cluster 
 switch_cluster mygemfire
 # Start the current (switched) cluster
@@ -610,7 +609,7 @@ Pulse URL: [http://localhost:7070/pulse](http://localhost:7070/pulse)
 
 ```bash
 # Create the default 'myhz' cluster.
-make_cluster -product hazelcast
+create_cluster -product hazelcast
 # Switch into the 'myhz' cluster 
 switch_cluster myhz
 # Start the current (switched) cluster and management center
@@ -627,7 +626,7 @@ Management Center URL: [http://localhost:8080/hazelcast-mancenter](http://localh
 
 ```bash
 # Create the default 'myjet' cluster.
-make_cluster -product jet
+create_cluster -product jet
 # Switch into the 'myjet' cluster 
 switch_cluster myjet
 # Start the current (switched) cluster and management center
@@ -646,7 +645,7 @@ Management Center URL: [http://localhost:8080](http://localhost:8080)
 
 ```bash
 # Create the default 'myredis' cluster.
-make_cluster -product redis
+create_cluster -product redis
 # Switch into the 'myredis' cluster 
 switch_cluster myredis
 # Start the current (switched) cluster
@@ -659,7 +658,7 @@ show_cluster -long
 
 ```bash
 # Create the default 'mysnappy' cluster.
-make_cluster -product snappydata
+create_cluster -product snappydata
 # Switch into the 'mysnappy' cluster 
 switch_cluster mysnappy
 # Start the current (switched) cluster
@@ -676,7 +675,7 @@ Dashboard: [http://localhost:5050/dashboard](http://localhost:5050/dashboard)
 
 ```bash
 # Create the default 'mycoherence' cluster.
-make_cluster -product coherence
+create_cluster -product coherence
 # Switch into the 'mycoherence' cluster 
 switch_cluster mycoherence
 # Start `mycoherence' cluster
@@ -693,7 +692,7 @@ Coherence does not provide a web console but provides a JVisualVM plug-in for mo
 
 ```bash
 # Create the default 'myhadoop' cluster.
-make_cluster -product hadoop
+create_cluster -product hadoop
 # Switch into the 'myhadoop' cluster 
 switch_cluster myhadoop
 # Start the current (switched) cluster
@@ -710,7 +709,7 @@ NameNode: [http://localhost:9870](http://localhost:9870)
 
 ```bash
 # Create the default 'mykafka' cluster.
-make_cluster -product kafka
+create_cluster -product kafka
 # Switch into the 'mykafka' cluster 
 switch_cluster mykafka
 # Start the current (switched) cluster
@@ -725,7 +724,7 @@ show_cluster -long
 
 ```bash
 # Create the default 'mykafka' cluster.
-make_cluster -product confluent
+create_cluster -product confluent
 # Switch into the 'myconfluent' cluster 
 switch_cluster myconfluent
 # Start the current (switched) cluster
@@ -740,7 +739,7 @@ show_cluster -long
 
 ```bash
 # Create the default 'mymosquitto' cluster.
-make_cluster -product mosquitto
+create_cluster -product mosquitto
 # Switch into the 'mymosquitto' cluster 
 switch_cluster mymosquitto
 # Start the current (switched) cluster
@@ -753,7 +752,7 @@ show_cluster -long
 
 ```bash
 # Create the default 'myspark' cluster.
-make_cluster -product spark
+create_cluster -product spark
 # Switch into the 'myspark' cluster 
 switch_cluster myspark
 # Start the current (switched) cluster
