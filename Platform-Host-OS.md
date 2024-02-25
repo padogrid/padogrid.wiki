@@ -1,8 +1,8 @@
-**[◀️ KryoSerializer Generator](KryoSerializer-Generator) :link: [Platform: VM ▶️](Platform-VM)**
+**[◀️ Platform: PadoGrid 1.x](KryoSerializer-Generator) :link: [Platform: VM ▶️](Platform-VM)**
 
 ---
 
-*![Docker](images/padogrid-host-os.drawio.svg) This section provides instructions for installing PadoGrid on your host OS.*
+*![Host OS](images/padogrid-host-os.drawio.svg) This section provides instructions for installing PadoGrid on your host OS.*
 
 ✏️  *PadoGrid installation steps for the host OS and VM are identical.*
 
@@ -70,4 +70,4 @@ PadoGrid automatically integrates its workspaces with JupyterLab and VS Code to 
 
 ---
 
-**[◀️ KryoSerializer Generator](KryoSerializer-Generator) :link: [Platform: VM ▶️](Platform-VM)**
+**[◀️ Platform: PadoGrid 1.x](KryoSerializer-Generator) :link: [Platform: VM ▶️](Platform-VM)**

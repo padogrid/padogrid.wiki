@@ -1,4 +1,4 @@
-**[◀️ KryoSerializer Generator](KryoSerializer-Generator) :link: [Platform: VM ▶️](Platform-Host)**
+**[◀️ KryoSerializer Generator](KryoSerializer-Generator) :link: [Platform: Host OS ▶️](Platform-Host-OS)**
 
 ---
 
@@ -6,4 +6,4 @@
 
 ---
 
-**[◀️ KryoSerializer Generator](KryoSerializer-Generator) :link: [Platform: VM ▶️](Platform-Host)**
+**[◀️ KryoSerializer Generator](KryoSerializer-Generator) :link: [Platform: Host OS ▶️](Platform-Host-OS)**

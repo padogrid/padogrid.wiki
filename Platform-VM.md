@@ -2,7 +2,7 @@
 
 ---
 
-*![Docker](images/padogrid-vm.drawio.svg) This section provides instructions for installing PadoGrid on VMs.*
+*![VM](images/padogrid-vm.drawio.svg) This section provides instructions for installing PadoGrid on VMs.*
 
 ✏️  *PadoGrid installation steps for the host OS and VM are identical.*
 

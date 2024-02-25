@@ -2,7 +2,7 @@
 
 ---
 
-*![Docker](images/padogrid-kubernetes.drawio.svg) This section provides instructions for starting and running a PadoGrid pod in Kubernetes.*
+*![Kubernetes](images/padogrid-kubernetes.drawio.svg) This section provides instructions for starting and running a PadoGrid pod in Kubernetes.*
 
 ---
 

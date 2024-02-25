@@ -66,6 +66,7 @@
 
 **Platforms**
 
+- [Platform: PadoGrid 1.x](https://github.com/padogrid/padogrid/wiki/Platform-PadoGrid-1.x)
 - [Platform: Host OS](https://github.com/padogrid/padogrid/wiki/Platform-Host-OS)
 - [Platform: VM](https://github.com/padogrid/padogrid/wiki/Platform-VM)
 - [Platform: Docker](https://github.com/padogrid/padogrid/wiki/Platform-Docker)
