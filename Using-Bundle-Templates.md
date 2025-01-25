@@ -5,6 +5,7 @@
 You can quickly create online bundles by following the instructions in the following links.
 
 - [Generic (none) Bundle Template](https://github.com/padogrid/bundle-none-template)
+- [GemFire Bundle Template](https://github.com/padogrid/bundle-gemfire-template)
 - [Geode Bundle Template](https://github.com/padogrid/bundle-geode-template)
 - [Hazelcast Bundle Template](https://github.com/padogrid/bundle-hazelcast-template)
 - [Kafka Bundle Template](https://github.com/padogrid/bundle-kafka-template)
