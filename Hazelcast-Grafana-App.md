@@ -110,14 +110,14 @@ To view a complete list of metrics:
 - Federated:
 
 ```bash
-curl -G http://localhost:9090/federate -d 'match[]={__name__!=""}'
+curl -Gs http://localhost:9090/federate -d 'match[]={__name__!=""}'
 ```
 
 ### 5.3. Grafana
 
 ---
 
-#### 5.3.1. Installing and StartingGrafana
+#### 5.3.1. Installing and Starting Grafana
 
 Install Grafana  using `install_padogird` and `update_padogrid`:
 
@@ -257,7 +257,7 @@ The `Hazelcast-perf_test` folder includes the `perf_test` app dashboards. To vie
 create_app
 ```
 
-For `perf_test` details, see [perf\_test README](https://github.com/padogrid/padogrid/blob/develop/padogrid-deployment/src/main/resources/hazelcast/apps/perf_test/README.md).
+For `perf_test` details, see [perf_test README](https://github.com/padogrid/padogrid/blob/develop/padogrid-deployment/src/main/resources/hazelcast/apps/perf_test/README.md).
 
 ![perf_test Folder](https://github.com/padogrid/padogrid/blob/develop/images/grafana-screenshot.png?raw=true)
 
@@ -267,7 +267,7 @@ The `Hazelcast*` folders contain the main dashboard with the prefix, `00Main`. T
 
 ![Hazelcast Folder](https://github.com/padogrid/padogrid/blob/develop/images/grafana-hazelcast-screenshot.png?raw=true)
 
-To quickly activate the dashboards with data, you can run [`perf_test`](../perf_test/README.md) with the `group-workflow-*.properties` files.
+To quickly activate the dashboards with data, you can run [`perf_test`](https://github.com/padogrid/padogrid/blob/develop/padogrid-deployment/src/main/resources/hazelcast/apps/perf_test/README.md) with the `group-workflow-*.properties` files.
 
 The Hazelcast dasboards support multiple clusters. If you are running Prometheus in PadoGrid, then to include multiple clusters, you must add them in the `etc/prometheus.yml` file. You can use the the included [`etc/prometheus-clusters.yml`](etc/prometheus-clusters.yml) as an example. This file configures two (2) Hazelast clusters named, `myhz` and `myhz2`.
 
@@ -317,7 +317,7 @@ The `bin_sh` directory contains many useful commands for working with dashboards
 ./create_folder -?
 
 WORKSPACE
-   /opt/padogrid/workspaces/myrwe/bundle-gemfire-10-cluster-wan-app-grafana
+   /opt/padogrid/workspaces/myrwe/myws
 
 NAME
    ./create_folder - Create the specfied Grafana folder
