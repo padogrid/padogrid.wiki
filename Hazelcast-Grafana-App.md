@@ -150,7 +150,7 @@ Password: admin
 ```
 
 The `grafana` app has been preconfigured with the above user name and password. If you have a different account, then you can change them in `setenv.sh`. Note that the included commands require the user with administration privileges
- 
+
 ### 5.4. Cygwin: `curl`
 
 ❗️ If you are running this app in the Windows environment then make sure to install **`curl`** from Cygwin. Other implementations may not work properly.
@@ -181,7 +181,7 @@ If Hazelcast is running on Kubernetes, then you need to change the default label
 ```
 
 The above command changes the default label, `job`, to `namespace` so that the Hazelcast metrics can be filtered by Kubernetes namespace. For non-Kubernetes, `padogrid_update_cluster_templating` is not necessary since the dashboards are predefined with the default label, `job`.
- 
+
 To import all folders, run `import_folder -all` as follows.
 
 ```bash
@@ -259,13 +259,17 @@ create_app
 
 For `perf_test` details, see [perf\_test README](https://github.com/padogrid/padogrid/blob/develop/padogrid-deployment/src/main/resources/hazelcast/apps/perf_test/README.md).
 
+![perf_test Folder](https://github.com/padogrid/padogrid/blob/develop/images/grafana-screenshot.png?raw=true)
+
 ### 7.2. Hazelcast Dashboards
 
-The `Hazelcast*` folders contain the main dashboard with the prefix, `00Main`. The main dashboard is the main console for navigating all the dashboards in the respective folder. It has the layout similar to the Management Center as shown in the screen shot in Section [10.2 Hazelcast Folder](#102-hazelcast-folder).
+The `Hazelcast*` folders contain the main dashboard with the prefix, `00Main`. The main dashboard is the main console for navigating all the dashboards in the respective folder. It has the layout similar to the Management Center as shown below.
+
+![Hazelcast Folder](https://github.com/padogrid/padogrid/blob/develop/images/grafana-hazelcast-screenshot.png?raw=true)
 
 To quickly activate the dashboards with data, you can run [`perf_test`](../perf_test/README.md) with the `group-workflow-*.properties` files.
 
-The Hazelcast dasboards support multiple clusters. If you are running Prometheus in PadoGrid, then to include multiple clusters, you must add them in the `etc/prometheus.yml` file. You can use the the included [`etc/prometheus-clusters.yml`](etc/prometheus-clusters.yml) as an example. This file configures two (2) Hazelast clusters named, 'myhz' and 'myhz2'.
+The Hazelcast dasboards support multiple clusters. If you are running Prometheus in PadoGrid, then to include multiple clusters, you must add them in the `etc/prometheus.yml` file. You can use the the included [`etc/prometheus-clusters.yml`](etc/prometheus-clusters.yml) as an example. This file configures two (2) Hazelast clusters named, `myhz` and `myhz2`.
 
 ## 8. Archiving Dashboards
 
@@ -274,7 +278,7 @@ The Hazelcast dasboards support multiple clusters. If you are running Prometheus
 You can archive the dashboards in the form of JSON files by exporting them with the `export_folder` command as follows.
 
 ```bash
-# Export all folders found in Grafana. By default, the dashboards are 
+# Export all folders found in Grafana. By default, the dashboards are
 # exported in the export/ directory. You can change it in setenv.sh.
 ./export_folder -all
 ```
@@ -311,25 +315,28 @@ The `bin_sh` directory contains many useful commands for working with dashboards
 
 ```bash
 ./create_folder -?
-Usage:
-   ./create_folder [-folder <folder-name>] [-?]
 
-   Creates the specified Grafana folder.
+WORKSPACE
+   /opt/padogrid/workspaces/myrwe/bundle-gemfire-10-cluster-wan-app-grafana
 
-Default: ./create_folder -folder Hazelcast-perf_test
+NAME
+   ./create_folder - Create the specfied Grafana folder
+
+SYNOPSIS
+   ./create_folder [-folder folder_name] [-?]
+
+DESCRIPTION
+   Creates the specfied Grafana folder.
+
+OPTIONS
+   -folder folder_name
+             Folder name. Default: Hazelcast-perf_test
+
+DEFAULT
+   ./create_folder -folder Hazelcast-perf_test
 ```
 
-## 11. Screenshots
-
-### 11.1. `padogrid_perf_test` Folder
-
-![perf_test Folder](https://github.com/padogrid/padogrid/blob/develop/images/grafana-screenshot.png?raw=true)
-
-### 11.2. Hazelcast Folder
-
-![Hazelcast Folder](https://github.com/padogrid/padogrid/blob/develop/images/grafana-hazelcast-screenshot.png?raw=true)
-
-## 12. Teardown
+## 11. Teardown
 
 ```bash
 cd_app grafana/bin_sh
