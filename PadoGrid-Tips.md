@@ -46,9 +46,11 @@
 
 1. Need comprehensive sets of Grafana dashboards for monitoring multiple Hazelcast clusters running on Kubernetes? [Hazelcast Kubernetes Helm Charts](https://github.com/padogrid/bundle-hazelcast-3n4n5-k8s-kubectl_helm).
 
-1. Need Hazelcast Managment Center dashboards in Granana? Check out [PadoGrid Hazelcast Dashboards (PHD)](https://github.com/padogrid/padogrid/wiki/Hazelcast-Grafana-App): Comprehensive dashboards that rival Hazelcast Management Center.
+1. Need the Hazelcast Managment Center dashboards in Grafana? Check out [PadoGrid Hazelcast Dashboards (PHD)](https://github.com/padogrid/padogrid/wiki/Hazelcast-Grafana-App): Comprehensive dashboards that complement the Hazelcast Management Center.
 
-1. Did you know [PadoGrid Hazelcast Dashboards (PHD)](https://hub.docker.com/repository/docker/padogrid/padogrid-grafana/general) can be automatically installed to Grafana instances running on Docker and Kuberntes?
+1. Need GemFire Managment Console dashboards in Grafana? Check out [PadoGrid GemFire Dashboards (PGFD)](https://github.com/padogrid/padogrid/wiki/Geode-Grafana-App): Comprehensive dashboards that complement the GemFire Management Console.
+
+1. Did you know [PadoGrid Grafana Dashboards](https://hub.docker.com/repository/docker/padogrid/padogrid-grafana/general) can be automatically installed to Grafana instances running on Docker and Kuberntes?
 
 1. Try SnappyData on PadoGrid. You can readily run SnappyData clusters on your host machine or using [SnappyData Docker images](https://github.com/padogrid/padogrid/wiki/SnappyData-Docker-Compose) maintained by PadoGrid.
 
