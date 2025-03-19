@@ -33,7 +33,6 @@ You can verify the installation by running the `jupyter` executable. The PadoGri
 
 ## Running JupyterLab in PadoGrid
 
-
 You can run one or more Jupyter servers, each representing a PadoGrid workspace. The workspace dashboard looks similar to the example shown below. The browser display is divided with the workspace's README.md file if exists and three (3) terminals.
 
 ![Jupyter Workspace in Browser](images/jupyter-workspace-browser.png)
@@ -433,12 +432,11 @@ JupyterLab by default opens markdown files in the Markdown editor. You can overr
 
 Each user would perform the following steps.
 
-- Select *Settings/Advanced Settings Editor*
-- Select *Markdown Viwer* from the lef pane
+- Select *Settings/Advanced Settings Editor* or *Settings/Settings Editor*
+- Select *Markdown Viwer* from the left pane
 - Select *Document Manager* from the right pane
 - Add the following:
   - `markdown`: `Markdown Preview`
-
 
 ### From the JupyerLab installation
 
