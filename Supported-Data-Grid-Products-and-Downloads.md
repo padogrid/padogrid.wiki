@@ -12,8 +12,6 @@ PadoGrid supports the following clustering products. To use PadoGrid effectively
 - [GemFire 9.x, 10.x](https://network.pivotal.io/products/pivotal-gemfire)
 - [Hazelcast 3.x, 4.x, 5.x](https://hazelcast.org/download/)
 - [Hazelcast Enterprise 3.x, 4.x, 5.x](https://hazelcast.com/download/customer/)
-- [Jet 3.x, 4.x](https://hazelcast.org/jet/download/)
-- [Jet Enterprise 3.x, 4.x](https://hazelcast.com/download/customer/)
 - [Mosquitto 1.x, 2.x](https://mosquitto.org/download/)
 - [Redis Stack 6.x, 7.x](https://redis.io/download/)
 - [SnappyData 1.x](https://github.com/SnappyDataInc/snappydata/releases)
