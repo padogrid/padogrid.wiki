@@ -9,7 +9,7 @@ PadoGrid supports the following clustering products. To use PadoGrid effectively
 ✏️  Note that Mosquitto clusters are formed using the PadoGrid's MQTT API. Mosquitto does not support clustering.
 
 - [Geode 1.x](https://geode.apache.org/releases/)
-- [GemFire 9.x](https://network.pivotal.io/products/pivotal-gemfire)
+- [GemFire 9.x, 10.x](https://network.pivotal.io/products/pivotal-gemfire)
 - [Hazelcast 3.x, 4.x, 5.x](https://hazelcast.org/download/)
 - [Hazelcast Enterprise 3.x, 4.x, 5.x](https://hazelcast.com/download/customer/)
 - [Jet 3.x, 4.x](https://hazelcast.org/jet/download/)
