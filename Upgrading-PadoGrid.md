@@ -4,7 +4,7 @@
 
 To create a sandbox environment, PadoGrid configures each workspace independently with Java, PadoGrid, and data grid product paths. This allows you to selectively upgrade workspaces without disrupting others. This also means you would need to upgrade each workspace individually.
 
-:pencil2: *The [Updating Products](Updating-Products) section provides additional details on how to change product versions of local clusters. This section includes details on VM clusters and Java.*
+✏️  *The [Updating Products](Updating-Products) section provides additional details on how to change product versions of local clusters. This section includes details on VM clusters and Java.*
 
 ## Upgrading Workspaces
 
@@ -19,9 +19,9 @@ vi setenv.sh
 
 ```bash
 if [ "$IN_POD" != "true" ]; then
-   export PADOGRID_HOME="/Users/dpark/Padogrid/products/padogrid_0.9.21"
+   export PADOGRID_HOME="/Users/dpark/Padogrid/products/padogrid_1.0.2"
    export JAVA_HOME="/Library/Java/JavaVirtualMachines/jdk1.8.0_311.jdk/Contents/Home"
-   export HAZELCAST_HOME="/Users/dpark/Padogrid/products/hazelcast-enterprise-5.1.3-slim"
+   export HAZELCAST_HOME="/Users/dpark/Padogrid/products/hazelcast-enterprise-5.5.5-slim"
 fi
 ```
 
@@ -53,25 +53,29 @@ vi setenv.sh
 ```bash
 if [ "$IN_POD" != "true" ]; then
    export JAVA_HOME="/Library/Java/JavaVirtualMachines/jdk1.8.0_311.jdk/Contents/Home"
-   export PADOGRID_HOME="/Users/dpark/Padogrid/products/padogrid_0.9.21"
-   export PADO_HOME="/Users/dpark/Padogrid/products/pado_0.6.1"
+   export REDIS_HOME="/Users/dpark/Padogrid/products/redis-7.0.2"
+   export PADODESKTOP_HOME="/Users/dpark/Padogrid/products/pado-desktop_2.0.4-B1"
+   export HAZELCAST_DESKTOP_HOME="/Users/dpark/Padogrid/products/hazelcast-desktop_0.1.12"
+   export CONFLUENT_HOME="/Users/dpark/Padogrid/products/confluent-7.4.0"
+   export MOSQUITTO_HOME="/Users/dpark/Padogrid/products/mosquitto-2.0.18"
+   export PROMETHEUS_HOME="/Users/dpark/Padogrid/products/prometheus-2.47.2.darwin-amd64"
+   export GRAFANA_HOME="/Users/dpark/Padogrid/products/grafana-10.2.0"
+   export PADOGRID_HOME="/Users/dpark/Padogrid/products/padogrid_1.0.2"
+   export PADO_HOME="/Users/dpark/Padogrid/products/pado_0.6.2"
    export GEMFIRE_HOME="/Users/dpark/Padogrid/products/pivotal-gemfire-9.10.15"
    export GEODE_HOME="/Users/dpark/Padogrid/products/apache-geode-1.14.4"
-   export HAZELCAST_HOME="/Users/dpark/Padogrid/products/hazelcast-enterprise-5.1.3-slim"
-   export HAZELCAST_MC_HOME="/Users/dpark/Padogrid/products/hazelcast-management-center-5.1.3"
-   export JET_HOME="/Users/dpark/Padogrid/products/hazelcast-jet-4.5.3-slim"
-   export JET_MC_HOME="/Users/dpark/Padogrid/products/hazelcast-management-center-4.2021.12-1"
+   export HAZELCAST_HOME="/Users/dpark/Padogrid/products/hazelcast-enterprise-5.5.0"
+   export HAZELCAST_MC_HOME="/Users/dpark/Padogrid/products/hazelcast-management-center-5.7.1"
    export COHERENCE_HOME="/Users/dpark/Padogrid/products/Oracle/coherence"
-   export SNAPPYDATA_HOME="/Users/dpark/Padogrid/products/snappydata-1.3.1-bin"
-   export HADOOP_HOME="/Users/dpark/Padogrid/products/hadoop-3.3.2"
-   export KAFKA_HOME="/Users/dpark/Padogrid/products/kafka_2.13-2.8.0"
-   export MOSQUITTO_HOME="/Users/dpark/Padogrid/products/mosquitto-2.0.15"
-   export SPARK_HOME="/Users/dpark/Padogrid/products/spark-3.2.1-bin-without-hadoop"
+   export SNAPPYDATA_HOME="/Users/dpark/Padogrid/products/snappydata-1.2.0-bin"
+   export HADOOP_HOME="/Users/dpark/Padogrid/products/hadoop-3.3.3"
+   export KAFKA_HOME="/Users/dpark/Padogrid/products/kafka_2.13-3.3.1"
+   export SPARK_HOME="/Users/dpark/Padogrid/products/spark-3.3.0-bin-hadoop3-scala2.13"
    export PRODUCT_HOME="$HAZELCAST_HOME"
 fi
 ```
 
-:exclamation: `PRODUCT_HOME` is interally used by PadoGrid when switching workspaces. It must be set to any of the product paths in the RWE's `setenv.sh` file for handling the initial context switch. The product path set to `PRODUCT_HOME` becomes the default product path for that RWE.
+❗️ `PRODUCT_HOME` is interally used by PadoGrid when switching workspaces. It must be set to any of the product paths in the RWE's `setenv.sh` file for handling the initial context switch. The product path set to `PRODUCT_HOME` becomes the default product path for that RWE.
 
 ## Upgrading VM Workspaces
 
