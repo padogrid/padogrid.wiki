@@ -160,6 +160,7 @@ Hazelcast OSS
    [8] 5.3.6
    [9] 5.3.5-slim
    ...
+Enter a version to add [0]:
 ```
 
 Run the following to view the usage.

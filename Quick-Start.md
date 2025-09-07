@@ -67,16 +67,14 @@ mkdir -p ~/Padogrid/downloads
 4. Untar the downloaded product distributions. The following example shows a complete list of downloaded product distributions.
 
 ```bash
-tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/padogrid_0.9.32.tar.gz
-tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/apache-geode-1.13.2.tgz
-tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hadoop-3.3.1.tar.gz
-tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hazelcast-4.2.tar.gz
-tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hazelcast-enterprise-4.2.tar.gz
-tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hazelcast-jet-4.5-slim.tar.gz
-tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hazelcast-jet-enterprise-4.5.tar.gz
-tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hazelcast-management-center-4.2021.04.tar.gz
-tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/mosquitto-2.0.15.tar.gz
-tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/pivotal-gemfire-9.10.5.tgz
+tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/padogrid_1.0.2.tar.gz
+tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/apache-geode-1.15.1.tgz
+tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hadoop-3.4.1.tar.gz
+tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hazelcast-5.5.5.tar.gz
+tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hazelcast-enterprise-5.5.5.tar.gz
+tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/hazelcast-management-center-5.7.1.tar.gz
+tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/mosquitto-2.0.18.tar.gz
+tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/vmware-gemfire-10.1.1.tgz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/redis-7.0.2.tar.gz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/redis-stack-server-6.2.2-v4.bionic.x86_64.tar.gz
 tar -C ~/Padogrid/products/ -xzf ~/Padogrid/downloads/snappydata-1.2.0-bin.tar.gz
@@ -196,29 +194,23 @@ By default, the `install_padogrid` installs all the products in your home direct
 ```console
 ~/Padogrid
 ├── downloads
-│   ├── apache-geode-1.13.2.tgz
-│   ├── hazelcast-4.2.tar.gz
-│   ├── hazelcast-enterprise-4.2.tar.gz
-│   ├── hazelcast-jet-4.5-slim.tar.gz
-│   ├── hazelcast-jet-enterprise-4.5.tar.gz
-│   ├── hazelcast-management-center-4.2021.04.tar.gz
-│   ├── hadoop-3.3.1.tar.gz
-│   ├── mosquitto-2.0.15.tar.gz
-│   ├── padogrid_0.9.32.tar.gz
+│   ├── apache-geode-1.15.1.tgz
+│   ├── hazelcast-5.5.5.tar.gz
+│   ├── hazelcast-enterprise-5.5.5.tar.gz
+│   ├── hadoop-3.4.1.tar.gz
+│   ├── mosquitto-2.0.18.tar.gz
+│   ├── padogrid_1.0.2.tar.gz
 │   ├── redis-7.0.2.tar.gz
 │   ├── redis-stack-server-6.2.2-v4.bionic.x86_64.tar.gz
 │   ├── snappydata-1.2.0-bin.tar.gz
 │   └── spark-3.1.2-bin-hadoop3.2.tgz
 ├── products
-│   ├── apache-geode-1.13.2
-│   ├── hazelcast-4.2
-│   ├── hazelcast-enterprise-4.2
-│   ├── hazelcast-jet-4.5-slim
-│   ├── hazelcast-jet-enterprise-4.5
-│   ├── hazelcast-management-center-4.2021.04
-│   ├── hadoop-3.3.1
-│   ├── mosquitto-2.0.15
-│   ├── padogrid_0.9.32
+│   ├── apache-geode-1.15.1
+│   ├── hazelcast-5.5.5
+│   ├── hazelcast-enterprise-5.5.5
+│   ├── hadoop-3.4.1
+│   ├── mosquitto-2.0.18
+│   ├── padogrid_1.0.2
 │   ├── redis-7.0.2
 │   ├── redis-stack-server-6.2.2-v4.bionic.x86_64
 │   ├── snappydata-1.2.0-bin
@@ -270,16 +262,13 @@ tree -L 2 ~/Padogrid/
 ~/Padogrid
 ├── downloads
 ├── products
-│   ├── apache-geode-1.13.2
-│   ├── hazelcast-4.2
-│   ├── hazelcast-enterprise-4.2
-│   ├── hazelcast-jet-4.5-slim
-│   ├── hazelcast-jet-enterprise-4.5
-│   ├── hazelcast-management-center-4.2021.04
-│   ├── mosquitto-2.0.15
+│   ├── apache-geode-1.15.1
+│   ├── hazelcast-5.5.5
+│   ├── hazelcast-enterprise-5.5.5
+│   ├── mosquitto-2.0.18
 │   ├── Oracle/coherence
-│   ├── padogrid_0.9.32
-│   ├── pivotal-gemfire-9.10.6
+│   ├── padogrid_1.0.2
+│   ├── pivotal-gemfire-10.1.1
 │   ├── redis-7.0.2
 │   └── spark-3.1.2-bin-hadoop3.2
 ├── snapshots
@@ -335,8 +324,8 @@ Output:
 |   ___/  /  /_\  \   |  |  |  |  |  |  | |  | |_ | |      /     |  | |  |  |  |
 |  |     /  _____  \  |  '--'  |  '--'  | |  |__| | |  |\  \----.|  | |  '--'  |
 | _|    /__/     \__\ |_______/ \______/   \______| | _| '._____||__| |_______/
-Copyright (c) 2020-2023 Netcrest Technologies, LLC. All rights reserved.
-Version: v0.9.32
+Copyright (c) 2020-2024 Netcrest Technologies, LLC. All rights reserved.
+Version: v1.0.2
  Manual: https://github.com/padogrid/padogrid/wiki
 Bundles: https://github.com/padogrid/catalog-bundles/blob/master/all-catalog.md
 
@@ -344,12 +333,12 @@ Root Workspaces Environments (RWEs)
 -----------------------------------
 /home/dpark/Padogrid/workspaces
 └── myrwe
-    └── myws [java_1.8.0_265, padogrid_0.9.32]
+    └── myws [java_1.8.0_265, padogrid_1.0.2]
 
 Current Workspace
 -----------------
            PRODUCT: hazelcast
-   Product Version: 5.3.6
+   Product Version: 5.5.5
 PADOGRID_WORKSPACE: /home/dpark/Padogrid/workspaces/myrwe/myws
            CLUSTER: myhz
       CLUSTER_TYPE: imdg
@@ -419,21 +408,25 @@ The RWE `setenv.sh` has contents similar to the following. You can freely set th
 
 ```bash
 if [ "$IN_POD" != "true" ]; then
-   export PADOGRID_HOME="/home/dpark/Padogrid/products/padogrid_0.9.32"
-   export PADO_HOME=""
-   export JAVA_HOME="/etc/alternatives/java_sdk_1.8.0"
-   export COHERENCE_HOME="/home/dpark/Padogrid/products/Oracle/coherence"
-   export GEMFIRE_HOME=""
-   export GEODE_HOME="/home/dpark/Padogrid/products/apache-geode-1.13.2"
-   export HAZELCAST_HOME="/home/dpark/Padogrid/products/hazelcast-4.2"
-   export HAZELCAST_MC_HOME="/home/dpark/Padogrid/products/hazelcast-management-center-4.2021.04"
-   export JET_HOME="/home/dpark/Padogrid/products/hazelcast-jet-4.5-slim"
-   export JET_MC_HOME=""
-   export MOSQUITTO_HOME=""
-   export REDIS_HOME=""
-   export SNAPPYDATA_HOME=""
-   export SPARK_HOME="/home/dpark/Padogrid/products/spark-3.1.2"
-   export HADOOP_HOME="/home/dpark/Padogrid/products/hadoop-3.3.1"
+   export JAVA_HOME="/Library/Java/JavaVirtualMachines/jdk1.8.0_311.jdk/Contents/Home"
+   export REDIS_HOME="/Users/dpark/Padogrid/products/redis-7.0.2"
+   export PADODESKTOP_HOME="/Users/dpark/Padogrid/products/pado-desktop_2.0.4-B1"
+   export HAZELCAST_DESKTOP_HOME="/Users/dpark/Padogrid/products/hazelcast-desktop_0.1.12"
+   export CONFLUENT_HOME="/Users/dpark/Padogrid/products/confluent-7.4.0"
+   export MOSQUITTO_HOME="/Users/dpark/Padogrid/products/mosquitto-2.0.18"
+   export PROMETHEUS_HOME="/Users/dpark/Padogrid/products/prometheus-2.47.2.darwin-amd64"
+   export GRAFANA_HOME="/Users/dpark/Padogrid/products/grafana-10.2.0"
+   export PADOGRID_HOME="/Users/dpark/Padogrid/products/padogrid_1.0.2"
+   export PADO_HOME="/Users/dpark/Padogrid/products/pado_0.6.2"
+   export GEMFIRE_HOME="/Users/dpark/Padogrid/products/pivotal-gemfire-9.10.15"
+   export GEODE_HOME="/Users/dpark/Padogrid/products/apache-geode-1.14.4"
+   export HAZELCAST_HOME="/Users/dpark/Padogrid/products/hazelcast-enterprise-5.5.0"
+   export HAZELCAST_MC_HOME="/Users/dpark/Padogrid/products/hazelcast-management-center-5.7.1"
+   export COHERENCE_HOME="/Users/dpark/Padogrid/products/Oracle/coherence"
+   export SNAPPYDATA_HOME="/Users/dpark/Padogrid/products/snappydata-1.2.0-bin"
+   export HADOOP_HOME="/Users/dpark/Padogrid/products/hadoop-3.3.3"
+   export KAFKA_HOME="/Users/dpark/Padogrid/products/kafka_2.13-3.3.1"
+   export SPARK_HOME="/Users/dpark/Padogrid/products/spark-3.3.0-bin-hadoop3-scala2.13"
    export PRODUCT_HOME="$HAZELCAST_HOME"
 fi
 ```
@@ -454,10 +447,8 @@ if [ "$IN_POD" != "true" ]; then
   #export PADOGRID_HOME=
   #export PADO_HOME=
   #export JAVA_HOME=
-  export HAZELCAST_HOME="/home/dpark/Padogrid/products/hazelcast-4.1.2"
+  export HAZELCAST_HOME="/home/dpark/Padogrid/products/hazelcast-5.5.0"
   export HAZELCAST_MC_HOME="$HAZELCAST_HOME/management-center"
-  #export JET_HOME=""
-  #export JET_MC_HOME=""
   #export COHERENCE_HOME=""
   #export GEMFIRE_HOME=""
   #export GEODE_HOME=""
@@ -481,40 +472,51 @@ update_padogrid
 
 ```console
 Products Directoy:
-   /home/dpark/Padogrid/products
+   /Users/dpark/Padogrid/products
 
 The following product versions are found in the products directory.
 The current workspace versions are highlighted.
 
 PadoGrid
    [0] (none)
-   [1] 0.9.32
-   [2] 0.9.31
-   [3] 0.9.30
-   [4] 0.9.29
+   [1] 1.0.2
+   [5] 1.0.1
+   [7] 1.0.0
    ...
 Enter a version to add [0]: 1
-Selected: [1] 0.9.32
+Selected: [1] 1.0.2
+
+Enter Java home path. Leave blank to skip.
+[/Library/Java/JavaVirtualMachines/jdk-11.0.15.1.jdk/Contents/Home]:
 
 Pado
    [0] (none)
+   [2] 0.6.3
+   [4] 0.6.2
+   [5] 0.6.1
+
 Enter a version to add [0]:
 Selected: [0] (none)
 
+...
+
 GemFire
    [0] (none)
-   [1] 9.10.5
-   [2] 9.10.4
-   [3] 9.10.2
-Enter a version to add [0]: 1
-Selected: [1] 9.10.5
+   [1] 10.1.1
+   [2] 10.1.0
+   [3] 10.0.3
+   [4] 10.0.2
+   [5] 9.15.1
+   [6] 9.10.16
+   [7] 9.10.15
+   [8] 9.10.13
 
-Geode
+Enter a version to add [0]: 1
+Selected: [1] 10.1.1
+
+GemFire Management Console
    [0] (none)
-   [1] 1.13.2
-   [2] 1.13.1
-   [3] 1.13.0
-   [4] 1.12.0
+   [1] 1.3.0
 Enter a version to add [0]:
 
 ...
@@ -530,21 +532,23 @@ Output:
 
 ```console
 Products Directoy:
-   /home/dpark/Padogrid/products
+   /Users/dpark/Padogrid/products
 
 The following product versions are found in the products directory.
 The current workspace versions are highlighted.
 
 Hazelcast OSS
    [0] (none)
-   [1] 4.2.1
-   [2] 4.2
-   [3] 4.1.2
-   [4] 4.1
-   [5] 4.0.3
-   [6] 4.0.2
-   [7] 3.8.1
-   [8] 3.8
+   [1] 5.5.0-slim
+   [2] 5.5.0
+   [3] 5.4.0-slim
+   [4] 5.4.0
+   [5] 5.3.8
+   [6] 5.3.7-slim
+   [7] 5.3.6-slim
+   [8] 5.3.6
+   [9] 5.3.5-slim
+   ...
 Enter a version to add [0]:
 ```
 
@@ -605,7 +609,7 @@ The `show_cluster` command should display the Pulse URL as shown below. Enter th
 
 Pulse URL: [http://localhost:7070/pulse](http://localhost:7070/pulse)
 
-### Hazelcast Platform/IMDG
+### Hazelcast Platform
 
 ```bash
 # Create the default 'myhz' cluster.
@@ -621,25 +625,6 @@ show_cluster -long
 The `show_cluster` command should display the Management Center URL shown below. Enter the URL in the browser to monitor the cluster.
 
 Management Center URL: [http://localhost:8080/hazelcast-mancenter](http://localhost:8080/hazelcast-mancenter)
-
-### Hazelcast Jet
-
-```bash
-# Create the default 'myjet' cluster.
-create_cluster -product jet
-# Switch into the 'myjet' cluster 
-switch_cluster myjet
-# Start the current (switched) cluster and management center
-start_cluster -all
-# Show detailed cluster status
-show_cluster -long
-# Show management center status
-show_mc
-```
-
-The `show_mc` command is specific to Hazelcast Platform/IMDG and Jet. It should display the Management Center URL shown below. Enter the URL in the browser to monitor the cluster.
-
-Management Center URL: [http://localhost:8080](http://localhost:8080)
 
 ### Redis
 
