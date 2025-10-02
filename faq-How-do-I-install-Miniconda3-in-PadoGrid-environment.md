@@ -22,6 +22,20 @@ curl -sSL -O https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-aarch64
 bash Miniconda3-latest-Linux-aarch64.sh -b -p $PADOGRID_ENV_BASE_PATH/products/miniconda3
 ```
 
+**macOS/amd64 (x86_64):**
+```bash
+cd $PADOGRID_ENV_BASE_PATH/downloads
+curl -sSL -O https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-x86_64.sh
+bash Miniconda3-latest-MacOSX-x86_64.sh -b -p $PADOGRID_ENV_BASE_PATH/products/miniconda3
+```
+
+**macOS/arm64 (aarch64):**
+```bash
+cd $PADOGRID_ENV_BASE_PATH/downloads
+curl -sSL -O https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-arm64.sh
+bash Miniconda3-latest-MacOSX-arm64.sh -b -p $PADOGRID_ENV_BASE_PATH/products/miniconda3
+```
+
 ### 2. Initialize Miniconda3
 
 ```
