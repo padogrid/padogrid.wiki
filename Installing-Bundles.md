@@ -2,14 +2,16 @@
 
 ---
 
+## Bundle Installation Steps
+
 Installing a PadoGrid bundle takes the following steps.
+
+✏️  *You can skip the first two steps if you use the [PadoGrid Docker container](https://github.com/padogrid#running-padogrid-using-docker-and-podman), which has all the PadoGrid essentials already installed.*
 
 1. Install `curl`, Maven, `git`, `jq`, JDK. See [Prerequisites](Quick-Start#prerequisites) for details.
 1. Install PadoGrid. See [Installing Padogrid](Installing-Padogrid) for instructions. Note that PadoGrid must run in a `bash` terminal.
 1. Each bundle's `README.md` document includes the *Required Software* section that lists the required software to run the bundle. See [Installing and Updating Products](Installing-and-Updating-Products) for instructions.
 1. Execute the `install_bundle` comand shown in the *Installing Bundle* section of the bundle's `README.md` document.
-
-✏️  *Note that you can skip the first two steps if you use the [PadoGrid Docker container](https://github.com/padogrid#running-padogrid-using-docker-and-podman), which has all the PadoGrid essentials installed.*
 
 ## `README.md` Example: [GemFire Multi-Cluster Grafana Demo](https://github.com/padogrid/bundle-gemfire-10-cluster-wan-app-grafana)
 
