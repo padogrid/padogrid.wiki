@@ -17,7 +17,7 @@
 - [Initializing PadoGrid](https://github.com/padogrid/padogrid/wiki/Initializing-PadoGrid)
 - [Bash Auto-Completion](https://github.com/padogrid/padogrid/wiki/Bash-Auto-Completion)
 - [Viewing PadoGrid Summaries](https://github.com/padogrid/padogrid/wiki/Viewing-PadoGrid-Summaries)
-- [Updating Products](https://github.com/padogrid/padogrid/wiki/Updating-Products)
+- [Installing_Updating Products](https://github.com/padogrid/padogrid/wiki/Installing-Updating-Products)
 - [Upgrading PadoGrid](https://github.com/padogrid/padogrid/wiki/Upgrading-PadoGrid)
 - [Migrating Workspaces](https://github.com/padogrid/padogrid/wiki/Migrating-Workspaces)
 - [PadoGrid Pods](https://github.com/padogrid/padogrid/wiki/PadoGrid-Pods)

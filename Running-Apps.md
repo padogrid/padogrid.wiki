@@ -2,7 +2,7 @@
 
 ---
 
-Before you can run apps, you must first install them by executing the `create_app` command. It is important that before you execute this command, you have your product installed and updated using the `update_padogrid` command as described in [Updating Products](Updating-Products). This is because some apps may refer to the product installation to extract necessary artifacts.
+Before you can run apps, you must first install them by executing the `create_app` command. It is important that before you execute this command, you have your product installed and updated using the `update_padogrid` command as described in [Installing and Updating Products](Installing-Updating-Products). This is because some apps may refer to the product installation to extract necessary artifacts.
 
 The following command installs the Hazelcast `perf_test` app under the name `my_perf_test`.
 
