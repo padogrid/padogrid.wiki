@@ -1,4 +1,4 @@
-**[◀️ Bash Auto Completion](Bash-Auto-Completion) :link: [Updating Products ▶️](Updating-Products)**
+**[◀️ Bash Auto Completion](Bash-Auto-Completion) :link: [Installing and Updating Products ▶️](Installing-and-Updating-Products)**
 
 ---
 
@@ -104,4 +104,4 @@ Switch Command:
 
 ---
 
-**[◀️ Bash Auto Completion](Bash-Auto-Completion) :link: [Updating Products ▶️](Updating-Products)**
+**[◀️ Bash Auto Completion](Bash-Auto-Completion) :link: [Installing and Updating Products ▶️](Installing-and-Updating-Products)**
