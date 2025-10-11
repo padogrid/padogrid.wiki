@@ -1,4 +1,4 @@
-**[◀️ Installing and Updating Products](Installing-and-Updating-Products) :link: [Migrating Workspaces ▶️](Migrating-Workspaces)**
+**[◀️ Installing and Updating Products](Installing-and-Updating-Products) :link: [Installing Bundles ▶️](Installing-Bundles)**
 
 ---
 
@@ -142,4 +142,4 @@ vm_sync
 
 ---
 
-**[◀️ Installing and Updating Products](Installing-and-Updating-Products) :link: [Migrating Workspaces ▶️](Migrating-Workspaces)**
+**[◀️ Installing and Updating Products](Installing-and-Updating-Products) :link: [Installing Bundles ▶️](Installing-Bundles)**

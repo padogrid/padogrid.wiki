@@ -19,6 +19,7 @@
 - [Viewing PadoGrid Summaries](https://github.com/padogrid/padogrid/wiki/Viewing-PadoGrid-Summaries)
 - [Installing and Updating Products](https://github.com/padogrid/padogrid/wiki/Installing-and-Updating-Products)
 - [Upgrading PadoGrid](https://github.com/padogrid/padogrid/wiki/Upgrading-PadoGrid)
+- [Installing Bundles](https://github.com/padogrid/padogrid/wiki/Installing-Bundles)
 - [Migrating Workspaces](https://github.com/padogrid/padogrid/wiki/Migrating-Workspaces)
 - [PadoGrid Pods](https://github.com/padogrid/padogrid/wiki/PadoGrid-Pods)
 - [Kubernetes](https://github.com/padogrid/padogrid/wiki/Kubernetes)

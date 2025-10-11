@@ -1,4 +1,4 @@
-**[Upgrading PadoGrid ◀️ ](Upgrading-PadoGrid) :link: [PadoGrid Pods ▶️](Padogrid-Pods)**
+**[Installing Bundles ◀️ ](Installing-Bundles) :link: [PadoGrid Pods ▶️](Padogrid-Pods)**
 
 ---
 
@@ -74,4 +74,4 @@ switch_rwe myrwe
 
 ---
 
-**[Upgrading PadoGrid ◀️ ](Upgrading-PadoGrid) :link: [PadoGrid Pods ▶️](Padogrid-Pods)**
+**[Installing Bundles ◀️ ](Installing-Bundles) :link: [PadoGrid Pods ▶️](Padogrid-Pods)**
