@@ -1,10 +1,10 @@
-**[◀️ Updating Products](Updating-Products) :link: [Migrating Workspaces ▶️](Migrating-Workspaces)**
+**[◀️ Installing and Updating Products](Installing-and-Updating-Products) :link: [Migrating Workspaces ▶️](Migrating-Workspaces)**
 
 ---
 
 To create a sandbox environment, PadoGrid configures each workspace independently with Java, PadoGrid, and data grid product paths. This allows you to selectively upgrade workspaces without disrupting others. This also means you would need to upgrade each workspace individually.
 
-✏️  *The [Updating Products](Updating-Products) section provides additional details on how to change product versions of local clusters. This section includes details on VM clusters and Java.*
+✏️  *The [Updating Products](Installing-and-Updating-Products#updating-products) section provides additional details on how to change product versions of local clusters. This section includes details on VM clusters and Java.*
 
 ## Upgrading Workspaces
 
@@ -142,4 +142,4 @@ vm_sync
 
 ---
 
-**[◀️ Updating Products](Updating-Products) :link: [Migrating Workspaces ▶️](Migrating-Workspaces)**
+**[◀️ Installing and Updating Products](Installing-and-Updating-Products) :link: [Migrating Workspaces ▶️](Migrating-Workspaces)**
