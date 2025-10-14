@@ -45,7 +45,7 @@ Please see [Installing Bundles](https://github.com/padogrid/padogrid/wiki/Instal
 
 ### Example Installation Steps
 
-✏️  *You can skip the first two (2) steps if you have already installed PadoGrid or use the [PadoGrid Docker container](https://github.com/padogrid#running-padogrid-using-docker-and-podman), which has all the PadoGrid essentials already installed.*
+✏️  *You can skip the first two (2) steps if you have already installed PadoGrid. Alternatively, you can use the [PadoGrid Docker container](https://github.com/padogrid#running-padogrid-using-docker-and-podman), which has all the PadoGrid essentials already installed.*
 
 1. Install `curl`, Maven, `git`, `jq`, JDK. Follow the each product's installation instructions. See [PadoGrid Prerequisites](Quick-Start#prerequisites) for details.
 
