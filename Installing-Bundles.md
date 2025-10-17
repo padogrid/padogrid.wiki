@@ -9,7 +9,7 @@ Installing a PadoGrid bundle takes the following steps.
 ✏️  *You can skip the first two (2) steps if you have already installed PadoGrid. Alternatively, you can use the [PadoGrid Docker container](https://github.com/padogrid#running-padogrid-using-docker-and-podman), which has all the PadoGrid essentials already installed.*
 
 1. Install `curl`, Maven, `git`, `jq`, JDK. See [PadoGrid Prerequisites](Quick-Start#prerequisites) for details.
-1. Install PadoGrid. See [Installing Padogrid](Installing-Padogrid) for instructions. Note that PadoGrid must run in a `bash` terminal.
+1. Install PadoGrid. See [Installing Padogrid](Installing-Padogrid) for instructions. Note that PadoGrid must be run in a `bash` terminal.
 1. Install the software listed in the *Required Software* section in the bundle's `README.md` document.
    1. For PadoGrid native products, see [Installing and Updating Products](Installing-and-Updating-Products) for instructions.
    1. For others, install them following their installation instructions.
