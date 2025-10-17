@@ -107,7 +107,7 @@ Please see [Installing Bundles](https://github.com/padogrid/padogrid/wiki/Instal
 
 5. If the bundle is installed in its own workspace, then execute `switch_workspace` to set the current workspace to the bundle's workspace.
 
-   *In this example, because the `install_bundle -checkout` option installs the bundle in its own default workspace, i.e., `bundle-gemfire-10-cluster-wan-app-grafana`, we need to execute `switch_workspace` as follows.*
+   *In this example, the `install_bundle -checkout` option installs the bundle in its own default workspace, i.e., `bundle-gemfire-10-cluster-wan-app-grafana`. We can set the current workspace by executing the following.*
 
    ```bash
    switch_workspace bundle-gemfire-10-cluster-wan-app-grafana
