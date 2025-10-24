@@ -27,7 +27,7 @@
 1. [How do I setup **multi-tenant** PadoGrid workspaces?](faq-How-do-I-setup-multi-tenant-PadoGrid-workspaces)
 1. [In my environment, PadoGrid bash auto-completion prepends `\` to environment variables. How do I fix this?](faq-PadoGrid-bash-auto-completion-prepends-backslash-to-environment-variables)
 1. [How do I install **Miniconda3** in PadoGrid environment?](faq-How-do-I-install-Miniconda3-in-PadoGrid-environment)
-1. [How do I integrate **RStudio Server** with PadoGrid?](faq-how-do-I-integrate-RStudio-Server-with-PadoGrid.md)
+1. [How do I integrate **RStudio Server** with PadoGrid?](faq-how-do-I-integrate-RStudio-Server-with-PadoGrid)
 
 ## Error Messages
 
