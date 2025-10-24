@@ -16,6 +16,8 @@ start_cluster
 
 PadoGrid includes two (2) MQTT client commands for publishing and subscribing to [virtual clusters](#virtual-clusters): `vc_publish` and `vc_subscribe`. They work similarly as Mosquitto's `mosquitto_pub` and `mosquitto_sub` except that they can publish and subscribe to one or more brokers via a virtual cluster. They are also fully integrated with PadoGrid's MQTT clusters such that they automatically create a virtual cluster over a physical cluster. This feature is shown in the following examples.
 
+✏️  Note that in the examples below, `vc_publish` may appear noticeably slower than `mosquitto_pub`. This is because there is a one-time initial delay caused by making cluster failover connections. In normal applications, this delay is not 
+
 ![Terminal 1](images/terminal.png) Terminal 1
 
 ```bash
@@ -49,15 +51,15 @@ The above commands publish and subscribe to the `mymosquitto` cluster started in
 ```bash
 # Messaging by cluster name
 vc_subscribe -cluster mymosquitto -qos 2 -t test/#
-vc_publish -cluster mymosquitto -qos 2 -t test/topic1
+vc_publish -cluster mymosquitto -qos 2 -t test/topic1 -m "hello, world"
 
 # Messaging by endpoints
 vc_subscribe -endpoints tcp://localhost:1883-1885  -qos 2 -t test/#
-vc_publish -endpoints tcp://localhost:1883-1885  -qos 2 -t test/topic1
+vc_publish -endpoints tcp://localhost:1883-1885  -qos 2 -t test/topic1 -m "hello, world"
 
 # Messaging by configuration file
 vc_subscribe -config mqtt5-client.yaml -qos 2 -t test/#
-vc_publish -config mqtt5-client.yaml -qos 2 -t test/topic1
+vc_publish -config mqtt5-client.yaml -qos 2 -t test/topic1 -m "hello, world"
 ```
 
 ## Running `perf_test`
