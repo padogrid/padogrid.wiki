@@ -7,7 +7,7 @@ RStudio Server runs only on Linux and requires `root` privileges for installatio
 1. Set all PadoGrid environment variables in the `~/.Renviron` file.
 
    ```bash
-   env |grep PADO  | sed -e 's/=/="/' -e 's/$/"/' >> ~/.Renviron
+   env | grep PADO | sed -e 's/=/="/' -e 's/$/"/' >> ~/.Renviron
    ```
 
 2. When you open a new terminal from RStudio Server, start a bash shell. This is required because RStudio Server launches terminals as `root` but PadoGrid initialization is done in the PadoGrid user's `.bashrc` file.
