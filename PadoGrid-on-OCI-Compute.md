@@ -2,6 +2,14 @@
 
 ---
 
+‼️ **Beginning on August 18, 2026, Always Free compute limits are as follows.**
+  - **Up to 2 Ampere A1 OCPUs**
+  - **Up to 12 GB of memory**
+
+✏️ *Note that 4 Ampere A1 OCPUs described in this document no longer apply. You are now limited 2 Ampere A1 OCPUs.*
+
+---
+
 OCI Cloud Free Tier provides the *Always Free* cloud services that include up to 4 *ARM Ampere A1 Compute VM.Standard.A1.Flex Shape* instances and up to a total of 24 GB of memory. This is enough to run JupyterLab and other PadoGrid components for creating a development environment.
 
 This chapter describes how to setup PadoGrid in OCI Cloud Free Tier. 
