@@ -6,7 +6,9 @@
   - **Up to 2 Ampere A1 OCPUs**
   - **Up to 12 GB of memory**
 
-✏️ *Note that 4 Ampere A1 OCPUs described in this document no longer apply. You are now limited 2 Ampere A1 OCPUs.*
+❗️ *4 Ampere A1 OCPUs described in this document no longer apply. You are now limited to 2 Ampere A1 OCPUs.*
+
+✏️ *See [Always Free Resources](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm?source=:em:gbc:ie:pt:::RC_OCIT260729P00023C00001:SEV400459384&elq_mid=275152&sh=230811260916100709270432&cmid=OCIT260729P00023C00001) for details.*
 
 ---
 
